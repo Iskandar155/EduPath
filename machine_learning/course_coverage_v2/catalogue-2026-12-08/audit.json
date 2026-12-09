@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-08T07:06:39.271Z",
+  "readOnly": true,
+  "programmeCount": 125,
+  "offeringCount": 349,
+  "visibleProgrammeCount": 120,
+  "visibleOfferingCount": 232,
+  "fields": [
+    {
+      "field": "COMPUTING",
+      "programmes": 18,
+      "offerings": 36,
+      "programmesWithDescriptions": 0,
+      "programmesWithStructure": 0,
+      "programmesWithCategories": 11
+    },
+    {
+      "field": "ICT",
+      "programmes": 3,
+      "offerings": 5,
+      "programmesWithDescriptions": 1,
+      "programmesWithStructure": 0,
+      "programmesWithCategories": 1
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "programmes": 27,
+      "offerings": 87,
+      "programmesWithDescriptions": 0,
+      "programmesWithStructure": 0,
+      "programmesWithCategories": 26
+    },
+    {
+      "field": "ACCOUNTING",
+      "programmes": 5,
+      "offerings": 22,
+      "programmesWithDescriptions": 0,
+      "programmesWithStructure": 0,
+      "programmesWithCategories": 4
+    },
+    {
+      "field": "ENGINEERING",
+      "programmes": 67,
+      "offerings": 82,
+      "programmesWithDescriptions": 4,
+      "programmesWithStructure": 0,
+      "programmesWithCategories": 40
+    }
+  ]
+}

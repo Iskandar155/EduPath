@@ -1,0 +1,6667 @@
+{
+  "checkedAt": "2026-11-01T21:09:22.239Z",
+  "source": "Live Nginx -> Express -> Prisma -> MySQL; GET only",
+  "summary": {
+    "UiTM": {
+      "programmes": 258,
+      "references": 258,
+      "pendingOfferingsVisible": 39
+    },
+    "UPSI": {
+      "programmes": 67,
+      "references": 67,
+      "pendingOfferingsVisible": 64
+    },
+    "UTHM": {
+      "programmes": 65,
+      "references": 86,
+      "pendingOfferingsVisible": 64
+    },
+    "UTM": {
+      "programmes": 75,
+      "references": 150,
+      "pendingOfferingsVisible": 92
+    }
+  },
+  "target": {
+    "university": "UTHM",
+    "programmeId": 343,
+    "referenceId": 305,
+    "name": "Bachelor of Technology Management with Honours",
+    "code": "UB6345004",
+    "campus": null,
+    "duration": "4 Years",
+    "requirementIds": [
+      209,
+      210,
+      211,
+      212
+    ],
+    "routes": [
+      "STPM",
+      "MATRICULATION",
+      "FOUNDATION",
+      "DIPLOMA"
+    ]
+  },
+  "protectedCounts": {
+    "user": 2,
+    "studentProfile": 1,
+    "academicResult": 10,
+    "careerAnswer": 10,
+    "assessmentAttempt": 2,
+    "recommendation": 6,
+    "favorite": 1,
+    "report": 8
+  },
+  "requirementCount": 176,
+  "requirementsFingerprint": "888a09c19dc4a3dd08247b01911f19f822a9db74e06542d0b2f530c055e168d4",
+  "databaseWrites": 0,
+  "rows": [
+    {
+      "university": "UiTM",
+      "programmeId": 39,
+      "referenceId": 1,
+      "name": "ASASI UNDANG-UNDANG UITM",
+      "code": "PI005",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        176,
+        40
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 40,
+      "referenceId": 2,
+      "name": "DIPLOMA PERAKAUNAN",
+      "code": "AC110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 41,
+      "referenceId": 3,
+      "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+      "code": "AC120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 42,
+      "referenceId": 4,
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA TEKSTIL)",
+      "code": "AD112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 43,
+      "referenceId": 5,
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA LOGAM HALUS)",
+      "code": "AD113",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 44,
+      "referenceId": 6,
+      "name": "DIPLOMA SENI HALUS",
+      "code": "AD118",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 45,
+      "referenceId": 7,
+      "name": "DIPLOMA TEKNOLOGI PERCETAKAN",
+      "code": "AD120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 46,
+      "referenceId": 8,
+      "name": "DIPLOMA SENI REKA GRAFIK",
+      "code": "AD121",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 47,
+      "referenceId": 9,
+      "name": "DIPLOMA TEKNOLOGI SENI REKA FESYEN",
+      "code": "AD126",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 48,
+      "referenceId": 10,
+      "name": "DIPLOMA FOTOMEDIA KREATIF",
+      "code": "AD127",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 49,
+      "referenceId": 11,
+      "name": "DIPLOMA TEKNOLOGI SENI REKA PERINDUSTRIAN",
+      "code": "AD134",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 50,
+      "referenceId": 12,
+      "name": "DIPLOMA PENTADBIRAN AWAM",
+      "code": "AM110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 51,
+      "referenceId": 13,
+      "name": "DIPLOMA PENTADBIRAN KORPORAT",
+      "code": "AM120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 52,
+      "referenceId": 14,
+      "name": "DIPLOMA BAHASA INGGERIS KOMUNIKASI PROFESIONAL",
+      "code": "LG120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 53,
+      "referenceId": 15,
+      "name": "DIPLOMA TEKNOLOGI POLIMER",
+      "code": "AS113",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 54,
+      "referenceId": 16,
+      "name": "DIPLOMA MIKROBIOLOGI",
+      "code": "AS114",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 55,
+      "referenceId": 17,
+      "name": "DIPLOMA SAINS",
+      "code": "AS120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 56,
+      "referenceId": 18,
+      "name": "DIPLOMA TEKNOLOGI TEKSTIL DAN PAKAIAN",
+      "code": "AS122",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 57,
+      "referenceId": 19,
+      "name": "DIPLOMA TEKNOLOGI HIGIEN INDUSTRI",
+      "code": "AS124",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 58,
+      "referenceId": 20,
+      "name": "DIPLOMA TEKNOLOGI KIMIA PERINDUSTRIAN",
+      "code": "AS125",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 59,
+      "referenceId": 21,
+      "name": "DIPLOMA TEKNOLOGI INDUSTRI PERKAYUAN",
+      "code": "AS127",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 60,
+      "referenceId": 22,
+      "name": "DIPLOMA KEUSAHAWANAN TANI",
+      "code": "AT113",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 61,
+      "referenceId": 23,
+      "name": "DIPLOMA PENGURUSAN INDUSTRI PERLADANGAN",
+      "code": "AT120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 62,
+      "referenceId": 24,
+      "name": "DIPLOMA TEKNOLOGI PENGELUARAN HERBA",
+      "code": "AT122",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 63,
+      "referenceId": 25,
+      "name": "DIPLOMA TEKNOLOGI AKUAKULTUR",
+      "code": "AT127",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 64,
+      "referenceId": 26,
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN",
+      "code": "BA111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 65,
+      "referenceId": 27,
+      "name": "DIPLOMA ANALISIS PELABURAN",
+      "code": "BA114",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 66,
+      "referenceId": 28,
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN)",
+      "code": "BA117",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 67,
+      "referenceId": 29,
+      "name": "DIPLOMA PENGAJIAN PERBANKAN",
+      "code": "BA119",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 68,
+      "referenceId": 30,
+      "name": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+      "code": "BA132",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 69,
+      "referenceId": 31,
+      "name": "DIPLOMA PENGAJIAN INSURANS",
+      "code": "BA141",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 70,
+      "referenceId": 32,
+      "name": "DIPLOMA PERANCANGAN BANDAR DAN WILAYAH",
+      "code": "BE111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 71,
+      "referenceId": 33,
+      "name": "DIPLOMA UKUR BAHAN",
+      "code": "BE114",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 72,
+      "referenceId": 34,
+      "name": "DIPLOMA UKUR BANGUNAN",
+      "code": "BE119",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 73,
+      "referenceId": 35,
+      "name": "DIPLOMA SAINS GEOMATIK",
+      "code": "BE120",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 74,
+      "referenceId": 36,
+      "name": "DIPLOMA TEKNOLOGI GEOSPATIAL",
+      "code": "BE123",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 75,
+      "referenceId": 37,
+      "name": "DIPLOMA PENGURUSAN HARTANAH",
+      "code": "BE125",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 76,
+      "referenceId": 38,
+      "name": "DIPLOMA TEKNOLOGI BINAAN",
+      "code": "BE126",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 77,
+      "referenceId": 39,
+      "name": "DIPLOMA TEKNOLOGI REKABENTUK DALAMAN",
+      "code": "BE127",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 78,
+      "referenceId": 40,
+      "name": "DIPLOMA SENIBINA LANDSKAP",
+      "code": "BE148",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 79,
+      "referenceId": 41,
+      "name": "DIPLOMA SAINS KOMPUTER",
+      "code": "CS110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 80,
+      "referenceId": 42,
+      "name": "DIPLOMA STATISTIK",
+      "code": "CS111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 81,
+      "referenceId": 43,
+      "name": "DIPLOMA SAINS AKTUARI",
+      "code": "CS112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 82,
+      "referenceId": 44,
+      "name": "DIPLOMA SAINS MATEMATIK",
+      "code": "CS143",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 83,
+      "referenceId": 45,
+      "name": "DIPLOMA PEMBANTU PEMBEDAHAN PERGIGIAN",
+      "code": "DS110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 84,
+      "referenceId": 46,
+      "name": "DIPLOMA KEJURUTERAAN AWAM",
+      "code": "EC110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 85,
+      "referenceId": 47,
+      "name": "DIPLOMA PENDIDIKAN AWAL KANAK-KANAK",
+      "code": "ED110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 86,
+      "referenceId": 48,
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+      "code": "EE111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 87,
+      "referenceId": 49,
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+      "code": "EE112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 88,
+      "referenceId": 50,
+      "name": "DIPLOMA KEJURUTERAAN KIMIA",
+      "code": "EH110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 89,
+      "referenceId": 51,
+      "name": "DIPLOMA KEJURUTERAAN MEKANIKAL",
+      "code": "EM110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 90,
+      "referenceId": 52,
+      "name": "DIPLOMA PENGURUSAN SENI",
+      "code": "FF114",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 91,
+      "referenceId": 53,
+      "name": "DIPLOMA TEKNOLOGI FILEM",
+      "code": "FF121",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 92,
+      "referenceId": 54,
+      "name": "DIPLOMA TEKNOLOGI ANIMASI",
+      "code": "FF125",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 93,
+      "referenceId": 55,
+      "name": "DIPLOMA PENGURUSAN HOTEL",
+      "code": "HM110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 94,
+      "referenceId": 56,
+      "name": "DIPLOMA PENGURUSAN PELANCONGAN",
+      "code": "HM111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 95,
+      "referenceId": 57,
+      "name": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+      "code": "HM112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 96,
+      "referenceId": 58,
+      "name": "DIPLOMA SENI KULINARI",
+      "code": "HM115",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 97,
+      "referenceId": 59,
+      "name": "DIPLOMA SENI PASTRI",
+      "code": "HM116",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 98,
+      "referenceId": 60,
+      "name": "DIPLOMA KEJURURAWATAN",
+      "code": "HS110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 99,
+      "referenceId": 61,
+      "name": "DIPLOMA TEKNOLOGI MAKMAL PERUBATAN",
+      "code": "HS111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 100,
+      "referenceId": 62,
+      "name": "DIPLOMA PENGIMEJAN PERUBATAN",
+      "code": "HS112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 101,
+      "referenceId": 63,
+      "name": "DIPLOMA KESIHATAN PERSEKITARAN",
+      "code": "HS113",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 102,
+      "referenceId": 64,
+      "name": "DIPLOMA FISIOTERAPI",
+      "code": "HS114",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 103,
+      "referenceId": 65,
+      "name": "DIPLOMA PEMULIHAN CARA KERJA",
+      "code": "HS115",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 104,
+      "referenceId": 66,
+      "name": "DIPLOMA MUAMALAT",
+      "code": "IC110",
+      "campus": null,
+      "duration": "2.5 years / 5 semesters",
+      "requirementIds": [
+        114,
+        115,
+        116
+      ],
+      "routes": [
+        "SPM",
+        "OTHER"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 105,
+      "referenceId": 67,
+      "name": "DIPLOMA PENGURUSAN HALAL",
+      "code": "IC120",
+      "campus": null,
+      "duration": "2.5 years / 5 semesters",
+      "requirementIds": [
+        117,
+        118,
+        119
+      ],
+      "routes": [
+        "SPM",
+        "OTHER"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 106,
+      "referenceId": 68,
+      "name": "DIPLOMA PENDIDIKAN ISLAM",
+      "code": "IC130",
+      "campus": "UiTM Shah Alam",
+      "duration": "2.5 years / 5 semesters",
+      "requirementIds": [
+        120,
+        121,
+        122
+      ],
+      "routes": [
+        "SPM",
+        "OTHER"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 107,
+      "referenceId": 69,
+      "name": "DIPLOMA KOMUNIKASI DAN MEDIA",
+      "code": "MC110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 108,
+      "referenceId": 70,
+      "name": "DIPLOMA TEKNOLOGI KOMUNIKASI MEDIA DIGITAL",
+      "code": "MC112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 109,
+      "referenceId": 71,
+      "name": "DIPLOMA SENI MUZIK",
+      "code": "MU110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 110,
+      "referenceId": 72,
+      "name": "DIPLOMA FARMASI",
+      "code": "PH110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 111,
+      "referenceId": 73,
+      "name": "DIPLOMA PENGURUSAN MAKLUMAT",
+      "code": "SI110",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 112,
+      "referenceId": 74,
+      "name": "DIPLOMA INFORMATIK PERPUSTAKAAN",
+      "code": "SI144",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 113,
+      "referenceId": 75,
+      "name": "DIPLOMA PENGURUSAN SUKAN DAN REKREASI",
+      "code": "SR111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 114,
+      "referenceId": 76,
+      "name": "DIPLOMA PENGAJIAN SUKAN",
+      "code": "SR113",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 115,
+      "referenceId": 77,
+      "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+      "code": "AC240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 116,
+      "referenceId": 78,
+      "name": "SARJANA MUDA SENI REKA PERMAINAN KREATIF (KEPUJIAN)",
+      "code": "AD233",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 117,
+      "referenceId": 79,
+      "name": "SARJANA MUDA SENI REKA GERAK KREATIF (KEPUJIAN)",
+      "code": "AD234",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 118,
+      "referenceId": 80,
+      "name": "SARJANA MUDA SENI HALUS (KEPUJIAN)",
+      "code": "AD248",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 119,
+      "referenceId": 81,
+      "name": "SARJANA MUDA SENI REKA GRAFIK (KEPUJIAN)",
+      "code": "AD261",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 120,
+      "referenceId": 82,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA PERINDUSTRIAN (KEPUJIAN)",
+      "code": "AD264",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 121,
+      "referenceId": 83,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "code": "AD266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 122,
+      "referenceId": 84,
+      "name": "SARJANA MUDA FOTOMEDIA KREATIF (KEPUJIAN)",
+      "code": "AD267",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 123,
+      "referenceId": 85,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA TEKSTIL (KEPUJIAN)",
+      "code": "AD290",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 124,
+      "referenceId": 86,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA FESYEN (KEPUJIAN)",
+      "code": "AD291",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 125,
+      "referenceId": 87,
+      "name": "SARJANA MUDA PENTADBIRAN KORPORAT (KEPUJIAN)",
+      "code": "AM235",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 126,
+      "referenceId": 88,
+      "name": "SARJANA MUDA PENTADBIRAN ALAM SEKITAR (KEPUJIAN)",
+      "code": "AM236",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 127,
+      "referenceId": 89,
+      "name": "SARJANA MUDA SAINS PENTADBIRAN (KEPUJIAN)",
+      "code": "AM238",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 128,
+      "referenceId": 90,
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI PROFESIONAL",
+      "code": "LG240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 129,
+      "referenceId": 91,
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA MELAYU KOMUNIKASI PROFESIONAL",
+      "code": "LG241",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 130,
+      "referenceId": 92,
+      "name": "SARJANA MUDA BAHASA GUNAAN (KEPUJIAN) BAHASA ARAB KOMUNIKASI PROFESIONAL",
+      "code": "LG242",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 131,
+      "referenceId": 93,
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI ANTARA BUDAYA",
+      "code": "LG243",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 132,
+      "referenceId": 94,
+      "name": "SARJANA MUDA SAINS BIOLOGI (KEPUJIAN)",
+      "code": "AS211",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 133,
+      "referenceId": 95,
+      "name": "SARJANA MUDA SAINS FIZIK (KEPUJIAN)",
+      "code": "AS213",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 134,
+      "referenceId": 96,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI HIGIENE INDUSTRI DAN KESELAMATAN",
+      "code": "AS239",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 135,
+      "referenceId": 97,
+      "name": "SARJANA MUDA SAINS KIMIA (KEPUJIAN)",
+      "code": "AS242",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 136,
+      "referenceId": 98,
+      "name": "SARJANA MUDA SAINS TEKNOLOGI PERSEKITARAN DENGAN KEPUJIAN",
+      "code": "AS249",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 137,
+      "referenceId": 99,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN BIODIVERSITI",
+      "code": "AS255",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 138,
+      "referenceId": 100,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI MARIN LESTARI",
+      "code": "AS256",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 139,
+      "referenceId": 101,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MIKROBIOLOGI GUNAAN",
+      "code": "AS257",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 140,
+      "referenceId": 102,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) EKO-TEKNOLOGI",
+      "code": "AS258",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 141,
+      "referenceId": 103,
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "code": "AS260",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 142,
+      "referenceId": 104,
+      "name": "SARJANA MUDA TEKNOLOGI POLIMER KEJURUTERAAN DENGAN KEPUJIAN",
+      "code": "AS263",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 143,
+      "referenceId": 105,
+      "name": "SARJANA MUDA SAINS BIOMOLEKUL (KEPUJIAN)",
+      "code": "AS264",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 144,
+      "referenceId": 106,
+      "name": "SARJANA MUDA SAINS KIMIA GUNAAN DENGAN KEPUJIAN",
+      "code": "AS265",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 145,
+      "referenceId": 107,
+      "name": "SARJANA MUDA SAINS DAN TEKNOLOGI MAKANAN DENGAN KEPUJIAN",
+      "code": "AS266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 146,
+      "referenceId": 108,
+      "name": "SARJANA MUDA TEKNOLOGI SAINS BAHAN DENGAN KEPUJIAN",
+      "code": "AS270",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 147,
+      "referenceId": 109,
+      "name": "SARJANA MUDA SAINS FIZIK INDUSTRI (KEPUJIAN)",
+      "code": "AS271",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 148,
+      "referenceId": 110,
+      "name": "SARJANA MUDA SAINS KIMIA (ANALISIS FORENSIK) DENGAN KEPUJIAN",
+      "code": "AS273",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 149,
+      "referenceId": 111,
+      "name": "SARJANA MUDA TEKNOLOGI PERABOT (KEPUJIAN)",
+      "code": "AS277",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 150,
+      "referenceId": 112,
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)",
+      "code": "AS292",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 151,
+      "referenceId": 113,
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "code": "AS293",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 152,
+      "referenceId": 114,
+      "name": "SARJANA MUDA TEKNOLOGI PINTAR PENGELUARAN TANAMAN DENGAN KEPUJIAN",
+      "code": "AT228",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 153,
+      "referenceId": 115,
+      "name": "SARJANA MUDA SAINS TEKNOLOGI HORTIKULTUR (KEPUJIAN)",
+      "code": "AT234",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 154,
+      "referenceId": 116,
+      "name": "SARJANA MUDA TEKNOLOGI PENGURUSAN PERLADANGAN DENGAN KEPUJIAN",
+      "code": "AT240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 155,
+      "referenceId": 117,
+      "name": "SARJANA MUDA SAINS AGRONOMI DENGAN KEPUJIAN",
+      "code": "AT242",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 156,
+      "referenceId": 118,
+      "name": "SARJANA MUDA SAINS PERNIAGAANTANI (KEPUJIAN)",
+      "code": "AT243",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 157,
+      "referenceId": 119,
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI TUMBUHAN DENGAN KEPUJIAN",
+      "code": "AT246",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 158,
+      "referenceId": 120,
+      "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN",
+      "code": "BA251",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 159,
+      "referenceId": 121,
+      "name": "SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN)",
+      "code": "BA252",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 160,
+      "referenceId": 122,
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN)",
+      "code": "BA262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 161,
+      "referenceId": 123,
+      "name": "SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN)",
+      "code": "BA263",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 162,
+      "referenceId": 124,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN)",
+      "code": "BA264",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 163,
+      "referenceId": 125,
+      "name": "SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN)",
+      "code": "BA265",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 164,
+      "referenceId": 126,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN)",
+      "code": "BA266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 165,
+      "referenceId": 127,
+      "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+      "code": "BA270",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 166,
+      "referenceId": 128,
+      "name": "SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN)",
+      "code": "BA271",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 167,
+      "referenceId": 129,
+      "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+      "code": "BA272",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 168,
+      "referenceId": 130,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN)",
+      "code": "BA273",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 169,
+      "referenceId": 131,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+      "code": "BA274",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 170,
+      "referenceId": 132,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN)",
+      "code": "BA275",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 171,
+      "referenceId": 133,
+      "name": "SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN)",
+      "code": "BA276",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 172,
+      "referenceId": 134,
+      "name": "SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN)",
+      "code": "BA277",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 173,
+      "referenceId": 135,
+      "name": "SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN)",
+      "code": "BA279",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 174,
+      "referenceId": 136,
+      "name": "SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN)",
+      "code": "BA280",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 175,
+      "referenceId": 137,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN DAN SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN",
+      "code": "BA290",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 176,
+      "referenceId": 138,
+      "name": "SARJANA MUDA SAINS UKUR DAN GEOMATIK (KEPUJIAN)",
+      "code": "BE220",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 177,
+      "referenceId": 139,
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH (KEPUJIAN)",
+      "code": "BE221",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 178,
+      "referenceId": 140,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SENIBINA",
+      "code": "BE243",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 179,
+      "referenceId": 141,
+      "name": "SARJANA MUDA SENIBINA DALAMAN (KEPUJIAN)",
+      "code": "BE247",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 180,
+      "referenceId": 142,
+      "name": "SARJANA MUDA SENIBINA LANDSKAP (KEPUJIAN)",
+      "code": "BE248",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 181,
+      "referenceId": 143,
+      "name": "SARJANA MUDA UKUR BANGUNAN (KEPUJIAN)",
+      "code": "BE249",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 182,
+      "referenceId": 144,
+      "name": "SARJANA MUDA PENGURUSAN TAMAN DAN AMENITI (KEPUJIAN)",
+      "code": "BE252",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 183,
+      "referenceId": 145,
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "code": "BE254",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 184,
+      "referenceId": 146,
+      "name": "SARJANA MUDA PENGURUSAN HARTA TANAH DENGAN KEPUJIAN",
+      "code": "BE255",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 185,
+      "referenceId": 147,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI PEMBINAAN",
+      "code": "BE266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 186,
+      "referenceId": 148,
+      "name": "SARJANA MUDA SAINS GUNAAN PENGURUSAN PEMBINAAN DENGAN KEPUJIAN",
+      "code": "BE267",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 187,
+      "referenceId": 149,
+      "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+      "code": "CS240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 188,
+      "referenceId": 150,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN",
+      "code": "CS248",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 189,
+      "referenceId": 151,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK",
+      "code": "CS249",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 190,
+      "referenceId": 152,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+      "code": "CS250",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 191,
+      "referenceId": 153,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER",
+      "code": "CS255",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 192,
+      "referenceId": 154,
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM PINTAR",
+      "code": "CS259",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 193,
+      "referenceId": 155,
+      "name": "SARJANA MUDA STATISTIK ANALITIK DATA (KEPUJIAN)",
+      "code": "CS261",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 194,
+      "referenceId": 156,
+      "name": "SARJANA MUDA SAINS AKTUARI (KEPUJIAN)",
+      "code": "CS262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 195,
+      "referenceId": 157,
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "code": "CS264",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 196,
+      "referenceId": 158,
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM MAKLUMAT",
+      "code": "CS266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 197,
+      "referenceId": 159,
+      "name": "SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN)",
+      "code": "CS267",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 198,
+      "referenceId": 160,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PENGURUSAN ASET) DENGAN KEPUJIAN",
+      "code": "EC211",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 199,
+      "referenceId": 161,
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "code": "EC222",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 200,
+      "referenceId": 162,
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM (INFRASTRUKTUR) DENGAN KEPUJIAN",
+      "code": "EC223",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 201,
+      "referenceId": 163,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+      "code": "EC224",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 202,
+      "referenceId": 164,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (INFRASTRUKTUR REL) DENGAN KEPUJIAN",
+      "code": "EC240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 203,
+      "referenceId": 165,
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA",
+      "code": "ED241",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 204,
+      "referenceId": 166,
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN SENI DAN SENIREKA",
+      "code": "ED242",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 205,
+      "referenceId": 167,
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN JASMANI DAN KESIHATAN",
+      "code": "ED246",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 206,
+      "referenceId": 168,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM BIOLOGI (KEPUJIAN)",
+      "code": "ED267",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 207,
+      "referenceId": 169,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM FIZIK (KEPUJIAN)",
+      "code": "ED268",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 208,
+      "referenceId": 170,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM MATEMATIK (KEPUJIAN)",
+      "code": "ED269",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 209,
+      "referenceId": 171,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM KIMIA (KEPUJIAN)",
+      "code": "ED270",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 210,
+      "referenceId": 172,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (ELEKTRONIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "EE211",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 211,
+      "referenceId": 173,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "EE212",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 212,
+      "referenceId": 174,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "EE222",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 213,
+      "referenceId": 175,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "code": "EE223",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 214,
+      "referenceId": 176,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (SISTEM PINTAR ELEKTRONIK) DENGAN KEPUJIAN",
+      "code": "EE255",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 215,
+      "referenceId": 177,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "EE260",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 216,
+      "referenceId": 178,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PENDIGITALAN DAN AUTOMASI) DENGAN KEPUJIAN",
+      "code": "EE270",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 217,
+      "referenceId": 179,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (PERSEKITARAN) DENGAN KEPUJIAN",
+      "code": "EH225",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 218,
+      "referenceId": 180,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "code": "EH230",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 219,
+      "referenceId": 181,
+      "name": "SARJANA MUDA KEJURUTERAAN MINYAK DAN GAS DENGAN KEPUJIAN",
+      "code": "EH253",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 220,
+      "referenceId": 182,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "code": "EM222",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 221,
+      "referenceId": 183,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKATRONIK DENGAN KEPUJIAN",
+      "code": "EM242",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 222,
+      "referenceId": 184,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN PEMBUATAN DENGAN KEPUJIAN",
+      "code": "EM243",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 223,
+      "referenceId": 185,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "code": "EM245",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 224,
+      "referenceId": 186,
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (KEPUJIAN)",
+      "code": "EM246",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 225,
+      "referenceId": 187,
+      "name": "SARJANA MUDA PENGARAHAN FILEM (KEPUJIAN)",
+      "code": "FF240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 226,
+      "referenceId": 188,
+      "name": "SARJANA MUDA SINEMATOGRAFI (KEPUJIAN)",
+      "code": "FF241",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 227,
+      "referenceId": 189,
+      "name": "SARJANA MUDA PENGURUSAN SENI (KEPUJIAN)",
+      "code": "FF246",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 228,
+      "referenceId": 190,
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 2D (KEPUJIAN)",
+      "code": "FF248",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 229,
+      "referenceId": 191,
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 3D (KEPUJIAN)",
+      "code": "FF249",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 230,
+      "referenceId": 192,
+      "name": "SARJANA MUDA PENULISAN KREATIF (KEPUJIAN)",
+      "code": "FF252",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 231,
+      "referenceId": 193,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN PERKHIDMATAN MAKANAN DENGAN KEUSAHAWANAN",
+      "code": "HM252",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 232,
+      "referenceId": 194,
+      "name": "SARJANA MUDA SAINS PENGURUSAN HOSPITALITI (KEPUJIAN)",
+      "code": "HM260",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 233,
+      "referenceId": 195,
+      "name": "SARJANA MUDA SAINS PENGURUSAN PELANCONGAN (KEPUJIAN)",
+      "code": "HM261",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 234,
+      "referenceId": 196,
+      "name": "SARJANA MUDA SAINS PENGURUSAN PERKHIDMATAN MAKANAN (KEPUJIAN)",
+      "code": "HM262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 235,
+      "referenceId": 197,
+      "name": "SARJANA MUDA SAINS PENGURUSAN SENI KULINARI (KEPUJIAN)",
+      "code": "HM265",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 236,
+      "referenceId": 198,
+      "name": "SARJANA MUDA MUAMALAT (KEPUJIAN)",
+      "code": "IC210",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 237,
+      "referenceId": 199,
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI HALAL (KEPUJIAN)",
+      "code": "IC220",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 238,
+      "referenceId": 200,
+      "name": "SARJANA MUDA UNDANG-UNDANG (KEPUJIAN)",
+      "code": "LW224",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 239,
+      "referenceId": 201,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (KEWARTAWANAN) (KEPUJIAN)",
+      "code": "MC261",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 240,
+      "referenceId": 202,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERHUBUNGAN AWAM) (KEPUJIAN)",
+      "code": "MC262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 241,
+      "referenceId": 203,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENYIARAN) (KEPUJIAN)",
+      "code": "MC263",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 242,
+      "referenceId": 204,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERIKLANAN) (KEPUJIAN)",
+      "code": "MC264",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 243,
+      "referenceId": 205,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENERBITAN) (KEPUJIAN)",
+      "code": "MC265",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 244,
+      "referenceId": 206,
+      "name": "SARJANA MUDA KOMUNIKASI (LATIHAN INSTRUKSIONAL) (KEPUJIAN)",
+      "code": "MC266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 245,
+      "referenceId": 207,
+      "name": "SARJANA MUDA KOMUNIKASI (KOMUNIKASI ANTARAPERSONAL) (KEPUJIAN)",
+      "code": "MC267",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 246,
+      "referenceId": 208,
+      "name": "SARJANA MUDA KOMUNIKASI (PENGURUSAN KOMUNIKASI ORGANISASI) (KEPUJIAN)",
+      "code": "MC268",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 247,
+      "referenceId": 209,
+      "name": "SARJANA MUDA PRODUKSI MEDIA DIGITAL (KEPUJIAN)",
+      "code": "MC269",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 248,
+      "referenceId": 210,
+      "name": "SARJANA MUDA PENDIDIKAN SENI MUZIK (KEPUJIAN)",
+      "code": "MU230",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 249,
+      "referenceId": 211,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN PERPUSTAKAAN",
+      "code": "SI260",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 250,
+      "referenceId": 212,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN REKOD",
+      "code": "SI261",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 251,
+      "referenceId": 213,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN SISTEM MAKLUMAT",
+      "code": "SI262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 252,
+      "referenceId": 214,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN KANDUNGAN MAKLUMAT",
+      "code": "SI263",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 253,
+      "referenceId": 215,
+      "name": "SARJANA MUDA PENGURUSAN SUKAN (KEPUJIAN)",
+      "code": "SR241",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 254,
+      "referenceId": 216,
+      "name": "SARJANA MUDA SAINS SUKAN (KEPUJIAN)",
+      "code": "SR243",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 255,
+      "referenceId": 217,
+      "name": "SARJANA MUDA KESIHATAN DAN KECERGASAN (KEPUJIAN)",
+      "code": "SR245",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 486,
+      "referenceId": 437,
+      "name": "ASASI UNDANG-UNDANG (KPM)",
+      "code": "PI007",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 487,
+      "referenceId": 438,
+      "name": "ASASI KEJURUTERAAN",
+      "code": "PI009",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        173
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 488,
+      "referenceId": 439,
+      "name": "ASASI TESL",
+      "code": "PI020",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        174
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 489,
+      "referenceId": 440,
+      "name": "ASASI SAINS",
+      "code": "PI080",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        175
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 490,
+      "referenceId": 441,
+      "name": "DIPLOMA REKA BENTUK SERAMIK INDUSTRI KREATIF",
+      "code": "AD125",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 491,
+      "referenceId": 442,
+      "name": "DIPLOMA TEKNOLOGI MAKANAN",
+      "code": "AS116",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 492,
+      "referenceId": 443,
+      "name": "DIPLOMA PENULISAN SKRIP",
+      "code": "FF112",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 493,
+      "referenceId": 444,
+      "name": "DIPLOMA TEATER",
+      "code": "FF113",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 494,
+      "referenceId": 445,
+      "name": "DIPLOMA ANIMASI",
+      "code": "FF115",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 495,
+      "referenceId": 446,
+      "name": "DIPLOMA TARI PERSEMBAHAN",
+      "code": "FF116",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 496,
+      "referenceId": 447,
+      "name": "DIPLOMA PRODUKSI AUDIO DIGITAL",
+      "code": "MU111",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 497,
+      "referenceId": 448,
+      "name": "SARJANA MUDA TEKNOLOGI PERCETAKAN (KEPUJIAN)",
+      "code": "AD250",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 498,
+      "referenceId": 449,
+      "name": "SARJANA MUDA PENGAJIAN BUDAYA VISUAL (KEPUJIAN)",
+      "code": "AD252",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 499,
+      "referenceId": 450,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)",
+      "code": "AD262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 500,
+      "referenceId": 451,
+      "name": "SARJANA MUDA SENI REKA TEKNOLOGI BARANG KEMAS (KEPUJIAN)",
+      "code": "AD263",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 501,
+      "referenceId": 452,
+      "name": "SARJANA MUDA SERAMIK PERINDUSTRIAN (KEPUJIAN)",
+      "code": "AD265",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 502,
+      "referenceId": 453,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+      "code": "CS251",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 503,
+      "referenceId": 454,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+      "code": "CS253",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 504,
+      "referenceId": 455,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+      "code": "CS270",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 505,
+      "referenceId": 456,
+      "name": "SARJANA MUDA PEMBEDAHAN PERGIGIAN",
+      "code": "DS240",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 506,
+      "referenceId": 457,
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI KREATIF (KEPUJIAN) PRODUKSI FILEM",
+      "code": "FF237",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 507,
+      "referenceId": 458,
+      "name": "SARJANA MUDA PENULISAN SKRIN (KEPUJIAN)",
+      "code": "FF242",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 508,
+      "referenceId": 459,
+      "name": "SARJANA MUDA PERSEMBAHAN TEATER (KEPUJIAN)",
+      "code": "FF244",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 509,
+      "referenceId": 460,
+      "name": "SARJANA MUDA REKAAN TEATERIKAL (KEPUJIAN)",
+      "code": "FF245",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 510,
+      "referenceId": 461,
+      "name": "SARJANA MUDA TEKNOLOGI MAKMAL PERUBATAN (KEPUJIAN)",
+      "code": "HS241",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 511,
+      "referenceId": 462,
+      "name": "SARJANA MUDA KESIHATAN DAN KESELAMATAN PERSEKITARAN (KEPUJIAN)",
+      "code": "HS243",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 512,
+      "referenceId": 463,
+      "name": "SARJANA MUDA DIETETIK (KEPUJIAN)",
+      "code": "HS257",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 513,
+      "referenceId": 464,
+      "name": "SARJANA MUDA KEJURURAWATAN (KEPUJIAN)",
+      "code": "HS260",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 514,
+      "referenceId": 465,
+      "name": "SARJANA MUDA PENGIMEJAN PERUBATAN (KEPUJIAN)",
+      "code": "HS262",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 515,
+      "referenceId": 466,
+      "name": "SARJANA MUDA FISIOTERAPI (KEPUJIAN)",
+      "code": "HS264",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 516,
+      "referenceId": 467,
+      "name": "SARJANA MUDA PEMULIHAN CARA KERJA(KEPUJIAN)",
+      "code": "HS265",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 517,
+      "referenceId": 468,
+      "name": "SARJANA MUDA OPTOMETRI (KEPUJIAN)",
+      "code": "HS266",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 518,
+      "referenceId": 469,
+      "name": "SARJANA MUDA SENI MUZIK KOMPOSISI (KEPUJIAN)",
+      "code": "MU221",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 519,
+      "referenceId": 470,
+      "name": "SARJANA MUDA SENI MUZIK (KEPUJIAN) PERSEMBAHAN",
+      "code": "MU222",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 520,
+      "referenceId": 471,
+      "name": "SARJANA MUDA PERNIAGAAN MUZIK (KEPUJIAN)",
+      "code": "MU223",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 521,
+      "referenceId": 472,
+      "name": "SARJANA MUDA FARMASI DENGAN KEPUJIAN",
+      "code": "PH260",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 522,
+      "referenceId": 473,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "code": "AD292",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 523,
+      "referenceId": 474,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "code": "AD293",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 524,
+      "referenceId": 475,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIAN",
+      "code": "CS291",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 17,
+      "referenceId": "programme-17",
+      "name": "Foundation in Science",
+      "code": null,
+      "campus": null,
+      "duration": "1 Year",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UiTM",
+      "programmeId": 18,
+      "referenceId": "programme-18",
+      "name": "Diploma in Information Technology",
+      "code": null,
+      "campus": null,
+      "duration": "2.5 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 256,
+      "referenceId": 218,
+      "name": "Ijazah Sarjana Muda Pendidikan (Seni) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 257,
+      "referenceId": 219,
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Animasi) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 258,
+      "referenceId": 220,
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Pengiklanan) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 259,
+      "referenceId": 221,
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Permainan Digital) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 260,
+      "referenceId": 222,
+      "name": "Diploma Bahasa Inggeris",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        64,
+        65
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 261,
+      "referenceId": 223,
+      "name": "Ijazah Sarjana Muda Pendidikan (Kesusasteraan Melayu) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 262,
+      "referenceId": 224,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Melayu) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 263,
+      "referenceId": 225,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pengajaran Bahasa Inggeris Sebagai Bahasa Kedua) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 264,
+      "referenceId": 226,
+      "name": "Ijazah Sarjana Muda Bahasa Arab Dengan Pendidikan",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 265,
+      "referenceId": 227,
+      "name": "Ijazah Sarjana Muda Bahasa Cina Dengan Pendidikan",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 266,
+      "referenceId": 228,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Tamil) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 267,
+      "referenceId": 229,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Etnik) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 268,
+      "referenceId": 230,
+      "name": "Ijazah Sarjana Muda Komunikasi (Komunikasi Sosial) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 269,
+      "referenceId": 231,
+      "name": "Ijazah Sarjana Muda Komunikasi (Pembangunan Kandungan) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 270,
+      "referenceId": 232,
+      "name": "Diploma Pendidikan Awal Kanak-Kanak",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        70,
+        71
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 271,
+      "referenceId": 233,
+      "name": "Ijazah Sarjana Muda Pendidikan (Awal Kanak-Kanak) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 272,
+      "referenceId": 234,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bimbingan dan Kaunseling) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 273,
+      "referenceId": 235,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Khas) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 274,
+      "referenceId": 236,
+      "name": "Ijazah Sarjana Muda Psikologi dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 275,
+      "referenceId": 237,
+      "name": "Diploma Sains",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        72,
+        73
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 276,
+      "referenceId": 238,
+      "name": "Diploma Sains (Matematik)",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        74,
+        75
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 277,
+      "referenceId": 239,
+      "name": "Diploma Teknologi Makmal",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        76,
+        77
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 278,
+      "referenceId": 240,
+      "name": "Ijazah Sarjana Muda Pendidikan (Biologi) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 279,
+      "referenceId": 241,
+      "name": "Ijazah Sarjana Muda Pendidikan (Fizik) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 280,
+      "referenceId": 242,
+      "name": "Ijazah Sarjana Muda Pendidikan (Kimia) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 281,
+      "referenceId": 243,
+      "name": "Ijazah Sarjana Muda Pendidikan (Sains) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 282,
+      "referenceId": 244,
+      "name": "Ijazah Sarjana Muda Pendidikan (Matematik) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 283,
+      "referenceId": 245,
+      "name": "Ijazah Sarjana Muda Sains (Matematik) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 284,
+      "referenceId": 246,
+      "name": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        80,
+        81
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 285,
+      "referenceId": 247,
+      "name": "Diploma Sains Komputer",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        78,
+        79
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 286,
+      "referenceId": 248,
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 287,
+      "referenceId": 249,
+      "name": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 288,
+      "referenceId": 250,
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Reka Bentuk Berbantukan Komputer) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 289,
+      "referenceId": 251,
+      "name": "Ijazah Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 290,
+      "referenceId": 252,
+      "name": "Ijazah Sarjana Muda Sains Komputer Dan Teknologi Internet Perkara Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 291,
+      "referenceId": 253,
+      "name": "Diploma Muzik",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        82,
+        83
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 292,
+      "referenceId": 254,
+      "name": "Diploma Tarian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        84,
+        85
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 293,
+      "referenceId": 255,
+      "name": "Diploma Teater",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        86,
+        87
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 294,
+      "referenceId": 256,
+      "name": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 295,
+      "referenceId": 257,
+      "name": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 296,
+      "referenceId": 258,
+      "name": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 297,
+      "referenceId": 259,
+      "name": "Diploma Keusahawanan",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        66,
+        67
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 298,
+      "referenceId": 260,
+      "name": "Ijazah Sarjana Muda Pendidikan ( Pengurusan Perniagaan) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 299,
+      "referenceId": 261,
+      "name": "Ijazah Sarjana Muda Pendidikan ( Perakaunan) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 300,
+      "referenceId": 262,
+      "name": "Ijazah Sarjana Muda Pendidikan (Ekonomi) Dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 301,
+      "referenceId": 263,
+      "name": "Diploma Turath Islami",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        88,
+        89
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 302,
+      "referenceId": 264,
+      "name": "Sarjana Muda Pendidikan (Geografi) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 303,
+      "referenceId": 265,
+      "name": "Ijazah Sarjana Muda Pendidikan (Sejarah) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 304,
+      "referenceId": 266,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Moral) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 305,
+      "referenceId": 267,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Islam) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 306,
+      "referenceId": 268,
+      "name": "Sarjana Muda Pengajian Malaysia dengan Pendidikan",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 307,
+      "referenceId": 269,
+      "name": "Ijazah Sarjana Muda Pendidikan Tahfiz Al-Quran dan Qira'at dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 308,
+      "referenceId": 270,
+      "name": "Diploma Sains Sukan dan Kejurulatihan",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        68,
+        69
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 309,
+      "referenceId": 271,
+      "name": "Ijazah Sarjana Muda Pendidikan (Sains Sukan) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 310,
+      "referenceId": 272,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Jasmani) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 311,
+      "referenceId": 273,
+      "name": "Sarjana Muda Pendidikan (Sains Kejurulatihan) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 312,
+      "referenceId": 274,
+      "name": "Sarjana Muda Sains Sukan (Sains Kejurulatihan) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 313,
+      "referenceId": 275,
+      "name": "Sarjana Muda Sains Sukan (Pemulihan Sukan) dengan Kepujian",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 314,
+      "referenceId": 276,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Reka Bentuk Teknologi",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 315,
+      "referenceId": 277,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Reka Cipta",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 316,
+      "referenceId": 278,
+      "name": "Ijazah Sarjana Muda Pendidikan (Ekonomi Rumah Tangga)",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 317,
+      "referenceId": 279,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Sains Pertanian",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 318,
+      "referenceId": 280,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Pembangunan Pertanian",
+      "code": null,
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 529,
+      "referenceId": 553,
+      "name": "Diploma Bahasa Etnik",
+      "code": "UA4222001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [
+        62,
+        63
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 19,
+      "referenceId": "programme-19",
+      "name": "Diploma in Business Management",
+      "code": null,
+      "campus": null,
+      "duration": "2.5 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 20,
+      "referenceId": "programme-20",
+      "name": "Bachelor of Computer Science (Hons)",
+      "code": null,
+      "campus": null,
+      "duration": "3 - 4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UPSI",
+      "programmeId": 21,
+      "referenceId": "programme-21",
+      "name": "Bachelor of Software Engineering (Hons)",
+      "code": null,
+      "campus": null,
+      "duration": "3 - 4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 319,
+      "referenceId": 281,
+      "name": "Diploma Kejuruteraan Awam",
+      "code": "UB4526001",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        28
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 320,
+      "referenceId": 282,
+      "name": "Diploma Kejuruteraan Elektrik",
+      "code": "UB4522001",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        29
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 321,
+      "referenceId": 283,
+      "name": "Diploma Kejuruteraan Mekanikal",
+      "code": "UB4521002",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        30
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 322,
+      "referenceId": 284,
+      "name": "Diploma Teknologi Maklumat",
+      "code": "UB4481001",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        31
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 323,
+      "referenceId": 285,
+      "name": "Diploma Teknologi Animasi",
+      "code": "UB4213001",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        32
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 324,
+      "referenceId": 286,
+      "name": "Diploma Teknologi Kejuruteraan Kimia",
+      "code": "UB4524001",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        33
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 325,
+      "referenceId": 287,
+      "name": "Diploma Sains Gunaan",
+      "code": "UB4545001",
+      "campus": null,
+      "duration": "5 semesters",
+      "requirementIds": [
+        34
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 326,
+      "referenceId": 288,
+      "name": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+      "code": "UB6526001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 327,
+      "referenceId": 289,
+      "name": "Sarjana Muda Sains Senibina",
+      "code": "UB6581001",
+      "campus": null,
+      "duration": "3 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 328,
+      "referenceId": 290,
+      "name": "Bachelor of Electrical Engineering with Honours",
+      "code": "UB6522001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 329,
+      "referenceId": 291,
+      "name": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "code": "UB6523005",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 330,
+      "referenceId": 292,
+      "name": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "code": "UB6523006",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 331,
+      "referenceId": 293,
+      "name": "Bachelor of Electronic Engineering with Honours",
+      "code": "UB6523001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 332,
+      "referenceId": 294,
+      "name": "Bachelor of Technology Internet of Things (IoT) With Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 333,
+      "referenceId": 295,
+      "name": "Bachelor of Mechanical Engineering with Honours",
+      "code": "UB6521001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 334,
+      "referenceId": 296,
+      "name": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "code": "UB6525001",
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 335,
+      "referenceId": 297,
+      "name": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "code": "UB6525002",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 336,
+      "referenceId": 298,
+      "name": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "code": "UB6525003",
+      "campus": null,
+      "duration": "4 to 6 years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 337,
+      "referenceId": 299,
+      "name": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "code": "UB6521003",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 338,
+      "referenceId": 300,
+      "name": "Bachelor of Technology in Oil and Gas Plant Operation with Honours",
+      "code": "UB6524002",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3½ Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 339,
+      "referenceId": 301,
+      "name": "Bachelor of Real Estate Management with Honours",
+      "code": "UB6345003",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        221,
+        222,
+        223,
+        224
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 340,
+      "referenceId": 302,
+      "name": "Bachelor of Technology Management (Construction) with Honours",
+      "code": "UB6345002",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        217,
+        218,
+        219,
+        220
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 341,
+      "referenceId": 303,
+      "name": "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 342,
+      "referenceId": 304,
+      "name": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "code": "UB6345001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        213,
+        214,
+        215,
+        216
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 343,
+      "referenceId": 305,
+      "name": "Bachelor of Technology Management with Honours",
+      "code": "UB6345004",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        209,
+        210,
+        211,
+        212
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 344,
+      "referenceId": 306,
+      "name": "Bachelor in Food Service Industry with Honours",
+      "code": "UB6811002",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 345,
+      "referenceId": 307,
+      "name": "Bachelor in Food Service Technology with Honours",
+      "code": "UB6811001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 346,
+      "referenceId": 308,
+      "name": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "code": "UB6400001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 347,
+      "referenceId": 309,
+      "name": "Bachelor of Technology in Building Construction with Honours",
+      "code": "UB6582001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 348,
+      "referenceId": 310,
+      "name": "Bachelor of Technology in Electrical System Maintenance with Honours",
+      "code": "UB6522004",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 349,
+      "referenceId": 311,
+      "name": "Bachelor of Technology in Industrial Electronic Automation with Honours",
+      "code": "UB6523004",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 350,
+      "referenceId": 312,
+      "name": "Bachelor of Technology in Industrial Machining with Honours",
+      "code": "UB6521005",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 351,
+      "referenceId": 313,
+      "name": "Bachelor of Technology in Refrigeration and Air Conditioning with Honours",
+      "code": "UB6522003",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 352,
+      "referenceId": 314,
+      "name": "Bachelor of Technology in Welding with Honours",
+      "code": "UB6521006",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 353,
+      "referenceId": 315,
+      "name": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "code": "UB6146001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 354,
+      "referenceId": 316,
+      "name": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "code": "UB6146003",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 355,
+      "referenceId": 317,
+      "name": "Bachelor of Vocational Education (Catering) with Honours",
+      "code": "UB6146006",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 356,
+      "referenceId": 318,
+      "name": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "code": "UB6145001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 357,
+      "referenceId": 319,
+      "name": "Bachelor of Vocational Education (General Machining) with Honours",
+      "code": "UB6146002",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 358,
+      "referenceId": 320,
+      "name": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "code": "UB6146004",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 359,
+      "referenceId": 321,
+      "name": "Bachelor of Computer Science (Information Security) with Honours",
+      "code": "UB6481004",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3 and 1/2 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 360,
+      "referenceId": 322,
+      "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "code": "UB6481003",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3 and 1/2 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 361,
+      "referenceId": 323,
+      "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 362,
+      "referenceId": 324,
+      "name": "Bachelor of Computer Science (Web Technology) with Honours",
+      "code": "UB6481005",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3 and 1/2 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 363,
+      "referenceId": 325,
+      "name": "Bachelor of Information Technology with Honours",
+      "code": "UB6481001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 364,
+      "referenceId": 326,
+      "name": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "code": "UB6462002",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "3.5 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 365,
+      "referenceId": 327,
+      "name": "Bachelor of Science (Applied Physics) with Honours",
+      "code": "UB6441001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 366,
+      "referenceId": 328,
+      "name": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "code": "UB6421001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 367,
+      "referenceId": 329,
+      "name": "Bachelor of Science (Food Technology) with Honours",
+      "code": "UB6541001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 368,
+      "referenceId": 330,
+      "name": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "code": "UB6442001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 369,
+      "referenceId": 331,
+      "name": "Bachelor of Science (Industrial Statistics) with Honours",
+      "code": "UB6462001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "3 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 370,
+      "referenceId": 332,
+      "name": "Bachelor of Science (Mathematics Technology) with Honours",
+      "code": "UB6461001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "3 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 371,
+      "referenceId": 333,
+      "name": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours",
+      "code": "UB6524001",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 372,
+      "referenceId": 334,
+      "name": "Bachelor of Civil Engineering Technology (Building Services) with Honours",
+      "code": "UB6526004",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 373,
+      "referenceId": 335,
+      "name": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+      "code": "UB6526002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 374,
+      "referenceId": 336,
+      "name": "Bachelor of Civil Engineering Technology (Environment) with Honours",
+      "code": "UB6526003",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 375,
+      "referenceId": 337,
+      "name": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours",
+      "code": "UB6522002",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 376,
+      "referenceId": 338,
+      "name": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours",
+      "code": "UB6523003",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 377,
+      "referenceId": 339,
+      "name": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours",
+      "code": "UB6523002",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 378,
+      "referenceId": 340,
+      "name": "Bachelor of Engineering Technology in Rail Transportation with Honours",
+      "code": "UB6525004",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 379,
+      "referenceId": 341,
+      "name": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours",
+      "code": "UB6521002",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 380,
+      "referenceId": 342,
+      "name": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours",
+      "code": "UB6521004",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 381,
+      "referenceId": 343,
+      "name": "Bachelor of Technology in Furniture Design and Manufacturing with Honours",
+      "code": "UB6543001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 382,
+      "referenceId": 344,
+      "name": "Bachelor of Technology in Occupational Safety and Health with Honours",
+      "code": "UB6862001",
+      "campus": "UTHM Pagoh Campus, Muar",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 326,
+      "referenceId": 558,
+      "name": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+      "code": "UB6526001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [
+        172
+      ],
+      "routes": [
+        "STPM"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 329,
+      "referenceId": 559,
+      "name": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "code": "UB6523005",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        185,
+        186,
+        187,
+        188
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 330,
+      "referenceId": 560,
+      "name": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "code": "UB6523006",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        189,
+        190,
+        191,
+        192
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 331,
+      "referenceId": 561,
+      "name": "Bachelor of Electronic Engineering with Honours",
+      "code": "UB6523001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        177,
+        178,
+        179,
+        180
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 328,
+      "referenceId": 562,
+      "name": "Bachelor of Electrical Engineering with Honours",
+      "code": "UB6522001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        181,
+        182,
+        183,
+        184
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 333,
+      "referenceId": 563,
+      "name": "Bachelor of Mechanical Engineering with Honours",
+      "code": "UB6521001",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        193,
+        194,
+        195,
+        196
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 337,
+      "referenceId": 564,
+      "name": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "code": "UB6521003",
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [
+        197,
+        198,
+        199,
+        200
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 334,
+      "referenceId": 565,
+      "name": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "code": "UB6525001",
+      "campus": null,
+      "duration": "4 years",
+      "requirementIds": [
+        201,
+        202,
+        203,
+        204
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 336,
+      "referenceId": 566,
+      "name": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "code": "UB6525003",
+      "campus": null,
+      "duration": "4 to 6 years",
+      "requirementIds": [
+        205,
+        206,
+        207,
+        208
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 357,
+      "referenceId": 567,
+      "name": "Bachelor of Vocational Education (General Machining) with Honours",
+      "code": "UB6146002",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 354,
+      "referenceId": 568,
+      "name": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "code": "UB6146003",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 355,
+      "referenceId": 569,
+      "name": "Bachelor of Vocational Education (Catering) with Honours",
+      "code": "UB6146006",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 358,
+      "referenceId": 570,
+      "name": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "code": "UB6146004",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 356,
+      "referenceId": 571,
+      "name": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "code": "UB6145001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 353,
+      "referenceId": 572,
+      "name": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "code": "UB6146001",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 346,
+      "referenceId": 573,
+      "name": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "code": "UB6400001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 360,
+      "referenceId": 574,
+      "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "code": "UB6481003",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3 and 1/2 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 362,
+      "referenceId": 575,
+      "name": "Bachelor of Computer Science (Web Technology) with Honours",
+      "code": "UB6481005",
+      "campus": "UTHM Main Campus Parit Raja",
+      "duration": "3 and 1/2 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 370,
+      "referenceId": 576,
+      "name": "Bachelor of Science (Mathematics Technology) with Honours",
+      "code": "UB6461001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "3 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 365,
+      "referenceId": 577,
+      "name": "Bachelor of Science (Applied Physics) with Honours",
+      "code": "UB6441001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 369,
+      "referenceId": 578,
+      "name": "Bachelor of Science (Industrial Statistics) with Honours",
+      "code": "UB6462001",
+      "campus": "UTHM Pagoh Campus",
+      "duration": "3 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTHM",
+      "programmeId": 22,
+      "referenceId": "programme-22",
+      "name": "Bachelor of Civil Engineering (Hons)",
+      "code": null,
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 383,
+      "referenceId": 345,
+      "name": "Diploma in Sport and Fitness",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 384,
+      "referenceId": 346,
+      "name": "Diploma in Land Surveying",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 385,
+      "referenceId": 347,
+      "name": "Diploma in Computer Science",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 386,
+      "referenceId": 348,
+      "name": "Diploma in Civil Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 387,
+      "referenceId": 349,
+      "name": "Diploma in Architecture",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 388,
+      "referenceId": 350,
+      "name": "Diploma in Quantity Surveying",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 389,
+      "referenceId": 351,
+      "name": "Diploma in Property Management",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 390,
+      "referenceId": 352,
+      "name": "Diploma in Accounting",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 391,
+      "referenceId": 353,
+      "name": "Diploma in Islamic Studies Education",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 392,
+      "referenceId": 354,
+      "name": "Diploma in Mechanical Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 393,
+      "referenceId": 355,
+      "name": "Diploma in Electrical Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 394,
+      "referenceId": 356,
+      "name": "Diploma in Electronic Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 395,
+      "referenceId": 357,
+      "name": "Diploma in Chemical Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 396,
+      "referenceId": 358,
+      "name": "Diploma in Technology Management",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 397,
+      "referenceId": 359,
+      "name": "Diploma in Urban and Regional Planning",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 398,
+      "referenceId": 360,
+      "name": "Foundation Programme",
+      "code": null,
+      "campus": null,
+      "duration": "1 year / 2 semesters",
+      "requirementIds": [
+        27
+      ],
+      "routes": [
+        "SPM"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 399,
+      "referenceId": 361,
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "code": "UT6526003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        144,
+        145,
+        146,
+        147
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 400,
+      "referenceId": 362,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "code": "UT6522002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        151,
+        152,
+        153
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 401,
+      "referenceId": 363,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        148,
+        149,
+        150
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 402,
+      "referenceId": 364,
+      "name": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+      "code": "UT6523002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        154,
+        155,
+        156
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 403,
+      "referenceId": 365,
+      "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "code": "UT6523003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        157,
+        158,
+        159
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 404,
+      "referenceId": 366,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "code": "UT6521001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        160,
+        161,
+        162
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 405,
+      "referenceId": 367,
+      "name": "SARJANA MUDA KEJURUTERAAN DALAM SENIBINA KAPAL DAN KEJURUTERAAN LUAR PANTAI DENGAN KEPUJIAN",
+      "code": "UT6525003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        163,
+        164,
+        165
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 406,
+      "referenceId": 368,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "code": "UT6521003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        166,
+        167,
+        168
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 407,
+      "referenceId": 369,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (AERONAUTIK) DENGAN KEPUJIAN",
+      "code": "UT6525001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        169,
+        170,
+        171
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 408,
+      "referenceId": 370,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 409,
+      "referenceId": 371,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+      "code": "UT6524002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        129,
+        130,
+        131,
+        132
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 410,
+      "referenceId": 372,
+      "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "code": "UT6544001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        137,
+        138,
+        139,
+        140
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 411,
+      "referenceId": 373,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+      "code": "UT6524003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        133,
+        134,
+        135,
+        136
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 412,
+      "referenceId": 374,
+      "name": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+      "code": "UT6522001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        141,
+        142,
+        143
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 413,
+      "referenceId": 375,
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "code": "UT6481006",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 414,
+      "referenceId": 376,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "code": "UT6481002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        12,
+        13,
+        14
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 415,
+      "referenceId": 377,
+      "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "code": "UT6481004",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 416,
+      "referenceId": 378,
+      "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "code": "UT6481005",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 417,
+      "referenceId": 379,
+      "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "code": "UT6481003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "routes": [
+        "STPM",
+        "MATRICULATION",
+        "FOUNDATION",
+        "DIPLOMA"
+      ]
+    },
+    {
+      "university": "UTM",
+      "programmeId": 418,
+      "referenceId": 380,
+      "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "code": "UT6581001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 419,
+      "referenceId": 381,
+      "name": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+      "code": "UT6581002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 420,
+      "referenceId": 382,
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "code": "UT6581003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 421,
+      "referenceId": 383,
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "code": "UT6526001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 422,
+      "referenceId": 384,
+      "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "code": "UT6526002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 423,
+      "referenceId": 385,
+      "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "code": "UT6581004",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 424,
+      "referenceId": 386,
+      "name": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+      "code": "UT6520001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 425,
+      "referenceId": 387,
+      "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "code": "UT6341003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 426,
+      "referenceId": 388,
+      "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "code": "UT6341002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 427,
+      "referenceId": 389,
+      "name": "SARJANA MUDA SAINS (FIZIK) DENGAN KEPUJIAN",
+      "code": "UT6441001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 428,
+      "referenceId": 390,
+      "name": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 429,
+      "referenceId": 391,
+      "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6442001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 430,
+      "referenceId": 392,
+      "name": "SARJANA MUDA SAINS (KIMIA) DENGAN KEPUJIAN",
+      "code": "UT6442002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 431,
+      "referenceId": 393,
+      "name": "SARJANA MUDA SAINS (MATEMATIK) DENGAN KEPUJIAN",
+      "code": "UT6461001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 432,
+      "referenceId": 394,
+      "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 433,
+      "referenceId": 395,
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+      "code": "UT6421003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 434,
+      "referenceId": 396,
+      "name": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+      "code": "UT6421001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 435,
+      "referenceId": 397,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+      "code": "UT6146001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 436,
+      "referenceId": 398,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "code": "UT6146004",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 437,
+      "referenceId": 399,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN AWAM) DENGAN KEPUJIAN",
+      "code": "UT6146005",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 438,
+      "referenceId": 400,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+      "code": "UT6146006",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 439,
+      "referenceId": 401,
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA) DENGAN KEPUJIAN",
+      "code": "UT6145002",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 440,
+      "referenceId": 402,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (SAINS SUKAN) DENGAN KEPUJIAN",
+      "code": "UT6145001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 441,
+      "referenceId": 403,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (FIZIK) DENGAN KEPUJIAN",
+      "code": "UT6145004",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 442,
+      "referenceId": 404,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (KIMIA) DENGAN KEPUJIAN",
+      "code": "UT6145005",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 443,
+      "referenceId": 405,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (MATEMATIK) DENGAN KEPUJIAN",
+      "code": "UT6145006",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 444,
+      "referenceId": 406,
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+      "code": "UT6145007",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 445,
+      "referenceId": 407,
+      "name": "SARJANA MUDA PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "code": "UT6345001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 446,
+      "referenceId": 408,
+      "name": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "code": "UT6311001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 447,
+      "referenceId": 409,
+      "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "code": "UT6345003",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 448,
+      "referenceId": 410,
+      "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "code": "UT6342001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 449,
+      "referenceId": 411,
+      "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "code": "UT6344001",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 450,
+      "referenceId": 412,
+      "name": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524004",
+      "campus": "UTM Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 451,
+      "referenceId": 413,
+      "name": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523004",
+      "campus": "UTM Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 452,
+      "referenceId": 414,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+      "code": "UT6521005",
+      "campus": "UTM Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 453,
+      "referenceId": 415,
+      "name": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+      "code": "UT6214001",
+      "campus": "UTM Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 454,
+      "referenceId": 416,
+      "name": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "code": "UT6481007",
+      "campus": "UTM Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 454,
+      "referenceId": 417,
+      "name": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "code": "UT6481007",
+      "campus": "UTM Johor Bahru",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 386,
+      "referenceId": 477,
+      "name": "Diploma in Civil Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 393,
+      "referenceId": 478,
+      "name": "Diploma in Electrical Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 392,
+      "referenceId": 479,
+      "name": "Diploma in Mechanical Engineering",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 384,
+      "referenceId": 480,
+      "name": "Diploma in Land Surveying",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 385,
+      "referenceId": 481,
+      "name": "Diploma in Computer Science",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 396,
+      "referenceId": 482,
+      "name": "Diploma in Technology Management",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 390,
+      "referenceId": 483,
+      "name": "Diploma in Accounting",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 391,
+      "referenceId": 484,
+      "name": "Diploma in Islamic Studies Education",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 399,
+      "referenceId": 485,
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "code": "UT6526003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 400,
+      "referenceId": 486,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "code": "UT6522002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 401,
+      "referenceId": 487,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 403,
+      "referenceId": 488,
+      "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "code": "UT6523003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 404,
+      "referenceId": 489,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "code": "UT6521001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 408,
+      "referenceId": 490,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 410,
+      "referenceId": 491,
+      "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "code": "UT6544001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 415,
+      "referenceId": 492,
+      "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "code": "UT6481004",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 416,
+      "referenceId": 493,
+      "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "code": "UT6481005",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 421,
+      "referenceId": 494,
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "code": "UT6526001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 422,
+      "referenceId": 495,
+      "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "code": "UT6526002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 418,
+      "referenceId": 496,
+      "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "code": "UT6581001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 423,
+      "referenceId": 497,
+      "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "code": "UT6581004",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 425,
+      "referenceId": 498,
+      "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "code": "UT6341003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 420,
+      "referenceId": 499,
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "code": "UT6581003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 426,
+      "referenceId": 500,
+      "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "code": "UT6341002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 429,
+      "referenceId": 501,
+      "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6442001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 432,
+      "referenceId": 502,
+      "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 446,
+      "referenceId": 503,
+      "name": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "code": "UT6311001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 449,
+      "referenceId": 504,
+      "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "code": "UT6344001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 448,
+      "referenceId": 505,
+      "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "code": "UT6342001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 447,
+      "referenceId": 506,
+      "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "code": "UT6345003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 527,
+      "referenceId": 507,
+      "name": "Bachelor of Business Administration (International Business) with Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 528,
+      "referenceId": 508,
+      "name": "Bachelor of General Studies with Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 436,
+      "referenceId": 509,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "code": "UT6146004",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 435,
+      "referenceId": 510,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+      "code": "UT6146001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 438,
+      "referenceId": 511,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+      "code": "UT6146006",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 444,
+      "referenceId": 512,
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+      "code": "UT6145007",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 449,
+      "referenceId": 513,
+      "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "code": "UT6344001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 399,
+      "referenceId": 514,
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "code": "UT6526003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 400,
+      "referenceId": 515,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "code": "UT6522002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 401,
+      "referenceId": 516,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 402,
+      "referenceId": 517,
+      "name": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+      "code": "UT6523002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 404,
+      "referenceId": 518,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "code": "UT6521001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 403,
+      "referenceId": 519,
+      "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "code": "UT6523003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 408,
+      "referenceId": 520,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 409,
+      "referenceId": 521,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+      "code": "UT6524002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 411,
+      "referenceId": 522,
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+      "code": "UT6524003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 410,
+      "referenceId": 523,
+      "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "code": "UT6544001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 412,
+      "referenceId": 524,
+      "name": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+      "code": "UT6522001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 450,
+      "referenceId": 525,
+      "name": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524004",
+      "campus": "Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 451,
+      "referenceId": 526,
+      "name": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523004",
+      "campus": "Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 452,
+      "referenceId": 527,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+      "code": "UT6521005",
+      "campus": "Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 413,
+      "referenceId": 528,
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "code": "UT6481006",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 414,
+      "referenceId": 529,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "code": "UT6481002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 415,
+      "referenceId": 530,
+      "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "code": "UT6481004",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 416,
+      "referenceId": 531,
+      "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "code": "UT6481005",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 418,
+      "referenceId": 532,
+      "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "code": "UT6581001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 419,
+      "referenceId": 533,
+      "name": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+      "code": "UT6581002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 420,
+      "referenceId": 534,
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "code": "UT6581003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 421,
+      "referenceId": 535,
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "code": "UT6526001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 422,
+      "referenceId": 536,
+      "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "code": "UT6526002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 423,
+      "referenceId": 537,
+      "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "code": "UT6581004",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 425,
+      "referenceId": 538,
+      "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "code": "UT6341003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 426,
+      "referenceId": 539,
+      "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "code": "UT6341002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 424,
+      "referenceId": 540,
+      "name": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+      "code": "UT6520001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 428,
+      "referenceId": 541,
+      "name": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 429,
+      "referenceId": 542,
+      "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6442001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 432,
+      "referenceId": 543,
+      "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 433,
+      "referenceId": 544,
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+      "code": "UT6421003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 434,
+      "referenceId": 545,
+      "name": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+      "code": "UT6421001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 413,
+      "referenceId": 546,
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "code": "UT6481006",
+      "campus": "Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 432,
+      "referenceId": 547,
+      "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "campus": "Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 453,
+      "referenceId": 548,
+      "name": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+      "code": "UT6214001",
+      "campus": "Kuala Lumpur",
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 447,
+      "referenceId": 549,
+      "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "code": "UT6345003",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 448,
+      "referenceId": 550,
+      "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "code": "UT6342001",
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 527,
+      "referenceId": 551,
+      "name": "Bachelor of Business Administration (International Business) with Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 528,
+      "referenceId": 552,
+      "name": "Bachelor of General Studies with Honours",
+      "code": null,
+      "campus": null,
+      "duration": null,
+      "requirementIds": [],
+      "routes": []
+    },
+    {
+      "university": "UTM",
+      "programmeId": 23,
+      "referenceId": "programme-23",
+      "name": "Bachelor of Education (Hons) TESL",
+      "code": null,
+      "campus": null,
+      "duration": "4 Years",
+      "requirementIds": [],
+      "routes": []
+    }
+  ]
+}

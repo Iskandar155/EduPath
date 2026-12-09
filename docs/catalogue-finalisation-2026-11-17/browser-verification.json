@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "page": "Universities",
+      "provider": "UiTM",
+      "width": 360,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UPSI",
+      "width": 360,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UTHM",
+      "width": 360,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UTM",
+      "width": 360,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Roadmap",
+      "width": 360,
+      "completeCards": 17,
+      "historicalNotices": 48,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UiTM",
+      "width": 768,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UPSI",
+      "width": 768,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UTHM",
+      "width": 768,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UTM",
+      "width": 768,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Roadmap",
+      "width": 768,
+      "completeCards": 17,
+      "historicalNotices": 48,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UiTM",
+      "width": 1440,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UPSI",
+      "width": 1440,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UTHM",
+      "width": 1440,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Universities",
+      "provider": "UTM",
+      "width": 1440,
+      "cards": 12,
+      "passed": true
+    },
+    {
+      "page": "Roadmap",
+      "width": 1440,
+      "completeCards": 17,
+      "historicalNotices": 48,
+      "passed": true
+    },
+    {
+      "page": "Admin catalogue",
+      "missingFieldChecklist": true,
+      "incompleteFilter": true,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "databaseWrites": 0
+}

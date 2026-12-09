@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "language": "en",
+      "width": 360,
+      "tabs": 3,
+      "contactFieldsRetained": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "tabs": 3,
+      "contactFieldsRetained": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "tabs": 3,
+      "contactFieldsRetained": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "tabs": 3,
+      "contactFieldsRetained": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "tabs": 3,
+      "contactFieldsRetained": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "tabs": 3,
+      "contactFieldsRetained": true
+    },
+    {
+      "academicAndSecurityLinks": true
+    },
+    {
+      "nativeEmailValidation": true,
+      "frontendSavePayload": true,
+      "errorAndSuccessStates": true,
+      "saveResponsesMocked": true
+    }
+  ],
+  "errors": [],
+  "databaseWrites": 0,
+  "studentRecordUnchanged": true,
+  "backendSaveNotRetested": true
+}

@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "language": "en",
+      "width": 360,
+      "uniqueCards": 5,
+      "fullProgrammeGroups": 6,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "uniqueCards": 5,
+      "fullProgrammeGroups": 6,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "uniqueCards": 5,
+      "fullProgrammeGroups": 6,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "uniqueCards": 5,
+      "fullProgrammeGroups": 6,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "uniqueCards": 5,
+      "fullProgrammeGroups": 6,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "uniqueCards": 5,
+      "fullProgrammeGroups": 6,
+      "noOverflow": true
+    },
+    {
+      "selection": "post",
+      "scopedToSelectedProgramme": true
+    },
+    {
+      "selection": "degree",
+      "scopedToSelectedProgramme": true
+    }
+  ],
+  "errors": [],
+  "databaseWrites": 0,
+  "liveAuthenticatedRoadmap": true
+}

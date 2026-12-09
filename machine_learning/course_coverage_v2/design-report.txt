@@ -1,0 +1,119 @@
+EDUPATH PHASE 4D - REAL CATALOGUE COVERAGE, NOT SYNTHETIC ACCURACY
+Date: 2026-12-08. Status: safe infrastructure implemented; coverage goal BLOCKED.
+
+AUDIT
+SELECT-only actual Prisma catalogue, four universities, five canonical fields.
+125 in-scope programmes / 349 offerings; existing visibility rules yield 120
+programmes / 232 offerings. No student records read or written by the audit.
+See catalogue-2026-12-08/audit.json, attributes.json and visible-courses.json.
+
+Field          Visible programmes   Usable programmes   Description   Structure
+Computing      18                   0                   0             0
+ICT             3                   0                   1             0
+Business       27                   1                   0             0
+Accounting      5                   1                   0             0
+Engineering    67                   1                   4             0
+Usable means provisionally mapped for the existing experiment, NOT validated.
+Business/Accounting mappings are diploma only; Engineering is degree only.
+There is at most one usable programme in every field/qualification combination.
+
+Actual stored categories and fieldOfStudy values are broad classification data.
+They can filter the chosen field but cannot differentiate academic preparation.
+Five UTHM descriptions are generic training summaries, not module outcomes.
+Official codes identify programmes; campus/mode/duration/session identify and
+describe offerings; none is an academic suitability score. Requirements remain
+informational and their compound ALL/ANY/AT_LEAST structure remains untouched.
+Metadata source links and verification statuses prove provenance only to their
+declared scope; admissions-source verification does not verify a subject bridge.
+The audit recursively inventories metadata keys, not just display fields.
+
+Local curriculum documents DO contain additional course structures. See
+curriculum-followup.txt for actual inspected pages and candidate identities.
+No assertion that official learning content is universally unavailable is made.
+Missing structured DB data and missing curriculum evidence are different issues.
+
+SCALABLE IMPLEMENTED DESIGN
+features.mjs enumerates every visible programme/offering, never five fixed IDs.
+evidence-template.json has 232 exact identity/fingerprint rows, all UNKNOWN.
+Each candidate requires actual module content, a Form 3 topic bridge, rationale,
+source URL, captured-file hash, precise section, offering applicability and
+explicit completeness. New source artifacts must be inside this research folder.
+The compiler rejects names/categories/admission conditions as relevance sources,
+changed identities, unsupported hosts, stale artifacts, implicit campus transfer,
+missing rationale, fabricated approval and unrecognised subject codes.
+Partial bridges stay review-only; unrecorded topics are UNKNOWN, not irrelevant.
+Canonical CS versus school ASK remains unresolved and cannot be auto-mapped.
+Artifact/hash validation is NOT semantic or human validation of an assertion.
+No genuine reviewer approval is fabricated or required merely to browse courses.
+
+Existing Phase 4C mappings are retained only for fresh exact identities, with
+all original provisional limitations. Retaining these baseline bindings does
+not upgrade partial old evidence to fully reviewed v2 evidence. New mappings
+must meet the stricter evidence contract. Zero additional bindings qualified.
+
+OPTIONAL FUTURE FEATURE REVISION (NOT IMPLEMENTED WITHOUT EVIDENCE)
+1. Extract full module structures with mandatory/elective groups and actual
+   credits, rather than deriving mathematics/English weights from names.
+2. Link actual learning outcomes to documented Form 3 topics; distinguish
+   confirmed overlap, insufficient evidence and conflict. Keep missingness.
+3. A documented mandatory curriculum credit share per supported content domain
+   could describe demand if the entire denominator and bridges are known.
+   Elective alternatives require separate cases or ranges, not double counting.
+   Credit share describes study structure, not validated difficulty or aptitude.
+4. Student whole-subject grades can remain observed evidence, but cannot be
+   promoted to unobserved topic mastery. Test whether these coarse grades can
+   distinguish the supported course profiles at all before adopting features.
+5. New numeric features or subject masks outside the existing trained domain
+   require a separate versioned dataset, provisional policy or genuine labels,
+   retraining, student-grouped holdout/CV, baselines and real-catalogue tests.
+   Course IDs, institution prestige, interest scores and workflow mode must not
+   become predictor features. Do not tune features to force academic importance.
+6. Genuine reviewed student-course cases are needed for educational claims;
+   synthetic provisional targets only measure agreement with their policy.
+
+ACTUAL MODEL / EVALUATION
+No feature-space change was justified. No retraining was performed; existing
+trained sklearn DecisionTreeClassifier and original artifacts are unchanged.
+Its 300 synthetic profiles / 7,425 labelled pairs use grouped 240/60 profile
+splits. Existing train, holdout and five-fold grouped CV accuracy/macro F1=1.0;
+depth2, leaves3, relevant_mean importance1.0. This reconstructs a deterministic
+proxy label policy, NOT real suitability. Full confusion matrix, precision,
+recall and baseline remain in ../course_ranking_v1/bundle-v1/evaluation.json.
+The zero train/holdout gap is not evidence of generalisation to actual students.
+
+REAL CATALOGUE TESTS
+test_real_catalogue.mjs uses all ten field/level combinations and five explicitly
+synthetic student grade profiles (50 scenarios). Actual model inference is
+invoked for supported real courses, not substituted with deterministic fixtures.
+Changed grades change the predicted class for BA111 64/1608, AC110 40/639 and
+UTM Civil 399/361. Missing mapped grades abstain. Every other course stays
+browseable; exact offerings and requirements are preserved.
+However: zero within-field comparisons and zero real Top3 demonstrations.
+All ten field/level acceptance combinations remain BLOCKED. Class sensitivity
+for a lone course is not evidence of comparative course ranking.
+ICT has only one diploma/two degrees and Accounting only two degrees in the
+current visible catalogue; even full evidence cannot produce three at a fixed
+level. Showing fewer courses is correct and must not be padded with inventions.
+
+MODEL VERSUS DISPLAY ORDER
+API now reports modelTierRank, equalPredictionCount, withinFieldDifferentiation,
+top3BoundaryTie and explicit display-only tie order. Equal model classes remain
+ties. The bilingual UI explains tied code/name order and a tie cut by the three
+card limit. Other tied courses remain selectable in the explorer. IDs are only
+identity/final stable display tie-breakers, never academic predictors.
+
+PRESERVATION
+No MySQL writes, migration, seed, assessment-score changes or historical snapshot
+updates. Production .env untouched. ML flag remains default OFF. Registry v2
+is selectable by trusted server environment, v1 remains the default. Same actual
+model, field resolution, catalogue scope/visibility and Generate/Save/PDF paths.
+No human-reviewed dataset export or approval restriction was bypassed.
+
+ACCEPTANCE / NEXT STEP
+Do not enable the experiment as a completed five-field Top3 recommender.
+Obtain the small curriculum evidence bundle described in curriculum-followup.txt.
+review-v2/coverage-report.json enumerates exact missing programme/offering IDs
+for every field and level. Its count of 3/120 is deliberately not inflated.
+Feature enrichment and evidence quality, not another random synthetic training
+run, are the blocker. Model retraining becomes appropriate only after a
+defensible differentiated course feature contract is available.

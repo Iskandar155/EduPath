@@ -1,0 +1,68 @@
+{
+  "version": "course-pairs-v1",
+  "mappingDigest": "badf0a830d68206022041399f3d16f4d166139f76ba945e3fc7ee7aecdf03fd5",
+  "pairs": [
+    {
+      "pairRef": null,
+      "studentRef": null,
+      "origin": null,
+      "collectedAt": null,
+      "consentRef": null,
+      "mappingKey": "40:2",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 2,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "evidenceHash": "3788e47a03ed6c256c5b7c3c0d241156993fc61422948553b90e609540d8aebe",
+      "grades": {
+        "ADDMATH": null,
+        "BI": null,
+        "BM": null,
+        "CS": null,
+        "DT": null,
+        "GEO": null,
+        "HIST": null,
+        "ISL": null,
+        "MATH": null,
+        "PJPK": null,
+        "PSV": null,
+        "SCI": null
+      },
+      "missingEvidence": "",
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "rubricHash": null,
+          "status": "NOT_STARTED",
+          "label": null,
+          "rationale": "",
+          "subjectEvidence": "",
+          "uncertainty": "",
+          "mappingReviewRef": null
+        },
+        {
+          "reviewerRef": null,
+          "rubricHash": null,
+          "status": "NOT_STARTED",
+          "label": null,
+          "rationale": "",
+          "subjectEvidence": "",
+          "uncertainty": "",
+          "mappingReviewRef": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "status": "DEFERRED",
+        "target": null,
+        "rationale": ""
+      }
+    }
+  ]
+}

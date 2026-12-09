@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "format": "EduPath research contract; cross-record validator: workflow.py (not JSON Schema)",
+  "unknown_fields": "rejected at every validated record/object boundary",
+  "profile": {
+    "required_keys": [
+      "schema_version",
+      "profile_id",
+      "data_origin",
+      "grades",
+      "interest_totals",
+      "missing_evidence",
+      "participant_experience",
+      "consent",
+      "collection_date",
+      "source_reference",
+      "example_or_calibration_exposed"
+    ],
+    "profile_id": "Pseudonym matching [A-Z][A-Z0-9]{0,15}-[A-Z0-9]{3,24}; one collection per participant ID",
+    "data_origin": [
+      "SYNTHETIC_DEMO",
+      "CONSENTED_REAL"
+    ],
+    "grades": {
+      "required_subjects": [
+        "mathematics",
+        "science",
+        "english",
+        "bahasa_melayu",
+        "history"
+      ],
+      "values": [
+        "A+",
+        "A",
+        "A-",
+        "B+",
+        "B",
+        "C+",
+        "C",
+        "D",
+        "E",
+        "F",
+        null
+      ]
+    },
+    "interest_totals": {
+      "required_fields": [
+        "Computing",
+        "ICT",
+        "Business",
+        "Accounting",
+        "Engineering"
+      ],
+      "integer_min": 3,
+      "integer_max": 15,
+      "nullable": true
+    },
+    "missing_evidence": "Map each null feature name to its reason; optional context reason. No false missing flags.",
+    "participant_experience": "null or participant-supplied redacted text; never infer skills",
+    "consent": "SYNTHETIC_DEMO: NOT_APPLICABLE/null; CONSENTED_REAL: GRANTED + verified local evidence",
+    "collection_date": "Actual ISO YYYY-MM-DD, not future. Never substitute current date for unknown collection date.",
+    "source_reference": "Non-identifying source lineage reference, not a student name or contact detail",
+    "example_or_calibration_exposed": "Boolean; true for prior examples/calibration. Not a model input."
+  },
+  "review": {
+    "required_keys": [
+      "schema_version",
+      "review_id",
+      "profile_id",
+      "profile_sha256",
+      "reviewer_ref",
+      "rubric_revision",
+      "rubric_sha256",
+      "review_date",
+      "author_type",
+      "independent_review",
+      "ai_or_simulated_label_used",
+      "field_reviews",
+      "supported_fields",
+      "uncertainty",
+      "status",
+      "rationale",
+      "relied_on_nonfeature_evidence"
+    ],
+    "field_keys": [
+      "academic_state",
+      "observed_subjects",
+      "academic_rationale",
+      "interest_total",
+      "interest_rationale",
+      "preparation_needs"
+    ],
+    "status": [
+      "independently_reviewed",
+      "deferred"
+    ],
+    "academic_state": [
+      "supported",
+      "mixed",
+      "needs_preparation",
+      "insufficient"
+    ],
+    "supported_fields": "Unique subset of five fields, including empty/multiple",
+    "attestation": "Actual registered HUMAN reviewer; independent_review=true; ai_or_simulated_label_used=false",
+    "snapshot": "Profile digest + approved rubric revision/digest must match frozen records",
+    "field_evidence": "All five fields: observed non-missing subjects, academic rationale, exact interest total, interest rationale, preparation needs",
+    "nonfeature_evidence": "Explicit boolean; reliance on experience/context not in proposed predictors blocks export"
+  },
+  "resolution": {
+    "required_keys": [
+      "schema_version",
+      "profile_id",
+      "profile_sha256",
+      "review_ids",
+      "coordinator_ref",
+      "rubric_revision",
+      "resolution_date",
+      "status",
+      "supported_fields",
+      "final_target_field",
+      "academic_rationale",
+      "interest_rationale",
+      "uncertainty_resolution",
+      "decision_rationale",
+      "relied_on_nonfeature_evidence"
+    ],
+    "statuses": [
+      "consensus",
+      "adjudicated",
+      "unresolved",
+      "deferred"
+    ],
+    "review_ids": "Exactly two stored reviews by distinct registered humans; third coordinator reference",
+    "unresolved_or_deferred": "final_target_field=null; uncertainty and both evidence rationales required",
+    "consensus": "Both reviews independently support exactly one identical field; no deferred reviews",
+    "adjudicated": "Coordinator documents narrowed single field from reviewer-supported candidates and resolves disagreements",
+    "final_target_field": "No automatic assignment; one of five fields only after documented resolution",
+    "academic_interest_evidence": "Final field needs actual academic citations and interest evidence in both reviews"
+  },
+  "policy": {
+    "required_keys": [
+      "schema_version",
+      "real_collection_enabled",
+      "export_enabled",
+      "institutional_approval",
+      "rubric",
+      "export_approval",
+      "reviewers",
+      "coordinators",
+      "withdrawn_profile_ids"
+    ],
+    "default_real_collection": false,
+    "default_export": false,
+    "evidence_required_keys": [
+      "reference",
+      "path",
+      "sha256",
+      "valid_from",
+      "valid_until",
+      "checked_by"
+    ],
+    "rubric_keys": [
+      "revision",
+      "path",
+      "sha256",
+      "approval"
+    ],
+    "export_approval_keys": [
+      "evidence",
+      "dataset_revision",
+      "bundle_sha256"
+    ],
+    "actor_registries": "reviewers/coordinators maps: actual pseudonymous reference -> evidence object",
+    "evidence_paths": "Existing local file relative to workspace, SHA256 matched, current validity and covered action date",
+    "withdrawn_profile_ids": "Pseudonyms blocked from new use/export, never deleted automatically"
+  },
+  "export": {
+    "training_columns_in_order": [
+      "mathematics",
+      "science",
+      "english",
+      "bahasa_melayu",
+      "history",
+      "interest_computing",
+      "interest_ict",
+      "interest_business",
+      "interest_accounting",
+      "interest_engineering",
+      "target_field"
+    ],
+    "provenance_only": [
+      "profile_id",
+      "data_origin",
+      "reviewer_refs",
+      "rubric_revision",
+      "hashes",
+      "exposure",
+      "row_number"
+    ],
+    "requirements": [
+      "complete features",
+      "two complete genuine human reviews",
+      "single justified resolution",
+      "current approval/consent",
+      "approved rubric",
+      "explicit exact-bundle export approval",
+      "no reliance on evidence outside predictors",
+      "new output revision"
+    ],
+    "default": "blocked; no training or integration"
+  },
+  "security_limit": "Local research process, not an authenticated multi-user service. Hashes/attestations do not prove genuine people, documents or independence."
+}

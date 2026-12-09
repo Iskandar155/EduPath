@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Kuala_Lumpur",
+  "expandedTests": {"passed": 18, "failed": 0},
+  "priorBusinessArtifactTests": {"passed": 20, "failed": 0},
+  "priorResearchRegressionTests": {"passed": 55, "failed": 0},
+  "originalRegularFilesUnchanged": 319,
+  "productionEnabled": false,
+  "pilotDistinctProgrammes": 13,
+  "supportedFields": 5,
+  "withinFieldDifferentiationDemonstrated": ["COMPUTING", "BUSINESS_STUDIES"],
+  "identicalProfilesAlwaysTie": ["ICT", "ACCOUNTING", "ENGINEERING"],
+  "counterfactualCases": 1350,
+  "predictionChanges": 308,
+  "rankingChanges": 119,
+  "visualInspection": ["run-v1/tree.png", "run-v1/confusion-matrices.png"],
+  "productionTests": "Not run: application UI/backend/database were not changed.",
+  "initialPreparationIssue": "Directory symlink read failed before snapshot creation. Fixed regular-file-only preservation traversal; training run-v1 succeeded.",
+  "warning": "Synthetic-policy agreement only. New profiles remain unadopted research assumptions; no individual label review or real educational validation is claimed."
+}

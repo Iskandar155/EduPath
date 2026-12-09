@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "realAdminLogin": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "sidebarRoutes": 9,
+      "liveCounts": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "sidebarRoutes": 9,
+      "liveCounts": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "sidebarRoutes": 9,
+      "liveCounts": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "sidebarRoutes": 9,
+      "liveCounts": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "sidebarRoutes": 9,
+      "liveCounts": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "sidebarRoutes": 9,
+      "liveCounts": true,
+      "noOverflow": true
+    },
+    {
+      "resource": "students",
+      "view": true,
+      "addForm": true,
+      "requiredValidation": true,
+      "searchEmptyReset": true
+    },
+    {
+      "resource": "subject-packages",
+      "view": true,
+      "addForm": true,
+      "requiredValidation": true,
+      "searchEmptyReset": true
+    },
+    {
+      "resource": "pathways",
+      "view": true,
+      "addForm": true,
+      "requiredValidation": true,
+      "searchEmptyReset": true
+    },
+    {
+      "resource": "programmes",
+      "view": true,
+      "addForm": true,
+      "requiredValidation": true,
+      "searchEmptyReset": true
+    },
+    {
+      "resource": "universities",
+      "view": true,
+      "addForm": true,
+      "requiredValidation": true,
+      "searchEmptyReset": true
+    },
+    {
+      "resource": "students",
+      "frontendMutationRequests": [
+        "PUT",
+        "DELETE",
+        "POST"
+      ],
+      "allMutationResponsesMocked": true
+    },
+    {
+      "resource": "subject-packages",
+      "frontendMutationRequests": [
+        "PUT",
+        "DELETE",
+        "POST"
+      ],
+      "allMutationResponsesMocked": true
+    },
+    {
+      "resource": "pathways",
+      "frontendMutationRequests": [
+        "PUT",
+        "DELETE",
+        "POST"
+      ],
+      "allMutationResponsesMocked": true
+    },
+    {
+      "resource": "programmes",
+      "frontendMutationRequests": [
+        "POST"
+      ],
+      "allMutationResponsesMocked": true
+    },
+    {
+      "resource": "universities",
+      "frontendMutationRequests": [
+        "PUT",
+        "DELETE",
+        "POST"
+      ],
+      "allMutationResponsesMocked": true
+    },
+    {
+      "catalogueProgrammeEditArchive": true,
+      "programmeUpdateResponseMocked": true
+    },
+    {
+      "entryRequirementsViewEditDeleteConfirmation": true,
+      "noRequirementWrites": true
+    },
+    {
+      "liveReportPreview": true,
+      "liveReportDownload": true
+    },
+    {
+      "mobileFocusTrap": true,
+      "shortViewportLogoutAccessible": true
+    },
+    {
+      "logout": true,
+      "unauthenticatedRedirect": true,
+      "settingsValidation": true
+    }
+  ],
+  "pageErrors": [],
+  "databaseUnchanged": true,
+  "databaseWrites": 0,
+  "mutationApisNotExecuted": true
+}

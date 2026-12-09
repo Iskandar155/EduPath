@@ -1,0 +1,743 @@
+{
+  "generatedAt": "2026-11-16T20:49:41.897Z",
+  "scope": "UITM_JASIN_REFERENCE",
+  "sources": [
+    {
+      "file": "tmp/bulk-completion-2026-11-07/jasin-official.html",
+      "url": "https://melaka.uitm.edu.my/index.php/en/component/content/category/12-en-gb/147-kampus-jasin/205-pengenalan-kampus?Itemid=102",
+      "title": "UiTM Melaka — Pengenalan Kampus Jasin (historical campus reference, no current intake claim)",
+      "sha256": "a06d1f0f5e90a5391671408b53f2d7283e13581785390deb4405d761b16a77f0",
+      "checkedAt": "2026-11-16T20:49:41.897Z"
+    },
+    {
+      "file": "tmp/uitm-esyarat-2026-11-08/8a936922282a-UITM-CS251.pdf",
+      "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+      "title": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+      "sha256": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+      "checkedAt": "2026-11-16T04:23:39.827Z"
+    },
+    {
+      "file": "tmp/uitm-esyarat-2026-11-08/ebda7e2c3a3d-UITM-CS253.pdf",
+      "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+      "title": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+      "sha256": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+      "checkedAt": "2026-11-16T04:23:39.827Z"
+    }
+  ],
+  "facts": [],
+  "identities": [],
+  "requirements": [],
+  "campusOfferings": [
+    {
+      "programmeId": 502,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+      "expectedProgrammeVersion": "e3ab95e2405db9cfb197238a18545028072d58a6e9c928ec58e7df12bdcfb37b",
+      "identityKey": "7d595aa0a294bc19fbf5f037865ac649985c36c3931d2dc5dc041c75466494a3",
+      "campus": "UiTM Kampus Jasin, Melaka",
+      "studyMode": "Full-time",
+      "academicSession": null,
+      "intake": null,
+      "managingUnit": "Fakulti Sains Komputer dan Matematik",
+      "source": {
+        "file": "tmp/bulk-completion-2026-11-07/jasin-official.html",
+        "url": "https://melaka.uitm.edu.my/index.php/en/component/content/category/12-en-gb/147-kampus-jasin/205-pengenalan-kampus?Itemid=102",
+        "title": "UiTM Melaka — Pengenalan Kampus Jasin (historical campus reference, no current intake claim)",
+        "sha256": "a06d1f0f5e90a5391671408b53f2d7283e13581785390deb4405d761b16a77f0",
+        "checkedAt": "2026-11-16T20:49:41.897Z"
+      },
+      "duration": "3 ½ Tahun/7 Semester",
+      "durationSource": {
+        "file": "tmp/uitm-esyarat-2026-11-08/8a936922282a-UITM-CS251.pdf",
+        "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+        "title": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+        "sha256": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+        "checkedAt": "2026-11-16T04:23:39.827Z"
+      },
+      "durationEvidence": "Sarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+      "evidence": "Official page explicitly lists CS251 under full-time study at Kampus Jasin. Historical context retained; no current intake assertion.",
+      "requirements": [
+        {
+          "qualificationRoute": "DIPLOMA",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN DIPLOMA UiTM\n[PDF halaman 1, 2]\n[Min CGPA / PNGK / MUET: 2.50/ Band 2]\nDiploma Sains Komputer\n[Min CGPA / PNGK / MUET: 2.00/ Band 2]\nDiploma Sains Komputer dengan satu (1) tahun pengalaman\nbekerja dalam bidang pengkomputeran\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan\n[Min CGPA / PNGK / MUET: 2.75/ Band 2]\nDiploma bidang Sains dan Teknologi\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia\n[Min CGPA / PNGK / MUET: 2.50/ Band 2]\nDiploma bidang Sains dan Teknologi dengan satu (1) tahun\npengalaman bekerja dalam bidang pengkomputeran\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan\n\nLALUAN ALTERNATIF / ALTERNATIVE QUALIFICATION BRANCH:\n\nLEPASAN DIPLOMA INSTITUSI PENGAJIAN TINGGI YANG DIIKTIRAF\n[PDF halaman 2, 3]\nOLEH KERAJAAN MALAYSIA\n[Min CGPA / PNGK / MUET: 2.50/ Band 2]\nDiploma Pengkomputeran\nATAU\nDiploma Sains Kuantitatif / Diploma Sains Matematik /\nDiploma Statistik / Diploma Sains Aktuari / Diploma\nKejuruteran Elektrik / Diploma Kejuruteraan Elektronik /\nDiploma Kejuruteraan Komputer / setaraf DAN satu (1) tahun\npengalaman bekerja dalam bidang pengkomputeran\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan\n[Min CGPA / PNGK / MUET: 2.75/ Band 2]\nDiploma Sains Kuantitatif / Diploma Sains Matematik /\nDiploma Statistik / Diploma Sains Aktuari / Diploma\nKejuruteran Elektrik / Diploma Kejuruteraan Elektronik /\nDiploma Kejuruteraan Komputer / setaraf\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia\n[Min CGPA / PNGK / MUET: 2.00/ Band 2]\nDiploma Pengkomputeran\nDAN\nsatu (1) tahun pengalaman bekerja dalam bidang\npengkomputeran\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1, 2, 3",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "DIPLOMA",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "MATRICULATION",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN ASASI UiTM/ASASI SAINS UM/\n[PDF halaman 3]\nASASI SAINS SOSIAL UM/ ASASIpintar UKM /MATRIKULASI KPM\n[Min CGPA / PNGK / MUET: 3.00/ Band 2]\nLulus dengan minimum PNGK 3.00\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "3",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "MATRICULATION",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "FOUNDATION",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN ASASI UiTM/ASASI SAINS UM/\n[PDF halaman 3]\nASASI SAINS SOSIAL UM/ ASASIpintar UKM /MATRIKULASI KPM\n[Min CGPA / PNGK / MUET: 3.00/ Band 2]\nLulus dengan minimum PNGK 3.00\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "3",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "FOUNDATION",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN STPM / SETARAF\n[PDF halaman 3, 4]\n[Min CGPA / PNGK / MUET: 3.00/ Band 2]\ni. Lulus STPM/setaraf dalam aliran Sains dengan minimum\nGred B (NGMP 3.00) dalam satu (1) mata pelajaran\nMathematics DAN satu (1) mata pelajaran Fizik / Kimia /\nInformation and Communications Technology\nATAU\nii. Lulus STPM/setaraf dalam Aliran Sastera dengan\nminimum Gred B (NGMP 3.00) dalam mana-mana dua (2)\nmata pelajaran\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\npelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "3, 4",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STPM",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STAM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN STAM\n[PDF halaman 4]\n[Min CGPA / PNGK / MUET: Band 2]\nLulus STAM dengan mendapat minima pangkat Jayyid Jiddan\ndalam mana-mana dua (2) mata pelajaran\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\npelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "4",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STAM",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN DIPLOMA VOKASIONAL MALAYSIA (DVM)\n[PDF halaman 4]\n[Min CGPA / PNGK / MUET: 3.50/ Band 2]\nMemiliki Kelulusan Diploma Vokasional Malaysia (DVM) yang\ndiiktiraf setaraf dengannya oleh Kerajaan Malaysia dan\ndiluluskan oleh Senat Universiti dengan mendapat sekurang-\nkurangnya PNGK 3.50 dalam bidang Pengkomputeran\n\nLALUAN ALTERNATIF / ALTERNATIVE QUALIFICATION BRANCH:\n\nLEPASAN DIPLOMA KEMAHIRAN MALAYSIA (DKM) /\n[PDF halaman 5]\nDIPLOMA LANJUTAN KEMAHIRAN MALAYSIA (DLKM)\n[Min CGPA / PNGK / MUET: 3.50/ Band 2]\nMemiliki Kelulusan Diploma Kemahiran Malaysia (DKM) /\nDiploma Lanjutan Kemahiran Malaysia (DLKM) yang diiktiraf\nsetaraf dengannya oleh Kerajaan Malaysia dan diluluskan\noleh Senat Universiti dengan mendapat sekurang-kurangnya\nPNGK 3.50 dalam bidang Pengkomputeran\n\nLALUAN ALTERNATIF / ALTERNATIVE QUALIFICATION BRANCH:\n\nAPEL (ACCREDITATION OF PRIOR EXPERIENTIAL LEARNING)\n[PDF halaman 5]\n[Min CGPA / PNGK / MUET: Band 2]\n• Lulus Penilaian APEL (Ujian Aptitud dan Portfolio) oleh\nMQA.\n• Berumur tidak kurang daripada 21 tahun pada tahun\npermohonan.\n• Pengalaman bekerja dalam bidang Sains dan Teknologi\nsekurang-kurangnya tujuh (7) tahun.\n• Lulus temu duga peringkat Fakulti.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "4, 5",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "OTHER",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nNetsentrik\nCS251/UE6481007\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS251 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "951d646017e2ddf224c9558bbf524f7a66c6024df9c9632f4890c68efa013a0d",
+            "programmeCode": "CS251",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        }
+      ]
+    },
+    {
+      "programmeId": 503,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+      "expectedProgrammeVersion": "b620ca7f542459f56befbc57cba1e5f2479d4e6c8daf50fe37979e835283511a",
+      "identityKey": "811da5de2032e544ce226433d81b22f624d8f382770610820107028648b3235a",
+      "campus": "UiTM Kampus Jasin, Melaka",
+      "studyMode": "Full-time",
+      "academicSession": null,
+      "intake": null,
+      "managingUnit": "Fakulti Sains Komputer dan Matematik",
+      "source": {
+        "file": "tmp/bulk-completion-2026-11-07/jasin-official.html",
+        "url": "https://melaka.uitm.edu.my/index.php/en/component/content/category/12-en-gb/147-kampus-jasin/205-pengenalan-kampus?Itemid=102",
+        "title": "UiTM Melaka — Pengenalan Kampus Jasin (historical campus reference, no current intake claim)",
+        "sha256": "a06d1f0f5e90a5391671408b53f2d7283e13581785390deb4405d761b16a77f0",
+        "checkedAt": "2026-11-16T20:49:41.897Z"
+      },
+      "duration": "3 ½ Tahun/7 Semester",
+      "durationSource": {
+        "file": "tmp/uitm-esyarat-2026-11-08/ebda7e2c3a3d-UITM-CS253.pdf",
+        "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+        "title": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+        "sha256": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+        "checkedAt": "2026-11-16T04:23:39.827Z"
+      },
+      "durationEvidence": "Sarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+      "evidence": "Official page explicitly lists CS253 under full-time study at Kampus Jasin. Historical context retained; no current intake assertion.",
+      "requirements": [
+        {
+          "qualificationRoute": "DIPLOMA",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN DIPLOMA UiTM\n[PDF halaman 1, 2]\n[Min CGPA / PNGK / MUET: 2.50/ Band 2]\nDiploma Sains Komputer\n[Min CGPA / PNGK / MUET: 2.00/ Band 2]\nDiploma Sains Komputer dengan satu (1) tahun pengalaman\nbekerja dalam bidang pengkomputeran\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan\n[Min CGPA / PNGK / MUET: 2.75/ Band 2]\nDiploma bidang Sains dan Teknologi\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia\n[Min CGPA / PNGK / MUET: 2.50/ Band 2]\nDiploma bidang Sains dan Teknologi dengan satu (1) tahun\npengalaman bekerja dalam bidang pengkomputeran\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan\n\nLALUAN ALTERNATIF / ALTERNATIVE QUALIFICATION BRANCH:\n\nLEPASAN DIPLOMA INSTITUSI PENGAJIAN TINGGI YANG DIIKTIRAF\n[PDF halaman 2, 3]\nOLEH KERAJAAN MALAYSIA\n[Min CGPA / PNGK / MUET: 2.50/ Band 2]\nDiploma Pengkomputeran\nATAU\nDiploma Sains Kuantitatif / Diploma Sains Matematik /\nDiploma Statistik / Diploma Sains Aktuari / Diploma\nKejuruteran Elektrik / Diploma Kejuruteraan Elektronik /\nDiploma Kejuruteraan Komputer / setaraf DAN satu (1) tahun\npengalaman bekerja dalam bidang pengkomputeran\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan\n[Min CGPA / PNGK / MUET: 2.75/ Band 2]\nDiploma Sains Kuantitatif / Diploma Sains Matematik /\nDiploma Statistik / Diploma Sains Aktuari / Diploma\nKejuruteran Elektrik / Diploma Kejuruteraan Elektronik /\nDiploma Kejuruteraan Komputer / setaraf\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia\n[Min CGPA / PNGK / MUET: 2.00/ Band 2]\nDiploma Pengkomputeran\nDAN\nsatu (1) tahun pengalaman bekerja dalam bidang\npengkomputeran\nNota : Calon lulus saringan di peringkat fakulti\nBagi calon dengan pengalaman kerja, salinan permohonan\ndan portfolio pengalaman pekerjaan dan kelayakan yang telah\ndisahkan perlu dihantar kepada Timbalan Dekan Akademik,\nFakulti Sains Komputer dan Matematik, Universiti Teknologi\nMara, 40450 Shah Alam, Selangor sebelum tarikh tutup\npermohonan",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1, 2, 3",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "DIPLOMA",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "MATRICULATION",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN ASASI UiTM/ASASI SAINS UM/\n[PDF halaman 3]\nASASI SAINS SOSIAL UM/ ASASIpintar UKM /MATRIKULASI KPM\n[Min CGPA / PNGK / MUET: 3.00/ Band 2]\nLulus dengan minimum PNGK 3.00\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "3",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "MATRICULATION",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "FOUNDATION",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN ASASI UiTM/ASASI SAINS UM/\n[PDF halaman 3]\nASASI SAINS SOSIAL UM/ ASASIpintar UKM /MATRIKULASI KPM\n[Min CGPA / PNGK / MUET: 3.00/ Band 2]\nLulus dengan minimum PNGK 3.00\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "3",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "FOUNDATION",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN STPM / SETARAF\n[PDF halaman 3, 4]\n[Min CGPA / PNGK / MUET: 3.00/ Band 2]\ni. Lulus STPM/setaraf dalam aliran Sains dengan minimum\nGred B (NGMP 3.00) dalam satu (1) mata pelajaran\nMathematics DAN satu (1) mata pelajaran Fizik / Kimia /\nInformation and Communications Technology\nATAU\nii. Lulus STPM/setaraf dalam Aliran Sastera dengan\nminimum Gred B (NGMP 3.00) dalam mana-mana dua (2)\nmata pelajaran\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\npelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "3, 4",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STPM",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STAM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN STAM\n[PDF halaman 4]\n[Min CGPA / PNGK / MUET: Band 2]\nLulus STAM dengan mendapat minima pangkat Jayyid Jiddan\ndalam mana-mana dua (2) mata pelajaran\nDAN\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\npelajaran Matematik Tambahan ATAU\nLulus SPM/Setaraf dengan mendapat kepujian dalam mata\nPelajaran Matematik DAN Kepujian salah satu mata pelajaran\nberikut: Fizik / Kimia / Sains Tambahan / Sains / Sains\nKomputer / Grafik Komunikasi Teknikal / Pengajian\nKejuruteraan Awam / Pengajian Kejuruteraan Mekanikal /\nPengajian Kejuruteraan Elektrik & Elektronik / Lukisan\nKejuruteraan / Reka Bentuk Grafik / Rekabentuk Teknologi /\nProduksi Multimedia",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "4",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "STAM",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "LEPASAN DIPLOMA VOKASIONAL MALAYSIA (DVM)\n[PDF halaman 4]\n[Min CGPA / PNGK / MUET: 3.50/ Band 2]\nMemiliki Kelulusan Diploma Vokasional Malaysia (DVM) yang\ndiiktiraf setaraf dengannya oleh Kerajaan Malaysia dan\ndiluluskan oleh Senat Universiti dengan mendapat sekurang-\nkurangnya PNGK 3.50 dalam bidang Pengkomputeran\n\nLALUAN ALTERNATIF / ALTERNATIVE QUALIFICATION BRANCH:\n\nLEPASAN DIPLOMA KEMAHIRAN MALAYSIA (DKM) /\n[PDF halaman 5]\nDIPLOMA LANJUTAN KEMAHIRAN MALAYSIA (DLKM)\n[Min CGPA / PNGK / MUET: 3.50/ Band 2]\nMemiliki Kelulusan Diploma Kemahiran Malaysia (DKM) /\nDiploma Lanjutan Kemahiran Malaysia (DLKM) yang diiktiraf\nsetaraf dengannya oleh Kerajaan Malaysia dan diluluskan\noleh Senat Universiti dengan mendapat sekurang-kurangnya\nPNGK 3.50 dalam bidang Pengkomputeran\n\nLALUAN ALTERNATIF / ALTERNATIVE QUALIFICATION BRANCH:\n\nAPEL (ACCREDITATION OF PRIOR EXPERIENTIAL LEARNING)\n[PDF halaman 5]\n[Min CGPA / PNGK / MUET: Band 2]\n• Lulus Penilaian APEL (Ujian Aptitud dan Portfolio) oleh\nMQA.\n• Berumur tidak kurang daripada 21 tahun pada tahun\npermohonan.\n• Pengalaman bekerja dalam bidang Sains dan Teknologi\nsekurang-kurangnya tujuh (7) tahun.\n• Lulus temu duga peringkat Fakulti.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "4, 5",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        },
+        {
+          "qualificationRoute": "OTHER",
+          "scope": "GENERAL",
+          "verificationStatus": "UNVERIFIED",
+          "sourceUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-11-16T04:23:39.827Z",
+          "conditions": {
+            "officialText": "Rujukan syarat am: gunakan hanya laluan kelayakan yang berkenaan, bukan semua kelayakan secara serentak. Nota kemajuan pengajian tidak semestinya syarat kemasukan.\n\nSarjana Muda Sains Komputer\n(Kepujian) Pengkomputeran\nMultimedia\nCS253/UE6481003\n(3 ½ Tahun/7 Semester)\nTerbuka kepada keturunan Melayu,\nAnak Negeri Sabah, Anak Negeri\nSarawak dan Orang Asli sahaja\nSyarat Am Universiti\n• Lulus SPM/ setaraf dengan baik.\n• Lulus Sejarah (Mula diguna pakai\nSPM 2013).\n• Kepujian dalam Bahasa Melayu/\nMalaysia di peringkat SPM/ setaraf.\n• Lulus STPM dengan mendapat Gred\nC (NGMP 2.00) dalam tiga (3) mata\npelajaran termasuk Pengajian Am\ndan sekurang-kurangnya PNGK 2.00.\n• Lulus Matrikulasi KPM/Asasi Sains\nUM/ ASASIpintar UKM / Asasi UiTM\ndengan mendapat sekurang-\nkurangnya PNGK 2.00.\n• Lulus Diploma dari IPT yang diiktiraf\noleh Kerajaan Malaysia.\n• Malaysian University English Test\n(MUET) Band 1.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Educational reference from the cited official PDF; not an offer, current intake confirmation or automated eligibility decision.",
+              "Read the relevant qualification branch only. Separate table alternatives and their paired CGPA/MUET values are retained; they are not cumulative requirements.",
+              "Exact programme-code match. Campus reference is historical; does not establish current intake availability."
+            ],
+            "sourceTitle": "UiTM CS253 official programme requirements (Dikemaskini sehingga Okt 2025)",
+            "sourcePages": "1",
+            "sourceHash": "278945e42d5cfb476a02331fa3104b5f6d60cba01c347856fc2c95b7cbeea4db",
+            "programmeCode": "CS253",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": null
+          }
+        }
+      ]
+    }
+  ],
+  "manifestHash": "1bf171d8163fa71cf6f211baf5ca6d3c12b5ffd8b642aad1a72f982eb30a1c87"
+}

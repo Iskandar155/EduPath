@@ -1,0 +1,119 @@
+EduPath — Manage Entry Requirements
+Completed: 22 November 2026
+
+OPEN
+http://edupath.test:8080/admin/entry-requirements
+Sign in as an existing administrator. The sidebar now links directly to this page.
+The requirement tab in Programme Catalogue also opens the new manager.
+
+IMPLEMENTED
+- Manage Entry Requirements heading and prominent Add Requirement action.
+- University/provider, existing programme, exact offering and qualification route
+  selectors populated from Prisma/MySQL. No programme names are hardcoded.
+- Campus/mode selection uses the catalogue's effective stored facts, including
+  existing offering-specific metadata, rather than only legacy nullable columns.
+- Visual recursive AND / OR / AT_LEAST editor. Supports subjects/grades, SPM
+  credits, subject counts/exclusions, CGPA, MUET scale/band, qualifications and
+  written conditions. Imported labels, branches and thresholds are retained.
+- Separate interview and additional-note fields; legacy subject groups remain
+  editable without conversion into a different logical tree.
+- Searchable, paginated programme groups with View, Edit and Delete actions.
+- Delete confirmation, stale-edit/version protection and administrator-only APIs.
+- Previous record content is retained in ProgrammeImportLog for edits/deletes.
+- Optional reviewed JSON/CSV bulk import remains collapsed by default and uses
+  its existing preview/import APIs. Existing imported records are not replaced.
+- BM/English labels, keyboard-accessible dialogs and responsive forms/tables.
+
+DATA DESIGN / SAFETY
+No Prisma schema change or migration. The existing unique constraint remains:
+offeringId + qualificationRoute + scope.
+Different legitimate general/specific/subject-selection conditions may coexist.
+Additional alternatives within the same type belong in that record's AND/OR
+groups. Duplicate slots and identical cross-type conditions are rejected with
+instructions to edit the existing record.
+Existing offering/route/type identity is fixed during Edit; Add targets another
+identity. This prevents accidentally moving imported criteria to another course.
+
+Routine saves do not require approval, verification dates, checksums or intake
+approval. Official source URL and source wording are still required. New or
+changed references are not falsely labelled officially verified. Source provenance
+is retained for the unchanged source; changing its URL clears stale source title,
+pages and checksum, with the previous content preserved in the audit log.
+
+Universities and newly generated/current Roadmaps read the updated database
+references on their next fetch. Existing historical recommendation snapshots are
+not overwritten. Current complete-catalogue rules remain in place: incomplete or
+hidden programmes do not automatically become student-visible. Deleting the last
+applicable requirement can make a programme incomplete; the confirmation warns
+the administrator about this.
+
+NEW FILES
+server/requirementManagement.js
+src/AdminRequirementManager.jsx
+src/RequirementForm.jsx
+src/RequirementRuleEditor.jsx
+src/RequirementBulkImport.jsx
+src/requirement-management.css
+scripts/test-requirement-management.js
+tests/node/requirementManagement.test.js
+
+MODIFIED EXISTING FILES
+server/requirementRoutes.js — registers protected routine management routes.
+src/App.jsx — direct protected admin route and bilingual sidebar entry.
+src/ProgrammeCatalogue.jsx — requirement tab opens the new manager.
+src/AccessibleDialog.jsx — optional className for the larger responsive form.
+
+NEW API ROUTES (ADMIN ONLY)
+GET    /api/admin/requirement-options
+GET    /api/admin/requirement-programmes
+GET    /api/admin/requirement-records/:id
+POST   /api/admin/requirement-records
+PUT    /api/admin/requirement-records/:id
+DELETE /api/admin/requirement-records/:id
+The existing reviewed import and version-history endpoints remain available.
+
+TEST RESULTS — ACTUALLY EXECUTED
+PASS: npm test — 137 tests, zero failures.
+PASS: npm run build.
+PASS: npm run test:integration — 1,534 HTTP assertions plus existing classifier,
+authentication/bcrypt, ownership, reports, uploads and database checks.
+PASS: node scripts/test-requirement-management.js — 35 HTTP assertions plus
+browser CRUD and 6 responsive/bilingual cases (1440/768/360 px; English/BM).
+
+The new integration test exercised real Express routes and Prisma/MySQL inside
+a transaction. Browser requests were forwarded to that transaction-bound server,
+not fulfilled with hardcoded success responses.
+Tested:
+- database-backed selectors, grouped search and exact offering matching;
+- create/read/edit/delete, cancelled deletion and page-reload persistence;
+- both original nested rules and an existing imported record's provenance;
+- invalid grades, bad source URLs, missing fields and invalid rule groups;
+- duplicate slots, identical cross-type duplicates and distinct legitimate data;
+- stale updates/deletes and student-role access rejection;
+- student course API and current Roadmap reflect create/edit operations;
+- deleted requirement disappears from current student course details;
+- original Decision Tree prediction and student history remain unchanged;
+- collapsed advanced import, BM/English, no document/dialog horizontal overflow;
+- desktop/mobile screenshots visually inspected, including a nested OR editor.
+
+All test fixtures and test edits/deletions were rolled back. No real requirements,
+accounts or student records were persistently created, edited or deleted.
+All-model database hash before and after reconnect:
+8e6df9777339fb3d6a3b0a15d1c7f5ec960a261ba28a88976f8154748512ace6
+
+Artifacts: tests.json and ui/*.png in this directory.
+The existing Vite bundle-size warning remains (main JS 904.38 kB; 259.61 kB gzip).
+Browser testing used headless Microsoft Edge responsive viewports, not physical
+iOS/Android devices. The live admin options/list endpoints and application URL
+also returned HTTP 200. No unrelated modules were redesigned.
+
+RUN / VERIFY
+npm run dev
+Do not launch another copy if ports 5173 and 4000 are already serving EduPath.
+npm test
+npm run build
+npm run test:integration
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-requirement-management.js
+
+Use the original Laragon MySQL database. No seed or migration command is needed.

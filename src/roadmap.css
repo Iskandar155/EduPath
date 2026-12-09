@@ -1,0 +1,69 @@
+.education-roadmap section[id] { scroll-margin-top: 24px; }
+.academic-journey { --journey-blue: #1d64a6; --journey-teal: #117c7a; }
+.academic-journey .journey-eyebrow { display:flex; align-items:center; gap:8px; color:var(--journey-teal); font-size:12px; letter-spacing:.08em; font-weight:700; margin-bottom:10px; }
+.academic-journey .journey-toolbar { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0; }
+.academic-journey .journey-toolbar .button { white-space:normal; }
+.academic-journey .journey-toolbar [aria-pressed="true"] { background:var(--journey-blue); color:white; border-color:var(--journey-blue); }
+.academic-journey .journey-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; margin-bottom:24px; }
+.academic-journey .journey-compare { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+.academic-journey .journey-plan { min-width:0; background:#f4f8fc; border:1px solid #d9e6f1; border-radius:20px; padding:20px; }
+.academic-journey .journey-plan-heading { padding:8px 4px 24px; }
+.academic-journey .journey-plan-heading > span { color:var(--journey-teal); font-size:12px; font-weight:750; letter-spacing:.04em; text-transform:uppercase; }
+.academic-journey .journey-plan-heading h2 { margin:10px 0; font-size:25px; }
+.academic-journey .journey-stage { position:relative; border-radius:14px; padding:22px; background:white; border:1px solid #dce7ef; }
+.academic-journey .journey-stage > h3 { margin:0 0 15px; padding-right:30px; font-size:19px; }
+.academic-journey .journey-step { float:right; border-radius:50%; display:grid; place-items:center; width:28px; height:28px; background:#e1f3f2; color:var(--journey-teal); font-size:13px; font-weight:700; }
+.academic-journey .journey-arrow { display:block; color:#8aa9c4; margin:14px auto; }
+.academic-journey .journey-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:14px; margin-top:16px; }
+.academic-journey .journey-compare .journey-options { grid-template-columns:minmax(0,1fr); }
+.academic-journey .journey-option { min-width:0; border:1px solid #d4e1ee; border-radius:12px; padding:16px; overflow-wrap:anywhere; }
+.academic-journey .journey-option h4 { margin:0 0 10px; font-size:17px; }
+.academic-journey .journey-option[data-selected="true"] { border:2px solid var(--journey-blue); background:#f1f7ff; }
+.academic-journey .journey-option[data-linked="true"] { outline:2px solid var(--journey-teal); outline-offset:2px; }
+.academic-journey .journey-option .student-programme-card { border:0; border-radius:0; padding:0; box-shadow:none; background:transparent; }
+.academic-journey .journey-option .student-programme-facts { grid-template-columns:minmax(0,1fr); }
+.academic-journey .journey-tag { display:block; color:var(--journey-teal); font-size:12px; font-weight:700; margin-bottom:12px; }
+.academic-journey p { line-height:1.65; }
+.academic-journey li { margin:7px 0; }
+.academic-journey ul,.academic-journey ol { padding-left:20px; }
+.academic-journey .journey-note { font-size:13px; color:#53677c; }
+.academic-journey .journey-link-note { color:#076260; background:#e7f6f3; padding:10px; border-radius:8px; }
+.academic-journey .journey-select { margin-top:12px; width:100%; white-space:normal; }
+.academic-journey .journey-interest select { margin:12px 0; }
+.academic-journey .journey-comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.academic-journey .journey-comparison-grid h3 { font-size:15px; }
+.academic-journey .journey-targets li { margin-bottom:16px; }
+.academic-journey details,.academic-journey a { overflow-wrap:anywhere; }
+.academic-journey button:focus-visible,.academic-journey summary:focus-visible { outline:3px solid #16858a; outline-offset:3px; }
+@media(max-width:1000px) { .academic-journey .journey-compare { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) {
+ .academic-journey .journey-plan { padding:10px; }
+ .academic-journey .journey-stage { padding:15px; }
+ .academic-journey .journey-toolbar > button { flex:1 1 100%; justify-content:center; }
+ .academic-journey .journey-comparison-grid { grid-template-columns:minmax(0,1fr); }
+ .academic-journey .journey-options { grid-template-columns:minmax(0,1fr); }
+}
+.education-roadmap h2 > svg { display: inline; vertical-align: middle; margin-right: 6px; }
+.education-roadmap .roadmap-grades { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.education-roadmap .roadmap-grades span { background: #f0f6ff; padding: 10px 14px; border-radius: 10px; }
+.education-roadmap .roadmap-grades strong { margin-left: 12px; }
+.education-roadmap .roadmap-actions { justify-content: flex-start; margin-bottom: 24px; }
+.education-roadmap .roadmap-actions .button { white-space: normal; }
+.education-roadmap .roadmap-timeline { list-style: none; padding: 0; margin: 20px 0 0; }
+.education-roadmap .roadmap-timeline li { position: relative; padding: 0 0 22px 16px; margin-left: 18px; border-left: 2px solid #bfd5ed; }
+.education-roadmap .roadmap-timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+.education-roadmap .roadmap-timeline a { display: flex; gap: 14px; align-items: center; padding: 14px; background: #f4f8fd; border-radius: 12px; overflow-wrap: anywhere; }
+.education-roadmap .roadmap-timeline span { display: grid; place-items: center; background: var(--blue); color: white; border-radius: 50%; min-width: 30px; height: 30px; }
+.education-roadmap summary { cursor: pointer; font-weight: 650; padding-block: 10px; }
+.education-roadmap select { display: block; width: 100%; max-width: 460px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+.education-roadmap .roadmap-prerequisites { padding: 16px; background: #f5f8fc; border-radius: 12px; margin: 12px 0; }
+.education-roadmap .form-error { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+@media (max-width: 600px) {
+  .education-roadmap .roadmap-actions > * { width: 100%; justify-content: center; }
+  .education-roadmap .roadmap-timeline li { margin-left: 0; padding-left: 10px; }
+}
+@media print {
+  .education-roadmap .career-language, .education-roadmap .roadmap-actions { display: none; }
+  .education-roadmap details { display: none; }
+  .education-roadmap .career-panel { break-inside: avoid; }
+}

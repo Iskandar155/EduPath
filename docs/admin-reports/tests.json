@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "category": "Students",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Academic Performance",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Assessment",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Recommendations",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Programmes",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Universities",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Subject Packages",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "Education Pathways",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "category": "System",
+      "preview": true,
+      "pdf": true,
+      "csv": true,
+      "bm": true
+    },
+    {
+      "databaseCountsExact": true,
+      "dateStatusUniversityFilters": true,
+      "adminAuthorization": true,
+      "privateFieldsExcluded": true,
+      "exportFilterMismatchRejected": true
+    },
+    {
+      "allNineCategoriesRenderedInBrowser": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "structuredPreview": true,
+      "closeVisible": true,
+      "focusRestored": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "structuredPreview": true,
+      "closeVisible": true,
+      "focusRestored": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "structuredPreview": true,
+      "closeVisible": true,
+      "focusRestored": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "structuredPreview": true,
+      "closeVisible": true,
+      "focusRestored": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "structuredPreview": true,
+      "closeVisible": true,
+      "focusRestored": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "structuredPreview": true,
+      "closeVisible": true,
+      "focusRestored": true,
+      "noOverflow": true
+    },
+    {
+      "realReportGenerateViewDeleteInRollback": true,
+      "pdfAndCsvBrowserDownloads": true,
+      "deleteCancel": true,
+      "invalidDateUi": true,
+      "noBrowserErrors": true
+    }
+  ],
+  "databaseUnchanged": true,
+  "temporaryReportsRolledBack": true
+}

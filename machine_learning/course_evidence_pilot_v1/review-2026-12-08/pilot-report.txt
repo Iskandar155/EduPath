@@ -1,0 +1,160 @@
+EDUPATH PHASE 4B PILOT CURRICULUM REVIEW
+Evidence date: 2026-12-08
+DRAFT / PENDING HUMAN REVIEW. AI-assisted synthesis, not expert validation.
+No student data, readiness labels, training exports or production changes.
+
+5 programmes / 5 exact offerings / 60 subject rows.
+Evidence classifications: {'INSUFFICIENT_EVIDENCE': 55, 'EVIDENCE_SUPPORTED_CANDIDATE': 5}. All relevance decisions remain UNKNOWN.
+Candidate means a documented topic overlap worth reviewing, NOT approved relevance.
+No grade cutoffs, weights, eligibility or predictive accuracy are supplied.
+
+PILOT SELECTION
+
+COMPUTING: SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN
+{"programmeId": 413, "offeringId": 375, "officialCode": "UT6481006", "university": "UTM", "level": "BACHELOR_DEGREE", "field": "COMPUTING", "academicSession": "2026/2027", "campus": null}
+Current 2026/2027 official handbook identifies the software-engineering curriculum; selected as an explicit evidence-gap case rather than reusing a differently titled legacy award.
+  CS: INSUFFICIENT_EVIDENCE [utm-computing, form3-cs]
+  Programming and database module titles suggest a review question, but specific overlap with ASK outcomes has not been established from the current module descriptions.
+  MATH: INSUFFICIENT_EVIDENCE [utm-computing, form3-math]
+  A mathematics module appears in the structure; its title does not establish which Form 3 topics support its actual content.
+  Other subjects: UNKNOWN; see missing-evidence.json for all subject-specific rows.
+
+ICT: Diploma Teknologi Maklumat
+{"programmeId": 322, "offeringId": 284, "officialCode": "UB4481001", "university": "UTHM", "level": "DIPLOMA", "field": "ICT", "academicSession": null, "campus": null}
+Official diploma proforma contains actual programming and database synopses, stronger than a generic programme overview or admissions-only document.
+  CS: EVIDENCE_SUPPORTED_CANDIDATE [uthm-ict, form3-cs]
+  Prior ASK practice with functions and SQL is a plausible foundation for DAT10603 and DAT20103 content; it is not equivalent to tertiary mastery or a required admission subject.
+  Other subjects: UNKNOWN; see missing-evidence.json for all subject-specific rows.
+
+BUSINESS_STUDIES: DIPLOMA PENGAJIAN PERNIAGAAN
+{"programmeId": 64, "offeringId": 1608, "officialCode": "BA111", "university": "UiTM", "level": "DIPLOMA", "field": "BUSINESS_STUDIES", "academicSession": null, "campus": "UiTM KAMPUS SEGAMAT, JOHOR"}
+Segamat study plan links the existing BA111 offering to MAT112, whose official module learning outcome provides a concrete curricular bridge.
+  MATH: EVIDENCE_SUPPORTED_CANDIDATE [uitm-business, uitm-mat112, form3-math]
+  The Form 3 savings-interest topic offers prior practice for MAT112 financial calculations. This limited topic overlap does not rate business suitability.
+  Other subjects: UNKNOWN; see missing-evidence.json for all subject-specific rows.
+
+ACCOUNTING: DIPLOMA PERAKAUNAN
+{"programmeId": 40, "offeringId": 639, "officialCode": "AC110", "university": "UiTM", "level": "DIPLOMA", "field": "ACCOUNTING", "academicSession": null, "campus": "UiTM Alor Gajah, Melaka"}
+AC110 faculty structure and the MAT112 module document together support a specific preparatory topic, not an inference from the accounting programme name.
+  MATH: EVIDENCE_SUPPORTED_CANDIDATE [uitm-accounting, uitm-mat112, form3-math]
+  Form 3 interest calculations may prepare a student for the shared MAT112 component; this does not establish readiness for the entire accounting diploma.
+  Other subjects: UNKNOWN; see missing-evidence.json for all subject-specific rows.
+
+ENGINEERING: SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN
+{"programmeId": 399, "offeringId": 361, "officialCode": "UT6526003", "university": "UTM", "level": "BACHELOR_DEGREE", "field": "ENGINEERING", "academicSession": "2026/2027", "campus": null}
+Official civil-engineering core synopses describe concrete drawing and mechanics content, permitting topic-level comparison with Form 3 DSKP.
+  MATH: EVIDENCE_SUPPORTED_CANDIDATE [utm-civil, form3-math]
+  Form 3 projections and scaled plans may support introductory engineering-drawing learning; CAD competence and degree readiness do not follow from a Form 3 grade.
+  SCI: EVIDENCE_SUPPORTED_CANDIDATE [utm-civil, form3-science]
+  School work/energy concepts overlap with later mechanics content. This is a foundational bridge, not equivalence to university physics or an admission cutoff.
+  Other subjects: UNKNOWN; see missing-evidence.json for all subject-specific rows.
+
+SOURCE / VERIFICATION AUDIT
+Locators use one-based physical PDF pages; printed numbering is stated separately.
+
+utm-computing | OFFICIAL_UNIVERSITY
+https://comp.utm.my/wp-content/uploads/2026/10/FC-UTM-UG-Handbook-2026-2027-v3.pdf
+Period: 2026/2027
+Retrieved: 2026-12-08T05:01:58.556754+08:00
+Locator: Physical PDF pages 40-41; printed pages 36-37; Software Engineering SCSEH structure and prerequisite flow
+Current software-engineering module structure is available. It does not supply detailed module learning outcomes in the inspected sections.
+Status: CONTENT_INSPECTED_NOT_HUMAN_VERIFIED
+Limitation: Scanned PDF inspected visually. Do not transfer the older Computer Science (Software Engineering) award's module descriptions to this award without confirmation.
+SHA256: f82226d01bf2bad7772a4c799918d45346847543a3ff53412052268d5b124dfd
+
+uthm-ict | OFFICIAL_UNIVERSITY
+https://ceds.uthm.edu.my/images/akademik/proforma/20232024/DAT.pdf
+Period: 2023/2024; July 2023
+Retrieved: 2026-12-08T05:01:59.954457+08:00
+Locator: Physical PDF pages 22, 29, 31; printed pages 21, 28, 30; curriculum and DAT10603/DAT20103 synopses
+Programming covers procedural functions; database teaching includes relational models and SQL.
+Status: CONTENT_INSPECTED_NOT_HUMAN_VERIFIED
+Limitation: Historical curriculum reference, not confirmation of the current offering or intake.
+SHA256: 2df9e13393f93d0b286017d9286cdfc6dc1f7350e1504b09391f822dcf61c29f
+
+uitm-business | OFFICIAL_UNIVERSITY
+https://johor.uitm.edu.my/images/segamat/FAKULTI/FPDP/pdp/pelanpengajian/BA111.pdf
+Period: Not stated
+Retrieved: 2026-12-07T21:02:28.5907310Z
+Locator: Physical PDF page 1; BA111 part 1 MAT112 row
+The Segamat study plan associates MAT112 with BA111.
+Status: CONTENT_INSPECTED_NOT_HUMAN_VERIFIED
+Limitation: Undated plan; exact current offering applicability requires confirmation.
+SHA256: 735907c962050a83def4261bffbc3a57dd87a41eef2b614e4e0b54a69112c116
+
+uitm-accounting | OFFICIAL_UNIVERSITY
+https://accountancy.uitm.edu.my/index.php/en/programme/diploma/33-ac110-diploma-in-accountancy
+Period: Not stated
+Retrieved: 2026-12-07T21:02:29.1591329Z
+Locator: Course Structure > Semester 1 > MAT112
+The faculty's AC110 course structure includes MAT112 in semester one.
+Status: CONTENT_INSPECTED_NOT_HUMAN_VERIFIED
+Limitation: Faculty-wide page; exact Alor Gajah offering/session applicability is not established.
+SHA256: 66977458241ff52f7017ef28843965046664e9ff3e0f345b83ad1b983dc5cd51
+
+uitm-mat112 | OFFICIAL_UNIVERSITY
+https://aims.uitm.edu.my/index.cfm?action=downloadModule&moduleId=183755
+Period: Not stated
+Retrieved: 2026-12-07T21:02:30.0031709Z
+Locator: Physical PDF page 1; Course Description and CLO1
+MAT112 develops business mathematics and includes simple versus compound interest calculations.
+Status: CONTENT_INSPECTED_NOT_HUMAN_VERIFIED
+Limitation: The document's APPROVED heading refers to the module, not approval of this research mapping.
+SHA256: 26164f68e7bb2add9f3295c6bcc2cc6d18c64f2bb36de8d1236add6942a69d00
+
+utm-civil | OFFICIAL_UNIVERSITY
+https://civil.utm.my/undergraduate/wp-content/uploads/sites/2484/2024/02/Course-Synopsis_Core-Elective-PRISM-1.pdf
+Period: Not stated; URL upload directory 2024/02 is not a curriculum effective date
+Retrieved: 2026-12-08T05:02:01.213127+08:00
+Locator: Physical PDF page 2; SEAA1213 Engineering Mechanics and SEAA1422 Engineering Drawing
+Mechanics covers work and energy; drawing teaches orthographic projection and CAD applications.
+Status: CONTENT_INSPECTED_NOT_HUMAN_VERIFIED
+Limitation: Linked from the faculty's programme page, but applicability to the recorded 2026/2027 offering requires confirmation.
+SHA256: d2b5bc1d2dc693b696036a5898188faf2e1f534c729d724e3098241b0bf21e85
+
+form3-math | KPM_AUTHORED_SCHOOL_HOSTED_COPY
+https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/34-002-dskp-kssm-matematik-tingkatan-3
+Period: April 2017
+Retrieved: 2026-12-08T05:02:01.49053+08:00
+Locator: Physical PDF page 3 title; page 52/printed 40 standard 3.1.2; page 70/printed 58 standards 7.1.1-7.2.1
+Form 3 covers savings-interest calculations and orthographic projections, plans and elevations.
+Status: CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED
+Limitation: School-hosted KPM/BPK document; current applicability and agreement with the Ministry master need human confirmation.
+SHA256: bb7bba9c409fd3f45c87df8b0d72197f7b7efd6bfd3f160ed40f8b6b180c7100
+
+form3-science | KPM_AUTHORED_SCHOOL_HOSTED_COPY
+https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/35-003-dskp-kssm-sains-tingkatan-3
+Period: April 2017
+Retrieved: 2026-12-08T05:02:03.584105+08:00
+Locator: Physical PDF page 3 title; page 89/printed 77 standard 7.1.1; pages 91-92/printed 79-80 section 7.2
+Form 3 examines work, energy and kinetic/potential energy through numerical everyday problems.
+Status: CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED
+Limitation: School-hosted copy, not independently authenticated against the current Ministry master.
+SHA256: 3900c1cf37ac28e953c01a8a12e0ca6bf48412b706281ac478c06065ed134194
+
+form3-cs | KPM_AUTHORED_SCHOOL_HOSTED_COPY
+https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/42-010-dskp-kssm-asas-sains-komputer-tingkatan-3
+Period: April 2017
+Retrieved: 2026-12-08T05:02:05.950004+08:00
+Locator: Physical PDF page 3 title; page 40/printed 28 section 4.1; page 41/printed 29 section 4.2
+ASK covers relational databases/SQL and constructing, testing and debugging functions/procedures.
+Status: CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED
+Limitation: Optional recorded subject; catalogue CS is a broad label. A reviewer must confirm that an actual student's CS result denotes ASK, not a different curriculum.
+SHA256: 967cf1b24fb4a009885a0c5038c754bc31cda47304318fc7c1a0c2b33d3c0c26
+
+IDENTITY AMBIGUITY / NOT SELECTED
+{"programmeId": 413, "status": "IDENTITY_VERSION_AMBIGUITY_UNRESOLVED", "url": "https://comp.utm.my/secjh/", "detail": "Older page names Bachelor of Computer Science (Software Engineering), whereas the catalogue/current handbook uses Software Engineering. Older module descriptions were not transferred to programme 413. Obtain official equivalence/change-of-award evidence before reuse."}
+{"programmeId": 285, "university": "UPSI", "officialCode": "UA4481001", "reason": "Existing Computing diploma considered. Official material found in this search was primarily admission/brochure evidence; a suitable module-content bridge was not established. This is a limited search result, not proof that curriculum evidence does not exist.", "url": "https://www.upsi.edu.my/wp-content/uploads/2025/07/FKMT-META.pdf"}
+
+LIMITATIONS / NEXT REVIEW
+This is a small, evidence-led search, not an exhaustive comparison of every university.
+UPSI was considered but not selected; stronger module evidence is still needed.
+No source proves a minimum Form 3 grade or a causal readiness relationship.
+Confirm current curricula and campus/session applicability; do not fill null identities.
+Authenticate school-hosted KPM copies against the Ministry master. The documents state April 2017.
+CS in the catalogue is generic; confirm actual ASK study before applying the proposed ICT bridge.
+Core English/BM/History and other subject bridges remain UNKNOWN where unestablished.
+No conflicting subject evidence was established; the older UTM award-name ambiguity remains unresolved.
+Obtain two genuine educator/course-expert reviews and document disagreements separately.
+Only a separately approved revision may later enter Phase 4A; this draft has no approval path or exporter.
+Use missing-evidence.json and review-worksheet.json. Never fabricate reviewer references or decisions.

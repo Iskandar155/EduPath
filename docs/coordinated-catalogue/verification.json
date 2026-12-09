@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-11-05T16:40:16.688Z",
+  "passed": true,
+  "databaseWrites": 0,
+  "totals": {
+    "programmes": 466,
+    "offerings": 576,
+    "requirements": 429
+  },
+  "summary": {
+    "UiTM": {
+      "programmes": 259,
+      "withCampus": 20,
+      "missingCampus": 239,
+      "withDuration": 25,
+      "missingDuration": 234,
+      "withRequirements": 10,
+      "withoutRequirements": 249,
+      "allDocumentedRoutesPresent": 1,
+      "routeCoverageNotEstablished": 258,
+      "completeRequirements": 0,
+      "incompleteRequirements": 259
+    },
+    "UPSI": {
+      "programmes": 67,
+      "withCampus": 0,
+      "missingCampus": 67,
+      "withDuration": 47,
+      "missingDuration": 20,
+      "withRequirements": 23,
+      "withoutRequirements": 44,
+      "allDocumentedRoutesPresent": 4,
+      "routeCoverageNotEstablished": 63,
+      "completeRequirements": 0,
+      "incompleteRequirements": 67
+    },
+    "UTHM": {
+      "programmes": 65,
+      "withCampus": 62,
+      "missingCampus": 3,
+      "withDuration": 61,
+      "missingDuration": 4,
+      "withRequirements": 61,
+      "withoutRequirements": 4,
+      "allDocumentedRoutesPresent": 0,
+      "routeCoverageNotEstablished": 65,
+      "completeRequirements": 0,
+      "incompleteRequirements": 65
+    },
+    "UTM": {
+      "programmes": 75,
+      "withCampus": 56,
+      "missingCampus": 19,
+      "withDuration": 72,
+      "missingDuration": 3,
+      "withRequirements": 35,
+      "withoutRequirements": 40,
+      "allDocumentedRoutesPresent": 0,
+      "routeCoverageNotEstablished": 75,
+      "completeRequirements": 0,
+      "incompleteRequirements": 75
+    }
+  },
+  "endpointChecks": [
+    {
+      "url": "http://localhost:5173",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080/api/health",
+      "status": 200
+    }
+  ],
+  "apiChecks": [
+    {
+      "provider": "UiTM",
+      "listAndDetailRows": 280,
+      "pages": 24
+    },
+    {
+      "provider": "UPSI",
+      "listAndDetailRows": 67,
+      "pages": 6
+    },
+    {
+      "provider": "UTHM",
+      "listAndDetailRows": 85,
+      "pages": 8
+    },
+    {
+      "provider": "UTM",
+      "listAndDetailRows": 150,
+      "pages": 13
+    }
+  ],
+  "protectedDataUnchanged": true,
+  "oldFourUniversityRequirementsUnchanged": 406,
+  "oldAllProviderRequirementsUnchanged": 417,
+  "added": {
+    "offerings": 22,
+    "requirements": 23,
+    "sources": 15,
+    "campusFactsOnExistingOfferings": 30,
+    "durationFactsOnExistingOfferings": 83,
+    "newOfferingDurations": 14,
+    "officialCodes": 36
+  },
+  "authenticationWithoutToken": 401
+}

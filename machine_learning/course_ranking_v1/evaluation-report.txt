@@ -1,0 +1,118 @@
+EDUPATH PHASE 4C - SYNTHETIC DECISION TREE COURSE PROTOTYPE
+Recorded: 2026-12-08. Experimental only; disabled by default.
+
+IMPLEMENTED
+A: Separate synthetic dataset, explicit policy, trained sklearn classifier,
+   grouped evaluation, baseline, confusion matrices and counterfactuals.
+B: Isolated server/courseRanking.js adapter invokes predict.py and its trained
+   model.joblib. Model/contract SHA256 and sklearn runtime version are checked.
+   Trusted local artifact only; no client-supplied paths, no shell execution,
+   stdin-only grades, no grade logging, 15-second timeout, 2 concurrent jobs max.
+C: Existing course preview endpoint/UI has optional experimentalRanking=true,
+   gated by a separate default-OFF flag and an unchecked student opt-in.
+   Assessment interest wins/ties and manual Custom field selection are unchanged.
+   All matching visible courses can be explored; top-three is not an exclusion.
+
+MODEL RESULTS (agreement with provisional synthetic labels ONLY)
+Profiles: 300 artificial groups, independent random grades; NOT real students.
+Pairs: 8,100; labelled 7,425; deferred 675.
+Training: 240 student groups / 5,926 pairs.
+Holdout: 60 student groups / 1,499 pairs. Student-group overlap: zero.
+DecisionTree training accuracy / macro F1: 1.000 / 1.000.
+DecisionTree holdout accuracy / macro F1: 1.000 / 1.000.
+Holdout macro precision / macro recall: 1.000 / 1.000.
+Training-only grouped CV: accuracy and macro F1 1.000 on each of five folds.
+Most-frequent baseline accuracy: 0.320213; macro F1: 0.161698.
+Training-holdout accuracy gap: 0.000. Depth 2; leaves 3.
+Impurity feature importance: relevant_mean 1.000; all other inputs 0.000.
+
+Confusion matrix (rows actual, columns predicted):
+Order: PREPARATION_FOCUS, MIXED_FOUNDATION, HIGHER_RECORDED_FOUNDATION
+576    0    0
+  0  443    0
+  0    0  480
+
+Interpretation: the tree reconstructed a simple deterministic labelling rule.
+This is implementation validation, not meaningful evidence of educational
+suitability. The policy oracle is 100% by definition. Equal grade aggregation
+and thresholds remain provisional assumptions. No independent outcomes or
+genuine expert-labelled cases were used. Student grouping prevents that form
+of leakage, but does not validate unseen curricula or real student populations.
+
+COUNTERFACTUALS
+Actual model predictions change when MATH versus SCI grades are swapped for
+artificial course concepts requiring different subjects. Node integration tests
+also demonstrate a changed Top 3 order among five synthetic course fixtures.
+Irrelevant grades do not affect a course's mapped evidence. Missing mapped
+grades abstain. Equal predictions retain stable display ties. See bundle-v1/
+counterfactuals.json for every recorded case; these are NOT real programmes.
+The live catalogue audit changes synthetic A grades to D and confirms changed
+predicted classes for the three presently rankable catalogue programmes.
+
+REAL CATALOGUE COVERAGE (SELECT-only MySQL audit)
+Four-university inventory: 466 programme records inspected by the Phase 4A
+exporter; 125 programmes / 349 offerings in five-field destination scope.
+Existing visibility/completeness rules yield 120 programmes / 232 offerings.
+All 120 are considered; the engine is not hard-coded to five pilot IDs.
+Only exact reviewed-in-pilot candidate identities supply provisional features:
+  Business DIPLOMA: UiTM BA111, programme 64, offering 1608, MATH.
+  Accounting DIPLOMA: UiTM AC110, programme 40, offering 639, MATH.
+  Engineering BACHELOR_DEGREE: UTM UT6526003, 399/361, MATH+SCI.
+  ICT UTHM UB4481001, 322/284: blocked; catalogue CS is not confirmed as ASK.
+Computing and all other unmapped combinations have zero predictions, not a
+fabricated Top 3. 117 of 120 visible programmes currently have no usable model
+features. Courses remain selectable regardless of weak/missing grades.
+Requirements retain reference status, ALL/ANY/AT_LEAST and qualification routes.
+They are not model predictors and no Form 3/SPM pass-fail comparison is made.
+
+LIVE INTEGRATION VERIFICATION
+live-audit-v1.json: ten field/level combinations, both selection modes; actual
+MySQL catalogue plus synthetic grades and in-memory saves. Actual trained-model
+invocation, exact offerings, changed grades, stale-revision rejection, other
+course selection, save reuse and PDF text writer were verified. Three snapshots
+saved only to an in-memory mock; zero MySQL/student writes or student reads.
+Browser: Edge headless, real catalogue/model, synthetic user/grades. Explicit
+opt-in, BA111 offering 1608, generation, other-course selection, BM/English and
+390/768/1440 widths passed; no page runtime errors. No real student login or
+production DB save was performed.
+
+REGRESSION RESULTS / EXISTING FAILURES
+New Python model tests: 10 passed.
+Existing Phase 4A/4B preservation tests rerun: 16 + 14 passed.
+New Node ranking integration tests: 8 passed.
+Course preview frontend SSR tests after additions: 12 passed.
+Initial focused preview/roadmap/frontend suite: 45 passed.
+Full npm test run before two additional SSR cases: 310 total, 306 passed,
+4 failed in tests/node/studentScope.test.js. Isolated rerun: 9 passed/4 failed.
+No failing tests were deleted, relaxed or changed to hide behaviour.
+1. Line 24: expects 2 academic exploration options; current legacy
+   roadmapEngine.js explicitly sets academicOptions=[] after hybrid selection.
+2. Line 32: expects deprecated academicField input to reject; legacy engine
+   deliberately ignores that compatibility input, so no rejection occurs.
+3. Line 57: expects pure academic Engineering as primary; its mock has no
+   current completed assessment. hybridRoadmap.js returns primaryField=null.
+4. Line 87: attempts legacy save without completed assessment; roadmapRoutes.js
+   requires hybrid.status READY and returns 422. The test expects a save.
+These concern earlier legacy/hybrid contracts, not the new isolated course
+ranking path. Their intended product contract needs a separate decision; this
+phase preserves legacy behaviour and leaves those failures visible.
+Full parallel test run also emitted existing Vite HMR port-24678 contention.
+Frontend build passed with the existing >500kB bundle warning.
+
+LIMITATIONS / NEXT STEPS
+- Obtain curriculum evidence for more courses and exact campuses/sessions.
+- Confirm CS/ASK identity and current KPM curriculum copies before using them.
+- Have genuine reviewers validate mapping and develop defensible outcome labels.
+- More distinct supported courses per field are needed to assess a real Top 3.
+- The model has NOT been validated against independent educational outcomes.
+- Default degree choices have no predictions except the single Engineering
+  offering. Explicit Diploma choice exposes the Business/Accounting experiments.
+- This does not replace legacy academicTree.js or the legacy hybrid engine.
+- Real DB persistence/restart and real-student end-to-end tests were not run;
+  read-only catalogue and in-memory snapshot compatibility were tested instead.
+- No production flag was enabled, no student records changed, no schema/seed.
+
+Official sklearn API references consulted:
+https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html
+https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html
+Their API behaviour is not evidence for this experimental labelling policy.

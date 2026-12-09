@@ -1,0 +1,18 @@
+{
+  "apiChecks": 54,
+  "browserChecks": [
+    "15 questions / five radio options",
+    "missing-answer validation",
+    "previous / next / review / submit",
+    "BM / English",
+    "database-backed refresh",
+    "five scores and ties (API)",
+    "V1 original history",
+    "dashboard V2 result link",
+    "Explore Interest / Compare exact-field scores",
+    "360px / 768px / 1440px question, result and comparison layouts",
+    "no JavaScript runtime errors"
+  ],
+  "dataUnchanged": true,
+  "errors": []
+}

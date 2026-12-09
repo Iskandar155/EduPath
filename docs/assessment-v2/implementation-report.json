@@ -1,0 +1,59 @@
+{
+  "task": "Career Interest Assessment V2",
+  "date": "2026-12-03",
+  "implementation": {
+    "questionnaireVersion": "career-interest-five-fields-v2",
+    "questions": 15,
+    "questionsPerField": 3,
+    "fields": ["Computing", "ICT", "Business", "Accounting", "Engineering"],
+    "scale": "1 Strongly Disagree; 2 Disagree; 3 Neutral; 4 Agree; 5 Strongly Agree",
+    "formula": "For each field independently: sum its three answers / 15 * 100",
+    "ties": "All highest-scoring fields are retained. primary is null when the highest score is tied. Equal scores share a rank.",
+    "meaning": "Expressed interest only; not professional aptitude, academic eligibility or admission/success probability.",
+    "languages": ["English", "Bahasa Melayu"],
+    "connections": ["Student Dashboard", "Career Assessment Results", "Education Roadmap", "Explore My Interest", "Compare Roadmaps", "Admin assessment report compatibility"]
+  },
+  "files": [
+    {"path": "shared/assessmentV2.js", "change": "Added exact owner-supplied questions, Malay translations, response scale, five fields and explanatory themes."},
+    {"path": "server/assessmentVersions.js", "change": "Added strict version-aware validation and independent five-field scoring; delegates V1 to its unchanged scorer."},
+    {"path": "server/assessmentRoutes.js", "change": "New attempts use V2; existing V1 drafts resume unchanged. Save numeric answers, score on server, store versioned question/scale snapshot, preserve ownership/revision guards. V2 does not invoke the legacy interest-led recommendation classifier."},
+    {"path": "server/assessmentHistory.js", "change": "Read stored V2 analysis and original question/scale snapshot without rescoring; preserve V1 history reader."},
+    {"path": "server/roadmapAssessment.js", "change": "Read latest completed V2 scores as exact five-field interests, separately from academic prediction. Handle unavailable/malformed results safely."},
+    {"path": "server/studentDashboard.js", "change": "Calculate V2 draft progress out of 15 and return latest completed versioned interest results."},
+    {"path": "server/reportData.js", "change": "Keep assessment reports compatible with V2: label V2, retain ties, show five saved scores, do not invent a secondary interest or convert V1."},
+    {"path": "src/CareerAssessment.jsx", "change": "V2 question-by-question form, autosave, validation, previous/next/review/submit, independent results, history and field exploration links. Route old records to the original V1 UI."},
+    {"path": "src/LegacyCareerAssessment.jsx", "change": "Preserved original CareerAssessment component for existing V1 drafts and records."},
+    {"path": "src/interest-v2.css", "change": "Responsive Likert controls and compact results using the existing design."},
+    {"path": "src/StudentDashboard.jsx", "change": "Display actual latest V2 top/tied fields and link to all five saved scores."},
+    {"path": "src/EducationRoadmap.jsx", "change": "Expose versioned interest context, allow explicit result-to-interest exploration links and retain separate academic direction."},
+    {"path": "src/HistoricalEducationRoadmap.jsx", "change": "Direct V2 users to current Roadmap exploration instead of the old interest-led generation endpoint; retain saved historical records."},
+    {"path": "src/pathwayGuidance.js", "change": "Compare exact V2 subfield scores and ties while retaining V1 broad-category wording. Avoid claiming that an all-low top rank means strong interest."},
+    {"path": "tests/node/assessmentV2.test.js", "change": "Added 13 tests for questions, validation, scoring, ties, history, V1 compatibility, progress, comparisons and reports."},
+    {"path": "scripts/test-assessment-v2.js", "change": "Added rollback-only real Express/Prisma/MySQL tests plus optional browser checks and screenshots."},
+    {"path": "scripts/assessment-integration-cases.js", "change": "Make legacy tests explicitly create V1 draft fixtures now that new attempts default to V2; use Business for the supported second-student recommendation flow."},
+    {"path": "package.json", "change": "Added test:assessment-v2 script."}
+  ],
+  "database": {
+    "schemaChanges": false,
+    "migrations": false,
+    "seeds": false,
+    "storage": "Existing AssessmentAttempt questionnaireVersion, answers JSON and analysis JSON, including questionnaireSnapshot.",
+    "existingRecordsChanged": false,
+    "verification": "All model records were fingerprinted before and after the V2 rollback integration run; fingerprints matched. Temporary accounts, attempts, academic rows and report were rolled back. No student records or programme requirements were updated."
+  },
+  "unchangedProtectedSources": ["server/academicTree.js", "server/decisionTree.js", "server/assessmentScoring.js", "shared/assessment.js"],
+  "tests": {
+    "unit": {"command": "npm test", "passed": 249, "failed": 0},
+    "v2Integration": {"command": "npm run test:assessment-v2", "httpAssertionsPassed": 54, "failed": 0, "details": "docs/assessment-v2/test-results.json"},
+    "browser": {"engine": "Microsoft Edge / Playwright", "widths": [360, 768, 1440], "passed": ["15 questions and five response options", "missing answer rejection", "Previous/Next and review", "submission and saved scores", "BM/English questions and comparisons", "refresh reads saved results", "V1 original history", "dashboard integration", "explicit interest exploration", "Compare exact-field percentages", "no horizontal page overflow", "no JavaScript runtime errors"]},
+    "build": {"command": "npm run build", "result": "PASSED", "warning": "Vite reports a JavaScript chunk larger than 500 kB; this is a non-fatal bundle-size warning."},
+    "legacyFullIntegration": {"command": "npm run test:integration", "result": "FAILED before assessment cases", "location": "scripts/current-catalogue-integration-cases.js:16", "reason": "The older catalogue expectation counts all 463 visible UiTM references, but the student API returns 162 after the current supported-field filter. This expectation does not apply studentProgrammeAllowed. No catalogue or filtering changes were made for this V2 task.", "limitation": "The remainder of that broad suite, including its adapted legacy helper, was not reached. V1 resume, original scoring, completion and history were separately tested successfully in the V2 rollback suite."}
+  },
+  "operationalNotes": [
+    "An existing V1 draft must be completed before starting V2, because the existing model permits one active draft per student. It is never silently converted or discarded.",
+    "V2 completion saves interests only. Academic prediction stays unchanged; students explicitly explore and save Roadmaps through the existing Roadmap workflow.",
+    "Use npm run dev when frontend/backend servers are not already running. Do not start a duplicate Vite instance on port 5173.",
+    "API-only V2 tests: npm run test:assessment-v2. Browser checks additionally require a running frontend and EDUPATH_PLAYWRIGHT_MODULE pointing to Playwright's index.mjs."
+  ],
+  "artifacts": ["docs/assessment-v2/test-results.json", "docs/assessment-v2/question-360.png", "docs/assessment-v2/question-768.png", "docs/assessment-v2/question-1440.png", "docs/assessment-v2/results-360.png", "docs/assessment-v2/results-768.png", "docs/assessment-v2/results-1440.png", "docs/assessment-v2/compare-360.png", "docs/assessment-v2/compare-768.png", "docs/assessment-v2/compare-1440.png"]
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "pythonModel": {"passed": 10, "failed": 0},
+  "phase4APreservationRegression": {"passed": 16, "failed": 0},
+  "phase4BPreservationRegression": {"passed": 14, "failed": 0},
+  "nodeRankingIntegration": {"passed": 8, "failed": 0, "actualSklearnArtifactInvoked": true},
+  "focusedPreviewRoadmapFrontendInitial": {"passed": 45, "failed": 0},
+  "frontendWithAdditionalExperimentalTests": {"passed": 12, "failed": 0},
+  "fullNpmTestBeforeTwoAdditionalFrontendTests": {"total": 310, "passed": 306, "failed": 4, "failureFile": "tests/node/studentScope.test.js", "note": "Existing legacy/hybrid expectations mismatch; unchanged, documented in evaluation-report.txt."},
+  "isolatedStudentScopeRerun": {"passed": 9, "failed": 4},
+  "browser": {"passed": 1, "failed": 0, "engine": "Edge headless", "widths": [390, 768, 1440], "languages": ["en", "bm"], "runtimeErrors": 0, "data": "Live read-only catalogue; synthetic user/grades; actual trained model"},
+  "build": {"status": "PASSED", "warning": "Existing bundle exceeds 500kB"},
+  "liveCatalogueAudit": {"studentReads": 0, "databaseWrites": 0, "fieldLevelCombinations": 10, "modes": ["ASSESSMENT", "CUSTOM"], "inMemorySaves": 3, "output": "live-audit-v1.json"},
+  "notTested": ["Real student login with experimental ranking", "Production MySQL save/restart of experimental snapshot", "Independent educational accuracy", "Human approval of curriculum mappings"],
+  "flagEnabledInProduction": false,
+  "effectiveFlagCheck": "dotenv-loaded configuration returned experimentalRankingEnabled:false",
+  "initialTrainingError": "numpy.int64 JSON serialization failed in run-v1; corrected and rerun successfully into separate bundle-v1. Initial incomplete artifacts retained and not used."
+}

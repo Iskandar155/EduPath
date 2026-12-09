@@ -1,0 +1,5 @@
+INCOMPLETE FIRST RUN — NOT THE DELIVERED MODEL
+Training ran but evaluation JSON serialization failed on numpy.int64.
+Files are preserved for transparency and must not be treated as a complete run.
+Use ../run-v2/ only. That successful run contains the completion manifest,
+evaluation, predictions, diagrams and verified artifact hashes.

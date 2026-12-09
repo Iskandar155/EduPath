@@ -1,0 +1,264 @@
+EDUPATH EDUCATION ROADMAP IMPLEMENTATION
+22 November 2026 - Asia/Kuala_Lumpur
+
+OUTCOME
+The current Education Roadmap now opens an academic-first preview automatically
+from the authenticated student's saved MySQL grades. Students can explore one
+interest field, compare both plans, select options, expand real requirements,
+and explicitly save an immutable roadmap/comparison snapshot. The existing
+application, branding, login, assessments, catalogue and historical plans remain.
+
+This is educational guidance, not an admissions eligibility or probability tool.
+There remain catalogue gaps listed below; the interface does not invent choices
+to fill empty levels or claim every institution-specific pathway connects.
+
+1. FILES ADDED OR MODIFIED (relative to C:/laragon/www/EduPath)
+Application:
+  server/academicTree.js - explicit versioned academic tree and traversal
+  server/decisionTree.js - exports new academic prediction, preserves old classifier
+  shared/roadmap.js - field/package mappings, levels, comparison logic
+  server/roadmapEngine.js - live data loading, ranking, constraints, target extraction
+  server/roadmapRoutes.js - authenticated previews, exploration, snapshots/history
+  server/roadmapReport.js - existing PDF download supports both saved roadmap modes
+  server/index.js - registers roadmap routes and new snapshot PDF handling
+  server/catalogue.js - accepts CERTIFICATE and PRE_DIPLOMA catalogue levels
+  server/catalogueRoutes.js - evidence-controlled certificate/pre-diploma progression
+  src/EducationRoadmap.jsx - new academic, interest and comparison interface
+  src/HistoricalEducationRoadmap.jsx - preserves the previous roadmap implementation
+  src/StudentProgrammeView.jsx - optional national-provider institutional label
+  src/roadmap.css - scoped responsive styles
+  src/App.jsx - new academic snapshots do not show a fabricated 0% match badge
+  src/ProgrammeCatalogue.jsx - certificate/pre-diploma filter levels
+  src/EntryRequirements.jsx - certificate/pre-diploma filter levels
+Tests/tools:
+  tests/node/academicRoadmap.test.js
+  tests/node/studentProgramme.test.js
+  scripts/test-academic-roadmap.js
+  scripts/prepare-roadmap-reference-data.js
+  scripts/review-roadmap-pdf.py
+Evidence:
+  docs/roadmap-2026-11-22/reference-preview.json
+  docs/roadmap-2026-11-22/reference-rollback-result.json
+  docs/roadmap-2026-11-22/reference-apply-result.json
+  docs/roadmap-2026-11-22/tests.json
+  docs/roadmap-2026-11-22/test-coverage.json
+  docs/roadmap-2026-11-22/ui/*.png
+  tmp/roadmap-unit-tests.log, tmp/roadmap-build.log,
+  tmp/roadmap-regression-integration.log, tmp/pdfs/roadmap-test.pdf
+
+2. DATABASE MODELS AND SAFETY
+No schema/model changes, migrations, reset, seeds, physical deletions or restores.
+Existing Recommendation.decisionTrace JSON stores roadmapVersion,
+roadmapSnapshot, academic inputs, both plans, comparison and model trace.
+The original academic prediction and manually selected interest are separate.
+Preview GET/explore POST are read-only. Save inserts a new Recommendation;
+old recommendation/assessment history is never overwritten. Refreshing the
+default roadmap recomputes from current grades and restores the last explicitly
+saved interest preference. A revision hash rejects saving an outdated preview.
+Student ownership is enforced on every read/write and old snapshot URL.
+
+The nine approved fill-only catalogue updates were previewed, rollback-tested,
+checksum pinned, then committed in one transaction with an import-log record:
+  UiTM PI005, PI007, PI009, PI020, PI080: previously empty field categories.
+  KPM programme IDs 472, 473: previously empty STPM duration and field categories.
+  UTM UT6481006: Software Engineer, System Analyst, Software Tester.
+  UTM UT6526003: Civil Engineer.
+Mappings are curated broad-field interpretations of official programme scope,
+not official guaranteed-degree progression decisions. No entry requirements,
+campus, names, IDs, student accounts, grades or historical snapshots changed.
+Other model records (including all requirements and students) matched their
+pre-import fingerprints. Source URLs and explanations are stored in metadata.
+No import runs at application startup.
+
+Pre-update backup:
+C:/Users/user/AppData/Local/EduPath/backups/edupath-2026-11-21T18-44-06-343Z.sql
+47,436,264 bytes; SHA256:
+31edc1c3bcdae436890a8d1c5ccb5f13a821cc425a8b42f267f1264a028c74ca
+Backup checksum validated before commit. Restore was not tested or performed.
+
+3. DECISION TREE INTEGRATION
+Inspection found an interest-led PREDEFINED tree, not a trained ML model.
+No labelled training dataset or predictive evaluation metrics exist in the repo.
+The old assessment-linked classifier is retained unchanged for old workflows.
+The new academic-form3-tree-v1 is an explicit node/leaf tree traversed by a
+generic predictor, exported through the existing decisionTree module.
+
+Features: saved canonical subject codes and the existing grade index:
+A+=100, A=90, A-=80, B+=70, B=60, C+=55, C=50, D=30, E=10, F=0.
+Count and overall index use observed valid Form 3 grades; Additional Mathematics
+is excluded from this Form 3 classifier. Missing canonical subjects remain null,
+not zero. Custom names do not silently impersonate Mathematics or Science.
+The humanities feature averages available BM/English/History/Geography indices;
+creative averages available Visual Arts/Music. STEM minimum needs both Math and
+Science. Computing and RBT are separately observed features.
+
+Tree structure:
+- Fewer than 3 saved valid subjects -> insufficient information.
+- Both Mathematics and Science indices >=65:
+  - Computing >=65 -> TECHNOLOGY.
+  - Otherwise RBT >=65 -> ENGINEERING.
+  - Otherwise Science exceeds Mathematics by >=10 -> HEALTH_SCIENCE.
+  - Otherwise -> ENGINEERING.
+- Otherwise creative index >=65 -> CREATIVE.
+- Otherwise Mathematics >=55 -> BUSINESS.
+- Otherwise humanities index >=55 -> EDUCATION_SOCIAL.
+- Otherwise -> exploration with a counsellor, no forced predicted field.
+
+These are project-authored guidance heuristics, not school placement cutoffs,
+psychometric aptitude claims or official university admission thresholds.
+No measured accuracy, confidence, training provenance or admission percentage is
+claimed. Unit tests verify reproducibility and branch behaviour, not predictive
+accuracy. Career Assessment and manual interest cannot alter this prediction.
+
+4. FORM 4 SUBJECT PACKAGE RANKING
+Reuses the current active SubjectPackage rows, names and subject lists.
+Mappings: SP001 -> Engineering/Health/Technology; SP003 -> Engineering/Technology;
+SP004 -> Business; SP002 -> Education-Social/Creative; active SP005 -> Education.
+Rank = 100 minus 5 times field position, plus mean observed relevant subject
+grade points (0-10). Stable package ID breaks ties. At most 3; no irrelevant filler.
+The interface labels these as suggested school-dependent packages, not identical
+KSSM packages offered everywhere. It displays actual saved subjects and observed
+academic basis, with school confirmation required. No Form 4 grade cutoff is made up.
+KPM framework reference: https://www.moe.gov.my/spi-kpm-bilangan-6-tahun-2019
+The linked framework does not verify the exact legacy package list at a school.
+
+5. POST-SPM AND DEGREE RANKING (SEPARATE FROM THE TREE)
+Read current ProgrammeOffering, DegreeProgramme, provider/university,
+ProgrammeEntryRequirement, ProgrammeSource and PathwayProgrammeRelation rows.
+Reject incomplete institution-specific options, placeholders, absent meaningful
+requirements, wrong source/code/session, hidden/archived entries and missing
+identity evidence. No intake-approval gate is introduced.
+National KPM Matriculation/STPM use their provider instead of inventing a campus;
+all other completeness rules still apply. KPM is not a university degree provider.
+
+Relevance is a stored exact category match (100 points) or exact field match (80).
+Structured requirements add 2; degrees accepting a qualification type among the
+selected Post-SPM levels add 5. Stable programme/offering IDs break ties.
+Select one Post-SPM option per available relevant level first, then fill remaining
+slots from the ranking. Maximum THREE across the entire Post-SPM layer.
+Deduplicate by programme ID, not campus. Bachelor's level has maximum THREE and
+must have an actual applicable STPM/Matriculation/Foundation/Diploma requirement.
+An accepted qualification type is a conditional gateway, NOT proof that a
+particular Diploma or Foundation is recognised by that degree.
+
+6. VALID CONNECTIONS
+Specific arrows/highlights use stored verified PathwayProgrammeRelation evidence,
+matching offering IDs, recognised source URLs and meaningful conditions.
+Shared fields alone never create diploma-to-degree or foundation-to-degree edges.
+Selecting a school package may highlight overlap with actual SPM subject targets;
+this is labelled preparation overlap, not guaranteed progression.
+Selecting a degree highlights careers recorded for that degree.
+Certificate/pre-diploma to diploma admin API now requires verified source/target,
+destination OTHER-route conditions, explicit source qualification code in evidence,
+matching session, confirmation and admin authorization.
+No real programme progression rows were imported: the live table remains empty.
+
+7. INTEREST MODE AND COMPARISON
+Select ONE of the six existing fields without retaking Career Assessment.
+The alternative uses the same live-catalogue checks, caps and separate ranking.
+The academic prediction stays intact. Weak current grades do not permanently
+exclude the chosen field. Specific targets come from actual requirement rules.
+Comparison displays both plans side by side on desktop and stacked on mobile,
+plus shared subjects, extra interest subjects, shared qualification types,
+shared Post-SPM/degree/career choices and additional future targets.
+Each target retains qualification, grade, programme, source, recorded Form 3
+grade and AND/OR/AT_LEAST context. Unrecorded subjects are not failures.
+The student can return to the default mode and save/view separate snapshots.
+
+8. REQUIREMENTS, SPM AND CAREERS
+SPM is explicitly a FUTURE milestone, not a qualification the Form 3 student holds.
+Programme cards reuse the existing grouped requirements renderer: original routes,
+AND/OR rules, CGPA/MUET/manual conditions, excerpts and official links remain.
+All accepted stored routes are displayed, not just the route used in ranking.
+Career choices come only from selected programmes' stored careers, deduplicated
+and capped at three. Licensing/registration facts are not fabricated; missing
+professional conditions are explicitly disclosed. Official career-source links
+are available for the newly enriched UTM rows.
+
+9. APIS / PERSISTENCE
+GET  /api/student/roadmaps/current - live academic preview + last saved interest
+POST /api/student/roadmaps/explore - {field}; read-only alternative/comparison
+GET  /api/student/roadmaps - own saved roadmap list
+POST /api/student/roadmaps - {field|null, revision}; inserts a snapshot
+GET  /api/student/roadmaps/:id - own snapshot plus stale-academics flag
+GET  /api/student/recommendations/:id/download - existing PDF endpoint, now
+      handles the new snapshot structure with both plans and full grouped rules
+POST /api/admin/catalogue/progression - extended evidence-controlled level pairs
+
+All roadmap endpoints use JWT and STUDENT role checks. Client-supplied user IDs,
+unknown fields and extra body properties are rejected. Saved results come from
+Prisma, not localStorage. Browser storage still stores only existing auth/language
+preferences, not academic data or the sole copy of roadmaps.
+
+10. TESTS EXECUTED
+- npm test: 127 passed, including 11 new tree/roadmap unit tests.
+- npm run test:integration: 1,534 HTTP assertions passed plus existing classifier,
+  bcrypt, ownership, assessment, PDF, upload and persistence checks. Full database
+  record fingerprint unchanged after fixture rollback and reconnect.
+- scripts/test-academic-roadmap.js: 30 HTTP assertions passed; authenticated API + real MySQL snapshot,
+  wrong-role/missing-token checks, six interest fields, unchanged prediction,
+  top-three/dedup/completeness, no required assessment, strict body validation,
+  cross-student denial, save/load/re-login, stale preview rejection, historical
+  grades retained, PDF output and inadequate-input handling.
+- Real browser tests execute the actual Express API within the rollback transaction,
+  not mocked response JSON. BM/EN at 360/768/1440: compare, select, requirements,
+  return to recommended, save, reload and legacy-history redirect. No page errors
+  or horizontal overflow. All six viewport/language combinations passed; see tests.json.
+- All six Post-SPM types tested with supported synthetic inputs in unit tests.
+  Certificate/pre-diploma programme fixtures are rollback-only, not live catalogue
+  offerings or claims about actual institutions.
+- Production build passed. Existing large-JS-bundle warning remains (~870 kB).
+- The generated 37-page test PDF contains full condition appendices. All pages
+  rendered and inspected in contact sheets; pages 1-2 inspected at larger size.
+  All pages contain text. Poppler emitted fallback-font configuration warnings,
+  but inspected output was readable with no observed clipping/overlap.
+- Live URLs returned HTTP 200: localhost:5173, localhost:4000/api/health,
+  edupath.test:8080 and its authenticated /api/student/roadmaps/current.
+
+11. LIVE CATALOGUE LIMITATIONS (DO NOT CALL THESE COMPLETE DATA)
+At verification, the top options per field are:
+Technology: 2 packages, 3 Post-SPM, 3 degrees, 3 careers.
+Engineering: 2 packages, 3 Post-SPM, 3 degrees, 1 career.
+Health Science: 1 package, 3 Post-SPM, 0 degrees, 0 careers.
+Business: 1 package, 3 Post-SPM, 3 degrees, 0 careers.
+Creative: 1 package, 3 Post-SPM, 3 degrees, 0 careers.
+Education/Social: 1 package, 3 Post-SPM, 3 degrees, 0 careers.
+
+Health degree rows matching both field and all evidence/accepted-route checks are
+not available. Several fields have no stored careers for selected degree rows.
+No complete relevant certificate/pre-diploma offerings currently exist.
+No verified programme-specific progression relationships currently exist.
+These are displayed as gaps instead of unrelated filler, invented qualifications,
+fabricated careers, or automatic advancement guarantees. The new engine and
+existing editors can use approved supported records when those data are supplied.
+Source requirements remain educational references and can be partial/historical;
+display is not a statement of current intake availability or official eligibility.
+
+12. OFFICIAL SOURCES REVIEWED FOR THE NINE APPROVED UPDATES
+https://asasi.uitm.edu.my/index.php/academic/about-us
+https://asasi.uitm.edu.my/index.php/about-us/science-foundation?print=1&tmpl=component
+https://www.moe.gov.my/index.php/tempoh-pengajian
+https://www.moe.gov.my/syarat-kemasukan
+https://comp.utm.my/bachelor-in-software-engineering-w-honours/
+https://civil.utm.my/undergraduate/programme/
+No new grade, CGPA, MUET or campus value was inferred from these pages.
+
+13. LOCAL ENVIRONMENT AND COMMANDS
+The initial 22 November check again found XAMPP MariaDB on 3306 (old 8-programme
+database). The user stopped XAMPP. Laragon MySQL 8.4.3 was started using its existing
+my.ini/data directory. No .env, database credentials, Nginx config or ports changed.
+Use only Laragon MySQL on 3306. Existing dev server was reused; no duplicate Vite.
+
+cd C:\laragon\www\EduPath
+npm run dev                 # only if frontend/API are not already running
+npm test
+npm run build
+npm run test:integration
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-academic-roadmap.js
+
+Open: http://edupath.test:8080/student/roadmap
+Alternative: http://localhost:5173/student/roadmap
+
+Do not rerun the reference importer as startup setup. It deliberately refuses
+overwriting already-populated fields or applying an out-of-date preview.

@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-03",
+  "scope": "Four-field student educational reference scope; existing classification and assessment scoring preserved.",
+  "filesChanged": {
+    "shared": [
+      "shared/studentScope.js",
+      "shared/studentProgrammeScope.json",
+      "shared/roadmap.js"
+    ],
+    "backend": [
+      "server/roadmapEngine.js",
+      "server/roadmapRoutes.js",
+      "server/courseDetails.js",
+      "server/universityCatalogue.js",
+      "server/catalogue.js",
+      "server/catalogueRoutes.js",
+      "server/assessmentRoutes.js",
+      "server/index.js"
+    ],
+    "frontend": [
+      "src/EducationRoadmap.jsx",
+      "src/pathwayGuidance.js",
+      "src/pathwayLearning.js",
+      "src/StudentScopeNotice.jsx",
+      "src/UniversityCourses.jsx",
+      "src/CourseDetails.jsx",
+      "src/ProgrammeCatalogue.jsx",
+      "src/CareerAssessment.jsx",
+      "src/AssessmentHistoryResult.jsx",
+      "src/HistoricalEducationRoadmap.jsx",
+      "src/dashboardPresentation.js",
+      "src/StudentDashboard.jsx",
+      "src/App.jsx"
+    ],
+    "tests": [
+      "tests/node/catalogue.test.js",
+      "tests/node/universityCatalogue.test.js",
+      "tests/node/studentScope.test.js",
+      "tests/node/studentProgramme.test.js",
+      "scripts/test-student-scope.js"
+    ]
+  },
+  "mapping": {
+    "file": "shared/studentProgrammeScope.json",
+    "audit": "docs/student-scope/audit.json",
+    "Computing": 22,
+    "ICT": 4,
+    "Business": 29,
+    "Accounting": 7,
+    "method": "Explicit existing programme identities reviewed by award name, official code when available, fieldOfStudy and provider. No automatic keyword classifier. Unknown/changed identities fail closed.",
+    "nationalPathways": "Three existing KPM matriculation references remain as post-SPM options: one Computing and two Accounting. KPM is not an added university.",
+    "universities": [
+      "UiTM",
+      "UPSI",
+      "UTHM",
+      "UTM"
+    ]
+  },
+  "changes": [
+    "Four field selectors in both languages; centralized reversible policy; mapped catalogue/programme/career filtering on authenticated student APIs, not merely hidden UI.",
+    "Original six parent outcomes and assessment answer/scoring rules remain intact. New academic previews start with no subfield selected; students explicitly choose an available subfield within the recorded parent.",
+    "Unmapped or unsupported programmes cannot appear in new active results. Empty states do not substitute unrelated programmes.",
+    "Comparison uses actual Form 3 grades and completed broad assessment signals; never claims a subtype-specific score or admission probability. Missing choice does not become a fabricated interest advantage.",
+    "Stored recommendations and assessment history remain readable. Out-of-scope records are labelled; original programme snapshots can still display their saved conditions.",
+    "Administrative catalogue access remains unrestricted. Student saving retains the selected supported interest plan if no supported academic subfield is selected."
+  ],
+  "exclusions": {
+    "nearScopeRecords": 29,
+    "details": "audit.json contains each excluded nearby/ambiguous award, ID and official code. Other unrelated programmes also remain excluded by default.",
+    "examples": [
+      "CS259 / CS264 / CS266: mixed information-systems awards without enough evidence to assign Computing versus ICT.",
+      "BA290 / CS291: combined qualifications spanning the supported and unsupported areas.",
+      "Statistics, actuarial/mathematical awards: TECHNOLOGY parent alone is not sufficient.",
+      "UPSI Accounting/IT/Business Education awards: educational specialization is not assumed equivalent to an Accounting/ICT/Business award.",
+      "Information management, agribusiness, music business and general foundation/STPM pathways remain unassigned pending specific evidence."
+    ]
+  },
+  "database": {
+    "schemaChanges": 0,
+    "recordChanges": 0,
+    "migrations": 0,
+    "seeds": 0,
+    "method": "Read-only Prisma and API checks with before/after row fingerprints; no student write requests. Test JWTs used existing accounts in memory only; no tokens stored in reports."
+  },
+  "tests": {
+    "unit": "231 passed, zero failed (npm test).",
+    "build": "npm run build passed; existing large-bundle warning remains.",
+    "legacyComparison": "scripts/test-compare-roadmaps.js passed; BM/EN at 360, 768, 1024, 1440 px; synthetic API data, no DB access.",
+    "liveAudit": "scripts/test-student-scope.js; read docs/student-scope/audit.json for final executable test results, field counts, histories, no-overflow and data-preservation checks.",
+    "writeTesting": "No live registration, assessment submission or recommendation creation was executed, to avoid modifying existing student records."
+  },
+  "limitations": [
+    "62 mappings do not mean 62 complete/current-intake-verified programmes. Only 53 have visible reference offerings under the existing completeness policy; availability and requirements retain their original evidence/status.",
+    "No curriculum-level evidence was invented for ambiguous awards. Add reviewed identities to the central manifest only after evidence is available.",
+    "Academic outcomes outside Technology/Business remain unchanged. Students can explore the four interests, but no replacement academic prediction is invented.",
+    "Scoring remains broad; Computing versus ICT and Business versus Accounting are explicit exploration choices, not newly trained predictions.",
+    "No university intake approval or admission eligibility is inferred from the display mapping.",
+    "An initial rerun encountered a transient 502 during local server restart; health subsequently returned database connected. Final audit reran against the running server."
+  ],
+  "reversibility": "No database category or record was changed. Restore/extend supported field configuration in shared/studentScope.js and review catalogue identities in shared/studentProgrammeScope.json; existing parent constants and historical snapshots remain available.",
+  "commands": [
+    "npm test",
+    "npm run build",
+    "node scripts/test-student-scope.js",
+    "node scripts/test-compare-roadmaps.js"
+  ],
+  "browserTestDependency": "Set EDUPATH_PLAYWRIGHT_MODULE to the installed Playwright index.mjs before browser scripts; see existing project docs.",
+  "applicationUrl": "http://edupath.test:8080/student/roadmap"
+}

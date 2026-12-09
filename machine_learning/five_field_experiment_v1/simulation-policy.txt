@@ -1,0 +1,61 @@
+SYNTHETIC POLICY EXTENSION — PHASE 4D.4
+Label origin for every pair: SYNTHETIC_POLICY_GENERATED.
+Reuses business-synthetic-policy-v1 explicitly as a new five-field EXPERIMENT,
+not an assertion that its thresholds have been validated for those fields.
+Machine-readable policy is stored in run-v1/dataset.json, including scope.
+
+Shared actual grade points: A+10, A9, A-8, B+7, B6, C+5.5, C5, D3, E1, F0.
+Missing remains null in source and dataset; never assigned an F or zero.
+For each course calculate unweighted mean points of CENTRAL subjects and,
+separately, SUPPORTING subjects. NOT_EMPHASISED is not a claim of irrelevance.
+If any central/supporting grade is missing, or either group absent, defer with
+null target. Otherwise:
+- Central mean >=7 AND supporting mean >=5: STRONG_FOUNDATION.
+- Else central mean <5 OR supporting mean <3: PREPARATION_PRIORITY.
+- Else: DEVELOPING_FOUNDATION.
+These are simulation assumptions, NOT minimum grades or admission criteria.
+There is no individual reviewer reference, reviewed date or expert attestation.
+
+DATA
+Reuse the deterministic seed-4309 Phase4D.3 artificial grade generator: alternate
+independent uniform draws and correlated grade-index draws, 5% missingness per
+subject. This intentionally reuses its synthetic cohort design, not independent
+real student sampling. Duplicate full-grade patterns share a hash and are not
+generated twice. Expanded demonstrations and all their single-grade variants
+are reserved before fitting; one additional generated student is excluded,
+leaving 1,199 students x 13 exact courses = 15,587 pairs.
+
+FEATURES / ABLATIONS
+Grade-only: five numeric grades and five explicit missing indicators. No course
+emphasis or course-conditioned means. Cannot differentiate courses at fixed grades.
+Course-only: five course emphasis encodings (NOT=0, SUPPORTING=1, CENTRAL=2).
+No student grades, missing flags or grade-derived means. Cannot personalise to grades.
+Combined: the above 15 columns plus central_mean and supporting_mean.
+All identifiers, names, universities, workflow modes, fields and interest scores
+are context only; NONE is a predictive feature. Requirements are not used.
+Means are generic academic-course interactions, but mirror the target simulation
+closely. This makes high synthetic accuracy unsurprising, not educational proof.
+
+SPLITS / FITTING
+Shared split seed4409, 80/20 student groups: 959 train, 240 holdout.
+All 13 pairs for a student stay together across fields. Split all groups before
+excluding null targets: 10,507 labelled training and 2,629 labelled holdout rows.
+All three trees use identical training-only five-fold GroupKFold splits and the
+same tuning grid (depth3/4/6; minimum leaf5/15), selected on macro F1.
+Column selection then median imputation then tree are one sklearn Pipeline.
+Learned preprocessing is fitted only inside training folds, then refit on full
+training split. Remaining missing non-emphasised values get transient training
+medians plus explicit flags, never rewritten raw grades. Dummy uses train-majority.
+Holdout is evaluated after selection, never used for tuning.
+Deferred rows are consistently excluded from all four models: metrics are
+conditional on available relevant evidence, not on the entire incomplete cohort.
+
+INFERENCE
+The simulation function is NOT called by rank(). The new fitted combined tree
+predicts the class; predicted classes provide dense ranks Strong > Developing
+> Priority. Same class means same rank; input order inside a tie is display-only.
+The missing-evidence guard abstains before prediction and leaves the course visible.
+Model leaf fractions are uncalibrated synthetic training proportions, not
+probabilities of admission, success or objectively better course choice.
+No pilot field has more than three courses; no arbitrary Top3 cutoff is needed.
+The remaining catalogue stays browseable and carries no fabricated predictions.

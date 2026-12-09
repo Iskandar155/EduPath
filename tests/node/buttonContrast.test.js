@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import postcss from 'postcss';
+import {load} from 'cheerio';
+const css=postcss.parse(readFileSync(new URL('../../src/assessment.css',import.meta.url),'utf8'));
+const linkRule=css.nodes.find(n=>n.type==='rule'&&n.selector.includes('.career-module a:not(.btn)'));
+const $=load('<section class="career-module education-roadmap"><a id="plain" href="#">Ordinary link</a><a id="primary" class="button" href="#education-journey-start">Explore Roadmap</a><a id="outline" class="button outline" href="#">Outline</a><a id="legacy" class="btn" href="#">Legacy button</a><div class="form-error"><button id="retry" class="button outline">Retry</button><button id="simple">Simple action</button></div></section>');
+test('ordinary career links retain blue underlined styling',()=>{assert.ok(linkRule);assert.ok($('#plain').is(linkRule.selector));assert.ok(linkRule.nodes.some(n=>n.prop==='color'&&n.value==='var(--blue)'));});
+test('filled and outline button links are excluded from generic blue link text',()=>{for(const id of ['primary','outline','legacy'])assert.equal($('#'+id).is(linkRule.selector),false,id);});
+test('styled error buttons retain their variant colours without changing plain actions',()=>{assert.equal($('#retry').is(linkRule.selector),false);assert.ok($('#simple').is(linkRule.selector));});

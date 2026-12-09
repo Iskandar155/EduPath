@@ -1,0 +1,17 @@
+Provisional synthetic-label agreement only. NOT expert-reviewed, real educational suitability, admission probability or actual student outcomes. No live activation.
+|--- interest_computing <= 13.00
+|   |--- interest_ict <= 11.50
+|   |   |--- interest_accounting <= 12.00
+|   |   |   |--- interest_engineering <= 12.50
+|   |   |   |   |--- class: Business
+|   |   |   |--- interest_engineering >  12.50
+|   |   |   |   |--- class: Engineering
+|   |   |--- interest_accounting >  12.00
+|   |   |   |--- class: Accounting
+|   |--- interest_ict >  11.50
+|   |   |--- interest_business <= 11.50
+|   |   |   |--- class: ICT
+|   |   |--- interest_business >  11.50
+|   |   |   |--- class: Business
+|--- interest_computing >  13.00
+|   |--- class: Computing

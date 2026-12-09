@@ -1,0 +1,49 @@
+.student-dashboard{max-width:1440px;margin:0 auto;color:#18364c}
+.student-dashboard .page-header{margin-bottom:20px;gap:14px}
+.student-dashboard .page-header p{font-size:14px}
+.sd-top{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-bottom:20px}
+.sd-welcome{border:1px solid #cfe7ed;border-radius:18px;background:linear-gradient(120deg,#e9f7fa,#eef4ff);padding:28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.sd-eyebrow{font-size:11px;letter-spacing:.12em;font-weight:700;color:#247980}
+.sd-welcome h2{font-size:26px;line-height:1.25;margin:10px 0}
+.sd-welcome p{font-size:14px;line-height:1.65;margin:0 0 20px;max-width:420px;color:#4e687a}
+.student-dashboard .sd-primary{background:#155e75;color:white;padding:11px 16px;font-size:13px;min-height:44px;white-space:normal;text-align:left}
+.sd-card{background:white;border:1px solid #e2eaf0;border-radius:16px;padding:22px;min-width:0}
+.sd-card h2{font-size:17px;margin:0 0 16px;line-height:1.4}
+.sd-progress{padding:18px 22px}.sd-progress h2{margin-bottom:8px}
+.sd-progress-item{margin-top:8px}
+.sd-progress-link{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.5;min-height:26px;color:#304e63}
+.sd-progress-link svg{color:#24878b;flex-shrink:0}
+.sd-progress-link strong{margin-left:auto;white-space:nowrap;font-size:12px}
+.sd-progress-link:hover span{text-decoration:underline}
+.sd-bar{height:5px;border-radius:6px;background:#eaf0f4;margin:3px 0;overflow:hidden}
+.sd-bar span{display:block;height:100%;background:#38a6ac;border-radius:6px}
+.sd-progress small,.sd-draft{font-size:11px;line-height:1.5;color:#627789}
+.sd-progress small{display:block}
+.sd-draft{background:#f1f7fc;border-radius:6px;padding:4px 8px;margin:6px 0}
+.sd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.sd-metric{border:1px solid #e2eaf0;background:white;border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center;min-width:0;transition:background .15s}
+.sd-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#edf5fc;color:#237591}
+.sd-metric strong{font-size:27px;line-height:1.1;color:#18364c}
+.sd-metric h2{font-size:13px;font-weight:600;line-height:1.5;margin:5px 0 2px}
+.sd-metric p{font-size:11px;color:#687f90;margin:0;line-height:1.6}
+.sd-bottom{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.sd-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:4px;flex-wrap:wrap}
+.sd-section-heading a{display:flex;gap:5px;align-items:center;font-size:12px;color:#1b718c}
+.sd-recommendation{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #ecf0f4;min-width:0}
+.sd-recommendation>div{min-width:0;flex:1}.sd-recommendation>svg{flex-shrink:0}
+.sd-recommendation h3,.sd-next h3{font-size:14px;line-height:1.55;font-weight:600;margin:0;color:#23465f;overflow-wrap:anywhere}
+.sd-recommendation p{font-size:12px;line-height:1.6;margin:4px 0;color:#5c7487}
+.sd-recommendation small{font-size:11px;color:#697c8d}
+.sd-guidance{font-size:11px;color:#687b8b;margin:14px 0 0;line-height:1.6}
+.sd-next ol{list-style:none;padding:0;margin:0;counter-reset:steps}
+.sd-next li{counter-increment:steps;border-top:1px solid #ecf0f4}
+.sd-next li:first-child{border:0}.sd-next li a{display:flex;gap:12px;padding:13px 0;align-items:flex-start}
+.sd-next li a:before{content:counter(steps);flex-shrink:0;width:24px;height:24px;border-radius:8px;background:#eff6fa;color:#34718b;font-size:12px;display:grid;place-items:center}
+.sd-next li a>div{flex:1;min-width:0}.sd-next li svg{flex-shrink:0;margin-top:4px}
+.sd-next p{font-size:12px;line-height:1.65;color:#657c8e;margin:3px 0 0}
+.sd-empty{text-align:center;padding:28px 12px;color:#678194}.sd-empty h3{font-size:16px;color:#355b72}.sd-empty p{font-size:13px;line-height:1.7;max-width:360px;margin:0 auto}
+.sd-metric:hover,.sd-recommendation:hover,.sd-next li a:hover{background:#f5faff}
+.student-dashboard a:focus-visible,.student-dashboard button:focus-visible{outline:3px solid #49a6c4;outline-offset:4px}
+@media(max-width:1200px){.sd-metric{padding:16px;gap:10px}.sd-bottom{grid-template-columns:1.1fr 1fr}.sd-welcome{padding:24px}.sd-welcome h2{font-size:24px}}
+@media(max-width:760px){.sd-top,.sd-bottom{grid-template-columns:1fr}.sd-stats{gap:10px}.sd-metric{flex-direction:column;align-items:flex-start;padding:14px}.sd-metric .sd-icon{width:34px;height:34px}.sd-card{padding:20px}.sd-welcome{padding:24px}.sd-welcome p{max-width:none}}
+@media(max-width:480px){.sd-stats{grid-template-columns:1fr}.sd-metric{flex-direction:row;align-items:center;gap:14px;padding:15px 18px}.sd-metric strong{font-size:24px}.sd-top,.sd-bottom{gap:16px}.sd-card{padding:18px}.sd-welcome{padding:22px}.sd-welcome h2{font-size:23px}.sd-recommendation .sd-icon{width:34px;height:34px}.sd-recommendation{gap:9px}.student-dashboard .page-header{align-items:flex-start}}

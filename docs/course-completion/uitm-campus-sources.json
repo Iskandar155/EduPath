@@ -1,0 +1,398 @@
+{
+  "directory": {
+    "url": "https://terengganu.uitm.edu.my/index.php/en/academic/programme-offered",
+    "sha256": "c2e00b35b0f0e9abc511a92002795088810e9dacb149ad90771553ceca940b6b"
+  },
+  "sources": [
+    {
+      "label": "AC110 - Diploma in Accountancy",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=674",
+      "code": "AC110",
+      "file": "tmp/course-completion/uitm-campus-AC110.html",
+      "sha256": "a14db29b53b58fc7776c029becd63058d87d6cae0f5b3259128fc6a3ba3136d1",
+      "headings": [
+        "AC110 Diploma in Accountancy",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "AC151 - Foundation In Accountancy (ACCA FIA)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=676",
+      "code": "AC151",
+      "file": "tmp/course-completion/uitm-campus-AC151.html",
+      "sha256": "33cb9d3914382ae24aeeae3058a899094dd0af7470bb93319d206c07dead2358",
+      "headings": [
+        "AC151 Foundation In Accountancy (ACCA FIA)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "2 semester"
+      },
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "AC220 - Bachelor of Accountancy (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=675",
+      "code": "AC220",
+      "file": "tmp/course-completion/uitm-campus-AC220.html",
+      "sha256": "fcc67aa2920790281b0e2ee9549f52aad07747a2f07091ace7f2550763cebed4",
+      "headings": [
+        "AC220 Bachelor of Accountancy (Honours)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "8 semester"
+      },
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "AS124 - Diploma in Industrial Hygiene Technology",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=1105",
+      "code": "AS124",
+      "file": "tmp/course-completion/uitm-campus-AS124.html",
+      "sha256": "f8da12c9c41bc9b880e73f452bd75e6c1e9ce4884474c74e62a9902afaa6bbf3",
+      "headings": [
+        "AS124 Diploma in Industrial Hygiene Technology",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {
+        "campus": "UiTM Bukit Besi Campus",
+        "duration": "5 semester"
+      },
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "BA114 - Diploma in Investment Analysis",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=677",
+      "code": "BA114",
+      "file": "tmp/course-completion/uitm-campus-BA114.html",
+      "sha256": "89bf68dbd3d0e91409a04ac0e93fd05cf1fd3a870845046426f47a0f2ea19f2a",
+      "headings": [
+        "BA114 Diploma in Investment Analysis",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "BA132 - Diploma in Office Technology Management",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=678",
+      "code": "BA132",
+      "file": "tmp/course-completion/uitm-campus-BA132.html",
+      "sha256": "648728fd59e523e4e45c04a09ccd52ea8b83049276cdca3421bd5515e97ee1b9",
+      "headings": [
+        "BA132 Diploma Pengurusan Teknologi Pejabat",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "BA264 - Bachelor of Business in Service Management (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=680",
+      "code": "BA264",
+      "file": "tmp/course-completion/uitm-campus-BA264.html",
+      "sha256": "076e4c06f4c2c09594e1c228e8f1db0321786bffc45682b0d36d14467f2f1bab",
+      "headings": [
+        "BA264 Sarjana Muda Pengurusan Perkhidmatan Pelanggan (Kepujian)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "BA272 - Bachelor of Business in Finance (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=682",
+      "code": "BA272",
+      "file": "tmp/course-completion/uitm-campus-BA272.html",
+      "sha256": "8bd1e021b83e9cfc39d93b3e3e72de08090b95c36ff4942eb64bdfc17ef393af",
+      "headings": [
+        "BA272 Sarjana Muda Pentadbiran Perniagaan (Kepujian) Kewangan",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "BA274 - Bachelor of Business in Operations Management (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=681",
+      "code": "BA274",
+      "file": "tmp/course-completion/uitm-campus-BA274.html",
+      "sha256": "7b54d34c1c70a578394023d326e1196893f1a3c7d8ad3fbccd2500c2e5e1e41c",
+      "headings": [
+        "BA274 Sarjana Muda Pentadbiran Perniagaan (Kepujian) Pengurusan Operasi",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "CEEE250 - Bachelor Of Electronic Engineering Technology (Electronic Intelligent Systems) With Honours",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=940",
+      "code": "CEEE250",
+      "file": "tmp/course-completion/uitm-campus-CEEE250.html",
+      "sha256": "2171ca34b48341549718b371921b10db055448a91ee0f4b4fa75bdd79547b194",
+      "headings": [
+        "CEEE250 Bachelor Of Electronic Engineering Technology (Electronic Intelligent Systems) With Honours",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "CS110 - Diploma In Computer Science",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=693",
+      "code": "CS110",
+      "file": "tmp/course-completion/uitm-campus-CS110.html",
+      "sha256": "a13b985c25ebb786dc1fb895dc2446d218b1cddd5db9ee83c5a3827b68ac1933",
+      "headings": [
+        "CS110/CDCS110 Diploma Sains Komputer",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "CS230 - Bachelor of Computer Science (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=694",
+      "code": "CS230",
+      "file": "tmp/course-completion/uitm-campus-CS230.html",
+      "sha256": "4b2e5fb566cf80ea4bb7a9d681e405fd430548fbe5e4337c84da9144e68cfd84",
+      "headings": [
+        "CS230/CDCS230 Sarjana Muda Sains Komputer (Kepujian)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "CS264 - Bachelor of Information Systems (Honours) Business Computing",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=696",
+      "code": "CS264",
+      "file": "tmp/course-completion/uitm-campus-CS264.html",
+      "sha256": "1c0391ec0d6a17cb5c51de6e186ad02c198a4f528e12f790e2112ccda4e9a1bb",
+      "headings": [
+        "CS264/CDCS264 Sarjana Muda Sistem Maklumat (Kepujian) Pengkomputeran Perniagaan",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "CS267 - Bachelor of Science Mathematical Modelling and Analytics (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=697",
+      "code": "CS267",
+      "file": "tmp/course-completion/uitm-campus-CS267.html",
+      "sha256": "405ef92a5547ed7f02caf83b3c20ff0978b7ece79b79efc0c2bfea2ca2f4fcbb",
+      "headings": [
+        "CS267/CDCS267 Sarjana Muda Sains Matematik Pemodelan dan Analitik (Kepujian)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "CS270 - Bachelor in Computer Science (Mobile Computing) (Honours)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=698",
+      "code": "CS270",
+      "file": "tmp/course-completion/uitm-campus-CS270.html",
+      "sha256": "a28b97716de43f48aabed18a9aa3b8bf9d34b93cf6ea68e0b5a40baa703bbcb0",
+      "headings": [
+        "CS270/CDCS270 Sarjana Muda Sains Komputer (Kepujian) Pengkomputeran Mudah Alih",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "EE111/CEEE111 - Diploma in Electrical Engineering (Electronic)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=683",
+      "code": "EE111",
+      "file": "tmp/course-completion/uitm-campus-EE111.html",
+      "sha256": "f86b39443458054264563ba5186d23bc8ca2c40b2fc561e3cb505a3144fdf72f",
+      "headings": [
+        "EE111/CEEE111 Diploma Kejuruteraan Elektrik (Elektronik)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "EE112/CEEE112 - Diploma in Electrical Engineering (Power)",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=684",
+      "code": "EE112",
+      "file": "tmp/course-completion/uitm-campus-EE112.html",
+      "sha256": "76d2edc19335f5ce4d12248b3f160f8fdb74fcf0d9d9f666ba17f147b749d1ed",
+      "headings": [
+        "EE112/CEEE112 Diploma Kejuruteraan Elektrik (Kuasa)",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "HM110 - Diploma in Hotel Management",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=685",
+      "code": "HM110",
+      "file": "tmp/course-completion/uitm-campus-HM110.html",
+      "sha256": "af5c68c974da39811d09043b6e2a7818ff4f93ba3f1415e4bf05f91138055c88",
+      "headings": [
+        "HM110 Diploma Pengurusan Hotel",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "HM111 - Diploma in Tourism Management",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=686",
+      "code": "HM111",
+      "file": "tmp/course-completion/uitm-campus-HM111.html",
+      "sha256": "9aefb3591a545289190da7ee44406d8a2c13992f4db9f022fe062c25f4f8d14d",
+      "headings": [
+        "HM111 Diploma Pengurusan Pelancongan",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "HM112 - Diploma in Food Service and Management",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=687",
+      "code": "HM112",
+      "file": "tmp/course-completion/uitm-campus-HM112.html",
+      "sha256": "76e0c114b26198310ac3d01e1df664860d472229d03930582e7c8bec3d6cb8c8",
+      "headings": [
+        "HM112 Diploma Pengurusan Perkhidmatan Makanan",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "HM115 - Diploma in Culinary Arts",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=688",
+      "code": "HM115",
+      "file": "tmp/course-completion/uitm-campus-HM115.html",
+      "sha256": "f8d29b6a22bb0af848c225dde97ecd656116f2073d0b17629bd413b4382492a2",
+      "headings": [
+        "HM115 Diploma Seni Kulinari",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "HM240 - Bachelor of Science (Honours) Hotel Management",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=689",
+      "code": "HM240",
+      "file": "tmp/course-completion/uitm-campus-HM240.html",
+      "sha256": "9129432ab64b31e424fc6b1f9b148af91616df502815360c0b55f759aca1dd72",
+      "headings": [
+        "HM240 Sarjana Muda Sains (Kepujian) Pengurusan Hotel",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "HM242 - Bachelor of Science (Honours) Foodservice Management",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=690",
+      "code": "HM242",
+      "file": "tmp/course-completion/uitm-campus-HM242.html",
+      "sha256": "c4da27b8e83775c580988184391215525f048bf1bf305d6fc63cbac11a680231",
+      "headings": [
+        "HM242 Sarjana Muda Sains (Kepujian) Pengurusan Perkhidmatan Makanan",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "IC001/IC002 - Pre-Diploma in Islamic Studies",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=699",
+      "code": "IC001",
+      "file": "tmp/course-completion/uitm-campus-IC001.html",
+      "sha256": "0649514dbb7a6c8c434a282614235c889aec8ac70e27118bcdac747cba4aed39",
+      "headings": [
+        "IC001/IC002 Pra Diploma Pengajian Islam",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    },
+    {
+      "label": "IC110 - Diploma in Muamalat",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=691",
+      "code": "IC110",
+      "file": "tmp/course-completion/uitm-campus-IC110.html",
+      "sha256": "ebeb92b7d8f5971e173d3254b3d82fed0c858deee770141511a8ff7f738efad6",
+      "headings": [
+        "IC110 Diploma Muamalat",
+        "QUICK LINKS",
+        "CONTACT US",
+        "e-Book Cerita Kampus"
+      ],
+      "fields": {},
+      "status": "CANDIDATE_NOT_VERIFIED"
+    }
+  ]
+}

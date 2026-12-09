@@ -1,0 +1,36 @@
+{
+  "warning": "Synthetic profiles and simulated targets only. Metrics measure agreement with a proxy labelling rule, not real educational suitability, admission probability, expert validation or performance on real students. Not for live use.",
+  "source_file": "EduPath_100_Profiles_Unlabelled.csv",
+  "source_sha256": "579e64d86515b30d91596fd56ee17f7b5e0c862aa5963e7b3ebe447d7277cda5",
+  "source_audit": {
+    "rows": 100,
+    "unique_profile_ids": 100,
+    "duplicate_feature_profiles": 0,
+    "missing_features": {
+      "mathematics": 0,
+      "science": 0,
+      "english": 0,
+      "bahasa_melayu": 0,
+      "history": 0,
+      "interest_computing": 0,
+      "interest_ict": 0,
+      "interest_business": 0,
+      "interest_accounting": 0,
+      "interest_engineering": 0
+    },
+    "data_origin": "SYNTHETIC_DEMO_NOT_REAL"
+  },
+  "labelling_rule": "highest-interest-sha256-tie-v1",
+  "method": "Maximum of the five raw interest totals. Deterministic SHA256 tie choice.",
+  "academic_labels_validated": false,
+  "expert_validated": false,
+  "review_metadata": "Original reviewer fields retained unchanged; not human reviewed.",
+  "class_distribution": {
+    "Computing": 27,
+    "ICT": 18,
+    "Business": 20,
+    "Accounting": 19,
+    "Engineering": 16
+  },
+  "tied_rows": 19
+}

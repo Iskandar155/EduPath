@@ -1,0 +1,786 @@
+[
+  {
+    "programmeId": 319,
+    "name": "Diploma Kejuruteraan Awam",
+    "code": "UB4526001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=25:diploma-of-civil-engineering&catid=9",
+    "file": "tmp/course-completion/uthm-319.html",
+    "sha256": "81d5081f2731fbe66c9913cd8eab51b291432f9041793581ea03116f9bea6a3a",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Civil Engineering",
+      "DIPLOMA KEJURUTERAAN AWAM",
+      "About This Programme",
+      "Course Aims",
+      "Further Study Opportunity",
+      "Career Prospects",
+      "Entry Requirement",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "yaan anggota yang menyukarkan kerja amali. Application Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Civil Engineering Total Fees RM 8922See More Intake July/"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 320,
+    "name": "Diploma Kejuruteraan Elektrik",
+    "code": "UB4522001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=132:diploma-of-electrical-engineering&catid=9",
+    "file": "tmp/course-completion/uthm-320.html",
+    "sha256": "058a548e817e587a25d70fc7a9004ffd54dd44dd015476807336d22bb079be9c",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Electrical Engineering",
+      "DIPLOMA KEJURUTERAAN ELEKTRIK",
+      "About This Programme",
+      "Course Aims",
+      "Career Prospects",
+      "Entry Requirement",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "yaan anggota yang menyukarkan kerja amali. Application Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Electrical Engineering Total Fees RM 8922See More Intake "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 321,
+    "name": "Diploma Kejuruteraan Mekanikal",
+    "code": "UB4521002",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=133:diploma-of-mechanical-engineering&catid=9",
+    "file": "tmp/course-completion/uthm-321.html",
+    "sha256": "8686b792fe97a4bf10f12b49a125c3c136d47c673fde88ed344df04e3e5a2f85",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Mechanical Engineering",
+      "DIPLOMA KEJURUTERAAN MEKANIKAL",
+      "About This Programme",
+      "Course Aims",
+      "Career Prospects",
+      "Entry Requirement",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "aan anggota yang menyukarkan kerja amali. Applications Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Mechanical Engineering Total Fees RM 8922See More Intake "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 322,
+    "name": "Diploma Teknologi Maklumat",
+    "code": "UB4481001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=144:diploma-of-information-technology&catid=9",
+    "file": "tmp/course-completion/uthm-322.html",
+    "sha256": "fea46a27b92d660b499b282ac42562a7c1b61dc28852c15dc9a99dd91b44d90c",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Information Technology",
+      "DIPLOMA TEKNOLOGI MAKLUMAT",
+      "About This Programme",
+      "Course Aims",
+      "Career Prospects",
+      "Entry Requirement",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "yaan anggota yang menyukarkan kerja amali. Application Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Information Technology Total Fees RM 8922See More Intake "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 323,
+    "name": "Diploma Teknologi Animasi",
+    "code": "UB4213001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=145:diploma-of-animation-technology&catid=9",
+    "file": "tmp/course-completion/uthm-323.html",
+    "sha256": "80bde32205092f1e85331471a71d18c52f0eb4515cf762fbd2bcc0903999d472",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Animation Technology",
+      "DIPLOMA TEKNOLOGI ANIMASI",
+      "About This Programme",
+      "Course Aims",
+      "Career Prospects",
+      "Entry Requirement",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "an yang ditentukan oleh pihak universiti. Applications Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Animation Technology Total Fees RM 8922See More Intake Ju"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 324,
+    "name": "Diploma Teknologi Kejuruteraan Kimia",
+    "code": "UB4524001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=147:diploma-of-chemical-engineering-technology&catid=9",
+    "file": "tmp/course-completion/uthm-324.html",
+    "sha256": "941cc4e29bf27e48b7167733c43531c678cdf19bbfd3f6fad33e7059aed1234e",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Chemical Engineering Technology",
+      "DIPLOMA TEKNOLOGI KEJURUTERAAN KIMIA",
+      "About This Programme",
+      "Course Aims",
+      "Career Prospect",
+      "Entry Requirement",
+      "TVET",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "anggota yang menyukarkan kerja amali. Application TVET Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Chemical Engineering Total Fees RM 8922See More Intake Ju"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 325,
+    "name": "Diploma Sains Gunaan",
+    "code": "UB4545001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=146:diploma-of-applied-science&catid=9",
+    "file": "tmp/course-completion/uthm-325.html",
+    "sha256": "a51c9791194384beaabb8cfb746516823d333d832fbaea43f5032181ddde26b1",
+    "headings": [
+      "PROGRAMME",
+      "Diploma of Applied Science",
+      "DIPLOMA SAINS GUNAAN",
+      "About This Programme",
+      "Course Aims",
+      "Career Prospect",
+      "Entry Requirement",
+      "Quick Info",
+      "More Courses"
+    ],
+    "facts": [
+      "Duration 5 Semesters",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "yaan anggota yang menyukarkan kerja amali. Application Quick Info Level Diploma Duration 5 Semesters Mode Full-Time Field of Study Applied Science Total Fees RM 8922See More Intake July/Au"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 327,
+    "name": "Sarjana Muda Sains Senibina",
+    "code": "UB6581001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=8:bachelor-of-science-in-architecture&catid=10",
+    "file": "tmp/course-completion/uthm-327.html",
+    "sha256": "dc96e67393354fcfb4bb36fd6629cedaba96b273209aaab7fdbd3e9d7c2fef80",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Science in Architecture",
+      "Sarjana Muda Sains Senibina",
+      "About This Programme",
+      "Programme Educational Objectives",
+      "Career Opportunities",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 3 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "oric preservationist Green building specialist Quick Info Level Bachelor Degree Duration 3 Years Mode Full-Time Field of Study Architecture Total Tuition Fees RM 7,139.00 (without hostel f"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 328,
+    "name": "Bachelor of Electrical Engineering with Honours",
+    "code": "UB6522001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=7:bachelor-of-electrical-engineering-with-honours&catid=10",
+    "file": "tmp/course-completion/uthm-328.html",
+    "sha256": "c654b228d22af16cf22497710dc001bf11101f511d7b632134c47cba2663aa92",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Electrical Engineering with Honours",
+      "Sarjana Muda Kejuruteraan Elektrik Dengan Kepujian",
+      "About This Programme",
+      "Aims",
+      "Entry Requirements",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "dent Read more International Student Read more Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Electrical Engineering Total Tuition Fees (Local Student) RM "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 329,
+    "name": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+    "code": "UB6523005",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=219:bachelor-of-electronic-engineering-robotics-and-artificial-intelligence-systems-with-honours&catid=10",
+    "file": "tmp/course-completion/uthm-329.html",
+    "sha256": "94af5e6674196ae9dfd34f2de1626650761ace7ee234accd674f8d996e1efe38",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "Sarjana Muda Kejuruteraan Elektronik (Robotik dan Sistem Kecerdasan Buatan) dengan Kepujian",
+      "About This Programme",
+      "Why Choose Us",
+      "Career Prospects",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "r Medical Robotic Engineer Autonomous Engineer Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study - Robotics- Artificial Intelligence- Automation- Instrumentat"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 330,
+    "name": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+    "code": "UB6523006",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=220:bachelor-of-electronic-engineering-semiconductor-and-integrated-circuit-design-with-honours&catid=10",
+    "file": "tmp/course-completion/uthm-330.html",
+    "sha256": "5f5b57dd0fe8ab8f230067ac49206d450c4b579c7bc4cd8a8f1aa6be932d7fe2",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "Sarjana Muda Kejuruteraan Elektronik (Semikonduktor dan Reka Bentuk Litar Bersepadu) dengan Kepujian",
+      "About This Programme",
+      "Why Choose Us",
+      "Career Prospects",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "trol Engineer Post-Silicon Validation Engineer Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study - Semiconductor Devices & Technology- Microelectronics and ME"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 331,
+    "name": "Bachelor of Electronic Engineering with Honours",
+    "code": "UB6523001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=80:bachelor-of-electronic-engineering-with-honours&catid=10",
+    "file": "tmp/course-completion/uthm-331.html",
+    "sha256": "d7af1a218adb552fc6f9bc383347bcdf83ae0151df6c3601b34b9a2f8705b46e",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Electronic Engineering with Honours",
+      "Sarjana Muda Kejuruteraan Elektronik Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Entry Requirements",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "dent Read more International Student Read more Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study - Communication Engineering- Computer Engineering- Microelect"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 332,
+    "name": "Bachelor of Technology Internet of Things (IoT) With Honours",
+    "code": null,
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=221:bachelor-of-technology-internet-of-things-iot-with-honours&catid=10",
+    "file": "tmp/course-completion/uthm-332.html",
+    "sha256": "69651760a0d2df4e53ba857b81a33b9a947ac0d252beda249b55e1cc2afce059",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Technology Internet of Things (IoT) With Honours",
+      "Ijazah Sarjana Muda Teknologi Internet (IoT) dengan Kepujian",
+      "About This Programme",
+      "Why Choose Us",
+      "Career Prospects",
+      "Entry Requirements",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 3.5Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "dent Read more International Student Read more Quick Info Level Bachelor Degree Duration 3.5Years Mode Full-Time Field of Study - Computer Engineering- Electrical/Electronics Engineering- "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 333,
+    "name": "Bachelor of Mechanical Engineering with Honours",
+    "code": "UB6521001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=52:bachelor-of-mechanical-engineering-with-honours&catid=10",
+    "file": "tmp/course-completion/uthm-333.html",
+    "sha256": "d026a07b4af04570472eda57b9cbcdab55ef63b0fd56ada32db1fadbb58809bc",
+    "headings": [
+      "Bachelor of Mechanical Engineering with Honours",
+      "Sarjana Muda Kejuruteraan Mekanikal Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Entry Requirements",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "dent Read more International Student Read more Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Mechanical Engineering Total Tuition Fees RM 8,000.00 (withou"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 334,
+    "name": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+    "code": "UB6525001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=85:bachelor-of-aeronautical-engineering-technology-aircraft-maintenance-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-334.html",
+    "sha256": "c545e03db9c60df55eb2f9a0ab9aa89f1aad2404ccebc4820d29ab340bc8382f",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "Sarjana Muda Teknologi Kejuruteraan Aeronautik (Penyenggaraan Pesawat Terbang) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Entry Requirements",
+      "TVET",
+      "2u1i",
+      "Malaysian Students",
+      "International Students"
+    ],
+    "facts": [
+      "Duration 4 years",
+      "Mode Full-Time",
+      "Duration 4 years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "aysian Students International Students Malaysian Students Level Bachelor Degree Duration 4 years Mode Full-Time Field of Study Aeronautical Engineering Technology Total Tuition Fees RM10,0",
+      "e about this programme? Learn More International Students Level Bachelor Degree Duration 4 years Mode Full-Time Field of Study Aeronautical Engineering Technology Total Tuition Fees RM27,5"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 335,
+    "name": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+    "code": "UB6525002",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=71:bachelor-of-aeronautical-engineering-technology-professional-piloting-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-335.html",
+    "sha256": "86590ff81533b3a5ee0cfc28bd86443a0a3182c34fcf15151ee6a88ebf6b2c65",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "Sarjana Muda Teknologi Kejuruteraan Aeronautik (Penerbangan Profesional) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "TVET",
+      "2u1i",
+      "Malaysian Students",
+      "International Students"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time",
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "aysian Students International Students Malaysian Students Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Aeronautical Engineering Technology With Pilot Licence Traini",
+      "e about this programme? Learn More International Students Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Aeronautical Engineering Technology With Pilot Licence Traini"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 336,
+    "name": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+    "code": "UB6525003",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=90:bachelor-of-engineering-technology-aircraft-manufacturing-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-336.html",
+    "sha256": "3b9b12c2b2ca5e291a2cead25fa31c1964eb3399c65a240f9559a0b86f6a3ce5",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "Sarjana Muda Teknologi Kejuruteraan (Pembuatan Pesawat) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "TVET",
+      "3u1i",
+      "Malaysian Students",
+      "International Students"
+    ],
+    "facts": [
+      "Duration 4 to 6 years",
+      "Mode Full-Time",
+      "Duration 4 to 6 years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "aysian Students International Students Malaysian Students Level Bachelor Degree Duration 4 to 6 years Mode Full-Time Field of Study Aircraft Manufacturing Engineering Technology Total Tuit",
+      "e about this programme? Learn More International Students Level Bachelor Degree Duration 4 to 6 years Mode Full-Time Field of Study Aircraft Manufacturing Engineering Technology Total Tuit"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 337,
+    "name": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+    "code": "UB6521003",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=38:bachelor-of-mechanical-engineering-technology-plant-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-337.html",
+    "sha256": "d9adfdd0203763913be7c576dbe9e473317af3eb641cacb9df672cbdf0290754",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (LOJI) DENGAN KEPUJIAN",
+      "About This Programme",
+      "Course Aims",
+      "Entry Requirements",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "dent Read more International Student Read more Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Mechanical Engineering Technology (Plant) Total Tuition Fees "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 339,
+    "name": "Bachelor of Real Estate Management with Honours",
+    "code": "UB6345003",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=168:real-estate&catid=30",
+    "file": "tmp/course-completion/uthm-339.html",
+    "sha256": "380d9ad68ebf55be7aaea134cc18e4005b013cdcb2ff8c7b14924cbe63d57e00",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Real Estate Management with Honours",
+      "Sarjana Muda Pengurusan Harta Tanah Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Professional Accreditation",
+      "TVET",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "t. Professional Accreditation MQA/FA10794 TVET Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Business Total Tuition Fees RM (without hostel fee) RM (with "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 340,
+    "name": "Bachelor of Technology Management (Construction) with Honours",
+    "code": "UB6345002",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=169:construction&catid=30",
+    "file": "tmp/course-completion/uthm-340.html",
+    "sha256": "1135defc8cab7171ed5813a9d87369d5111f922f7e0045c31408e883926dcf7a",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Technology Management (Construction) with Honours",
+      "Sarjana Muda Pengurusan Teknologi (Pembinaan) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Professional Accreditation",
+      "TVET",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "p. Professional Accreditation MQA/FA10043 TVET Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Business Total Tuition Fees RM (without hostel fee) RM (with "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 341,
+    "name": "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+    "code": null,
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=171:furniture-design-and-manufacturing&catid=30",
+    "file": "tmp/course-completion/uthm-341.html",
+    "sha256": "daa01e441d2a60c15944b747f9a8a7caa1c01b1698333033bb03c81296e7c901",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+      "Sarjana Muda Pengurusan Teknologi (Reka Bentuk Dan Pembuatan Perabot) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Professional Accreditation",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      " nation. Professional Accreditation MQA/FA3098 Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Business Total Tuition Fees RM (without hostel fee) RM (with "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 342,
+    "name": "Bachelor of Technology Management (Production and Operation) with Honours",
+    "code": "UB6345001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=87:bachelor-of-technology-management-production-and-operation-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-342.html",
+    "sha256": "730c6eff32c6fbe21a77527745c5e7eaec6ad24b8a572272b827b7307fcff3d6",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Technology Management (Production and Operation) with Honours",
+      "Sarjana Muda Pengurusan Teknologi (Pengeluaran & Operasi) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Professional Accreditation",
+      "Professional Accreditation",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "ration. Professional Accreditation MQA/FA10043 Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Business Total Tuition Fees RM (without hostel fee) RM (with "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 343,
+    "name": "Bachelor of Technology Management with Honours",
+    "code": "UB6345004",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=83:bachelor-of-technology-management-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-343.html",
+    "sha256": "c296e72a1bda14a2328984119bddb00434c0dc08375059f7c6eee74744fb3e16",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Technology Management with Honours",
+      "Sarjana Muda Pengurusan Teknologi Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Professional Accreditation",
+      "Professional Accreditation",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "ements. Professional Accreditation MQA/FA10793 Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Business Total Tuition Fees RM (without hostel fee) RM (with "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 346,
+    "name": "Bachelor of Creative Multimedia Technology with Education with Honour",
+    "code": "UB6400001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=45:bachelor-of-creative-multimedia-technology-with-education-with-honour&catid=30",
+    "file": "tmp/course-completion/uthm-346.html",
+    "sha256": "9101ff99939635c515f7bca3dc7318ffaf1e0ccb545cb879c0d4cc7380a04b95",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Vocational Education (Creative Multimedia Technology) with Honours",
+      "Sarjana Muda Teknologi Multimedia Kreatif dengan Pendidikan dengan Kepujian",
+      "About This Programme",
+      "Malaysian Students"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time",
+      "Campus UTHM Main Campus Parit Raja"
+    ],
+    "context": [
+      "istry of Education. Malaysian Students Malaysian Students Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Teacher Training for TVET Total Tuition Fees RM 8,709.00 (wit",
+      "47,270.00 (with hostel fee) Intake Semester I (Feb/Mar) & Semester II (Sep/Oct) Campus UTHM Main Campus Parit Raja Would you like to know more about this programme? Learn More"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 350,
+    "name": "Bachelor of Technology in Industrial Machining with Honours",
+    "code": "UB6521005",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=86:bachelor-of-technology-in-industrial-machining-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-350.html",
+    "sha256": "bb782ed686e2e960d3c12a5756357bff427c722ea1415693346252fe601b2b8a",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Degree in Industrial Machining with Honours",
+      "Sarjana Muda Teknologi Pemesinan Industri Dengan Kepujian",
+      "About This Programme",
+      "TVET",
+      "2.5u1i",
+      "Malaysian Students"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time",
+      "Campus UTHM Main Campus Parit Raja"
+    ],
+    "context": [
+      "udents. TVET 2.5u1i Malaysian Students Malaysian Students Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Technology Total Tuition Fees RM 8,709.00 (without hostel fee",
+      "47,270.00 (with hostel fee) Intake Semester I (Feb/Mar) & Semester II (Sep/Oct) Campus UTHM Main Campus Parit Raja Would you like to know more about this programme? Learn More"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 361,
+    "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+    "code": null,
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=89:bachelor-of-computer-science-software-engineering&catid=10",
+    "file": "tmp/course-completion/uthm-361.html",
+    "sha256": "0fb72bbb869614d6f67ccafe3497a1685f10b962612cc5d8354b933774b2081d",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Computer Science (Software Engineering) with Honours",
+      "Sarjana Muda Sains Komputer (Kejuruteraan Perisian) Dengan Kepujian",
+      "All Programmes / List of Bachelor Degree Programmes",
+      "About This Programme",
+      "Programmes Educational Objectives (PEO)",
+      "Career Opportunities",
+      "Malaysian Students",
+      "International Students",
+      ""
+    ],
+    "facts": [
+      "Duration 3 and 1/2 Years",
+      "Mode Full-Time",
+      "Campus UTHM Main Campus Parit Raja",
+      "Duration 4 Years",
+      "Mode Full-Time"
+    ],
+    "context": [
+      "aysian Students International Students Malaysian Students Level Bachelor Degree Duration 3 and 1/2 Years Mode Full-Time Field of Study Computer Science (Software Engineering) Total Tuition",
+      "41,460.00 (with hostel fee) Intake Semester I (Sep/Oct) & Semester II (Feb/Mac) Campus UTHM Main Campus Parit Raja Would you like to know more about this programme? Learn More Internatio",
+      "nal Students Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Civil Engineering Total Tuition Fees (International Student) "
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 365,
+    "name": "Bachelor of Science (Applied Physics) with Honours",
+    "code": "UB6441001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=165:bachelor-degree-applied-physics-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-365.html",
+    "sha256": "3d8baa4a6b6fb206373bd6eb2bbc6a804b117cbf863f3929219e62691c1ed99e",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor Degree (Applied Physics) with Honours",
+      "Sarjana Muda Sains (Fizik Gunaan) Dengan Kepujian",
+      "About This Programme",
+      "Course Aims",
+      "Entry Requirement",
+      "TVET",
+      "Malaysian Students",
+      "International Students"
+    ],
+    "facts": [
+      "Duration 3 Years",
+      "Mode Full-Time",
+      "Campus UTHM Pagoh Campus",
+      "Duration 3 Years",
+      "Mode Full-Time",
+      "Campus UTHM Pagoh Campus"
+    ],
+    "context": [
+      "aysian Students International Students Malaysian Students Level Bachelor Degree Duration 3 Years Mode Full-Time Field of Study Applied Physics Total Tuition Fees RM 6, 640.00 (without host",
+      "el fee) Intake Semester I (Sep/Oct) & Semester II (Feb/Mar) Campus UTHM Pagoh Campus Would you like to know more about this programme? Learn More International Students Level Bachelor ",
+      "Degree Duration 3 Years Mode Full-Time Field of Study Applied Physics Total Tuition Fees RM 23,900.00 (without host",
+      "el fee) Intake Semester I (Sep/Oct) & Semester II (Feb/Mar) Campus UTHM Pagoh Campus Would you like to know more about this programme? Learn More Enquiry Faculty of Applied Sciences an"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 373,
+    "name": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+    "code": "UB6526002",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=31:bachelor-of-civil-engineering-technology-construction-with-honours&catid=30",
+    "file": "tmp/course-completion/uthm-373.html",
+    "sha256": "bd05fb6e450606844f1e95c9984c57f05124b5beec88c8915e437a5fa4b45402",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Civil Engineering with Honours",
+      "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+      "About This Programme",
+      "Course Aims",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 4 Years",
+      "Mode Full-Time",
+      "Campus UTHM Pagoh Campus, Muar"
+    ],
+    "context": [
+      "unded with ethical and professional standards. Quick Info Level Bachelor Degree Duration 4 Years Mode Full-Time Field of Study Civil Engineering Technology(Construction) Total Tuition Fees",
+      "RM47,350.00 (with hostel fees) Intake Semester I (Sep/Oct)Semester II (Feb/Mar) Campus UTHM Pagoh Campus, Muar Would you like to know more about this programme? Learn More Enquiry Ir. Ts",
+      "of Engineering Technology (FTK)Universiti Tun Hussein Onn Malaysia (UTHM) Pagoh Campus Pagoh Higher Education Hub KM 1, Jalan Panchor84600 Muar, Johor Tel : Email : This email address is"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  },
+  {
+    "programmeId": 381,
+    "name": "Bachelor of Technology in Furniture Design and Manufacturing with Honours",
+    "code": "UB6543001",
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=208:bachelor-of-technology-in-furniture-design-and-manufacturing-with-honours-bnx&catid=30",
+    "file": "tmp/course-completion/uthm-381.html",
+    "sha256": "f2e87d3c00b98a3024e98eb1de1e74dd0f97e4738adc25986dfbf842acee5b99",
+    "headings": [
+      "PROGRAMME",
+      "Bachelor of Technology in Furniture Design and Manufacturing with Honours – BNX",
+      "SARJANA MUDA TEKNOLOGI REKA BENTUK DAN PEMBUATAN PERABOT DENGAN KEPUJIAN",
+      "About This Programme",
+      "Course Aims",
+      "Quick Info"
+    ],
+    "facts": [
+      "Duration 3.5 Years",
+      "Mode Full-Time",
+      "Campus UTHM Pagoh Campus, Muar"
+    ],
+    "context": [
+      "aser cutting, engraving), furnishing industry. Quick Info Level Bachelor Degree Duration 3.5 Years Mode Full-Time Field of Study Technology in Furniture Design and Manufacturing Total Tuit",
+      "RM47,350.00 (with hostel fees) Intake Semester I (Sep/Oct)Semester II (Feb/Mar) Campus UTHM Pagoh Campus, Muar Would you like to know more about this programme? Learn More Enquiry Ts. In",
+      "of Engineering Technology (FTK)Universiti Tun Hussein Onn Malaysia (UTHM) Pagoh Campus Pagoh Higher Education Hub KM 1, Jalan Panchor84600 Muar, Johor Tel : +60 7-453 3869Email : This em"
+    ],
+    "status": "CANDIDATE_NOT_VERIFIED"
+  }
+]

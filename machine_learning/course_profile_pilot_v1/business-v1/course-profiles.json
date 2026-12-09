@@ -1,0 +1,323 @@
+[
+  {
+    "profileId": "CP-167-1822",
+    "revision": 1,
+    "recordedFacts": {
+      "programmeId": 167,
+      "offeringId": 1822,
+      "officialCode": "BA272",
+      "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+      "university": "UiTM",
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "academicSession": null,
+      "description": null,
+      "catalogueSnapshotHash": "91389d8f2a9f8e543b4f5adaf3ef428ae10c38f5747c90ed9a90afe2c07469e1",
+      "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+      "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+    },
+    "academicProfile": {
+      "MATH": {
+        "emphasis": "CENTRAL",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-167-1822-MATH",
+        "rationale": "Investigate numerical preparation for a finance-oriented research example; the course name is only a specialisation lead."
+      },
+      "SCI": {
+        "emphasis": "NOT_EMPHASISED",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-167-1822-SCI",
+        "rationale": "Science is not emphasised in this deliberately limited finance hypothesis; this does not mean it is irrelevant."
+      },
+      "BI": {
+        "emphasis": "SUPPORTING",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-167-1822-BI",
+        "rationale": "Propose English reading/communication as supporting preparation; this is not a claim about the official language of instruction."
+      },
+      "BM": {
+        "emphasis": "SUPPORTING",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-167-1822-BM",
+        "rationale": "Propose Bahasa Melayu communication as supporting preparation, not an official university requirement."
+      },
+      "HIST": {
+        "emphasis": "NOT_EMPHASISED",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-167-1822-HIST",
+        "rationale": "History is not emphasised in this first finance hypothesis; no claim of irrelevance is made."
+      }
+    },
+    "assumptions": [
+      {
+        "id": "CP-167-1822-MATH",
+        "claim": "MATH is proposed as CENTRAL in this research profile.",
+        "basis": "Investigate numerical preparation for a finance-oriented research example; the course name is only a specialisation lead.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-167-1822-SCI",
+        "claim": "SCI is proposed as NOT_EMPHASISED in this research profile.",
+        "basis": "Science is not emphasised in this deliberately limited finance hypothesis; this does not mean it is irrelevant.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-167-1822-BI",
+        "claim": "BI is proposed as SUPPORTING in this research profile.",
+        "basis": "Propose English reading/communication as supporting preparation; this is not a claim about the official language of instruction.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-167-1822-BM",
+        "claim": "BM is proposed as SUPPORTING in this research profile.",
+        "basis": "Propose Bahasa Melayu communication as supporting preparation, not an official university requirement.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-167-1822-HIST",
+        "claim": "HIST is proposed as NOT_EMPHASISED in this research profile.",
+        "basis": "History is not emphasised in this first finance hypothesis; no claim of irrelevance is made.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-167-1822-SCOPE",
+        "claim": "Apply this proposed research profile only to the exact recorded offering.",
+        "basis": "Explicit research scope for the selected catalogue identity; no current curriculum or intake applicability is claimed.",
+        "limitations": "Offering applicability is a research assumption. Do not transfer to other campuses or sessions."
+      }
+    ],
+    "applicability": {
+      "status": "RESEARCH_ASSUMED",
+      "assumptionRef": "CP-167-1822-SCOPE"
+    },
+    "unknownInformation": [
+      "Official curriculum-to-Form-3 subject relevance has not been established for this offering.",
+      "Applicability to the current curriculum has not been independently verified.",
+      "Academic session is not recorded in the frozen catalogue.",
+      "Stored programme description is not available for this offering."
+    ],
+    "proposalOrigin": "AI_ASSISTED_PROPOSAL",
+    "review": {
+      "status": "PROPOSED",
+      "actualResearcherRef": null,
+      "adoptedAt": null,
+      "rationale": null,
+      "reviewedContentHash": null
+    }
+  },
+  {
+    "profileId": "CP-165-1812",
+    "revision": 1,
+    "recordedFacts": {
+      "programmeId": 165,
+      "offeringId": 1812,
+      "officialCode": "BA270",
+      "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+      "university": "UiTM",
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "academicSession": null,
+      "description": null,
+      "catalogueSnapshotHash": "5e5abefecc17796707cb39ab86e0ff8101a4569f4f8ad312589eb6c5107db51b",
+      "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+      "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+    },
+    "academicProfile": {
+      "MATH": {
+        "emphasis": "SUPPORTING",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-165-1812-MATH",
+        "rationale": "Propose numerical interpretation as supporting preparation for this marketing example; actual curriculum demand is unknown."
+      },
+      "SCI": {
+        "emphasis": "NOT_EMPHASISED",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-165-1812-SCI",
+        "rationale": "Science is not emphasised in this first marketing hypothesis; no subject is excluded from study."
+      },
+      "BI": {
+        "emphasis": "CENTRAL",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-165-1812-BI",
+        "rationale": "Investigate English communication preparation for a marketing-oriented research example; not official course demand."
+      },
+      "BM": {
+        "emphasis": "CENTRAL",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-165-1812-BM",
+        "rationale": "Investigate Bahasa Melayu communication preparation in the same research example; not an admission condition."
+      },
+      "HIST": {
+        "emphasis": "NOT_EMPHASISED",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-165-1812-HIST",
+        "rationale": "History is not emphasised in this first marketing hypothesis; contextual knowledge may still be useful."
+      }
+    },
+    "assumptions": [
+      {
+        "id": "CP-165-1812-MATH",
+        "claim": "MATH is proposed as SUPPORTING in this research profile.",
+        "basis": "Propose numerical interpretation as supporting preparation for this marketing example; actual curriculum demand is unknown.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-165-1812-SCI",
+        "claim": "SCI is proposed as NOT_EMPHASISED in this research profile.",
+        "basis": "Science is not emphasised in this first marketing hypothesis; no subject is excluded from study.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-165-1812-BI",
+        "claim": "BI is proposed as CENTRAL in this research profile.",
+        "basis": "Investigate English communication preparation for a marketing-oriented research example; not official course demand.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-165-1812-BM",
+        "claim": "BM is proposed as CENTRAL in this research profile.",
+        "basis": "Investigate Bahasa Melayu communication preparation in the same research example; not an admission condition.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-165-1812-HIST",
+        "claim": "HIST is proposed as NOT_EMPHASISED in this research profile.",
+        "basis": "History is not emphasised in this first marketing hypothesis; contextual knowledge may still be useful.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-165-1812-SCOPE",
+        "claim": "Apply this proposed research profile only to the exact recorded offering.",
+        "basis": "Explicit research scope for the selected catalogue identity; no current curriculum or intake applicability is claimed.",
+        "limitations": "Offering applicability is a research assumption. Do not transfer to other campuses or sessions."
+      }
+    ],
+    "applicability": {
+      "status": "RESEARCH_ASSUMED",
+      "assumptionRef": "CP-165-1812-SCOPE"
+    },
+    "unknownInformation": [
+      "Official curriculum-to-Form-3 subject relevance has not been established for this offering.",
+      "Applicability to the current curriculum has not been independently verified.",
+      "Academic session is not recorded in the frozen catalogue.",
+      "Stored programme description is not available for this offering."
+    ],
+    "proposalOrigin": "AI_ASSISTED_PROPOSAL",
+    "review": {
+      "status": "PROPOSED",
+      "actualResearcherRef": null,
+      "adoptedAt": null,
+      "rationale": null,
+      "reviewedContentHash": null
+    }
+  },
+  {
+    "profileId": "CP-169-1836",
+    "revision": 1,
+    "recordedFacts": {
+      "programmeId": 169,
+      "offeringId": 1836,
+      "officialCode": "BA274",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+      "university": "UiTM",
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "academicSession": null,
+      "description": null,
+      "catalogueSnapshotHash": "55bb054e2fdf53e86d949c0dd8cab6da7cdbbd6d63c1dea1172f51ecb9578344",
+      "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+      "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+    },
+    "academicProfile": {
+      "MATH": {
+        "emphasis": "CENTRAL",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-169-1836-MATH",
+        "rationale": "Investigate quantitative planning preparation for an operations-oriented research example; no module weights are asserted."
+      },
+      "SCI": {
+        "emphasis": "NOT_EMPHASISED",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-169-1836-SCI",
+        "rationale": "Science is not emphasised in this deliberately narrow operations hypothesis; actual curriculum relevance remains unknown."
+      },
+      "BI": {
+        "emphasis": "CENTRAL",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-169-1836-BI",
+        "rationale": "Investigate communication and reading preparation alongside quantitative planning; this is a research choice, not a verified link."
+      },
+      "BM": {
+        "emphasis": "SUPPORTING",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-169-1836-BM",
+        "rationale": "Propose Bahasa Melayu communication as supporting preparation; no official language or grade rule is inferred."
+      },
+      "HIST": {
+        "emphasis": "NOT_EMPHASISED",
+        "basis": "RESEARCH_ASSUMPTION",
+        "assumptionRef": "CP-169-1836-HIST",
+        "rationale": "History is not emphasised in this first operations hypothesis, not declared irrelevant."
+      }
+    },
+    "assumptions": [
+      {
+        "id": "CP-169-1836-MATH",
+        "claim": "MATH is proposed as CENTRAL in this research profile.",
+        "basis": "Investigate quantitative planning preparation for an operations-oriented research example; no module weights are asserted.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-169-1836-SCI",
+        "claim": "SCI is proposed as NOT_EMPHASISED in this research profile.",
+        "basis": "Science is not emphasised in this deliberately narrow operations hypothesis; actual curriculum relevance remains unknown.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-169-1836-BI",
+        "claim": "BI is proposed as CENTRAL in this research profile.",
+        "basis": "Investigate communication and reading preparation alongside quantitative planning; this is a research choice, not a verified link.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-169-1836-BM",
+        "claim": "BM is proposed as SUPPORTING in this research profile.",
+        "basis": "Propose Bahasa Melayu communication as supporting preparation; no official language or grade rule is inferred.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-169-1836-HIST",
+        "claim": "HIST is proposed as NOT_EMPHASISED in this research profile.",
+        "basis": "History is not emphasised in this first operations hypothesis, not declared irrelevant.",
+        "limitations": "Provisional academic preparation hypothesis. Not official module demand, admission eligibility, minimum grade, or evidence of career success."
+      },
+      {
+        "id": "CP-169-1836-SCOPE",
+        "claim": "Apply this proposed research profile only to the exact recorded offering.",
+        "basis": "Explicit research scope for the selected catalogue identity; no current curriculum or intake applicability is claimed.",
+        "limitations": "Offering applicability is a research assumption. Do not transfer to other campuses or sessions."
+      }
+    ],
+    "applicability": {
+      "status": "RESEARCH_ASSUMED",
+      "assumptionRef": "CP-169-1836-SCOPE"
+    },
+    "unknownInformation": [
+      "Official curriculum-to-Form-3 subject relevance has not been established for this offering.",
+      "Applicability to the current curriculum has not been independently verified.",
+      "Academic session is not recorded in the frozen catalogue.",
+      "Stored programme description is not available for this offering."
+    ],
+    "proposalOrigin": "AI_ASSISTED_PROPOSAL",
+    "review": {
+      "status": "PROPOSED",
+      "actualResearcherRef": null,
+      "adoptedAt": null,
+      "rationale": null,
+      "reviewedContentHash": null
+    }
+  }
+]

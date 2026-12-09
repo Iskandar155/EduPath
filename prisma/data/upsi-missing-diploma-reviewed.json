@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "provider": "UPSI",
+      "sourceIdentity": "A2151",
+      "nameBm": "Diploma Bahasa Etnik",
+      "nameEn": null,
+      "officialCode": "UA4222001",
+      "level": "DIPLOMA",
+      "faculty": "Fakulti Bahasa dan Komunikasi",
+      "fieldOfStudy": "Pending classification",
+      "categories": [],
+      "categoryEvidence": null,
+      "duration": null,
+      "careers": [],
+      "academicSession": null,
+      "intake": null,
+      "campus": null,
+      "studyMode": null,
+      "managingUnit": null,
+      "applicationRoute": null,
+      "verificationStatus": "PENDING_VERIFICATION",
+      "source": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "title": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+        "retrievedAt": "2026-10-25T10:30:00.000Z",
+        "contentHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "scope": "OFFICIAL_DIRECTORY",
+        "evidence": "Printed page 64: Diploma Bahasa Etnik; UA4222001; A2151; Fakulti Bahasa dan Komunikasi. Intake/session not stated."
+      },
+      "requirements": [
+        {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-10-25T10:30:00.000Z",
+          "conditions": {
+            "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Reviewed printed programme code: A2151 / UA4222001",
+              "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+            ],
+            "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+            "sourcePages": "64",
+            "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+            "programmeCode": null,
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+          "academicSession": null,
+          "verifiedAt": "2026-10-25T10:30:00.000Z",
+          "conditions": {
+            "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Iban/ Bahasa Kadazandusun/ Bahasa Semai\natau\nPenutur natif atau bukan natif yang berkebolehan berbahasa bagi Bahasa Iban/ Bahasa Kadazandusun/ Bahasa Semai\ndan\nLulus Ujian Khas dan temu duga yang ditetapkan",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [
+              "Reviewed printed programme code: A2151 / UA4222001",
+              "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+            ],
+            "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+            "sourcePages": "64",
+            "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+            "programmeCode": null,
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "MANUAL",
+              "text": "Minimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Iban/ Bahasa Kadazandusun/ Bahasa Semai\natau\nPenutur natif atau bukan natif yang berkebolehan berbahasa bagi Bahasa Iban/ Bahasa Kadazandusun/ Bahasa Semai\ndan\nLulus Ujian Khas dan temu duga yang ditetapkan"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

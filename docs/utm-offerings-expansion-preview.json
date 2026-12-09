@@ -1,0 +1,4125 @@
+{
+  "mapping": [
+    {
+      "sourceName": "Diploma in Civil Engineering",
+      "targetId": 386,
+      "targetName": "Diploma in Civil Engineering",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma in Electrical Engineering",
+      "targetId": 393,
+      "targetName": "Diploma in Electrical Engineering",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma in Mechanical Engineering",
+      "targetId": 392,
+      "targetName": "Diploma in Mechanical Engineering",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma in Land Surveying",
+      "targetId": 384,
+      "targetName": "Diploma in Land Surveying",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma in Computer Science",
+      "targetId": 385,
+      "targetName": "Diploma in Computer Science",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma in Technology Management",
+      "targetId": 396,
+      "targetName": "Diploma in Technology Management",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma in Accounting",
+      "targetId": 390,
+      "targetName": "Diploma in Accounting",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Diploma In Islamic Studies Education",
+      "targetId": 391,
+      "targetName": "Diploma in Islamic Studies Education",
+      "code": null,
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/diploma-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Civil Engineering with Honours",
+      "targetId": 399,
+      "targetName": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "code": "UT6526003",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Electrical Engineering with Honours",
+      "targetId": 400,
+      "targetName": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "code": "UT6522002",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Electronic Engineering with Honours",
+      "targetId": 401,
+      "targetName": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Biomedical Engineering with Honours",
+      "targetId": 403,
+      "targetName": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "code": "UT6523003",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Mechanical Engineering with Honours",
+      "targetId": 404,
+      "targetName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "code": "UT6521001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Chemical Engineering with Honours",
+      "targetId": 408,
+      "targetName": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Petroleum Engineering with Honours",
+      "targetId": 410,
+      "targetName": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "code": "UT6544001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Computer Science (Computer Networks and Security) with Honours",
+      "targetId": 415,
+      "targetName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "code": "UT6481004",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Computer Science (Graphics and Multimedia Software) with Honours",
+      "targetId": 416,
+      "targetName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "code": "UT6481005",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Quantity Surveying with Honours",
+      "targetId": 421,
+      "targetName": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "code": "UT6526001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Construction with Honours",
+      "targetId": 422,
+      "targetName": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "code": "UT6526002",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Architecture with Honours",
+      "targetId": 418,
+      "targetName": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "code": "UT6581001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Geomatics Engineering with Honours",
+      "targetId": 423,
+      "targetName": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "code": "UT6581004",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Real Estate with Honours",
+      "targetId": 425,
+      "targetName": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "code": "UT6341003",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Urban and Regional Planning with Honours",
+      "targetId": 420,
+      "targetName": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "code": "UT6581003",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Land Administration and Development with Honours",
+      "targetId": 426,
+      "targetName": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "code": "UT6341002",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "targetId": 429,
+      "targetName": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6442001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Mathematics) with Honours",
+      "targetId": 432,
+      "targetName": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Psychology with Human Resource Development with Honours",
+      "targetId": 446,
+      "targetName": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "code": "UT6311001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Accounting with Honours",
+      "targetId": 449,
+      "targetName": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "code": "UT6344001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Management (Marketing) with Honours",
+      "targetId": 448,
+      "targetName": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "code": "UT6342001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Management With Honours",
+      "targetId": 447,
+      "targetName": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "code": "UT6345003",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Business Administration (International Business) With Honours",
+      "targetName": "Bachelor of Business Administration (International Business) with Honours",
+      "action": "NEW_IDENTITY",
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of General Studies With Honours",
+      "targetName": "Bachelor of General Studies with Honours",
+      "action": "NEW_IDENTITY",
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Technology with Education (Electric and Electronic Engineering) with Honours",
+      "targetId": 436,
+      "targetName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "code": "UT6146004",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Technology with Education (Mechanical Engineering) with Honours",
+      "targetId": 435,
+      "targetName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+      "code": "UT6146001",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Technology with Education (Design and Technology) with Honours",
+      "targetId": 438,
+      "targetName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+      "code": "UT6146006",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Education (Islamic Studies) with Honours",
+      "targetId": 444,
+      "targetName": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+      "code": "UT6145007",
+      "mode": "Part-time",
+      "campus": null,
+      "source": "https://space.utm.my/degree-programme/"
+    },
+    {
+      "sourceName": "Bachelor of Accounting with Honours",
+      "targetId": 449,
+      "targetName": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "code": "UT6344001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Civil Engineering with Honours",
+      "targetId": 399,
+      "targetName": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "code": "UT6526003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Electrical Engineering with Honours",
+      "targetId": 400,
+      "targetName": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "code": "UT6522002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Electronic Engineering with Honours",
+      "targetId": 401,
+      "targetName": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Engineering (Electrical–Mechatronics) with Honours",
+      "targetId": 402,
+      "targetName": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+      "code": "UT6523002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Mechanical Engineering with Honours",
+      "targetId": 404,
+      "targetName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "code": "UT6521001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Biomedical Engineering with Honours",
+      "targetId": 403,
+      "targetName": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "code": "UT6523003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Chemical Engineering with Honours",
+      "targetId": 408,
+      "targetName": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Chemical Engineering (Bioprocess) with Honours",
+      "targetId": 409,
+      "targetName": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+      "code": "UT6524002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Chemical Engineering (Gas) with Honours",
+      "targetId": 411,
+      "targetName": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+      "code": "UT6524003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Petroleum Engineering with Honours",
+      "targetId": 410,
+      "targetName": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "code": "UT6544001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Nuclear Engineering with Honours",
+      "targetId": 412,
+      "targetName": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+      "code": "UT6522001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Chemical Process Engineering with Honours – Kuala Lumpur",
+      "targetId": 450,
+      "targetName": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+      "code": "UT6524004",
+      "mode": "Full-time",
+      "campus": "Kuala Lumpur",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Electronic Systems Engineering with Honours – Kuala Lumpur",
+      "targetId": 451,
+      "targetName": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+      "code": "UT6523004",
+      "mode": "Full-time",
+      "campus": "Kuala Lumpur",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Mechanical Precision Engineering with Honours – Kuala Lumpur",
+      "targetId": 452,
+      "targetName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+      "code": "UT6521005",
+      "mode": "Full-time",
+      "campus": "Kuala Lumpur",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor in Software Engineering with Honours",
+      "targetId": 413,
+      "targetName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "code": "UT6481006",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Computer Science (Data Engineering) with Honours",
+      "targetId": 414,
+      "targetName": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "code": "UT6481002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Computer Science (Computer Network and Security) with Honours",
+      "targetId": 415,
+      "targetName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "code": "UT6481004",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Computer Science (Graphics And Multimedia Software) with Honours",
+      "targetId": 416,
+      "targetName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "code": "UT6481005",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Architecture with Honours",
+      "targetId": 418,
+      "targetName": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "code": "UT6581001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Landscape Architecture with Honours",
+      "targetId": 419,
+      "targetName": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+      "code": "UT6581002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Urban and Regional Planning with Honours",
+      "targetId": 420,
+      "targetName": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "code": "UT6581003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Quantity Surveying with Honours",
+      "targetId": 421,
+      "targetName": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "code": "UT6526001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Construction with Honours",
+      "targetId": 422,
+      "targetName": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "code": "UT6526002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Geomatics Engineering with Honours",
+      "targetId": 423,
+      "targetName": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "code": "UT6581004",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Real Estate with Honours",
+      "targetId": 425,
+      "targetName": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "code": "UT6341003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Land Administration and Development with Honours",
+      "targetId": 426,
+      "targetName": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "code": "UT6341002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science Geoinformatics with Honours",
+      "targetId": 424,
+      "targetName": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+      "code": "UT6520001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Physics) with Honours",
+      "targetId": 428,
+      "targetName": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "targetId": 429,
+      "targetName": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6442001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Mathematics) with Honours",
+      "targetId": 432,
+      "targetName": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science in Biotechnology with Honours",
+      "targetId": 433,
+      "targetName": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+      "code": "UT6421003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science Biology with Honours",
+      "targetId": 434,
+      "targetName": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+      "code": "UT6421001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor in Software Engineering with Honours – Kuala Lumpur",
+      "targetId": 413,
+      "targetName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "code": "UT6481006",
+      "mode": "Full-time",
+      "campus": "Kuala Lumpur",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Mathematics) with Honours – Kuala Lumpur",
+      "targetId": 432,
+      "targetName": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "code": "UT6440002",
+      "mode": "Full-time",
+      "campus": "Kuala Lumpur",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Science (Industrial Design) with Honours – Kuala Lumpur",
+      "targetId": 453,
+      "targetName": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+      "code": "UT6214001",
+      "mode": "Full-time",
+      "campus": "Kuala Lumpur",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Management with Honours",
+      "targetId": 447,
+      "targetName": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "code": "UT6345003",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Management (Marketing) with Honours",
+      "targetId": 448,
+      "targetName": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "code": "UT6342001",
+      "mode": "Full-time",
+      "campus": null,
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of Business Administration (International Business) with Honours",
+      "targetName": "Bachelor of Business Administration (International Business) with Honours",
+      "action": "NEW_IDENTITY",
+      "source": "https://space.utm.my/utmidp/"
+    },
+    {
+      "sourceName": "Bachelor of General Studies with Honours",
+      "targetName": "Bachelor of General Studies with Honours",
+      "action": "NEW_IDENTITY",
+      "source": "https://space.utm.my/utmidp/"
+    }
+  ],
+  "held": [
+    {
+      "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+      "mode": "Part-time",
+      "source": "https://space.utm.my/degree-programme/",
+      "reason": "Award wording differs or bilingual identity needs further evidence; not imported."
+    },
+    {
+      "name": "Bachelor of Science (Human Resource Development) with Honours",
+      "mode": "Part-time",
+      "source": "https://space.utm.my/degree-programme/",
+      "reason": "Award wording differs or bilingual identity needs further evidence; not imported."
+    }
+  ],
+  "preview": {
+    "manifestHash": "5551f7f00fe94930523a5db4a3bc9036fc6619e7ca706853f0ee49e14ca67f31",
+    "counts": {
+      "NEW": 76,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0
+    },
+    "pendingVerification": 76,
+    "possibleDuplicates": 0,
+    "rows": [
+      {
+        "provider": "UTM",
+        "name": "Diploma in Civil Engineering",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "2bf1127b302f8c00256eda85b3e1bae1f4b4a5b4281a4a80eef16ddd7de94a4a",
+          "offering": "f8bc41b57df3eb9d407c49cb575daac83a93bfdce2507d7b96463972d8f9cda2"
+        },
+        "fingerprint": "99c2dcc3995f30aebd4e7b8747064fcad1d5be5300ae7e04d3111ecf4cc5198a",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Civil Engineering",
+          "nameBm": null,
+          "nameEn": "Diploma in Civil Engineering",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Civil Engineering. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Electrical Engineering",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "ee8d983ed516755910629ad4f53058bd4a89c1e674213b056322a0696ef378ea",
+          "offering": "9dcdd52d0197658eaa9fd1b403e980fc4c3cdef14ddff011b2c67985c726922a"
+        },
+        "fingerprint": "85826dca9a65295e5a638f4b112b4567c72954524bbfdb239d4ae7c156aabd9d",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Electrical Engineering",
+          "nameBm": null,
+          "nameEn": "Diploma in Electrical Engineering",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Electrical Engineering. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Mechanical Engineering",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "63a819e9d7ade318df4436ded4a7a592232169baa4ca88d9763d1117ea444e7b",
+          "offering": "fe8a840919a11cce0088883eb6d54f438faf5919a2a621dc39fe83284c0081ea"
+        },
+        "fingerprint": "3754087d9d856f361a9a951a5065aef42ef0161df26aaf0693d8570a5874e48f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Mechanical Engineering",
+          "nameBm": null,
+          "nameEn": "Diploma in Mechanical Engineering",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Mechanical Engineering. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Land Surveying",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "1af34b06adfe32330b57e85b69ef12191fcbf156a79c6ff191e0acb15f4ff69a",
+          "offering": "cddd0c20305b623ac577347a1408c9bf3524b677efb49ceb4557de8767e334e6"
+        },
+        "fingerprint": "ac62432888b9edb20c1aeec16592eb23f1cd11280acfac3a822de06c07d5167e",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Land Surveying",
+          "nameBm": null,
+          "nameEn": "Diploma in Land Surveying",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Land Surveying. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Computer Science",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "ddc276c87e936cc20a4199f619aa2a12ac7aadf8e02e5632d0947994a204d348",
+          "offering": "35d4e01b9bbbc8f952675d725c51121e520c82f2b5c32388db80b8b690d4b7fe"
+        },
+        "fingerprint": "12a85044732f8c2da5e9b26973fe7d938aa537b9204ec29a8b99b1fbb4a39cf3",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Computer Science",
+          "nameBm": null,
+          "nameEn": "Diploma in Computer Science",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Computer Science. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Technology Management",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "79555692aee9ee5428e9a8ceaf63eac80eff6a03cdfe7c7387010126750250cc",
+          "offering": "545a89afee2ce51a3f2d01660236df24d02bbf11db831dbc326345e83045f707"
+        },
+        "fingerprint": "956036a9e818436c56f8b436d21ffc06e3bed76e7bcaacaa7325cd422df4cefb",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Technology Management",
+          "nameBm": null,
+          "nameEn": "Diploma in Technology Management",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Technology Management. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Accounting",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "e173fa88c9fcc2b5c09afe3d82dcaddfbd78677ddc185d1f0734538391c4127f",
+          "offering": "00f8bdd8cb2855a130231945b87dda612b27956048f3ae1d6378e28f6e7edbb2"
+        },
+        "fingerprint": "e94c18422600a362bc98703276ab02289ca0744097885a914c5d6a404734cb21",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Accounting",
+          "nameBm": null,
+          "nameEn": "Diploma in Accounting",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma in Accounting. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Diploma in Islamic Studies Education",
+        "level": "DIPLOMA",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9963c7eff25ea366463202de781ac801c506b8f8d07310e9fc29b1f9e8e7c1af",
+          "offering": "7298314749399dbc940bf9592ff1624df0a45f16d1f2ef424d2b24f58d013e95"
+        },
+        "fingerprint": "9126b2a8681415aa973341702d11934f2348fdc8f8ef5788dc3736ac38f02cd8",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "https://space.utm.my/diploma/#Diploma in Islamic Studies Education",
+          "nameBm": null,
+          "nameEn": "Diploma in Islamic Studies Education",
+          "officialCode": null,
+          "level": "DIPLOMA",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/diploma-programme/",
+            "title": "Diploma Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.316Z",
+            "contentHash": "36a74f1bed97e89ddcf4dccae8fe73aead3e3319278e0a79861dea3762019dad",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Diploma In Islamic Studies Education. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "b371dc7688e98c9bd1386176095257ad821fa92fafe78a4bd16f4e0e8fc818f3",
+          "offering": "e90d5636955ea6abde192e65831a425f33ca5b84bd2419f832b969bd932eb5df"
+        },
+        "fingerprint": "49634913cafeb896e868b622823166c5a9aa3a95a43dfc551a2ec55e39b70e47",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-1",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6526003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN AWAM",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN AWAM.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Civil Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "6653195e07878a119bdb29347b6f462bd70cdca1b262ff62e64f009a9018a33e",
+          "offering": "a18f95ca7e16be3b7a799c85183a1c4e07350c0b1cb6332aabc71ce8eac5271d"
+        },
+        "fingerprint": "13441dbd60a397af104096e2a044b8598647cb9fcb4b0f5f47f7266e9015935f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-2",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6522002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Electrical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9fdb31258a5237c15ac43f7908007d5ed48485458b21ff97bf3ed169c3d793d0",
+          "offering": "33504016e5f21c1d02e44554b4c1f06c7d7b3aa48eb1493ac7540327358deef9"
+        },
+        "fingerprint": "14e5737e4baff8b319bba38c92dd525ab1d51999126b471ad69e943ec5157ef0",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-3",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6523001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Electronic Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "43b268f2f29db87d1b29960f5da81e970b38e8cf6aabca2b60334b69c261a707",
+          "offering": "338e5bde47f92992cc15c70255b49c175c93704b2ec32963fd4d9473a49c9477"
+        },
+        "fingerprint": "e06c411c880aed5af9fa69679e65efb64c9e3b8b6012ca54654716d40a2690de",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-5",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6523003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Biomedical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "5914b6b95295ee191bc2e5f612bd52ca08261e77668c4e0f97f7e7220410d45b",
+          "offering": "97409b5d65b2d9eb799b329b21ce7e336370845278d12d3d2a5202ed8d1d4be0"
+        },
+        "fingerprint": "9361d1dc09945abbff636f4d7784858e41d5a6767ce583a376d136932ecc8db2",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-6",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6521001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN MEKANIKAL",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN MEKANIKAL.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Mechanical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "8c8932a021c2ebfeac0f66863d9d85f73b6638697e606507ab6284e475984f80",
+          "offering": "6091648b33ed7e16b819d7ec7ed5f8386450efdfa689259578af438e7362db19"
+        },
+        "fingerprint": "68d27984cc6687e4d253a192ba32468b82e266a2565e2623ee265f893e9a799f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-10",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6524001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Chemical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9271cec3b34f40cf80cd7f3f4767a3bff93c2650fcfb9a96b379f3fc4f830142",
+          "offering": "bab283da56b7a529d94ca92c060930c95894d9541489384c6e273163066cca57"
+        },
+        "fingerprint": "e56f5c5a916ab2492acbd3465f367ba8ad24697ff6442b996c5eabe8efa5a88f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-12",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6544001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Petroleum Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "967a6a0bece5669534f2d707786ede0384e9366cfa2c8ad565f3dd64be5b088a",
+          "offering": "9647ace9564ebbf5240cb52275524f9adbc010769e2ef04b11d47f031b75d011"
+        },
+        "fingerprint": "8d9b708e2fc12bb0fd09dc4702c427da2bc66307235ecfa4ff70f5319acbf0d1",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-17",
+          "nameBm": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Computer Science (Computer Networks and Security) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "6c74d7357d1c4af124d3691855703de38501dcd7558367c25d8611960840fbce",
+          "offering": "b8451c3009853ac018f987ed0b0fcf6b77431b509c58d06f312dccfe3e5dab85"
+        },
+        "fingerprint": "af329731ebd4a1bfd0bd415bcb9cbc291b25f15bf55f55a3c2ba1f9b7bbcbe9d",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-18",
+          "nameBm": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481005",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Computer Science (Graphics and Multimedia Software) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "1ac546b2a99b19fccedd6a4e556b5650e0451022a42772af82e1b3ef9da686ab",
+          "offering": "3273583609b7db2d5d5c5040e1c4e77901f78bd15f89e603d8e76df8d43e141b"
+        },
+        "fingerprint": "e78804e151b059b0d975a64a0b325f4c33316b1fbc658bbe57a37208f0104c97",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-23",
+          "nameBm": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6526001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Quantity Surveying with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "3739d0499c4d67a65668c8dd303d0ac3f0db9f93e27a0394780006148550f388",
+          "offering": "7f1c19e2d541a21138a4263cbbaff0468160aac838e6174717f4c66d56274583"
+        },
+        "fingerprint": "654af89a67f218a8720e84e3452a9271bc6b67fc3489416f0e7fbcb6a09a4412",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-24",
+          "nameBm": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6526002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Science in Construction with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "76713abc2263b26a5efb4cebb4190c889696d6b84d6d54fe692198856d664060",
+          "offering": "983fb9924c32c7b15963f117c94b63de5f9a65230190ca53a5d0351327653940"
+        },
+        "fingerprint": "5a0489f3f1402887c2c49326960084e84180b3306f7b97949fbf78b8413c9adb",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-20",
+          "nameBm": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Science in Architecture with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "52e7ba5f360973f3ab7c4ca0e6e548b4e94053ffd50fe89d26ec50278a5a3bf6",
+          "offering": "65546a70160a1fbbfeb827f13c612e311a22afeb8334ac29f47922e1370ca74c"
+        },
+        "fingerprint": "09d1938f99cffdf7f88b12e3ffda5117210fa5d256106529ae0c12b289f3e438",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-25",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Geomatics Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "4145bf3bf3f280e0bf1b2e16c99c0f9cb5f306e99efa0007d440f038db97b32a",
+          "offering": "0ca1ab6fb6e6218e652a35169f25525b12b19d8121b4abd6de8552c0090136f6"
+        },
+        "fingerprint": "83038ab139095dd733b2af94399699114f09b28090789a781fb1950c7a3c549d",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-27",
+          "nameBm": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6341003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Real Estate with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "d16ba0570e35a05fc1e6e3b96bc04fa5924ada554b13da448d36e381500627d2",
+          "offering": "2662551bc14009dd3634a327eda31fe3c10b758d0d1215c16f34d7911d270ff8"
+        },
+        "fingerprint": "2c8b4c3885ef1dc24e7fe400bfc164908e6d174c31be361505034e2b2d83cea6",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-22",
+          "nameBm": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Urban and Regional Planning with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "48f8cbcabb1b59ba305d515943be863b2e367278ae63ef883fe97d37fc7129bf",
+          "offering": "dc1a80578e079ffe3c7936abc5a1e30435e8fdb21f88b9cc05ff0f735ca2a768"
+        },
+        "fingerprint": "4bab77f722346245561c3984fc38e32fe39deb2a507b2097a81f8d70b70df8df",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-28",
+          "nameBm": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6341002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Science in Land Administration and Development with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "811873cee3257144cb958e530e572cc11cbfe05c79fa70a778d248b30c553bc4",
+          "offering": "d48d9ace7f2298fd930c596f6de82bb849fcb3d8f388eba2d189cc9a24e1c1e7"
+        },
+        "fingerprint": "3d6fcb293b7ec6780a7ebc5c6a2d5df8626f27e22bb447c8bbb1661214258758",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-31",
+          "nameBm": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6442001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Science (Industrial Chemistry) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9a2b2613477a341fdc1cae5fed34400eeab846b051f8caa4f91a2f39a3d8ad83",
+          "offering": "5e88addda98932ea4c7dcfb853fb0fa7256c97ebe1b8817db25c3942fdd990ef"
+        },
+        "fingerprint": "7c92b5e2061cd5570192833b1ea196ee5457f2803dccca44b7ddbfac8975b701",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-34",
+          "nameBm": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6440002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Science (Industrial Mathematics) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "a1b146994c257850b0c3ee57b5f00a0956e2f1ef020c951c8d3a65870e4c64b6",
+          "offering": "13834ab4438868435b44bdc0e8efe83d481f1d468b27adf92e66e355fdbd8380"
+        },
+        "fingerprint": "7ee4c454a9859edaaa95524c2153bad1c185992fea7aa7b752f12b5f3141648a",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-48",
+          "nameBm": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6311001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "SEKOLAH PEMBANGUNAN SUMBER MANUSIA DAN PSIKOLOGI, FSSH",
+          "fieldOfStudy": "Education",
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: SEKOLAH PEMBANGUNAN SUMBER MANUSIA DAN PSIKOLOGI, FSSH.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Psychology with Human Resource Development with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "88c408a5d14c0e1af95cf82d41bb7985f4dc885e9d2cfdb257bf909acc3c8ace",
+          "offering": "cea10b7dd57490dee50942e71b9539b956ba2cd4f548be9b2d3205711e52e9c4"
+        },
+        "fingerprint": "bf0c20daf7a6ff621660a1c7598b16ee0fcd238bcf389851ac7e595605448f67",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-51",
+          "nameBm": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6344001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI PENGURUSAN",
+          "fieldOfStudy": "Business & Management",
+          "categories": [
+            "BUSINESS"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI PENGURUSAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Accounting with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "1ba51e512762024c12c5c8b4d7aee7a9f2f9e6bdf647c0e81c4521314dca8b1d",
+          "offering": "86cea5f75ed205a5c3b1a5d8fb9c3537e63cff4aeb2099c6b79438ec82a60462"
+        },
+        "fingerprint": "be99e1dc8b37ed414fa3cd0546e8ede18c397fdb0e2c340a5cdf1ab1dfb6ae46",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-50",
+          "nameBm": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6342001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI PENGURUSAN",
+          "fieldOfStudy": "Business & Management",
+          "categories": [
+            "BUSINESS"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI PENGURUSAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Management (Marketing) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "a722ce4a3f65e885f793dce9a61f8f365f7c0eb4131b11c64aa96c6d5d471d86",
+          "offering": "b0032be863c4a9dae8022a9750c844cf1de0633abfc057bc895afbf280eeb19c"
+        },
+        "fingerprint": "98dc0d06a23674fc3d4eb574d3480139031acc0da121598086ef239e57a1d54c",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-49",
+          "nameBm": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6345003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI PENGURUSAN",
+          "fieldOfStudy": "Business & Management",
+          "categories": [
+            "BUSINESS"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI PENGURUSAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Management With Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Bachelor of Business Administration (International Business) with Honours",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "5c6804be83a67b7f4fbe814881e859ca3dab84ea0605af1b1ff7415f426e8900",
+          "offering": "3fb4ed87887f5e1843f20e463a93850f94bf699be5e212ad618446f2a8a1743f"
+        },
+        "fingerprint": "5f4e54bb1bb8021120715bdaef505ff210bc9ef0df1b50057f12c4dbd2c57e3c",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "UTMSPACE reviewed award: Bachelor of Business Administration (International Business) with Honours",
+          "nameBm": null,
+          "nameEn": "Bachelor of Business Administration (International Business) with Honours",
+          "officialCode": null,
+          "level": "BACHELOR_DEGREE",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Business Administration (International Business) With Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Bachelor of General Studies with Honours",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "4baf01138d049450e64ccb54fb27864df3f655353ba690cddf8bceb58273d6f5",
+          "offering": "1cac62e7ee14002a689a2fa81f55de546100b469ff4a8eea9bd7190e70a22960"
+        },
+        "fingerprint": "9fd5bf8b7f8a5fb7c74884d4f8eb1cf65a73f9bc69029da0464980e4af14b897",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "UTMSPACE reviewed award: Bachelor of General Studies with Honours",
+          "nameBm": null,
+          "nameEn": "Bachelor of General Studies with Honours",
+          "officialCode": null,
+          "level": "BACHELOR_DEGREE",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of General Studies With Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "c08102e98d605d44140e73e830d8920ce9cb68302126434642e0f3459dc9caeb",
+          "offering": "4300fb0a98ae6782725988d3d61b4457274627226aa352e2d007219e21a5eec8"
+        },
+        "fingerprint": "339f7a2646f96fb7f854f34ddf0953be3e6e7709f8abc565525ef70568ab3bbd",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-38",
+          "nameBm": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6146004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI",
+          "fieldOfStudy": "Education",
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Technology with Education (Electric and Electronic Engineering) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "cf6b6f27d66f3239e7cdaadd11eb622a04eae434891b811e1534c8ceb747dfbe",
+          "offering": "dfb57a36feed3eb5c60ac2ee15d8073ad1ad1199f595f39204cf864de11706fa"
+        },
+        "fingerprint": "5347be631f535b08929a01945f5633055f21a4ddba0b7cf92790b245217dbdd0",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-37",
+          "nameBm": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6146001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI",
+          "fieldOfStudy": "Education",
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Technology with Education (Mechanical Engineering) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "90d8d9c6401f5c662088aee82881528ad0fb18b98f30550f864d9d039497dd85",
+          "offering": "cada507e7fa3cba0dd8d7eff9ae616d3212d93c395df2d2caae4ed62dc9bdc3b"
+        },
+        "fingerprint": "57b516951d79c4bbf22127cab42f701e88af5f0f1cf2a00bb1ecad00f1011861",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-40",
+          "nameBm": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6146006",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI",
+          "fieldOfStudy": "Education",
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Technology with Education (Design and Technology) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "c17fc951482e53e4ad694b5d5e4f636de48a01e759e3232924e84a0f3cd9fa60",
+          "offering": "0589cf38467e040b8c008693b45953804e31d4205c7335bc8975f833b72cb161"
+        },
+        "fingerprint": "bb792547f316a0e82b465bd7218975e987a92a4683498daf5acf3b5359d070b7",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-46",
+          "nameBm": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6145007",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI",
+          "fieldOfStudy": "Education",
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI SAINS PENDIDIKAN DAN TEKNOLOGI.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Part-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/degree-programme/",
+            "title": "Degree Programme | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.618Z",
+            "contentHash": "bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Part-time; Bachelor of Education (Islamic Studies) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "88c408a5d14c0e1af95cf82d41bb7985f4dc885e9d2cfdb257bf909acc3c8ace",
+          "offering": "9bdaf959da07555a07e70ac7f10488a47944054dda1209262bd24f91624c0901"
+        },
+        "fingerprint": "71834fb0acd051824e7ac5fc4be2e54fb7bd3b67fa102411813a58cddb659de2",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-51",
+          "nameBm": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6344001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI PENGURUSAN",
+          "fieldOfStudy": "Business & Management",
+          "categories": [
+            "BUSINESS"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI PENGURUSAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Accounting with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "b371dc7688e98c9bd1386176095257ad821fa92fafe78a4bd16f4e0e8fc818f3",
+          "offering": "0f151f12144f0b3fe0f126a30165485c05a421e829a235c3f5a2c8fe6b2430b7"
+        },
+        "fingerprint": "5be389423be32264867d40c0d08ef13b29181ba482c7d457339d0e00dc6f6fb1",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-1",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6526003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN AWAM",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN AWAM.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Civil Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "6653195e07878a119bdb29347b6f462bd70cdca1b262ff62e64f009a9018a33e",
+          "offering": "840a09f9b06b57def2e26e4426b3a0b65279b697c92140ef730deb4be84f41d3"
+        },
+        "fingerprint": "f339b190450a5a58465b67de7755fedbe7cdced4f72308a843e0f1b22518390c",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-2",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6522002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Electrical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9fdb31258a5237c15ac43f7908007d5ed48485458b21ff97bf3ed169c3d793d0",
+          "offering": "37eb663d627a2bca8ab5286c05468f7589cc427a5611f4d4984bafebabaa327e"
+        },
+        "fingerprint": "77f86e63957f7892d6ea2d17b89405d43a27f4e3abe5c0a0c9367044dba50997",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-3",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6523001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Electronic Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "28db94d8b5826fd63b43266302d352ef1c8b65c510af77776386b3dd7c606b94",
+          "offering": "48062de7d3952e23ca597ca83179d71754534952e8473e6368a669d9038d3855"
+        },
+        "fingerprint": "8f96ac8f1afe89b9759cb8292cd7b33af97b71a251d669f9d1f482c5b7043db1",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-4",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6523002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Engineering (Electrical–Mechatronics) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "5914b6b95295ee191bc2e5f612bd52ca08261e77668c4e0f97f7e7220410d45b",
+          "offering": "4f7a9ba07c34598c0b6f597fb659fc408c29556689c2621c141085d2bc6d0652"
+        },
+        "fingerprint": "5fbb8d43217ffc2fa7e7d6d66ed6b720ea379687331ed75855ee88b71aa8577a",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-6",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6521001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN MEKANIKAL",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN MEKANIKAL.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Mechanical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "43b268f2f29db87d1b29960f5da81e970b38e8cf6aabca2b60334b69c261a707",
+          "offering": "6515995bdd1e81de4e38927150a0a89365397eed0b4dfe68af96f341736d6b2e"
+        },
+        "fingerprint": "937991d1c25213c3562668369f7567a439eb4c46ff1df00a68d641a304396602",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-5",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6523003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN ELEKTRIK",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN ELEKTRIK.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Biomedical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "8c8932a021c2ebfeac0f66863d9d85f73b6638697e606507ab6284e475984f80",
+          "offering": "34c4e2902f7769064f2a9e4bc7848afc815a0b870febbffd9a5d75f25bb3afb8"
+        },
+        "fingerprint": "88b14ec34a8fb8af6a9c6f68ae7cb216627a99582680b03816936c4447f114fc",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-10",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6524001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Chemical Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "812ac9baf8ef499d7ed5f8395ad6b8c1afe371ab7db40cbd298e809d5ca2bcfe",
+          "offering": "2ebdced7bec098e5d96ae457a90d94fa436a0feca8e2b4157f54e5511e34347e"
+        },
+        "fingerprint": "757880ac97e6fae52eda90c688d9ef0d56c1a0925801d39f96eaa28b15d096dd",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-11",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6524002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Chemical Engineering (Bioprocess) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "380a28dea289458c67470999baaf234a25f806bd7404009e037f15b54b16448e",
+          "offering": "e480db892a2e31251d982afbedbb2aac57358aa1e714472c45b4fd9839a2658a"
+        },
+        "fingerprint": "f61de0def3e94a0148964dd255d71c4d3f16b790a7846aca3d2f1c7f8fa51086",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-13",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6524003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Chemical Engineering (Gas) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9271cec3b34f40cf80cd7f3f4767a3bff93c2650fcfb9a96b379f3fc4f830142",
+          "offering": "cfba49b6fd360ab0ae4abbbad762f4f08be51e54ec99e0f1c437d8f65cf1a9f0"
+        },
+        "fingerprint": "292b097540b4e14ef3dbc38c3052ec83c893b76e32c32c98c181dd60a4edd2d2",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-12",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6544001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Petroleum Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "fc95d75a5d98ea7ad175a9e9275501cee5ea21d4e45f8703ef44b9a7e514fda6",
+          "offering": "a9f640b50fec95d15f958547eef06a820801471ea9fbd6cbbd1b284867cc24e0"
+        },
+        "fingerprint": "b79dfc9ff65f1995451d5a42aead10dc07aca1a6d344d152dea340d165292c91",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-14",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6522001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KEJURUTERAAN KIMIA DAN KEJURUTERAAN TENAGA.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Nuclear Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "c11b337ff4de48b6cfd64792bf510367c1de4c5e9e387aa64eb76af554c3e891",
+          "offering": "3f138983f8d5185cc165736b7744245e39988f1a76e13e2d4fb74220f00bb4bc"
+        },
+        "fingerprint": "d71a65678ba183e5ce89895195b24e24b549d59d56472b8423c68734a16b13ee",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-52",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6524004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "MALAYSIA-JAPAN INTERNATIONAL INSTITUTE OF TECHNOLOGY (MJIIT)",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: MALAYSIA-JAPAN INTERNATIONAL INSTITUTE OF TECHNOLOGY (MJIIT).",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": "Kuala Lumpur",
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Chemical Process Engineering with Honours – Kuala Lumpur. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "d41d406b44a6007cdaa87f7902ef24bce72353d574983662842b7fd274edc7cd",
+          "offering": "e49f06f56ed0a3d90f5bfe68ab42dc24bd783c55d117279b88fd8264db7ce3c4"
+        },
+        "fingerprint": "64b79c2ced688677758f1543a0f2f15151dd634af9430af54b61f9b4c4b1d483",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-53",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6523004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "MALAYSIA-JAPAN INTERNATIONAL INSTITUTE OF TECHNOLOGY (MJIIT)",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: MALAYSIA-JAPAN INTERNATIONAL INSTITUTE OF TECHNOLOGY (MJIIT).",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": "Kuala Lumpur",
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Electronic Systems Engineering with Honours – Kuala Lumpur. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "a330086e2e995d104deaca24446a258075756e45f7c5adfd0beb668ebeb64dc2",
+          "offering": "d726271dc3c652f5d04b88b1394bf30767eeed6df34e88e0a98d4a83535ee95b"
+        },
+        "fingerprint": "87f725d7a7ef049158abe48546278752ca21aa77394d1aeb51e8d3007260e7d7",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-54",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6521005",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "MALAYSIA-JAPAN INTERNATIONAL INSTITUTE OF TECHNOLOGY (MJIIT)",
+          "fieldOfStudy": "Engineering",
+          "categories": [
+            "ENGINEERING"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: MALAYSIA-JAPAN INTERNATIONAL INSTITUTE OF TECHNOLOGY (MJIIT).",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": "Kuala Lumpur",
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Mechanical Precision Engineering with Honours – Kuala Lumpur. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "a71ff66779fde65bbdafbc153722739b115c2a65a0c22ab21d73c1b82b93f132",
+          "offering": "03a426cb2204e4c13897fe5adee5e9de1abdca3c318df22999cc87ca83599c80"
+        },
+        "fingerprint": "b32efd16aab185046d02200d08c2a8360a15cb86035b3574c1a9a7063633250f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-15",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481006",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor in Software Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "36cf997a6cc27e439fde0976251da17a14cc1a76482e1237c0adc2cac08c5eeb",
+          "offering": "ca996588b84b40fc7eeadd62978ddae499d230ac8f68b5e87dff5b4a51d00622"
+        },
+        "fingerprint": "074ab4a2351407c2a98f08bf71c02ef740def9eea758fb776f64e10a341c3bac",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-16",
+          "nameBm": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Computer Science (Data Engineering) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "967a6a0bece5669534f2d707786ede0384e9366cfa2c8ad565f3dd64be5b088a",
+          "offering": "ac14ed68b7d2905382320dc9fc9dba8211d4f280aff6afc26acb2996c9f771c5"
+        },
+        "fingerprint": "28f7691e21b7b22c5d36f966cb6d6a43822a9f192d6c06bfc89e7197b4add144",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-17",
+          "nameBm": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Computer Science (Computer Network and Security) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "6c74d7357d1c4af124d3691855703de38501dcd7558367c25d8611960840fbce",
+          "offering": "f0186a2851991b99aaa6845f7dcdb87c33498138e34a5864cb71c88fb134e2ad"
+        },
+        "fingerprint": "0a9d67cccbd554ac8c01ec1d5e4badd515a17f808446ff0550d4236c0ad48985",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-18",
+          "nameBm": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481005",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Computer Science (Graphics And Multimedia Software) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "76713abc2263b26a5efb4cebb4190c889696d6b84d6d54fe692198856d664060",
+          "offering": "9fbd0dce0b1a52cda970063a28bee17265c8659aa64b4b169b2a8c0d53dbd4e5"
+        },
+        "fingerprint": "7cdd5609d132873638c7857d49751f6aabba84423fe9f2988be12c85ddda5d69",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-20",
+          "nameBm": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science in Architecture with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "05ccbe5ee42dbd13c2d4cc13e3236e758ccbfc15ad1e0f9dfa2ec9b856d11e59",
+          "offering": "03d8b60d2362b08d3c54244d0257c6f308d9a640420b182a65c797db463b98ee"
+        },
+        "fingerprint": "5616a0ae07b2a7e5e617e0f4cf5cf07269d82a8ebee7223ba49207fa1d03110a",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-21",
+          "nameBm": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Landscape Architecture with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "d16ba0570e35a05fc1e6e3b96bc04fa5924ada554b13da448d36e381500627d2",
+          "offering": "b21c6d21b010a44a38a9f23612ac3fffa705d81a7d8e47e53bd314a14390c35d"
+        },
+        "fingerprint": "d5ec5f121ed4b37ef8e77a6e75d178e4ee8d079ccb003e6bfed07892cab2bcf2",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-22",
+          "nameBm": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Urban and Regional Planning with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "1ac546b2a99b19fccedd6a4e556b5650e0451022a42772af82e1b3ef9da686ab",
+          "offering": "c80da55b18d51f0255deda59093eb73ddf1f529cfe3bbf410e2a9084d07e0a6e"
+        },
+        "fingerprint": "614ca57fa57c974982bba70a1ffc866ad7be3af7559450a15ac50b47cf72342a",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-23",
+          "nameBm": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6526001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Quantity Surveying with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "3739d0499c4d67a65668c8dd303d0ac3f0db9f93e27a0394780006148550f388",
+          "offering": "066db45a82d12ae6671754b166312217789aff5993f50c0ef92568aa7874e71c"
+        },
+        "fingerprint": "5e6b6838c23a89a0fd941e74fb5b5ca80ea788507d643e12bce768d6bcc0ae43",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-24",
+          "nameBm": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6526002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science in Construction with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "52e7ba5f360973f3ab7c4ca0e6e548b4e94053ffd50fe89d26ec50278a5a3bf6",
+          "offering": "c10cdfb173e010fdb73f53011b42e8bb6a8197d4f1797db7556d8bb3af888542"
+        },
+        "fingerprint": "ef770695248bd405b362bcf530c2dd3d134557c533f89a5cbbc54a2a9acc7dbb",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-25",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6581004",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Geomatics Engineering with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "4145bf3bf3f280e0bf1b2e16c99c0f9cb5f306e99efa0007d440f038db97b32a",
+          "offering": "a643b8aec45a52fd17a12e55d6961a0b00326052a1c565574cd98710b9a92e0b"
+        },
+        "fingerprint": "a1d817d2ce3f9e4bd6b305b6151b9b7e5fc71ca2298be8b1866abe5ef5e37207",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-27",
+          "nameBm": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6341003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Real Estate with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "48f8cbcabb1b59ba305d515943be863b2e367278ae63ef883fe97d37fc7129bf",
+          "offering": "91799b997def29798739b62c6968c74654d591e1b005c5f5ab75f837052f9f88"
+        },
+        "fingerprint": "e98c4e1339f6e8c9ad5baa8274d51f32feca394378fada1e445dddf35bdd4fa6",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-28",
+          "nameBm": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6341002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science in Land Administration and Development with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "3e0c70fdf3737b501389a4a72081e352308416307ae65ee7c9b0b28e8912d74f",
+          "offering": "4dfeed85f95d6475bc48149480acea00702345369fc091f36c9ea46863b9e0b2"
+        },
+        "fingerprint": "0b6041f2628bd3bd65a0b486352517d444b5dcf84e30b54c1966209c9b55a34b",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-26",
+          "nameBm": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6520001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI ALAM BINA DAN UKUR",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science Geoinformatics with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "6ad6e539a1e9c619abd13759bba5c9e7b888add511c93a8179b991200c1dc04b",
+          "offering": "725cfc838ec78ae14913b788155c0cb66e75bc2105ca864261f8e3f3cf9a4781"
+        },
+        "fingerprint": "5e1a1752b11dcc317553ec4cc15852e201c369eb0b8035ac646eb59a5fe7beb8",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-30",
+          "nameBm": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6440001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science (Industrial Physics) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "811873cee3257144cb958e530e572cc11cbfe05c79fa70a778d248b30c553bc4",
+          "offering": "7541c1333862c06891883f819147d8f1c68f853e1c3ea0927966f6281c2cefd0"
+        },
+        "fingerprint": "769fb8fbf5b51651ab44b4e925c59d5870b39fa4a00ad304eaf5a66ad0481fa9",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-31",
+          "nameBm": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6442001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science (Industrial Chemistry) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9a2b2613477a341fdc1cae5fed34400eeab846b051f8caa4f91a2f39a3d8ad83",
+          "offering": "c73230ff51df1307b63449008ab443efb4a17e8f8fae01ebc19006f00c6bf399"
+        },
+        "fingerprint": "25b064923c440abcc0c5ed27d2a87927c07195e928e89c29a65b10d5f2e9d488",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-34",
+          "nameBm": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6440002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science (Industrial Mathematics) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "11f3f12e5cfd8a9ce53e093d4bf300bf48953833eecb31838210a8e449eea9d5",
+          "offering": "191dab234c66c6ee69f3d86e7e47d570d070f8017824504cd67170723e7f8525"
+        },
+        "fingerprint": "d14c87b9f0e48e2370ba6f96a2f05c81996ce19a75a4023b0125fcd249ff0f66",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-35",
+          "nameBm": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6421003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science in Biotechnology with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "97e0f8f167dcb42601033576e9afa07aafd503ab31b029010c1aa6f5f7f87924",
+          "offering": "b4346a0d2bfe732b61298a37a177ba899d00559e67bc8bc91ed5dcf3f1adbae6"
+        },
+        "fingerprint": "e0a2fc0b9c26dc35d9c718338ac32e54ef8d2a531aff316c0d27d0784204bda4",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-36",
+          "nameBm": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6421001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science Biology with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "a71ff66779fde65bbdafbc153722739b115c2a65a0c22ab21d73c1b82b93f132",
+          "offering": "13892349249439d823fa268e1375667adf699c9e360c4610eb823e3e848e4776"
+        },
+        "fingerprint": "14a60b8699c4e6ce001647469c815c0beddc3fdfb88db454ddaef6e09eb12e1f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-15",
+          "nameBm": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6481006",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KOMPUTERAN",
+          "fieldOfStudy": "Computing & IT",
+          "categories": [
+            "TECHNOLOGY"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI KOMPUTERAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": "Kuala Lumpur",
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor in Software Engineering with Honours – Kuala Lumpur. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "9a2b2613477a341fdc1cae5fed34400eeab846b051f8caa4f91a2f39a3d8ad83",
+          "offering": "0b691a1968242c23543212660f1d1506dbe3fd6a2cf67a5cf2f47ec36ddbde59"
+        },
+        "fingerprint": "78a04da774e7f53d333664c316f92e96afb02d1c271e63906db00ff0a81cd071",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-34",
+          "nameBm": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6440002",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI SAINS",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": "Kuala Lumpur",
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science (Industrial Mathematics) with Honours – Kuala Lumpur. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "95850e181fbb27e2965b9e11c2e7c64ced3ae2d9eb5672f5333929b6662fc656",
+          "offering": "5703befe0155b2aacc4caf58e64bcf242cc45a1a0a5ebd0d508ef975bee5004c"
+        },
+        "fingerprint": "a2c6bd00d088ac6bf2f6a0e33c875b45cea907895a7543e0baf1bf69a617c9bf",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-55",
+          "nameBm": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+          "nameEn": null,
+          "officialCode": "UT6214001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI KECERDASAN BUATAN",
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": "Kuala Lumpur",
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Science (Industrial Design) with Honours – Kuala Lumpur. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "a722ce4a3f65e885f793dce9a61f8f365f7c0eb4131b11c64aa96c6d5d471d86",
+          "offering": "19d1969a64c3372ee5bcfd9204b4a3456bc80288fd04d437c8a36d34125bcf86"
+        },
+        "fingerprint": "4cccba860c8d29bd51adce9aed58186fc18f2eb0b833329bb0b4d62f7b5f9d8b",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-49",
+          "nameBm": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6345003",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI PENGURUSAN",
+          "fieldOfStudy": "Business & Management",
+          "categories": [
+            "BUSINESS"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI PENGURUSAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Management with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "1ba51e512762024c12c5c8b4d7aee7a9f2f9e6bdf647c0e81c4521314dca8b1d",
+          "offering": "e45f34041996f6bf1e28aa762718467511a80c6b51750835244dbfef3a0bbb4b"
+        },
+        "fingerprint": "3e7f3bdcbab4faa543d1d44bc57a000a3056542212c2be2f5fc65de5bd59bd31",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "utm-perdana-guide-2026-2027/programme-50",
+          "nameBm": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+          "nameEn": null,
+          "officialCode": "UT6342001",
+          "level": "BACHELOR_DEGREE",
+          "faculty": "FAKULTI PENGURUSAN",
+          "fieldOfStudy": "Business & Management",
+          "categories": [
+            "BUSINESS"
+          ],
+          "categoryEvidence": "Official faculty grouping on guide pages 9–10: FAKULTI PENGURUSAN.",
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Management (Marketing) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Bachelor of Business Administration (International Business) with Honours",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "5c6804be83a67b7f4fbe814881e859ca3dab84ea0605af1b1ff7415f426e8900",
+          "offering": "b2e19db919822b2320aeea08d82683907f3fbf0c06dbd0583c7d51c044a2e9e5"
+        },
+        "fingerprint": "e0976775cdb5ebe01131325ff043300601dabb07646f4aba09a18831d36e702f",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "UTMSPACE reviewed award: Bachelor of Business Administration (International Business) with Honours",
+          "nameBm": null,
+          "nameEn": "Bachelor of Business Administration (International Business) with Honours",
+          "officialCode": null,
+          "level": "BACHELOR_DEGREE",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of Business Administration (International Business) with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      },
+      {
+        "provider": "UTM",
+        "name": "Bachelor of General Studies with Honours",
+        "level": "BACHELOR_DEGREE",
+        "action": "NEW",
+        "reason": null,
+        "pending": true,
+        "possibleDuplicates": [],
+        "keys": {
+          "programme": "4baf01138d049450e64ccb54fb27864df3f655353ba690cddf8bceb58273d6f5",
+          "offering": "8540ecbffe9da72b2f262c3ae7701063b4ff2d4c18d84f7b0d6aa6be29393bd8"
+        },
+        "fingerprint": "c22535b8db58c7cfc12f1876483e9fefdc97dea0b2218a3e9caf45a206d625cc",
+        "record": {
+          "provider": "UTM",
+          "sourceIdentity": "UTMSPACE reviewed award: Bachelor of General Studies with Honours",
+          "nameBm": null,
+          "nameEn": "Bachelor of General Studies with Honours",
+          "officialCode": null,
+          "level": "BACHELOR_DEGREE",
+          "faculty": null,
+          "fieldOfStudy": "Pending classification",
+          "categories": [],
+          "categoryEvidence": null,
+          "duration": null,
+          "careers": [],
+          "academicSession": null,
+          "intake": null,
+          "campus": null,
+          "studyMode": "Full-time",
+          "managingUnit": "UTMSPACE",
+          "applicationRoute": null,
+          "verificationStatus": "PENDING_VERIFICATION",
+          "source": {
+            "url": "https://space.utm.my/utmidp/",
+            "title": "UTMIDP | SPACE UTM",
+            "retrievedAt": "2026-10-25T10:35:37.810Z",
+            "contentHash": "11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168",
+            "scope": "OFFICIAL_DIRECTORY",
+            "evidence": "Full-time; Bachelor of General Studies with Honours. Session and campus require independent evidence."
+          },
+          "requirements": []
+        }
+      }
+    ]
+  }
+}

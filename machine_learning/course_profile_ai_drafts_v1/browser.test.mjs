@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,mkdtemp,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {startReviewServer} from '../course_profile_review_ui/server.mjs';
+test('AI draft table, editing, explicit acceptance/rejection, deferral, export and responsive browser', {timeout:90000},async t=>{
+ const suggestionsFile=fileURLToPath(new URL('./draft-v1/ai-suggestions.json',import.meta.url)),drafts=JSON.parse(await readFile(suggestionsFile,'utf8'));
+ const storage=await mkdtemp(join(tmpdir(),'edupath-ai-browser-TEST-')),app=await startReviewServer({source:drafts.sourceCheckpoint,suggestionsFile,storage,port:0});
+ let browser;t.after(async()=>{if(browser)await browser.close();await app.close();});
+ const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');browser=await chromium.launch({headless:true,channel:'msedge'});
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ await page.goto(app.origin);await page.locator('#profile-select').waitFor();await page.getByRole('button',{name:'AI Draft Suggestions',exact:true}).click();
+ assert.equal(await page.locator('.draft-table tbody tr').count(),36);assert.equal(app.service.state().report.unreviewed,36);
+ assert.equal(await page.locator('#accept-draft [name=confirm]').isChecked(),false);
+ await page.locator('#researcher').fill('TEST-AI-BROWSER');
+ await page.locator('#accept-draft [name=choice]').selectOption('PREPARATION_PRIORITY');
+ await page.locator('#accept-draft [name=rationale]').fill('TEST ONLY: exercising edited AI acceptance, not an actual research decision.');
+ await page.getByRole('button',{name:'Accept Individual Suggestion',exact:true}).click();assert.equal(app.service.state().revision,0);
+ await page.locator('#accept-draft [name=confirm]').check();await page.getByRole('button',{name:'Accept Individual Suggestion',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('#content').textContent.includes('1 accepted'));
+ assert.equal(app.service.state().ai.events[0].editedFromDraft,true);assert.equal(app.service.state().report.labelled,1);
+ await page.locator('#ai-select').selectOption(drafts.suggestions[1].pairId);await page.locator('#reject-draft [name=reason]').fill('TEST ONLY: researcher rejects suggestion.');await page.locator('#reject-draft [name=confirm]').check();
+ await page.getByRole('button',{name:'Reject Individual Suggestion',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#content').textContent.includes('1 rejected'));
+ assert.equal(app.service.state().report.labelled,1);assert.equal(app.service.state().report.unreviewed,35);
+ const missing=drafts.suggestions.find(s=>s.pairId.includes('010'));await page.locator('#ai-select').selectOption(missing.pairId);
+ assert.equal(await page.locator('#accept-draft [name=choice]').inputValue(),'DEFERRED');
+ await page.locator('#accept-draft [name=choice]').selectOption('STRONG_FOUNDATION');await page.locator('#accept-draft [name=confirm]').check();await page.getByRole('button',{name:'Accept Individual Suggestion',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('grade missing'));assert.equal(app.service.state().revision,2);
+ await page.locator('#accept-draft [name=choice]').selectOption('DEFERRED');await page.getByRole('button',{name:'Accept Individual Suggestion',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('#content').textContent.includes('2 accepted'));assert.equal(app.service.state().report.deferred,1);
+ for(const width of [390,768,1440]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow at ${width}`);}
+ if(process.env.EDUPATH_REVIEW_SCREENSHOTS){await mkdir(process.env.EDUPATH_REVIEW_SCREENSHOTS,{recursive:true});await page.screenshot({path:join(process.env.EDUPATH_REVIEW_SCREENSHOTS,'ai-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:850});await page.screenshot({path:join(process.env.EDUPATH_REVIEW_SCREENSHOTS,'ai-mobile.png'),fullPage:true});}
+ await page.getByRole('button',{name:'3. Validate & export',exact:true}).click();await page.getByLabel('New revision name').fill('review-ai-browser-test');await page.getByRole('button',{name:'Export New Revision',exact:true}).click();await page.getByText('Last export (DRAFT)',{exact:false}).waitFor();
+ await page.reload();await page.locator('#profile-select').waitFor();await page.getByRole('button',{name:'AI Draft Suggestions',exact:true}).click();assert.match(await page.locator('main').innerText(),/2 accepted/);
+ await page.locator('#ai-select').focus();await page.keyboard.press('Tab');assert.notEqual(await page.evaluate(()=>document.activeElement.tagName),'BODY');
+ assert.deepEqual(errors,[]);
+});

@@ -1,0 +1,45 @@
+{
+  "run_date": "2026-12-05",
+  "accepted_run": "runs/provisional-v1-2026-12-05-run02",
+  "status": "passed",
+  "suites": [
+    {"command": "machine_learning\\.venv\\Scripts\\python.exe -m unittest discover -s machine_learning\\experimental_academic_interest -p test_*.py -v", "passed": 16, "failed": 0},
+    {"command": "machine_learning\\.venv\\Scripts\\python.exe -m unittest discover -s machine_learning\\data_collection -p test_*.py -v", "passed": 30, "failed": 0}
+  ],
+  "total_passed": 46,
+  "total_failed": 0,
+  "training_executed": true,
+  "models": ["A_academic_only", "B_interest_only", "C_combined"],
+  "source_rows": 100,
+  "provisional_targets": 56,
+  "ambiguous_retained_without_target": 44,
+  "training_rows": 44,
+  "holdout_rows": 12,
+  "cross_validation_folds": 5,
+  "counterfactual_single_feature_interventions": 10500,
+  "plot_inspection": {
+    "confusion_matrices.png": "visually inspected; readable axes, labels and counts",
+    "feature_importance.png": "visually inspected; all three panels readable",
+    "A_academic_only_tree.png": "full tree visually inspected",
+    "B_interest_only_tree.png": "full tree visually inspected",
+    "C_combined_tree.png": "full tree visually inspected; History is the only selected academic split"
+  },
+  "preservation": {
+    "original_csv_models_scripts": "protected SHA256 hashes verified",
+    "human_review_files_and_existing_research_records": "preserved against pre-run hashes",
+    "src_server_shared_prisma_package_vite": "protected SHA256 hashes verified",
+    "real_collection_and_human_export_gates": "remain disabled",
+    "production_model_activation": false,
+    "mysql_accessed": false
+  },
+  "resolved_implementation_errors": [
+    "Initial run failed JSON serialization of NumPy int64 depth/leaves. Cast to Python int; retained incomplete run, reran with unchanged policy/split/grid/seed into a new directory.",
+    "An initial test assumed the human-review workspace was empty. Existing user TEST-001 profile was preserved; test corrected to compare pre-run file set and hashes rather than assert emptiness."
+  ],
+  "limitations": [
+    "Passing tests verifies implementation and preservation, not educational validity.",
+    "All targets remain provisional synthetic labels; no reviewers, approvals or consent were fabricated.",
+    "Combined model is still interest-dominant and worse than interest-only on this small holdout.",
+    "No production build or real-student model evaluation was performed."
+  ]
+}

@@ -1,0 +1,25 @@
+digraph Tree {
+node [shape=box, style="filled", color="black", fontname="helvetica"] ;
+edge [fontname="helvetica"] ;
+0 [label="central_mean <= 4.75\ngini = 0.647\nsamples = 2451\nvalue = [677, 1099, 675]\nclass = PREPARATION_PRIORITY", fillcolor="#d0f9e1"] ;
+1 [label="gini = 0.0\nsamples = 913\nvalue = [0, 913, 0]\nclass = PREPARATION_PRIORITY", fillcolor="#39e581"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label="central_mean <= 6.875\ngini = 0.599\nsamples = 1538\nvalue = [677, 186, 675]\nclass = DEVELOPING_FOUNDATION", fillcolor="#ffffff"] ;
+0 -> 2 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+3 [label="supporting_mean <= 2.875\ngini = 0.253\nsamples = 726\nvalue = [618, 108, 0]\nclass = DEVELOPING_FOUNDATION", fillcolor="#ea975c"] ;
+2 -> 3 ;
+4 [label="gini = 0.0\nsamples = 108\nvalue = [0, 108, 0]\nclass = PREPARATION_PRIORITY", fillcolor="#39e581"] ;
+3 -> 4 ;
+5 [label="gini = 0.0\nsamples = 618\nvalue = [618, 0, 0]\nclass = DEVELOPING_FOUNDATION", fillcolor="#e58139"] ;
+3 -> 5 ;
+6 [label="supporting_mean <= 4.75\ngini = 0.294\nsamples = 812\nvalue = [59.0, 78.0, 675.0]\nclass = STRONG_FOUNDATION", fillcolor="#995eea"] ;
+2 -> 6 ;
+7 [label="supporting_mean <= 2.875\ngini = 0.49\nsamples = 137\nvalue = [59.0, 78.0, 0.0]\nclass = PREPARATION_PRIORITY", fillcolor="#cff9e0"] ;
+6 -> 7 ;
+8 [label="gini = 0.0\nsamples = 78\nvalue = [0, 78, 0]\nclass = PREPARATION_PRIORITY", fillcolor="#39e581"] ;
+7 -> 8 ;
+9 [label="gini = 0.0\nsamples = 59\nvalue = [59, 0, 0]\nclass = DEVELOPING_FOUNDATION", fillcolor="#e58139"] ;
+7 -> 9 ;
+10 [label="gini = 0.0\nsamples = 675\nvalue = [0, 0, 675]\nclass = STRONG_FOUNDATION", fillcolor="#8139e5"] ;
+6 -> 10 ;
+}

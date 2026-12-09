@@ -1,0 +1,11 @@
+{
+  "version": "course-profile-design-v1",
+  "purpose": "DESIGN_ONLY_NO_LABELS_NO_INFERENCE",
+  "sourceHashes": {
+    "visible-courses.json": "09dff6162ed02112d1654a6815783e0183d9e411881e053d828f93db57f0fffe",
+    "attributes.json": "e8eeaa1e68ffd4a6a3096350ea6cd218cff523bf6998723627aac1e01611a382"
+  },
+  "programmes": 120,
+  "offerings": 232,
+  "allAcademicMappingsUnknown": true
+}

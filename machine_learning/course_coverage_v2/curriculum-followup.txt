@@ -1,0 +1,58 @@
+LOCAL CURRICULUM FOLLOW-UP - 2026-12-08
+Research inventory only. No new subject mappings or model inputs asserted.
+
+The database has no populated course structure for the 120 visible programmes.
+This does NOT mean official curriculum documents do not exist.
+
+Existing captured UTM Faculty of Computing handbook:
+../course_evidence_pilot_v1/sources-2026-12-08/utm-computing.pdf
+Official source recorded in that folder's capture.json:
+https://comp.utm.my/wp-content/uploads/2026/10/FC-UTM-UG-Handbook-2026-2027-v3.pdf
+SHA256 f82226d01bf2bad7772a4c799918d45346847543a3ff53412052268d5b124dfd
+No fresh online verification claimed in Phase 4D. Local PDF visually inspected.
+Physical pages 2-4, 43-44, 46, 49, 52 inspected; earlier Phase 4B inspected 40-41.
+Printed page numbers are four lower than physical pages in the programme section.
+
+Additional evidence leads (candidate name correspondences, not verified aliases):
+- SCSTH Data Engineering: physical page 46 (printed 42) lists modules and credits.
+  Candidate catalogue programme 414 / offering 376 / UT6481002, UTM Johor Bahru.
+  Module titles include Discrete Structure, Statistical Data Analysis and Data
+  Engineering Ecosystem. No Form 3 bridge is inferred from these titles.
+- SECRH Computer Networks & Security: physical page 49 (printed 45).
+  Candidate 415 / 377 / UT6481004, UTM Johor Bahru. Curriculum includes elective
+  choices; do not treat every listed elective as compulsory.
+- SECVH Graphics & Multimedia Software: physical page 52 (printed 48).
+  Candidate 416 / 378 / UT6481005, UTM Johor Bahru. Credits and elective groups
+  are present; the relevant module synopses and topic bridges still need review.
+- SCSEH Software Engineering: earlier inspected physical pages 40-41.
+  Candidate 413 / 375 / UT6481006. Preserve the existing old/new award-name
+  ambiguity; older Computer Science (Software Engineering) content must not be
+  silently transferred to the newer Software Engineering award.
+- SCSSH Data Science (Intelligent Analytics): physical pages 43-44 (printed39-40)
+  contain structure and prerequisite flow. No corresponding visible UTM programme
+  was established in the Computing inventory. Do not create a catalogue record
+  or map this content to Bioinformatics (417) or Data Engineering by guesswork.
+
+These documents contain real module/credit differentiation, so they are useful
+inputs for a next extraction revision. They do NOT establish that a higher or
+lower whole-subject Form 3 grade implies suitability for one of these courses.
+Missing: official aliases/award continuity, exact campus/session applicability,
+module learning outcomes, complete core/elective structure extraction, explicit
+Form 3 topic bridges, and review of whether whole-subject grades distinguish
+the resulting learning demands. Curriculum categories/prerequisites alone are
+not an authorised grade-weighting policy.
+
+Other existing sources remain in Phase 4B: UTHM ICT proforma with programming/
+database synopses; UiTM BA111 and AC110 structures plus MAT112 module outcomes;
+UTM Civil module synopses; Form 3 Mathematics, Science and ASK curriculum copies.
+Their limitations and provenance remain unchanged in pilot_definition.json.
+
+SMALLEST PRACTICAL NEXT STEP
+Start with three existing Computing degrees (414/376, 415/377, 416/378). Reuse
+this handbook rather than requesting another upload of it. Obtain official
+module synopses for the distinguishing mandatory modules and explicit evidence
+of their offering applicability. Review those against actual Form 3 outcomes.
+If all supported bridges reduce to the same subject mask, keep the courses tied.
+For useful differentiation, a new curriculum-content feature contract and
+reviewable labels may be necessary; that requires a separate experimental
+dataset and retraining, not changes to programme IDs or arbitrary weights.

@@ -1,0 +1,509 @@
+{
+  "passed": true,
+  "databaseWrites": 0,
+  "checks": [
+    {
+      "search": "AC110",
+      "width": 360,
+      "offeringId": 2,
+      "passed": true
+    },
+    {
+      "search": "AC240",
+      "width": 360,
+      "offeringId": 77,
+      "passed": true
+    },
+    {
+      "search": "EE270",
+      "width": 360,
+      "offeringId": 178,
+      "passed": true
+    },
+    {
+      "search": "BE254",
+      "width": 360,
+      "offeringId": 145,
+      "passed": true
+    },
+    {
+      "search": "LG243",
+      "width": 360,
+      "offeringId": 93,
+      "passed": true
+    },
+    {
+      "search": "CS250",
+      "width": 360,
+      "offeringId": 152,
+      "passed": true
+    },
+    {
+      "search": "MC262",
+      "width": 360,
+      "offeringId": 202,
+      "passed": true
+    },
+    {
+      "search": "PI005",
+      "width": 360,
+      "offeringId": 1,
+      "passed": true
+    },
+    {
+      "search": "AD292",
+      "width": 360,
+      "offeringId": 473,
+      "passed": true
+    },
+    {
+      "search": "FF125",
+      "width": 360,
+      "offeringId": 54,
+      "passed": true
+    },
+    {
+      "search": "AC110",
+      "width": 768,
+      "offeringId": 2,
+      "passed": true
+    },
+    {
+      "search": "AC240",
+      "width": 768,
+      "offeringId": 77,
+      "passed": true
+    },
+    {
+      "search": "EE270",
+      "width": 768,
+      "offeringId": 178,
+      "passed": true
+    },
+    {
+      "search": "BE254",
+      "width": 768,
+      "offeringId": 145,
+      "passed": true
+    },
+    {
+      "search": "LG243",
+      "width": 768,
+      "offeringId": 93,
+      "passed": true
+    },
+    {
+      "search": "CS250",
+      "width": 768,
+      "offeringId": 152,
+      "passed": true
+    },
+    {
+      "search": "MC262",
+      "width": 768,
+      "offeringId": 202,
+      "passed": true
+    },
+    {
+      "search": "PI005",
+      "width": 768,
+      "offeringId": 1,
+      "passed": true
+    },
+    {
+      "search": "AD292",
+      "width": 768,
+      "offeringId": 473,
+      "passed": true
+    },
+    {
+      "search": "FF125",
+      "width": 768,
+      "offeringId": 54,
+      "passed": true
+    },
+    {
+      "search": "AC110",
+      "width": 1440,
+      "offeringId": 2,
+      "passed": true
+    },
+    {
+      "search": "AC240",
+      "width": 1440,
+      "offeringId": 77,
+      "passed": true
+    },
+    {
+      "search": "EE270",
+      "width": 1440,
+      "offeringId": 178,
+      "passed": true
+    },
+    {
+      "search": "BE254",
+      "width": 1440,
+      "offeringId": 145,
+      "passed": true
+    },
+    {
+      "search": "LG243",
+      "width": 1440,
+      "offeringId": 93,
+      "passed": true
+    },
+    {
+      "search": "CS250",
+      "width": 1440,
+      "offeringId": 152,
+      "passed": true
+    },
+    {
+      "search": "MC262",
+      "width": 1440,
+      "offeringId": 202,
+      "passed": true
+    },
+    {
+      "search": "PI005",
+      "width": 1440,
+      "offeringId": 1,
+      "passed": true
+    },
+    {
+      "search": "AD292",
+      "width": 1440,
+      "offeringId": 473,
+      "passed": true
+    },
+    {
+      "search": "FF125",
+      "width": 1440,
+      "offeringId": 54,
+      "passed": true
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "46",
+      "code": "EC110",
+      "provider": "UiTM"
+    },
+    {
+      "id": "48",
+      "code": "EE111",
+      "provider": "UiTM"
+    },
+    {
+      "id": "49",
+      "code": "EE112",
+      "provider": "UiTM"
+    },
+    {
+      "id": "50",
+      "code": "EH110",
+      "provider": "UiTM"
+    },
+    {
+      "id": "51",
+      "code": "EM110",
+      "provider": "UiTM"
+    },
+    {
+      "id": "160",
+      "code": "EC211",
+      "provider": "UiTM"
+    },
+    {
+      "id": "161",
+      "code": "EC222",
+      "provider": "UiTM"
+    },
+    {
+      "id": "162",
+      "code": "EC223",
+      "provider": "UiTM"
+    },
+    {
+      "id": "163",
+      "code": "EC224",
+      "provider": "UiTM"
+    },
+    {
+      "id": "164",
+      "code": "EC240",
+      "provider": "UiTM"
+    },
+    {
+      "id": "172",
+      "code": "EE211",
+      "provider": "UiTM"
+    },
+    {
+      "id": "173",
+      "code": "EE212",
+      "provider": "UiTM"
+    },
+    {
+      "id": "174",
+      "code": "EE222",
+      "provider": "UiTM"
+    },
+    {
+      "id": "175",
+      "code": "EE223",
+      "provider": "UiTM"
+    },
+    {
+      "id": "176",
+      "code": "EE255",
+      "provider": "UiTM"
+    },
+    {
+      "id": "177",
+      "code": "EE260",
+      "provider": "UiTM"
+    },
+    {
+      "id": "178",
+      "code": "EE270",
+      "provider": "UiTM"
+    },
+    {
+      "id": "179",
+      "code": "EH225",
+      "provider": "UiTM"
+    },
+    {
+      "id": "180",
+      "code": "EH230",
+      "provider": "UiTM"
+    },
+    {
+      "id": "181",
+      "code": "EH253",
+      "provider": "UiTM"
+    },
+    {
+      "id": "182",
+      "code": "EM222",
+      "provider": "UiTM"
+    },
+    {
+      "id": "183",
+      "code": "EM242",
+      "provider": "UiTM"
+    },
+    {
+      "id": "184",
+      "code": "EM243",
+      "provider": "UiTM"
+    },
+    {
+      "id": "185",
+      "code": "EM245",
+      "provider": "UiTM"
+    },
+    {
+      "id": "186",
+      "code": "EM246",
+      "provider": "UiTM"
+    },
+    {
+      "id": "361",
+      "code": "UT6526003",
+      "provider": "UTM"
+    },
+    {
+      "id": "362",
+      "code": "UT6522002",
+      "provider": "UTM"
+    },
+    {
+      "id": "363",
+      "code": "UT6523001",
+      "provider": "UTM"
+    },
+    {
+      "id": "364",
+      "code": "UT6523002",
+      "provider": "UTM"
+    },
+    {
+      "id": "365",
+      "code": "UT6523003",
+      "provider": "UTM"
+    },
+    {
+      "id": "366",
+      "code": "UT6521001",
+      "provider": "UTM"
+    },
+    {
+      "id": "367",
+      "code": "UT6525003",
+      "provider": "UTM"
+    },
+    {
+      "id": "368",
+      "code": "UT6521003",
+      "provider": "UTM"
+    },
+    {
+      "id": "369",
+      "code": "UT6525001",
+      "provider": "UTM"
+    },
+    {
+      "id": "370",
+      "code": "UT6524001",
+      "provider": "UTM"
+    },
+    {
+      "id": "371",
+      "code": "UT6524002",
+      "provider": "UTM"
+    },
+    {
+      "id": "372",
+      "code": "UT6544001",
+      "provider": "UTM"
+    },
+    {
+      "id": "373",
+      "code": "UT6524003",
+      "provider": "UTM"
+    },
+    {
+      "id": "374",
+      "code": "UT6522001",
+      "provider": "UTM"
+    },
+    {
+      "id": "412",
+      "code": "UT6524004",
+      "provider": "UTM"
+    },
+    {
+      "id": "413",
+      "code": "UT6523004",
+      "provider": "UTM"
+    },
+    {
+      "id": "414",
+      "code": "UT6521005",
+      "provider": "UTM"
+    },
+    {
+      "id": "420",
+      "code": null,
+      "provider": "KPM"
+    },
+    {
+      "id": "485",
+      "code": "UT6526003",
+      "provider": "UTM"
+    },
+    {
+      "id": "486",
+      "code": "UT6522002",
+      "provider": "UTM"
+    },
+    {
+      "id": "487",
+      "code": "UT6523001",
+      "provider": "UTM"
+    },
+    {
+      "id": "488",
+      "code": "UT6523003",
+      "provider": "UTM"
+    },
+    {
+      "id": "489",
+      "code": "UT6521001",
+      "provider": "UTM"
+    },
+    {
+      "id": "490",
+      "code": "UT6524001",
+      "provider": "UTM"
+    },
+    {
+      "id": "491",
+      "code": "UT6544001",
+      "provider": "UTM"
+    },
+    {
+      "id": "514",
+      "code": "UT6526003",
+      "provider": "UTM"
+    },
+    {
+      "id": "515",
+      "code": "UT6522002",
+      "provider": "UTM"
+    },
+    {
+      "id": "516",
+      "code": "UT6523001",
+      "provider": "UTM"
+    },
+    {
+      "id": "517",
+      "code": "UT6523002",
+      "provider": "UTM"
+    },
+    {
+      "id": "518",
+      "code": "UT6521001",
+      "provider": "UTM"
+    },
+    {
+      "id": "519",
+      "code": "UT6523003",
+      "provider": "UTM"
+    },
+    {
+      "id": "520",
+      "code": "UT6524001",
+      "provider": "UTM"
+    },
+    {
+      "id": "521",
+      "code": "UT6524002",
+      "provider": "UTM"
+    },
+    {
+      "id": "522",
+      "code": "UT6524003",
+      "provider": "UTM"
+    },
+    {
+      "id": "523",
+      "code": "UT6544001",
+      "provider": "UTM"
+    },
+    {
+      "id": "524",
+      "code": "UT6522001",
+      "provider": "UTM"
+    },
+    {
+      "id": "525",
+      "code": "UT6524004",
+      "provider": "UTM"
+    },
+    {
+      "id": "526",
+      "code": "UT6523004",
+      "provider": "UTM"
+    },
+    {
+      "id": "527",
+      "code": "UT6521005",
+      "provider": "UTM"
+    }
+  ],
+  "errors": []
+}

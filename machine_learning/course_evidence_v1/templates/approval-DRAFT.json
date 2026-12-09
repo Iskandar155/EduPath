@@ -1,0 +1,16 @@
+{
+  "status": "DRAFT",
+  "bundleDigest": null,
+  "mappingDigest": null,
+  "rubricHash": null,
+  "validUntil": null,
+  "exportEnabled": false,
+  "protocol": null,
+  "reviewers": [],
+  "coordinator": null,
+  "attestation": {
+    "path": null,
+    "sha256": null
+  },
+  "consents": {}
+}

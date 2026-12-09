@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "checks": 31,
+  "results": [
+    {
+      "asset": "/images/universities/uitm/logo-official.png",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uitm/campus.jpg",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uitm/campus-640.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uitm/campus-1280.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/upsi/logo.png",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/upsi/campus.jpg",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/upsi/campus-640.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/upsi/campus-1280.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uthm/logo.png",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uthm/student-residence.jpg",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uthm/student-residence-640.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/uthm/student-residence-1280.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/utm/logo.png",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/utm/campus.jpg",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/utm/campus-640.webp",
+      "passed": true
+    },
+    {
+      "asset": "/images/universities/utm/campus-1280.webp",
+      "passed": true
+    },
+    {
+      "university": "UiTM",
+      "width": 360,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UPSI",
+      "width": 360,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UTHM",
+      "width": 360,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UTM",
+      "width": 360,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UiTM",
+      "width": 768,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UPSI",
+      "width": 768,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UTHM",
+      "width": 768,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UTM",
+      "width": 768,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UiTM",
+      "width": 1440,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UPSI",
+      "width": 1440,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UTHM",
+      "width": 1440,
+      "aboutAndWebsite": true
+    },
+    {
+      "university": "UTM",
+      "width": 1440,
+      "aboutAndWebsite": true
+    },
+    {
+      "bmWebsite": true
+    },
+    {
+      "roadmapLogos": 4,
+      "liveRoadmapChecked": true
+    },
+    {
+      "imageFailureFallback": true
+    }
+  ],
+  "errors": [],
+  "edupathBrandingUnchanged": true,
+  "apiWrites": 0
+}

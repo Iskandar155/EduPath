@@ -1,0 +1,176 @@
+[
+  {
+    "studentRef": "SYN-BUS-001",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Strong Mathematics, weaker languages",
+    "grades": {
+      "MATH": "A+",
+      "SCI": "B",
+      "BI": "C",
+      "BM": "C+",
+      "HIST": "B+"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-002",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Strong Mathematics with moderate languages",
+    "grades": {
+      "MATH": "A",
+      "SCI": "C",
+      "BI": "B",
+      "BM": "B",
+      "HIST": "C"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-003",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Strong languages, weaker Mathematics",
+    "grades": {
+      "MATH": "C",
+      "SCI": "B",
+      "BI": "A+",
+      "BM": "A",
+      "HIST": "A-"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-004",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Strong languages with moderate Mathematics",
+    "grades": {
+      "MATH": "B",
+      "SCI": "C",
+      "BI": "A-",
+      "BM": "A+",
+      "HIST": "B+"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-005",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Balanced recorded performance",
+    "grades": {
+      "MATH": "B",
+      "SCI": "B",
+      "BI": "B",
+      "BM": "B",
+      "HIST": "B"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-006",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Strong Science, mixed quantitative and language grades",
+    "grades": {
+      "MATH": "B+",
+      "SCI": "A",
+      "BI": "C+",
+      "BM": "B",
+      "HIST": "A"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-007",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Mixed subject performance",
+    "grades": {
+      "MATH": "C+",
+      "SCI": "C",
+      "BI": "B+",
+      "BM": "C",
+      "HIST": "D"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-008",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Several preparation needs",
+    "grades": {
+      "MATH": "D",
+      "SCI": "E",
+      "BI": "D",
+      "BM": "C",
+      "HIST": "E"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-009",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Weak recorded performance across subjects",
+    "grades": {
+      "MATH": "F",
+      "SCI": "E",
+      "BI": "F",
+      "BM": "D",
+      "HIST": "E"
+    },
+    "missingReasons": {},
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-010",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Missing Mathematics",
+    "grades": {
+      "MATH": null,
+      "SCI": "B",
+      "BI": "A",
+      "BM": "B",
+      "HIST": "C"
+    },
+    "missingReasons": {
+      "MATH": "Intentionally absent in a synthetic missing-evidence scenario."
+    },
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-011",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Missing Science",
+    "grades": {
+      "MATH": "A",
+      "SCI": null,
+      "BI": "B",
+      "BM": "B",
+      "HIST": "C"
+    },
+    "missingReasons": {
+      "SCI": "Intentionally absent in a synthetic missing-evidence scenario."
+    },
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  },
+  {
+    "studentRef": "SYN-BUS-012",
+    "origin": "SYNTHETIC_DEMO",
+    "scenario": "Missing English",
+    "grades": {
+      "MATH": "B",
+      "SCI": "B",
+      "BI": null,
+      "BM": "B",
+      "HIST": "A"
+    },
+    "missingReasons": {
+      "BI": "Intentionally absent in a synthetic missing-evidence scenario."
+    },
+    "provenance": "New artificial academic pattern for Phase 4D.2; not a real student or a relabelled original dataset."
+  }
+]

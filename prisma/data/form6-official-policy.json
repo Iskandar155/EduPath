@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "provider": "KPM",
+      "sourceIdentity": "kpm-form6/STEM",
+      "nameBm": "Tingkatan 6 (Bidang STEM)",
+      "nameEn": null,
+      "officialCode": null,
+      "level": "STPM",
+      "faculty": null,
+      "fieldOfStudy": "Pending classification",
+      "categories": [],
+      "categoryEvidence": null,
+      "duration": null,
+      "careers": [],
+      "academicSession": null,
+      "intake": null,
+      "campus": null,
+      "studyMode": null,
+      "managingUnit": "KPM Tingkatan 6",
+      "applicationRoute": null,
+      "verificationStatus": "PENDING_VERIFICATION",
+      "source": {
+        "url": "https://www.moe.gov.my/index.php/syarat-kemasukan",
+        "title": "KPM Syarat Kemasukan ke Tingkatan 6",
+        "retrievedAt": "2026-10-21T19:54:41.072Z",
+        "contentHash": "f6fa6afc7874400a74d99e66ddf6e932d39cd479b3d5130e9b126697c4853926",
+        "scope": "Official Form 6 entry policy, session unspecified",
+        "evidence": "Bidang STEM named in the KPM Form 6 entry requirements. Subject packages depend on centre; no campus/session inferred."
+      },
+      "requirements": []
+    },
+    {
+      "provider": "KPM",
+      "sourceIdentity": "kpm-form6/Sains Sosial",
+      "nameBm": "Tingkatan 6 (Bidang Sains Sosial)",
+      "nameEn": null,
+      "officialCode": null,
+      "level": "STPM",
+      "faculty": null,
+      "fieldOfStudy": "Pending classification",
+      "categories": [],
+      "categoryEvidence": null,
+      "duration": null,
+      "careers": [],
+      "academicSession": null,
+      "intake": null,
+      "campus": null,
+      "studyMode": null,
+      "managingUnit": "KPM Tingkatan 6",
+      "applicationRoute": null,
+      "verificationStatus": "PENDING_VERIFICATION",
+      "source": {
+        "url": "https://www.moe.gov.my/index.php/syarat-kemasukan",
+        "title": "KPM Syarat Kemasukan ke Tingkatan 6",
+        "retrievedAt": "2026-10-21T19:54:41.072Z",
+        "contentHash": "f6fa6afc7874400a74d99e66ddf6e932d39cd479b3d5130e9b126697c4853926",
+        "scope": "Official Form 6 entry policy, session unspecified",
+        "evidence": "Bidang Sains Sosial named in the KPM Form 6 entry requirements. Subject packages depend on centre; no campus/session inferred."
+      },
+      "requirements": []
+    }
+  ]
+}

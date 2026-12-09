@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "review_id": "",
+  "profile_id": "",
+  "profile_sha256": "",
+  "reviewer_ref": "",
+  "rubric_revision": "",
+  "rubric_sha256": "",
+  "review_date": "",
+  "author_type": null,
+  "independent_review": false,
+  "ai_or_simulated_label_used": null,
+  "field_reviews": {
+    "Computing": {
+      "academic_state": "",
+      "observed_subjects": [],
+      "academic_rationale": "",
+      "interest_total": null,
+      "interest_rationale": "",
+      "preparation_needs": ""
+    },
+    "ICT": {
+      "academic_state": "",
+      "observed_subjects": [],
+      "academic_rationale": "",
+      "interest_total": null,
+      "interest_rationale": "",
+      "preparation_needs": ""
+    },
+    "Business": {
+      "academic_state": "",
+      "observed_subjects": [],
+      "academic_rationale": "",
+      "interest_total": null,
+      "interest_rationale": "",
+      "preparation_needs": ""
+    },
+    "Accounting": {
+      "academic_state": "",
+      "observed_subjects": [],
+      "academic_rationale": "",
+      "interest_total": null,
+      "interest_rationale": "",
+      "preparation_needs": ""
+    },
+    "Engineering": {
+      "academic_state": "",
+      "observed_subjects": [],
+      "academic_rationale": "",
+      "interest_total": null,
+      "interest_rationale": "",
+      "preparation_needs": ""
+    }
+  },
+  "supported_fields": [],
+  "uncertainty": "",
+  "status": "in_progress",
+  "rationale": "",
+  "relied_on_nonfeature_evidence": null
+}

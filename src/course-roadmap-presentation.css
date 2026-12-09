@@ -1,0 +1,11 @@
+[data-course-roadmap] .course-preparation-summary > section{border:1px solid #dce7ef;border-radius:10px;padding:12px;margin:10px 0;scroll-margin-top:80px;min-width:0;overflow-wrap:anywhere}
+[data-course-roadmap] .course-preparation-summary h4{margin:0 0 8px}
+[data-course-roadmap] .course-condition-summary{margin:8px 0}
+[data-course-roadmap] .course-condition-details{margin:8px 0;background:#f8fafc;border-radius:8px;padding:8px 10px}
+[data-course-roadmap] .course-condition-details > summary{cursor:pointer;color:#164e63;font-weight:600}
+[data-course-roadmap] .course-reference-link{display:inline-block;background:transparent;color:#1d4ed8;border:0;border-radius:6px;padding:8px 4px;text-align:left;font-size:13px;text-decoration:underline;cursor:pointer}
+[data-course-roadmap] .course-reference-link:focus-visible,[data-course-roadmap] summary:focus-visible,[data-course-roadmap] [data-preparation-route]:focus{outline:2px solid #2563eb;outline-offset:3px}
+[data-course-roadmap] .course-route-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;padding:0;list-style:none}
+[data-course-roadmap] .course-route-options > li{background:#f8fafc;border:1px solid #dce7ef;border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere}
+[data-course-roadmap] .course-route-options p{margin:6px 0;font-size:13px}
+[data-course-roadmap] .requirements-full section{min-width:0;overflow-wrap:anywhere}

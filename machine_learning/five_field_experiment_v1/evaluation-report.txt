@@ -1,0 +1,156 @@
+PHASE 4D.4 — ACTUAL FIVE-FIELD SYNTHETIC EXPERIMENT
+2026-12-09. Offline only. No production model activation.
+
+CATALOGUE AND PROFILE COVERAGE
+Degree pilot (programme/offering IDs, official codes):
+COMPUTING: 413/375 UT6481006 Software Engineering;
+           414/376 UT6481002 Data Engineering;
+           417/379 UT6481003 Bioinformatics.
+ICT: 187/1873 CS240; 363/325 UB6481001.
+BUSINESS_STUDIES: 167/1822 BA272 Finance; 165/1812 BA270 Marketing;
+                  169/1836 BA274 Operations.
+ACCOUNTING: 115/1729 AC240; 449/411 UT6344001.
+ENGINEERING: 399/361 UT6526003 Civil; 400/362 UT6522002 Electrical;
+             404/366 UT6521001 Mechanical.
+Complete official names, universities and campus facts stay in source.json.
+No offering/session facts are guessed from other programmes.
+
+Field            Visible inventory   Degrees   Pilot   Different emphasis profiles
+Computing                       18        14       3                            2
+ICT                              3         2       2                            1
+Business Studies                27        20       3                            3
+Accounting                       5         2       2                            1
+Engineering                     67        55       3                            1
+Total                          120        93      13
+13/120 programme coverage (10.83%), not full-catalogue Top3 coverage.
+Campus duplicates do not occupy separate slots. ICT and Accounting cannot supply
+three distinct degrees from this snapshot, so two are displayed. The other
+107 programmes remain untouched/browseable and have no claimed ML prediction.
+
+EVIDENCE / ASSUMPTION BOUNDARY
+Three Business profiles are copied byte-equivalent as objects from the latest
+valid actual adopted checkpoint. Ten new profiles remain PROPOSED and explicitly
+RESEARCH_ASSUMPTION. No new reviewer names, approvals or adoption timestamps.
+
+Official UTM Data Engineering menu inspected: discrete structures/statistical
+analysis and data systems provide starting context, not a verified Form3 bridge.
+https://comp.utm.my/bachelor-in-computer-science-data-engineering-2026/
+Official Bioinformatics menu inspected: mathematics and biological components
+provide a reason to explore joint Mathematics/Science emphasis. Exact current
+offering/session and Form3 transfer remain unverified; it is a historical reference.
+https://comp.utm.my/secbh/
+For Software Engineering and Civil Engineering, prior local evidence register
+and source locators were reused, retaining their applicability/verification gaps.
+Diploma ICT and AC110 sources were NOT treated as evidence for unrelated degrees.
+See input-v1/source.json evidenceAudit and sources for all original URL/section
+references, dates, findings and limitations. No admissions conditions were used.
+
+Numerical-only computing assumption: Mathematics central, English/BM supporting;
+Software/Data keep the same profile rather than inventing differences.
+Bioinformatics hypothesis: Mathematics/Science central, English/BM supporting.
+ICT degrees: same generic numerical/communication hypothesis, without falsely
+transferring diploma curriculum. Accounting degrees likewise share one hypothesis.
+Engineering degrees: same Mathematics/Science plus communication hypothesis;
+Civil has limited prior topic-overlap evidence, but no numerical specialisation
+weights are invented to distinguish Electrical or Mechanical Engineering.
+History is not emphasised in these limited profiles; no general irrelevance claim.
+
+DATA AND SPLIT
+1,199 synthetic students x 13 courses = 15,587 pairs.
+13,136 labelled; 2,451 deferred with null targets. Missing grades remain null.
+Class totals: PREPARATION_PRIORITY 5,309; DEVELOPING_FOUNDATION 4,122;
+STRONG_FOUNDATION 3,705. All labels SYNTHETIC_POLICY_GENERATED.
+The reused deterministic synthetic generator initially supplies 1,200 students;
+one additional reserved demonstration pattern was removed before splitting.
+This is a separate versioned dataset, not a claim of independent real sampling.
+Shared 80/20 grouped split: 959 train / 240 holdout students.
+10,507 labelled train rows / 2,629 labelled holdout rows.
+No student/group overlap; all course pairs for each student stay in one split.
+Training-only five-fold grouped CV and train-fitted imputation for all models.
+Identical-grade patterns and demo/counterfactual isolation are tested.
+
+RESULTS (fractions; metrics refer ONLY to synthetic label agreement)
+Model          Train acc  Holdout acc  Macro F1   Macro precision  Macro recall
+Grade-only      .879414      .862685    .860484       .860614         .863164
+Course-only     .399543      .422594    .198039       .140865         .333333
+Combined       1.000000     1.000000   1.000000      1.000000        1.000000
+Dummy           .399543      .422594    .198039       .140865         .333333
+
+Tree size: Grade-only depth6/leaves53; Course-only depth3/leaves4;
+Combined depth4/leaves6; Dummy has no tree. Class distribution and full per-class
+precision/recall/F1, per-field tree metrics, CV candidates and confusion matrices
+are stored in run-v1/evaluation.json. Dummy predicts training majority Priority.
+Grade-only training/holdout accuracy gap: about 1.67 percentage points.
+Combined gap: zero; this does not establish real-world validity or lack of bias.
+
+Combined holdout confusion matrix (truth rows, prediction columns):
+                    Priority   Developing   Strong
+Priority               1111            0        0
+Developing                0          907        0
+Strong                    0            0      611
+All four matrices are also plotted in confusion-matrices.png.
+
+FEATURE IMPORTANCE / INTERPRETATION
+Combined: central_mean 73.2381%; supporting_mean 26.7619%; other inputs 0%.
+These means directly depend on student grades AND course emphasis. Zero raw-grade
+importance does not mean grades are ignored: they enter the selected interactions.
+Grade-only: MATH66.21%, BI14.84%, BM12.74%, SCI5.58%, HIST0.63%, small missing-SCI
+effect. These correlations are synthetic, not educational causal evidence.
+Course-only: SCI40.43%, BI58.99%, MATH0.58%, others0%; all resulting leaves still
+predict Priority, so its accuracy equals Dummy. Nonzero impurity importance does
+not imply useful personalised performance.
+Combined features closely match the rule that generated labels. 100% accuracy
+shows reconstruction of that rule, not independent readiness or admission truth.
+No results validate unseen courses, real learners or a universal subject policy.
+
+ACTUAL RELOADED-MODEL DEMONSTRATIONS / COUNTERFACTUALS
+Seven scenarios per field (35 total). 270 one-grade changes per field (1,350 total).
+Field                 Prediction changes   Relative rank changes
+Computing                             74                      46
+ICT                                   43                       0
+Business Studies                      84                      73
+Accounting                            43                       0
+Engineering                           64                       0
+Total                                308                     119
+
+Computing example: MATH C, SCI A, English C, BM C gives Bioinformatics a Strong
+class while Software/Data receive Developing. This difference follows their
+provisional Science emphasis, NOT a verified degree preference.
+Business examples retain Finance/Operations versus Marketing contrasts when
+quantitative and language evidence changes. Exact outputs are in demonstrations.
+ICT, Accounting and Engineering change preparation classes as grades change,
+but courses remain tied inside their field because their profiles are identical.
+Their zero rank changes are an honest limitation, not a failed test to be hidden.
+Weak grades never remove a course; missing required evidence gives no label/rank.
+
+Ranking is dense ordering of MODEL-PREDICTED classes; equal classes have equal
+ranks. Input order within ties is display-only, not a hidden suitability signal.
+No fixed policy label function runs at inference. Model leaf fractions are not
+admission probabilities. Grade-only cannot compare courses at fixed grades, and
+course-only cannot personalise to students; combined interactions enable only the
+differences actually encoded by these research assumptions.
+
+COMPATIBILITY AND SAFETY
+Offline rank(mode, field, grades) is shared by CUSTOM and ASSESSMENT. Mode does
+not affect features/predictions. Field must be supplied by the existing manual
+choice or completed-assessment/tie resolver; academic scoring never changes it.
+This is a tested research adapter contract, NOT an implemented website integration.
+No student-facing route, MySQL/Prisma data, requirement, saved history, PDF,
+assessment scoring or production flag changed. Old Business model preserved.
+
+TEST RESULTS
+18 new expanded tests passed; 20 Phase4D.3 tests passed; 55 earlier research
+regression tests passed (93 total). 319 original regular files passed hash checks.
+The 36-row human review worksheet remains unchanged/unreviewed. Full learned tree
+and confusion-matrix plots were opened and visually checked. No production
+frontend build or browser test is claimed for these research-only code additions.
+Initial preparation encountered a directory symlink during preservation hashing;
+fixed traversal to hash regular files only, without following links. No output
+snapshot existed at that failed attempt. Training run-v1 then completed normally.
+
+NEXT LIMITATION TO ADDRESS
+More synthetic rows cannot create defensible differentiation between identical
+course profiles. Obtain exact course/module evidence or openly justified new
+research features; retain unknowns and real ties. Any new feature/policy revision
+needs retraining, grouped tests and honest scope reporting before considering
+feature-flagged production integration. This phase makes no full-catalogue claim.

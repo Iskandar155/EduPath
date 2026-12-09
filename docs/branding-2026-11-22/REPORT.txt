@@ -1,0 +1,55 @@
+EduPath branding update — 22 November 2026
+
+Implemented
+- Found the supplied image as public/images/edupath-logo.jpg.jpg and renamed it to the requested edupath-logo.jpg. Its bytes are unchanged.
+- Replaced the synthetic book/flag wordmark with one reusable Logo component. The full image includes GUIDING YOUR JOURNEY; the tagline is not duplicated.
+- Full logo on login/registration, shared student/admin sidebar and session loading/error screens. Compact full-image logo in the mobile/tablet topbar.
+- All existing student/admin pages inherit branding through the shared shell, including Universities, Education Roadmap, Academic Results, Career Assessment, History, Favorites, Settings and management pages.
+- Image uses its original 1024:559 ratio, height:auto and object-fit:contain, on a light surface. No filters, recolouring or content crop for the displayed logo.
+- Favicon and application icons use a deterministic crop of ONLY the supplied book/path/star symbol, as requested. The original full artwork is never rewritten.
+- Browser title, description, theme colour, app manifest and Apple touch icon updated.
+- No backend, database, student records, recommendation history or Decision Tree changes.
+
+Files added/modified
+src/Logo.jsx (new)
+src/branding.css (new)
+src/App.jsx
+src/main.jsx
+index.html
+public/images/edupath-logo.jpg (renamed from .jpg.jpg, unchanged contents)
+public/images/edupath-icon-32.png (new)
+public/images/edupath-icon-48.png (new)
+public/images/edupath-icon-180.png (new)
+public/images/edupath-icon-192.png (new)
+public/images/edupath-icon-512.png (new)
+public/favicon.ico (replaced the empty placeholder)
+public/site.webmanifest (new)
+scripts/generate-brand-icons.js (new reproducible non-generative crop/resize)
+scripts/test-branding.js (new read-only live browser checks)
+tests/node/branding.test.js (new regression tests)
+docs/branding-2026-11-22/REPORT.txt, tests.json and screenshots (evidence)
+dist/ (regenerated build output)
+
+Verification
+- npm run build: PASS. Existing >500 kB JavaScript chunk warning remains (about 906 kB); not a build failure.
+- npm test: PASS, 144 tests, 0 failures.
+- Live branding checks: PASS, 69 checks at widths 360, 768 and 1440 through http://edupath.test:8080.
+- Checked login/registration, 9 student routes, 10 admin routes, tablet/mobile drawer, controlled session-loading and connection-error states.
+- Verified title, image loading, original-image checksum, aspect ratio, object-fit, no colour filter, no horizontal overflow, and no overlap with the profile menu.
+- Verified logo, favicon, manifest and application icon URLs return HTTP 200 with nonempty contents.
+- No browser JavaScript page errors detected.
+- Browser API requests limited to GET. No registration, login, save, deletion or database writes performed by these smoke tests. Existing authenticated accounts were accessed with short-lived local test tokens, never logged.
+- Screenshots visually inspected for phone login/dashboard, tablet dashboard, desktop admin dashboard and generated icon.
+- This is a branding regression check, not a new full CRUD or authentication workflow certification.
+
+Commands (PowerShell, project directory)
+npm run build
+npm test
+$env:EDUPATH_SHARP_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/dist/index.mjs'
+node scripts/generate-brand-icons.js
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-branding.js
+
+The two optional utility scripts use the existing bundled Sharp/Playwright runtimes. No package dependencies were installed or changed. Generated icons are committed project assets and do not require Sharp to run or build the app.
+Existing frontend/backend/Nginx processes were reused; no duplicate npm run dev was started.
+Open http://edupath.test:8080 and use Ctrl+F5 if old browser assets remain cached.

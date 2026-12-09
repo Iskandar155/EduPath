@@ -1,0 +1,30 @@
+{
+  "version": "synthetic-course-alignment-v1",
+  "sklearnVersion": "1.9.1",
+  "modelSha256": "69d731d9ae19130d2a5aafe12b32153626aa20380ccef6470d28ff95a3df9c81",
+  "features": [
+    "relevant_mean",
+    "relevant_min",
+    "relevant_count",
+    "relevance_MATH",
+    "relevance_SCI",
+    "relevance_BI",
+    "relevance_BM",
+    "relevance_HIST",
+    "relevance_CS",
+    "relevance_DT",
+    "relevance_ADDMATH",
+    "relevance_GEO",
+    "relevance_ISL",
+    "relevance_PJPK",
+    "relevance_PSV"
+  ],
+  "labels": [
+    "PREPARATION_FOCUS",
+    "MIXED_FOUNDATION",
+    "HIGHER_RECORDED_FOUNDATION"
+  ],
+  "warning": "Experimental agreement with a provisional synthetic policy, NOT educational suitability, expert review or admission eligibility.",
+  "trainingDataOrigin": "SYNTHETIC_ONLY",
+  "contractSha256": "387d72a053c1a512879cb3d28fc6f5e992fb6b1e3b73abee16222601d6d47ea4"
+}

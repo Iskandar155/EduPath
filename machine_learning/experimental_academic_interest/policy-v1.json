@@ -1,0 +1,21 @@
+{
+  "version": "provisional-academic-interest-v1",
+  "provenance": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED",
+  "academic_weight": 0.5,
+  "interest_weight": 0.5,
+  "ambiguity_margin_inclusive": 0.05,
+  "academic_subject_weights": {
+    "Computing": {"mathematics": 0.6, "english": 0.3, "science": 0.1},
+    "ICT": {"mathematics": 0.35, "english": 0.35, "science": 0.2, "bahasa_melayu": 0.1},
+    "Business": {"mathematics": 0.3, "english": 0.25, "bahasa_melayu": 0.25, "history": 0.2},
+    "Accounting": {"mathematics": 0.65, "english": 0.2, "bahasa_melayu": 0.15},
+    "Engineering": {"mathematics": 0.5, "science": 0.5}
+  },
+  "grade_encoding": {"A+": 10, "A": 9, "A-": 8, "B+": 7, "B": 6, "C+": 5.5, "C": 5, "D": 3, "E": 1, "F": 0},
+  "normalization": {"academic": "weighted mean of existing grade encoding divided by 10", "interest": "(raw total - 3) / 12"},
+  "missing_evidence": "retain as incomplete with blank target; no imputed policy labels",
+  "weak_grades": "continuous contributions only; no eligibility cutoff or automatic field exclusion",
+  "reviewer_id": null,
+  "expert_approval": null,
+  "consent": null
+}

@@ -1,0 +1,1642 @@
+{
+  "generatedAt": "2026-11-04T21:46:40.294Z",
+  "scope": "Fill-only source-reviewed durations and new UPSI FMSP requirements. No campus allocation inferred, no overwrites or identity/status changes.",
+  "facts": [
+    {
+      "offeringId": 2,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PERAKAUNAN",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=674",
+        "sourceTitle": "UiTM Terengganu AC110 Diploma in Accountancy",
+        "sourceHash": "a14db29b53b58fc7776c029becd63058d87d6cae0f5b3259128fc6a3ba3136d1",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "fc24cb2b9e2f474fd63294575b19e0315daf33d82900103db215f320290be4e5"
+    },
+    {
+      "offeringId": 19,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA TEKNOLOGI HIGIEN INDUSTRI",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=1105",
+        "sourceTitle": "UiTM Terengganu AS124 Diploma in Industrial Hygiene Technology",
+        "sourceHash": "f8da12c9c41bc9b880e73f452bd75e6c1e9ce4884474c74e62a9902afaa6bbf3",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "84616cb310737208dbf2e43143234355e4ccb619c42cdec8286ad3e2f875788a"
+    },
+    {
+      "offeringId": 27,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA ANALISIS PELABURAN",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=677",
+        "sourceTitle": "UiTM Terengganu BA114 Diploma in Investment Analysis",
+        "sourceHash": "89bf68dbd3d0e91409a04ac0e93fd05cf1fd3a870845046426f47a0f2ea19f2a",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "a05d9f19620e0cbba71c73f7cc465f5da17720102cd64564e4f3b2e93588d332"
+    },
+    {
+      "offeringId": 30,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=678",
+        "sourceTitle": "UiTM Terengganu BA132 Diploma Pengurusan Teknologi Pejabat",
+        "sourceHash": "648728fd59e523e4e45c04a09ccd52ea8b83049276cdca3421bd5515e97ee1b9",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "c004c2fac4dcd685a5ce2c7a25683ba4af7f3eef90d1248c3070c6413c9b3e76"
+    },
+    {
+      "offeringId": 157,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "facts": {
+        "duration": "7 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=696",
+        "sourceTitle": "UiTM Terengganu CS264/CDCS264 Sarjana Muda Sistem Maklumat (Kepujian) Pengkomputeran Perniagaan",
+        "sourceHash": "1c0391ec0d6a17cb5c51de6e186ad02c198a4f528e12f790e2112ccda4e9a1bb",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "136d053c9f91b88b181d620cf0b6c71687cd15e926069a3341bc508643f52012"
+    },
+    {
+      "offeringId": 159,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN)",
+      "facts": {
+        "duration": "7 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=697",
+        "sourceTitle": "UiTM Terengganu CS267/CDCS267 Sarjana Muda Sains Matematik Pemodelan dan Analitik (Kepujian)",
+        "sourceHash": "405ef92a5547ed7f02caf83b3c20ff0978b7ece79b79efc0c2bfea2ca2f4fcbb",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "4a07a1c00edbb6cc35cb02ca4d49e47dff6f1d8788e649f9ddc34e9b50eaeeb6"
+    },
+    {
+      "offeringId": 455,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+      "facts": {
+        "duration": "7 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=698",
+        "sourceTitle": "UiTM Terengganu CS270/CDCS270 Sarjana Muda Sains Komputer (Kepujian) Pengkomputeran Mudah Alih",
+        "sourceHash": "a28b97716de43f48aabed18a9aa3b8bf9d34b93cf6ea68e0b5a40baa703bbcb0",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "1e9183ddd1a43dd5c6e2ff4866004b9fab485fc72e8cd0abf144efac8a84224d"
+    },
+    {
+      "offeringId": 48,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+      "facts": {
+        "duration": "6 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=683",
+        "sourceTitle": "UiTM Terengganu EE111/CEEE111 Diploma Kejuruteraan Elektrik (Elektronik)",
+        "sourceHash": "f86b39443458054264563ba5186d23bc8ca2c40b2fc561e3cb505a3144fdf72f",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "f5715d1abb31be2ac24aa6817ff25d6d8bd71b871b63ba56867ed45e0c0263af"
+    },
+    {
+      "offeringId": 49,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+      "facts": {
+        "duration": "6 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=684",
+        "sourceTitle": "UiTM Terengganu EE112/CEEE112 Diploma Kejuruteraan Elektrik (Kuasa)",
+        "sourceHash": "76d2edc19335f5ce4d12248b3f160f8fdb74fcf0d9d9f666ba17f147b749d1ed",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "42edb9cc93889ddfa596af518a4051bba671b453a404c89bdc07fc03129bc570"
+    },
+    {
+      "offeringId": 55,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN HOTEL",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=685",
+        "sourceTitle": "UiTM Terengganu HM110 Diploma Pengurusan Hotel",
+        "sourceHash": "af5c68c974da39811d09043b6e2a7818ff4f93ba3f1415e4bf05f91138055c88",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "bc5aeb92b9f0142d3de075ce84957110f4613542029e3a1672d7d1c74f7451bc"
+    },
+    {
+      "offeringId": 56,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN PELANCONGAN",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=686",
+        "sourceTitle": "UiTM Terengganu HM111 Diploma Pengurusan Pelancongan",
+        "sourceHash": "9aefb3591a545289190da7ee44406d8a2c13992f4db9f022fe062c25f4f8d14d",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "f75aa7732a7cb02741feeae70fcc921c9b09116594fa5a2a5b51c7e3e40d1575"
+    },
+    {
+      "offeringId": 57,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=687",
+        "sourceTitle": "UiTM Terengganu HM112 Diploma Pengurusan Perkhidmatan Makanan",
+        "sourceHash": "76e0c114b26198310ac3d01e1df664860d472229d03930582e7c8bec3d6cb8c8",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "94a25d7ec1163ce987d3552830c2dde3f4e6b6ee6ed769e1433d83f61e00a26f"
+    },
+    {
+      "offeringId": 58,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SENI KULINARI",
+      "facts": {
+        "duration": "5 semesters (full-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=688",
+        "sourceTitle": "UiTM Terengganu HM115 Diploma Seni Kulinari",
+        "sourceHash": "f8d29b6a22bb0af848c225dde97ecd656116f2073d0b17629bd413b4382492a2",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific full-time duration explicitly stated; code and award matched. Semester units retained. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "f7a6be472d140eed17fe936d67409e85b4495411294f661afb5c4935a1c57323"
+    },
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "facts": {
+        "duration": "8 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+        "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed PDF pages 2 and 3 (footnotes); AT22 / UA6145017, award and existing faculty source identity matched. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "51538d20b8396337ffce6ba6dd81084e766cce4eb29675fb3dcb8d0b9563e4d5"
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "facts": {
+        "duration": "6 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+        "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed PDF pages 3 and 3 (footnotes); AA56 / UA6212002, award and existing faculty source identity matched. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "a88b5e5312fee596cc80d8f5581b7237f213dac9ab2e72f5674244a5e2f6fd20"
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "facts": {
+        "duration": "6 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+        "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed PDF pages 3 and 3 (footnotes); AA06 / UA6212001, award and existing faculty source identity matched. Not evidence of current intake, campus allocation or all delivery modes."
+      },
+      "expectedOfferingVersion": "2270a7f607b780d551aefff979d0a185b44e5c923e9872eaee3da54a6e858430"
+    }
+  ],
+  "identities": [],
+  "requirements": [
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AT22 / UA6145017, laluan STPM. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "2–3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "STPM",
+                "minimum": 2.5
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "E"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Berkemahiran bermain satu alat muzik atau nyanyian."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum ujian MEdSI."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Muzik UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AT22 / UA6145017, laluan MATRICULATION. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "2–3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "MATRICULATION",
+                "minimum": 2.5
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "E"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Berkemahiran bermain satu alat muzik atau nyanyian."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum ujian MEdSI."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Muzik UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AT22 / UA6145017, laluan FOUNDATION. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "2–3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "MANUAL",
+                        "text": "Laluan Asasi: PNGK minimum 2.50."
+                      },
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Matematik",
+                            "minimum": "E"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Matematik Tambahan",
+                            "minimum": "E"
+                          }
+                        ],
+                        "label": null
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Laluan Foundation IPTS dari institusi diiktiraf: PNGK minimum 2.50."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Berkemahiran bermain satu alat muzik atau nyanyian."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum ujian MEdSI."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Muzik UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AT22 / UA6145017, laluan STAM. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "2–3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Minimum Jayyid di peringkat STAM."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "E"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Berkemahiran bermain satu alat muzik atau nyanyian."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum ujian MEdSI."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Muzik UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AT22 / UA6145017, laluan DIPLOMA. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "2–3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "DIPLOMA",
+                "minimum": 2.5
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma daripada institusi diiktiraf dalam mana-mana bidang."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Berkemahiran bermain satu alat muzik atau nyanyian."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum ujian MEdSI."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Muzik UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 256,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "OTHER",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AT22 / UA6145017, laluan OTHER. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "2–3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "MANUAL",
+                    "text": "Diploma Vokasional Malaysia (DVM) daripada institusi diiktiraf, PNGK minimum 2.50 dalam mana-mana bidang. Calon DVM perlu kursus bridging Matematik sebelum bergraduat bagi kesetaraan SPM."
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "MANUAL",
+                        "text": "Laluan sekolah sukan: Pra Universiti KPM-KPT-MSN, PNGK minimum 2.50."
+                      },
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Matematik",
+                            "minimum": "E"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Matematik Tambahan",
+                            "minimum": "E"
+                          }
+                        ],
+                        "label": null
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "GCE A-Level: minimum gred B dalam mana-mana dua mata pelajaran."
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "International Baccalaureate Diploma (IBD) daripada institusi diiktiraf: PNGK minimum 2.50 seperti dinyatakan sumber; pengesahan kesetaraan oleh UPSI."
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "AUSMAT / SAM / CPU: minimum gred C bagi mana-mana tiga mata pelajaran."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Berkemahiran bermain satu alat muzik atau nyanyian."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum ujian MEdSI."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Muzik UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA56 / UA6212002, laluan STPM. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "STPM",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Tari UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA56 / UA6212002, laluan MATRICULATION. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "MATRICULATION",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Tari UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA56 / UA6212002, laluan FOUNDATION. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "MANUAL",
+                        "text": "Laluan Asasi: PNGK minimum 2.00."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Laluan Foundation IPTS dari institusi diiktiraf: PNGK minimum 2.50."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Tari UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA56 / UA6212002, laluan STAM. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Minimum Jayyid di peringkat STAM."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Tari UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA56 / UA6212002, laluan DIPLOMA. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "DIPLOMA",
+                "minimum": 2.5
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma daripada institusi diiktiraf dalam mana-mana bidang."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Tari UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 257,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "OTHER",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA56 / UA6212002, laluan OTHER. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "MANUAL",
+                    "text": "Diploma Vokasional Malaysia (DVM) daripada institusi diiktiraf, PNGK minimum 2.50 dalam mana-mana bidang."
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "MANUAL",
+                        "text": "Laluan sekolah sukan: Pra Universiti KPM-KPT-MSN, PNGK minimum 2.50."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "GCE A-Level: minimum gred B dalam mana-mana dua mata pelajaran."
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "International Baccalaureate Diploma (IBD) daripada institusi diiktiraf: PNGK minimum 2.50 seperti dinyatakan sumber; pengesahan kesetaraan oleh UPSI."
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "AUSMAT / SAM / CPU: minimum gred C bagi mana-mana tiga mata pelajaran."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Tari UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA06 / UA6212001, laluan STPM. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "STPM",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Teater UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA06 / UA6212001, laluan MATRICULATION. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "MATRICULATION",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Teater UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA06 / UA6212001, laluan FOUNDATION. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "MANUAL",
+                        "text": "Laluan Asasi: PNGK minimum 2.00."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Laluan Foundation IPTS dari institusi diiktiraf: PNGK minimum 2.50."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Teater UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA06 / UA6212001, laluan STAM. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Minimum Jayyid di peringkat STAM."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Teater UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA06 / UA6212001, laluan DIPLOMA. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "DIPLOMA",
+                "minimum": 2.5
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma daripada institusi diiktiraf dalam mana-mana bidang."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Teater UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 258,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "OTHER",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FMSP.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:46:40.294Z",
+        "conditions": {
+          "officialText": "Syarat khusus AA06 / UA6212001, laluan OTHER. Peraturan yang disemak dipaparkan di bawah; rujuk sumber rasmi bagi teks asal.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Syarat am universiti belum diwakili sepenuhnya. Maklumat rujukan, bukan pengesahan pengambilan sesi semasa.",
+            "Nota pengecualian ujian khas untuk diploma UPSI berkaitan dikekalkan; tiada pengecualian temu duga diandaikan."
+          ],
+          "sourceTitle": "UPSI FMSP official undergraduate entry requirements",
+          "sourcePages": "3",
+          "sourceHash": "923698c0faa256bd37bc0fcee3c387376974a8eb3530e7e618b448081782c5f7",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "MANUAL",
+                    "text": "Diploma Vokasional Malaysia (DVM) daripada institusi diiktiraf, PNGK minimum 2.50 dalam mana-mana bidang."
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "MANUAL",
+                        "text": "Laluan sekolah sukan: Pra Universiti KPM-KPT-MSN, PNGK minimum 2.50."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "GCE A-Level: minimum gred B dalam mana-mana dua mata pelajaran."
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "International Baccalaureate Diploma (IBD) daripada institusi diiktiraf: PNGK minimum 2.50 seperti dinyatakan sumber; pengesahan kesetaraan oleh UPSI."
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "AUSMAT / SAM / CPU: minimum gred C bagi mana-mana tiga mata pelajaran."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat khusus ini tidak menggantikan syarat am universiti."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian khas dan temu duga. Calon lepasan Diploma Teater UPSI dikecualikan daripada ujian khas bagi program ini; nota sumber tidak mengecualikan temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    }
+  ],
+  "held": [
+    {
+      "offeringId": 2,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=674",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 19,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=1105",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 27,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=677",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 30,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=678",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 157,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=696",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 159,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=697",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 455,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=698",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 48,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=683",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 49,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=684",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 55,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=685",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 56,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=686",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 57,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=687",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    },
+    {
+      "offeringId": 58,
+      "field": "campus",
+      "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=688",
+      "reason": "This page documents one regional campus, whereas the existing offering is a university-wide intake with no campus allocation. Do not turn a partial campus list into an exclusive campus or infer current-session allocation."
+    }
+  ],
+  "programmesToInsert": [],
+  "deletions": [],
+  "relationshipMigrations": [],
+  "manifestHash": "c2c4a928a3ebf7b3b0c374e06b7fc5cbc0129769fe476e08dd3acfe42b74bd24"
+}

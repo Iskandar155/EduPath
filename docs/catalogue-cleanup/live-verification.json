@@ -1,0 +1,42 @@
+{
+  "testedAt": "2026-11-04T16:37:59.215Z",
+  "passed": true,
+  "urls": [
+    {
+      "url": "http://localhost:5173",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080/api/health",
+      "status": 200
+    }
+  ],
+  "archivedId": 22,
+  "retainedId": 326,
+  "officialOfferings": 2,
+  "historyRecordsStillReadable": 2,
+  "protectedState": {
+    "hash": "d16bc8111aa201217e64ea9abf568f0cd38ee328bb248d6ece009fdd0305c98c",
+    "counts": {
+      "user": 2,
+      "studentProfile": 1,
+      "subject": 10,
+      "academicResult": 10,
+      "careerQuestion": 10,
+      "careerAnswer": 10,
+      "assessmentAttempt": 2,
+      "favorite": 1,
+      "recommendation": 7,
+      "report": 8
+    }
+  },
+  "databaseWrites": 0
+}

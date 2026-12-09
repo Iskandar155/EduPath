@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UiTM",
+      "width": 1440,
+      "routes": 1,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UTM",
+      "width": 1440,
+      "routes": 5,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UTHM",
+      "width": 1440,
+      "routes": 1,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UPSI",
+      "width": 1440,
+      "routes": 5,
+      "passed": true
+    },
+    {
+      "name": "Roadmap comparison, shared viewer, max-three, modal focus/Escape, bilingual",
+      "width": 1440,
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "name": "Roadmap comparison, shared viewer, max-three, modal focus/Escape, bilingual",
+      "width": 1440,
+      "lang": "bm",
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UiTM",
+      "width": 768,
+      "routes": 1,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UTM",
+      "width": 768,
+      "routes": 5,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UTHM",
+      "width": 768,
+      "routes": 1,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UPSI",
+      "width": 768,
+      "routes": 5,
+      "passed": true
+    },
+    {
+      "name": "Roadmap comparison, shared viewer, max-three, modal focus/Escape, bilingual",
+      "width": 768,
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "name": "Roadmap comparison, shared viewer, max-three, modal focus/Escape, bilingual",
+      "width": 768,
+      "lang": "bm",
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UiTM",
+      "width": 360,
+      "routes": 1,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UTM",
+      "width": 360,
+      "routes": 5,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UTHM",
+      "width": 360,
+      "routes": 1,
+      "passed": true
+    },
+    {
+      "name": "Compact cards, routes, full conditions, keyboard, one-card group",
+      "provider": "UPSI",
+      "width": 360,
+      "routes": 5,
+      "passed": true
+    },
+    {
+      "name": "Roadmap comparison, shared viewer, max-three, modal focus/Escape, bilingual",
+      "width": 360,
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "name": "Roadmap comparison, shared viewer, max-three, modal focus/Escape, bilingual",
+      "width": 360,
+      "lang": "bm",
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "dashboard",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "profile",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "academic-results",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "career-assessment",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "history",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "favorites",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "dashboard",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "profile",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "academic-results",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "career-assessment",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "history",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "name": "Existing student page smoke test",
+      "path": "favorites",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "name": "Existing admin page smoke test",
+      "path": "dashboard",
+      "passed": true
+    },
+    {
+      "name": "Existing admin page smoke test",
+      "path": "students",
+      "passed": true
+    },
+    {
+      "name": "Existing admin page smoke test",
+      "path": "catalogue",
+      "passed": true
+    },
+    {
+      "name": "Existing admin page smoke test",
+      "path": "reports",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "databaseBefore": "682a6a0e6ce6c3760ef3f8f3ff78c157ba6017dc027ad03ab136ecf992e0f6f4",
+  "databaseAfter": "682a6a0e6ce6c3760ef3f8f3ff78c157ba6017dc027ad03ab136ecf992e0f6f4",
+  "databaseUnchanged": true,
+  "decisionTreeAndSchemaHash": "5b9682edcaa5361ac5931c8a4bc9232b4487e374ab7491444b8559ab02be1630",
+  "decisionOutputUnchanged": true,
+  "databaseWrites": 0
+}

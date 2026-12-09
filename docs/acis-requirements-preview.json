@@ -1,0 +1,2424 @@
+{
+  "manifest": {
+    "version": 1,
+    "records": [
+      {
+        "offeringId": 66,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA MUAMALAT",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC110 DIPLOMA MUAMALAT",
+            "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+            "programmeCode": "IC110",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Keputusan SPM mulai 2013 memerlukan lulus Sejarah. Kelayakan setara perlu diiktiraf Kerajaan Malaysia."
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 66,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA MUAMALAT",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC110 DIPLOMA MUAMALAT",
+            "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+            "programmeCode": "IC110",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Inggeris",
+                  "minimum": "C"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Tasawwur Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Syariah Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Dirasat Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Usul Al-Din",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Syariah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Tinggi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Komunikasi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Adab Wa Al-Balaghah",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik Tambahan",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 66,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA MUAMALAT",
+        "requirement": {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC110 DIPLOMA MUAMALAT",
+            "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+            "programmeCode": "IC110",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "MANUAL",
+                      "text": "Lulus Naik Taraf Pra-Diploma Pengajian Islam UiTM (IC001/IC002)."
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma UiTM Sains (PD007/PD008) atau Perdagangan (BA002/BA003)."
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Tasawwur Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Syariah Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Dirasat Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Usul Al-Din",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Syariah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                              "minimum": "C"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Tinggi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Komunikasi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Adab Wa Al-Balaghah",
+                              "minimum": "E"
+                            }
+                          ],
+                          "label": null
+                        }
+                      ],
+                      "label": "Pra-Diploma lain yang disenaraikan"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus penilaian MQA melalui ujian aptitud dan portfolio."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Umur minimum 20 tahun pada tahun permohonan; sekurang-kurangnya lima tahun pengalaman kerja berkaitan."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus temu duga fakulti."
+                        }
+                      ],
+                      "label": "APEL"
+                    }
+                  ],
+                  "label": "Pra-Diploma atau APEL — laluan alternatif, bukan syarat tambahan SPM"
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 67,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENGURUSAN HALAL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC120 DIPLOMA PENGURUSAN HALAL",
+            "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+            "programmeCode": "IC120",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Keputusan SPM mulai 2013 memerlukan lulus Sejarah. Kelayakan setara perlu diiktiraf Kerajaan Malaysia."
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 67,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENGURUSAN HALAL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC120 DIPLOMA PENGURUSAN HALAL",
+            "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+            "programmeCode": "IC120",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Inggeris",
+                  "minimum": "C"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Tasawwur Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Syariah Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Dirasat Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Usul Al-Din",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Syariah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Tinggi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Komunikasi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Adab Wa Al-Balaghah",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik Tambahan",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 67,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENGURUSAN HALAL",
+        "requirement": {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC120 DIPLOMA PENGURUSAN HALAL",
+            "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+            "programmeCode": "IC120",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "MANUAL",
+                      "text": "Lulus Naik Taraf Pra-Diploma Pengajian Islam UiTM (IC001/IC002)."
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma UiTM Sains (PD007/PD008) atau Perdagangan (BA002/BA003)."
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Tasawwur Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Syariah Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Dirasat Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Usul Al-Din",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Syariah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                              "minimum": "C"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Tinggi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Komunikasi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Adab Wa Al-Balaghah",
+                              "minimum": "E"
+                            }
+                          ],
+                          "label": null
+                        }
+                      ],
+                      "label": "Pra-Diploma lain yang disenaraikan"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus penilaian MQA melalui ujian aptitud dan portfolio."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Umur minimum 20 tahun pada tahun permohonan; sekurang-kurangnya lima tahun pengalaman kerja berkaitan."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus temu duga fakulti."
+                        }
+                      ],
+                      "label": "APEL"
+                    }
+                  ],
+                  "label": "Pra-Diploma atau APEL — laluan alternatif, bukan syarat tambahan SPM"
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 68,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC130 DIPLOMA PENDIDIKAN ISLAM",
+            "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+            "programmeCode": "IC130",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Keputusan SPM mulai 2013 memerlukan lulus Sejarah. Kelayakan setara perlu diiktiraf Kerajaan Malaysia."
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 68,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC130 DIPLOMA PENDIDIKAN ISLAM",
+            "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+            "programmeCode": "IC130",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Inggeris",
+                  "minimum": "C"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Islam",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Tasawwur Islam",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Syariah Islamiah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Al-Quran dan Al-Sunnah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Dirasat Islamiah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Usul Al-Din",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Syariah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                      "minimum": "B+"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Tinggi",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Komunikasi",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Bahasa Arab",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Adab Wa Al-Balaghah",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik Tambahan",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Wajib lulus ujian serta temu duga fakulti."
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Perlu berupaya menjalankan komponen amali."
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 68,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+        "requirement": {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "sourceTitle": "UiTM ACIS — IC130 DIPLOMA PENDIDIKAN ISLAM",
+            "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+            "programmeCode": "IC130",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma Pengajian Islam UiTM (IC001/IC002), PNGK sekurang-kurangnya 3.30."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "TAJ080 Bahasa Arab memerlukan sekurang-kurangnya B+."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus ujian serta temu duga fakulti."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Perlu berupaya menjalankan komponen amali."
+                        }
+                      ],
+                      "label": "Pra-Diploma Pengajian Islam"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma UiTM Sains (AS007/AS008), Perdagangan (BA002/BA003), atau Sains STEM C & Sastera (AS002/AS003), PNGK sekurang-kurangnya 3.30."
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Islam",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Tasawwur Islam",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Syariah Islamiah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Al-Quran dan Al-Sunnah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Dirasat Islamiah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Usul Al-Din",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Syariah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                              "minimum": "B+"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Tinggi",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Komunikasi",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Bahasa Arab",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Adab Wa Al-Balaghah",
+                              "minimum": "C"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus ujian serta temu duga fakulti."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Perlu berupaya menjalankan komponen amali."
+                        }
+                      ],
+                      "label": "Pra-Diploma lain yang disenaraikan"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus penilaian MQA melalui ujian aptitud dan portfolio."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Umur minimum 20 tahun pada tahun permohonan; sekurang-kurangnya lima tahun pengalaman kerja berkaitan."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus temu duga fakulti."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Perlu berupaya menjalankan komponen amali."
+                        }
+                      ],
+                      "label": "APEL"
+                    }
+                  ],
+                  "label": "Pra-Diploma atau APEL — laluan alternatif, bukan syarat tambahan SPM"
+                }
+              ],
+              "label": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  "preview": {
+    "previewHash": "bd0ae9e8c341a040b65155b485c4f936e9fb77350dd01b89041ac20ff01af348",
+    "counts": {
+      "NEW": 9,
+      "MATCH": 0,
+      "REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0
+    },
+    "rows": [
+      {
+        "offeringId": 66,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA MUAMALAT",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC110 DIPLOMA MUAMALAT",
+            "sourcePages": null,
+            "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+            "programmeCode": "IC110",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Keputusan SPM mulai 2013 memerlukan lulus Sejarah. Kelayakan setara perlu diiktiraf Kerajaan Malaysia."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 66,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA MUAMALAT",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC110 DIPLOMA MUAMALAT",
+            "sourcePages": null,
+            "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+            "programmeCode": "IC110",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Inggeris",
+                  "minimum": "C"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Tasawwur Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Syariah Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Dirasat Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Usul Al-Din",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Syariah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Tinggi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Komunikasi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Adab Wa Al-Balaghah",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik Tambahan",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 66,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA MUAMALAT",
+        "requirement": {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC110 DIPLOMA MUAMALAT",
+            "sourcePages": null,
+            "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+            "programmeCode": "IC110",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "MANUAL",
+                      "text": "Lulus Naik Taraf Pra-Diploma Pengajian Islam UiTM (IC001/IC002)."
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma UiTM Sains (PD007/PD008) atau Perdagangan (BA002/BA003)."
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Tasawwur Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Syariah Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Dirasat Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Usul Al-Din",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Syariah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                              "minimum": "C"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Tinggi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Komunikasi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Adab Wa Al-Balaghah",
+                              "minimum": "E"
+                            }
+                          ],
+                          "label": null
+                        }
+                      ],
+                      "label": "Pra-Diploma lain yang disenaraikan"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus penilaian MQA melalui ujian aptitud dan portfolio."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Umur minimum 20 tahun pada tahun permohonan; sekurang-kurangnya lima tahun pengalaman kerja berkaitan."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus temu duga fakulti."
+                        }
+                      ],
+                      "label": "APEL"
+                    }
+                  ],
+                  "label": "Pra-Diploma atau APEL — laluan alternatif, bukan syarat tambahan SPM"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 67,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENGURUSAN HALAL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC120 DIPLOMA PENGURUSAN HALAL",
+            "sourcePages": null,
+            "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+            "programmeCode": "IC120",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Keputusan SPM mulai 2013 memerlukan lulus Sejarah. Kelayakan setara perlu diiktiraf Kerajaan Malaysia."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 67,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENGURUSAN HALAL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC120 DIPLOMA PENGURUSAN HALAL",
+            "sourcePages": null,
+            "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+            "programmeCode": "IC120",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Inggeris",
+                  "minimum": "C"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Tasawwur Islam",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Syariah Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Al-Quran dan Al-Sunnah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Dirasat Islamiah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Usul Al-Din",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Syariah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Tinggi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Komunikasi",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Bahasa Arab",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Adab Wa Al-Balaghah",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik",
+                      "minimum": "E"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik Tambahan",
+                      "minimum": "E"
+                    }
+                  ],
+                  "label": null
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 67,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENGURUSAN HALAL",
+        "requirement": {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC120 DIPLOMA PENGURUSAN HALAL",
+            "sourcePages": null,
+            "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+            "programmeCode": "IC120",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "MANUAL",
+                      "text": "Lulus Naik Taraf Pra-Diploma Pengajian Islam UiTM (IC001/IC002)."
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma UiTM Sains (PD007/PD008) atau Perdagangan (BA002/BA003)."
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Tasawwur Islam",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Syariah Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Al-Quran dan Al-Sunnah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Dirasat Islamiah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Usul Al-Din",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Syariah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                              "minimum": "C"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Tinggi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Komunikasi",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Bahasa Arab",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                              "minimum": "E"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Adab Wa Al-Balaghah",
+                              "minimum": "E"
+                            }
+                          ],
+                          "label": null
+                        }
+                      ],
+                      "label": "Pra-Diploma lain yang disenaraikan"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus penilaian MQA melalui ujian aptitud dan portfolio."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Umur minimum 20 tahun pada tahun permohonan; sekurang-kurangnya lima tahun pengalaman kerja berkaitan."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus temu duga fakulti."
+                        }
+                      ],
+                      "label": "APEL"
+                    }
+                  ],
+                  "label": "Pra-Diploma atau APEL — laluan alternatif, bukan syarat tambahan SPM"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 68,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC130 DIPLOMA PENDIDIKAN ISLAM",
+            "sourcePages": null,
+            "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+            "programmeCode": "IC130",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Keputusan SPM mulai 2013 memerlukan lulus Sejarah. Kelayakan setara perlu diiktiraf Kerajaan Malaysia."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 68,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC130 DIPLOMA PENDIDIKAN ISLAM",
+            "sourcePages": null,
+            "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+            "programmeCode": "IC130",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Inggeris",
+                  "minimum": "C"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Islam",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Tasawwur Islam",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Pendidikan Syariah Islamiah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Al-Quran dan Al-Sunnah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Dirasat Islamiah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Usul Al-Din",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Syariah",
+                      "minimum": "B+"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                      "minimum": "B+"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Tinggi",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Bahasa Arab Komunikasi",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Turath Bahasa Arab",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Al-Adab Wa Al-Balaghah",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Matematik Tambahan",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Wajib lulus ujian serta temu duga fakulti."
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Perlu berupaya menjalankan komponen amali."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 68,
+        "provider": "UiTM",
+        "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+        "requirement": {
+          "qualificationRoute": "OTHER",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-10-28T07:08:05.860Z",
+          "conditions": {
+            "officialText": "Rujukan halaman program ACIS; syarat am dan syarat khas perlu dibaca bersama. Sesi pengambilan tidak dinyatakan dalam sumber ini.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM ACIS — IC130 DIPLOMA PENDIDIKAN ISLAM",
+            "sourcePages": null,
+            "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+            "programmeCode": "IC130",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Permohonan terhad kepada keturunan Melayu, Anak Negeri Sabah/Sarawak dan Orang Asli sebagaimana dasar pada halaman program."
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma Pengajian Islam UiTM (IC001/IC002), PNGK sekurang-kurangnya 3.30."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "TAJ080 Bahasa Arab memerlukan sekurang-kurangnya B+."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus ujian serta temu duga fakulti."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Perlu berupaya menjalankan komponen amali."
+                        }
+                      ],
+                      "label": "Pra-Diploma Pengajian Islam"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus Naik Taraf Pra-Diploma UiTM Sains (AS007/AS008), Perdagangan (BA002/BA003), atau Sains STEM C & Sastera (AS002/AS003), PNGK sekurang-kurangnya 3.30."
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Islam",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Tasawwur Islam",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Pendidikan Syariah Islamiah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Al-Quran dan Al-Sunnah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Dirasat Islamiah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Usul Al-Din",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Syariah",
+                              "minimum": "B+"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Manahij Al-‘Ulum Al-Islamiah",
+                              "minimum": "B+"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "ANY",
+                          "children": [
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Tinggi",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Bahasa Arab Komunikasi",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Turath Bahasa Arab",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Lughah Al-Arabiah Al-Mu’asirah",
+                              "minimum": "C"
+                            },
+                            {
+                              "type": "GRADE",
+                              "qualification": "SPM",
+                              "subject": "Al-Adab Wa Al-Balaghah",
+                              "minimum": "C"
+                            }
+                          ],
+                          "label": null
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus ujian serta temu duga fakulti."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Perlu berupaya menjalankan komponen amali."
+                        }
+                      ],
+                      "label": "Pra-Diploma lain yang disenaraikan"
+                    },
+                    {
+                      "type": "ALL",
+                      "children": [
+                        {
+                          "type": "MANUAL",
+                          "text": "Lulus penilaian MQA melalui ujian aptitud dan portfolio."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Umur minimum 20 tahun pada tahun permohonan; sekurang-kurangnya lima tahun pengalaman kerja berkaitan."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Wajib lulus temu duga fakulti."
+                        },
+                        {
+                          "type": "MANUAL",
+                          "text": "Perlu berupaya menjalankan komponen amali."
+                        }
+                      ],
+                      "label": "APEL"
+                    }
+                  ],
+                  "label": "Pra-Diploma atau APEL — laluan alternatif, bukan syarat tambahan SPM"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "offeringId": 66,
+      "code": "IC110",
+      "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+      "sourceHash": "d18581e95467b856810c7b12c0d884e045c53782c98f32fb7bf41451f0e2271e",
+      "reviewedAt": "2026-10-28T07:08:05.860Z",
+      "sessionConfirmed": false
+    },
+    {
+      "offeringId": 67,
+      "code": "IC120",
+      "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+      "sourceHash": "2934a698ca846f38e592e4983494c4d65832f316738caa139ca0f640abbfdf32",
+      "reviewedAt": "2026-10-28T07:08:05.860Z",
+      "sessionConfirmed": false
+    },
+    {
+      "offeringId": 68,
+      "code": "IC130",
+      "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+      "sourceHash": "ccdb8fd487334520f8a23415d9ab1013f75752e94cbe7be333843978aaeb9ae0",
+      "reviewedAt": "2026-10-28T07:08:05.860Z",
+      "sessionConfirmed": false
+    }
+  ],
+  "retainedApprovals": [
+    66,
+    67,
+    68
+  ],
+  "scope": "Insert missing requirements only; preserve existing current-intake approvals atomically after explicit confirmation. Undated faculty policies are not proof of current intake."
+}

@@ -1,0 +1,69 @@
+REUSABLE SCHEMA AND MINIMUM EXPANSION
+
+Current new-model support: Business only, exactly three adopted course profiles.
+No other field profile is silently generated, adopted or assigned relevance.
+The frozen 2026-12-08 catalogue is the inventory source, not a fresh MySQL query.
+
+Reuse Phase 4D.2 profile structure unchanged: exact programme/offering identity,
+revision, five CENTRAL/SUPPORTING/NOT_EMPHASISED values, per-subject rationale,
+assumption reference/basis/limitations, scope applicability, unknown information,
+actual researcher adoption and content hash. Keep new labels separate and marked
+SYNTHETIC_POLICY_GENERATED. Preserve missing grades. All research assumptions must
+be made explicit; a programme name is only a curation lead.
+
+Minimum for any within-field comparison is TWO distinct programmes per field:
+eight additional profiles across the four remaining fields. They need actually
+different, justified/adopted feature profiles for different predictions to be
+possible. Different IDs alone cannot distinguish identical feature profiles.
+Three distinct slots require THREE programmes at the SAME destination level;
+do not treat multiple campuses as different courses or mix degrees and diplomas
+just to fill three positions.
+
+Frozen inventory limits and practical degree-first target:
+Field          Visible total   Degrees   Current adopted   Next degree profiles
+Computing                 18        14                 0                      3
+ICT                        3         2                 0                      2
+Business                  27        20                 3                      0
+Accounting                 5         2                 0                      2
+Engineering               67        55                 0                      3
+This is TEN additional profiles for a degree-first 3/2/3/2/3 five-field demo.
+ICT and Accounting must show only two degree choices with this inventory.
+For literal three slots in every field, twelve extra profiles plus genuinely
+available same-level catalogue options are needed; this phase cannot invent them.
+
+Existing curation LEADS (not approved academic mappings):
+- Computing: 414/376 UT6481002 Data Engineering; 417/379 UT6481003 Bioinformatics;
+  416/378 UT6481005 Graphics and Multimedia Software (degree candidates).
+- ICT: 187/1873 CS240 and 363/325 UB6481001 (two degree candidates).
+  322/284 UB4481001 is a diploma, not an automatic third degree option.
+- Accounting degree: 115/1729 AC240 and 449/411 UT6344001. Exact offering
+  applicability must be reviewed, not extrapolated to other campuses.
+  Prior diploma leads 40/639 AC110, 41/1558 AC120 and 390/685 are a separate
+  optional diploma pilot, not replacements for degree-level candidates.
+- Engineering: prior candidates 319/281 Civil, 320/282 Electrical, 321/283
+  Mechanical are DIPLOMAS. For a degree-first demo choose three actual degree
+  offerings from the existing inventory before assigning/adopting any profiles.
+These are contextual identities only. Their names do not establish relevance.
+
+SMALLEST NEXT IMPLEMENTATION
+1. Pick exact same-level programme/offering records; inspect available facts.
+2. Researcher documents and explicitly adopts provisional five-subject emphasis,
+   rationales and limits. Unknown relevance stays UNKNOWN; do not force variation.
+3. If course profiles have identical features, retain tied predictions. Additional
+   honest curriculum/topic features may be needed; adopting a name-based split
+   merely to create ranks is not sufficient.
+4. Prepare a NEW source revision. Generalise the Business-only source selector
+   after identity/profile validation, not by removing evidence guards.
+5. Reassess the Business simulation policy explicitly for new profiles. Its
+   thresholds and means are not validated general educational rules. Profiles
+   without a central/supporting group currently defer; do not silently invent one.
+6. Generate a NEW synthetic dataset/version and retrain a NEW model. Group all
+   pairs from each student together across fields; fit preprocessing/tuning only
+   on training groups. Add held-out-course tests before claiming unseen-course use.
+7. Demonstrate real-course grade sensitivity per field, report unresolved ties,
+   missing evidence and abstentions. Never change rules to meet a class quota.
+8. Separately design any >3 candidate cutoff and user-visible ties. Only after
+   testing and a separate integration request consider feature-flagged UI use.
+
+None of these new field adoptions, datasets or integration changes were performed
+in Phase 4D.3. Current synthetic accuracy must not be reused as their validation.

@@ -1,0 +1,67 @@
+{
+  "reason": "The main BGS entry section explicitly includes CGPA 2.00; the FAQ excerpt omitted it. Add that condition to the two rows newly created by this import.",
+  "originalManifestHash": "61489b6cc9078fb27022b904c13210e8821c10d479b445a4bb3454fa7e88843d",
+  "changes": [
+    {
+      "offeringId": 508,
+      "provider": "UTM",
+      "programmeName": "Bachelor of General Studies with Honours",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "UNVERIFIED",
+        "sourceUrl": "https://space.utm.my/bgs/",
+        "academicSession": null,
+        "verifiedAt": "2026-11-07T05:35:10.611Z",
+        "conditions": {
+          "officialText": "Minimum CGPA (PNGK) 2.00 AND Grade C (NGMP 2.00) in General Studies AND Grade C in two other subjects.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Published educational reference; original AND/OR wording retained. No automated admission eligibility decision is asserted."
+          ],
+          "sourceTitle": "UTM Bachelor General Studies | SPACE UTM",
+          "sourcePages": "Main Malaysian entry requirements and FAQ",
+          "sourceHash": "fe3734e8f10ca14ffb173e7ca24054d13e8fbe772dbc8cebdaba2028e9c693bd",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": null
+        }
+      }
+    },
+    {
+      "offeringId": 552,
+      "provider": "UTM",
+      "programmeName": "Bachelor of General Studies with Honours",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "UNVERIFIED",
+        "sourceUrl": "https://space.utm.my/bgs/",
+        "academicSession": null,
+        "verifiedAt": "2026-11-07T05:35:10.611Z",
+        "conditions": {
+          "officialText": "Minimum CGPA (PNGK) 2.00 AND Grade C (NGMP 2.00) in General Studies AND Grade C in two other subjects.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Published educational reference; original AND/OR wording retained. No automated admission eligibility decision is asserted."
+          ],
+          "sourceTitle": "UTM Bachelor General Studies | SPACE UTM",
+          "sourcePages": "Main Malaysian entry requirements and FAQ",
+          "sourceHash": "fe3734e8f10ca14ffb173e7ca24054d13e8fbe772dbc8cebdaba2028e9c693bd",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": null
+        }
+      }
+    }
+  ],
+  "hash": "195a640fb498e87fc648e0c8b7eda478e520333c8abf25e51ac3fe69c2437551"
+}

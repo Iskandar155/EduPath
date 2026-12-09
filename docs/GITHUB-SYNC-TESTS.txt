@@ -1,0 +1,40 @@
+FIRST PUBLIC GITHUB SYNCHRONIZATION - 10 DECEMBER 2026
+===================================================
+Local regression:
+  node --test --test-concurrency=2 tests/node/*.test.js
+  333 tests: 329 passed, 4 failed; 181.04 seconds.
+  The four failures are the unchanged legacy contract mismatches in
+  tests/node/studentScope.test.js at lines 24, 32, 57 and 87. See
+  docs/course-recommendation-phase2/studentScope-regressions.txt.
+  Model invocation, course-anchored roadmap, requirements and preservation
+  tests passed. No failing assertions were removed or weakened.
+
+Final publication/fixture checks:
+  node --test tests/node/publicRepository.test.js tests/node/studentAccountMenu.test.js
+  8 tests: 8 passed, 0 failed; 7.17 seconds.
+  Three new publication checks cover absent demo credential autofill, explicit
+  local admin test credentials and private-file ignore rules. Two existing test
+  fixtures used a full name that matched a local account; those fixture names
+  and corresponding assertions were replaced with an explicit synthetic name.
+  No account or database was changed.
+
+Frontend:
+  npm run build
+  PASS; 2349 modules, 9.98 seconds. Existing non-blocking bundle-size warning
+  remains (JavaScript over 500 kB). dist is local-only, not committed.
+
+Audit:
+  node scripts/audit-public-stage.mjs --local-identity-check
+  Audits exact staged blobs, local environment secrets, token/key/hash patterns,
+  private JSON fields and real local account identifiers read only via Prisma.
+  Values are not printed. All findings must be resolved before commit/push.
+  Screenshots, private research evidence, account-linked exports, database files
+  and other excluded originals remain on disk, outside the public Git index.
+
+Limits:
+  These tests ran in the existing local working directory with its private
+  model evidence and dependencies. They are NOT claims that a fresh public
+  checkout passes the same model tests without the deliberately omitted files.
+  No database reset, seed, migration, catalogue/student write or model retraining.
+  Commit hash, file count and verified push result are reported after publication
+  rather than invented before GitHub accepts the push.

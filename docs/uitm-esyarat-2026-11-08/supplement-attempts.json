@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf",
+    "label": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA TEKSTIL (KEPUJIAN)",
+    "codes": [
+      "AD290"
+    ],
+    "officialProgrammeList": "https://online.uitm.edu.my/degree.cfm",
+    "discovery": "Public filename candidate, not an e-Syarat hyperlink; PDF identity must be verified.",
+    "httpStatus": 200,
+    "checkedAt": "2026-11-07T17:47:17.043Z",
+    "file": "tmp/uitm-esyarat-2026-11-08/3ab230f17c49-UITM-AD290.pdf",
+    "sha256": "0197a7448a5babf6fd9cbec4695874ca5433f6eb2741d19098dcf7013838707d",
+    "status": "DOWNLOADED",
+    "finalUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+  },
+  {
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf",
+    "label": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA FESYEN (KEPUJIAN)",
+    "codes": [
+      "AD291"
+    ],
+    "officialProgrammeList": "https://online.uitm.edu.my/degree.cfm",
+    "discovery": "Public filename candidate, not an e-Syarat hyperlink; PDF identity must be verified.",
+    "httpStatus": 200,
+    "checkedAt": "2026-11-07T17:47:17.145Z",
+    "file": "tmp/uitm-esyarat-2026-11-08/7671b07a5e62-UITM-AD291.pdf",
+    "sha256": "c425563e88882d3d7301dd0cb5aba61e5af1e2afcc85eaa2bcad366fee3416ee",
+    "status": "DOWNLOADED",
+    "finalUrl": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+  },
+  {
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF125.pdf",
+    "label": "DIPLOMA TEKNOLOGI ANIMASI",
+    "codes": [
+      "FF125"
+    ],
+    "officialProgrammeList": "https://online.uitm.edu.my/diploma.cfm",
+    "discovery": "Public filename candidate, not an e-Syarat hyperlink; PDF identity must be verified.",
+    "httpStatus": 404,
+    "checkedAt": "2026-11-07T17:47:17.174Z",
+    "status": "HTTP_ERROR"
+  },
+  {
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-FF125.pdf",
+    "label": "DIPLOMA TEKNOLOGI ANIMASI",
+    "codes": [
+      "FF125"
+    ],
+    "officialProgrammeList": "https://online.uitm.edu.my/diploma.cfm",
+    "discovery": "Public filename candidate, not an e-Syarat hyperlink; PDF identity must be verified.",
+    "httpStatus": 404,
+    "checkedAt": "2026-11-07T17:47:17.199Z",
+    "status": "HTTP_ERROR"
+  }
+]

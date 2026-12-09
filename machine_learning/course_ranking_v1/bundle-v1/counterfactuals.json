@@ -1,0 +1,139 @@
+[
+  {
+    "scenario": "math-strong",
+    "grades": {
+      "MATH": "A",
+      "SCI": "D"
+    },
+    "predictions": [
+      {
+        "concept": "SYNTHETIC-MATH-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      },
+      {
+        "concept": "SYNTHETIC-SCIENCE-COURSE",
+        "label": "PREPARATION_FOCUS",
+        "priority": 0
+      }
+    ],
+    "rankedConcepts": [
+      "SYNTHETIC-MATH-COURSE",
+      "SYNTHETIC-SCIENCE-COURSE"
+    ]
+  },
+  {
+    "scenario": "science-strong",
+    "grades": {
+      "MATH": "D",
+      "SCI": "A"
+    },
+    "predictions": [
+      {
+        "concept": "SYNTHETIC-MATH-COURSE",
+        "label": "PREPARATION_FOCUS",
+        "priority": 0
+      },
+      {
+        "concept": "SYNTHETIC-SCIENCE-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      }
+    ],
+    "rankedConcepts": [
+      "SYNTHETIC-SCIENCE-COURSE",
+      "SYNTHETIC-MATH-COURSE"
+    ]
+  },
+  {
+    "scenario": "both-strong",
+    "grades": {
+      "MATH": "A",
+      "SCI": "A"
+    },
+    "predictions": [
+      {
+        "concept": "SYNTHETIC-MATH-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      },
+      {
+        "concept": "SYNTHETIC-SCIENCE-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      }
+    ],
+    "rankedConcepts": [
+      "SYNTHETIC-MATH-COURSE",
+      "SYNTHETIC-SCIENCE-COURSE"
+    ]
+  },
+  {
+    "scenario": "both-weak",
+    "grades": {
+      "MATH": "E",
+      "SCI": "E"
+    },
+    "predictions": [
+      {
+        "concept": "SYNTHETIC-MATH-COURSE",
+        "label": "PREPARATION_FOCUS",
+        "priority": 0
+      },
+      {
+        "concept": "SYNTHETIC-SCIENCE-COURSE",
+        "label": "PREPARATION_FOCUS",
+        "priority": 0
+      }
+    ],
+    "rankedConcepts": [
+      "SYNTHETIC-MATH-COURSE",
+      "SYNTHETIC-SCIENCE-COURSE"
+    ]
+  },
+  {
+    "scenario": "missing",
+    "grades": {
+      "MATH": null,
+      "SCI": "A"
+    },
+    "predictions": [
+      {
+        "concept": "SYNTHETIC-MATH-COURSE",
+        "label": null,
+        "priority": null
+      },
+      {
+        "concept": "SYNTHETIC-SCIENCE-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      }
+    ],
+    "rankedConcepts": [
+      "SYNTHETIC-SCIENCE-COURSE"
+    ]
+  },
+  {
+    "scenario": "math-changed-only",
+    "grades": {
+      "MATH": "A",
+      "SCI": "A"
+    },
+    "predictions": [
+      {
+        "concept": "SYNTHETIC-MATH-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      },
+      {
+        "concept": "SYNTHETIC-SCIENCE-COURSE",
+        "label": "HIGHER_RECORDED_FOUNDATION",
+        "priority": 2
+      }
+    ],
+    "rankedConcepts": [
+      "SYNTHETIC-MATH-COURSE",
+      "SYNTHETIC-SCIENCE-COURSE"
+    ]
+  }
+]

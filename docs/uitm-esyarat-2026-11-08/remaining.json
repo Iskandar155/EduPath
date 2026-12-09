@@ -1,0 +1,873 @@
+[
+  {
+    "programmeId": 17,
+    "code": null,
+    "name": "Foundation in Science",
+    "level": "FOUNDATION",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": true,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": false
+    },
+    "missing": [
+      "campus",
+      "requirements"
+    ],
+    "sourcePDF": null,
+    "campuses": [],
+    "durations": [],
+    "requirements": 0,
+    "apiOfferingIds": [
+      "programme-17"
+    ],
+    "offeringGaps": []
+  },
+  {
+    "programmeId": 18,
+    "code": null,
+    "name": "Diploma in Information Technology",
+    "level": "DIPLOMA",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": true,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": false
+    },
+    "missing": [
+      "campus",
+      "requirements"
+    ],
+    "sourcePDF": null,
+    "campuses": [],
+    "durations": [],
+    "requirements": 0,
+    "apiOfferingIds": [
+      "programme-18"
+    ],
+    "offeringGaps": []
+  },
+  {
+    "programmeId": 24,
+    "code": null,
+    "name": "Bachelor of Business Administration (Hons)",
+    "level": "BACHELOR_DEGREE",
+    "visible": false,
+    "previous": {
+      "campus": false,
+      "duration": true,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": false
+    },
+    "missing": [
+      "campus",
+      "requirements"
+    ],
+    "sourcePDF": null,
+    "campuses": [],
+    "durations": [],
+    "requirements": 0,
+    "apiOfferingIds": [],
+    "offeringGaps": []
+  },
+  {
+    "programmeId": 92,
+    "code": "FF125",
+    "name": "DIPLOMA TEKNOLOGI ANIMASI",
+    "level": "DIPLOMA",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "missing": [
+      "campus",
+      "duration",
+      "requirements"
+    ],
+    "sourcePDF": null,
+    "campuses": [],
+    "durations": [],
+    "requirements": 0,
+    "apiOfferingIds": [
+      54
+    ],
+    "offeringGaps": [
+      {
+        "id": 54,
+        "missingOwnFacts": [
+          "campus",
+          "duration",
+          "requirements"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 123,
+    "code": "AD290",
+    "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA TEKSTIL (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": true,
+      "duration": false,
+      "requirements": false
+    },
+    "missing": [
+      "duration",
+      "requirements"
+    ],
+    "sourcePDF": null,
+    "campuses": [
+      "UiTM SHAH ALAM, SELANGOR"
+    ],
+    "durations": [],
+    "requirements": 0,
+    "apiOfferingIds": [
+      85,
+      1976
+    ],
+    "offeringGaps": [
+      {
+        "id": 85,
+        "missingOwnFacts": [
+          "campus",
+          "duration",
+          "requirements"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      },
+      {
+        "id": 1976,
+        "missingOwnFacts": [
+          "duration",
+          "requirements"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 124,
+    "code": "AD291",
+    "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA FESYEN (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": true,
+      "duration": false,
+      "requirements": false
+    },
+    "missing": [
+      "duration",
+      "requirements"
+    ],
+    "sourcePDF": null,
+    "campuses": [
+      "UiTM SHAH ALAM, SELANGOR"
+    ],
+    "durations": [],
+    "requirements": 0,
+    "apiOfferingIds": [
+      86,
+      1977
+    ],
+    "offeringGaps": [
+      {
+        "id": 86,
+        "missingOwnFacts": [
+          "campus",
+          "duration",
+          "requirements"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      },
+      {
+        "id": 1977,
+        "missingOwnFacts": [
+          "duration",
+          "requirements"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 206,
+    "code": "ED267",
+    "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM BIOLOGI (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED267.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      168
+    ],
+    "offeringGaps": [
+      {
+        "id": 168,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 207,
+    "code": "ED268",
+    "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM FIZIK (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED268.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      169
+    ],
+    "offeringGaps": [
+      {
+        "id": 169,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 208,
+    "code": "ED269",
+    "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM MATEMATIK (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED269.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      170
+    ],
+    "offeringGaps": [
+      {
+        "id": 170,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 209,
+    "code": "ED270",
+    "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM KIMIA (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED270.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      171
+    ],
+    "offeringGaps": [
+      {
+        "id": 171,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 218,
+    "code": "EH230",
+    "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH230.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      180
+    ],
+    "offeringGaps": [
+      {
+        "id": 180,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 219,
+    "code": "EH253",
+    "name": "SARJANA MUDA KEJURUTERAAN MINYAK DAN GAS DENGAN KEPUJIAN",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH253.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      181
+    ],
+    "offeringGaps": [
+      {
+        "id": 181,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 228,
+    "code": "FF248",
+    "name": "SARJANA MUDA PRODUKSI ANIMASI 2D (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF248.pdf",
+    "campuses": [],
+    "durations": [
+      "3 Tahun/6 Semester"
+    ],
+    "requirements": 14,
+    "apiOfferingIds": [
+      190
+    ],
+    "offeringGaps": [
+      {
+        "id": 190,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 229,
+    "code": "FF249",
+    "name": "SARJANA MUDA PRODUKSI ANIMASI 3D (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF249.pdf",
+    "campuses": [],
+    "durations": [
+      "3 Tahun/6 Semester"
+    ],
+    "requirements": 14,
+    "apiOfferingIds": [
+      191
+    ],
+    "offeringGaps": [
+      {
+        "id": 191,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 247,
+    "code": "MC269",
+    "name": "SARJANA MUDA PRODUKSI MEDIA DIGITAL (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC269.pdf",
+    "campuses": [],
+    "durations": [
+      "3 Tahun/6 Semester"
+    ],
+    "requirements": 12,
+    "apiOfferingIds": [
+      209
+    ],
+    "offeringGaps": [
+      {
+        "id": 209,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 502,
+    "code": "CS251",
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+    "campuses": [],
+    "durations": [
+      "3 ½ Tahun/7 Semester"
+    ],
+    "requirements": 12,
+    "apiOfferingIds": [
+      453
+    ],
+    "offeringGaps": [
+      {
+        "id": 453,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 503,
+    "code": "CS253",
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+    "campuses": [],
+    "durations": [
+      "3 ½ Tahun/7 Semester"
+    ],
+    "requirements": 12,
+    "apiOfferingIds": [
+      454
+    ],
+    "offeringGaps": [
+      {
+        "id": 454,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 508,
+    "code": "FF244",
+    "name": "SARJANA MUDA PERSEMBAHAN TEATER (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF244.pdf",
+    "campuses": [],
+    "durations": [
+      "3 Tahun/6 Semester"
+    ],
+    "requirements": 14,
+    "apiOfferingIds": [
+      459
+    ],
+    "offeringGaps": [
+      {
+        "id": 459,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 509,
+    "code": "FF245",
+    "name": "SARJANA MUDA REKAAN TEATERIKAL (KEPUJIAN)",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF245.pdf",
+    "campuses": [],
+    "durations": [
+      "3 Tahun/6 Semester"
+    ],
+    "requirements": 14,
+    "apiOfferingIds": [
+      460
+    ],
+    "offeringGaps": [
+      {
+        "id": 460,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 521,
+    "code": "PH260",
+    "name": "SARJANA MUDA FARMASI DENGAN KEPUJIAN",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH260.pdf",
+    "campuses": [],
+    "durations": [
+      "4 Tahun/8 Semester"
+    ],
+    "requirements": 8,
+    "apiOfferingIds": [
+      472
+    ],
+    "offeringGaps": [
+      {
+        "id": 472,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 522,
+    "code": "AD292",
+    "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf",
+    "campuses": [],
+    "durations": [
+      "4 ½ Tahun / 9 Semester"
+    ],
+    "requirements": 10,
+    "apiOfferingIds": [
+      473
+    ],
+    "offeringGaps": [
+      {
+        "id": 473,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 523,
+    "code": "AD293",
+    "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf",
+    "campuses": [],
+    "durations": [
+      "4 ½ Tahun / 9 Semester"
+    ],
+    "requirements": 10,
+    "apiOfferingIds": [
+      474
+    ],
+    "offeringGaps": [
+      {
+        "id": 474,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  },
+  {
+    "programmeId": 524,
+    "code": "CS291",
+    "name": "SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIAN",
+    "level": "BACHELOR_DEGREE",
+    "visible": true,
+    "previous": {
+      "campus": false,
+      "duration": false,
+      "requirements": false
+    },
+    "available": {
+      "campus": false,
+      "duration": true,
+      "requirements": true
+    },
+    "missing": [
+      "campus"
+    ],
+    "sourcePDF": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf",
+    "campuses": [],
+    "durations": [
+      "4 ½ Tahun/9 Semester"
+    ],
+    "requirements": 10,
+    "apiOfferingIds": [
+      475
+    ],
+    "offeringGaps": [
+      {
+        "id": 475,
+        "missingOwnFacts": [
+          "campus"
+        ],
+        "note": "Related programme references remain labelled; no intake allocation or eligibility inheritance."
+      }
+    ]
+  }
+]

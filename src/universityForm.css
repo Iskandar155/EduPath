@@ -1,0 +1,23 @@
+.edupath-dialog.university-form-dialog{width:min(780px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid #e2e8f0;border-radius:18px;color:#15304c;background:white;overflow:hidden}
+.university-form-dialog[open]{display:flex;flex-direction:column}
+.edupath-dialog.university-form-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px;margin:0;border-bottom:1px solid #e2e8f0;flex-shrink:0}
+.university-form-dialog>header h2{font-size:19px;font-weight:650;margin:0}
+.university-form{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.university-form-body{padding:18px 22px;overflow-y:auto;min-height:0;overscroll-behavior:contain}
+.university-form fieldset{margin:0 0 18px;padding:0;border:0;min-width:0}
+.university-form legend{font-size:14px;font-weight:650;padding:0;margin-bottom:10px;color:#146c73}
+.university-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.university-form .input-label{font-size:13px;gap:6px;min-width:0}
+.university-form input,.university-form textarea,.university-form select{width:100%;min-width:0;border:1px solid #d6e0ea;border-radius:9px;padding:9px 11px;background:#fff;color:#15304c;font:inherit}
+.university-form-dialog .university-form select{margin:0;min-height:42px}.university-form-dialog .button{margin:0}
+.university-form textarea{resize:vertical;min-height:74px}
+.university-wide{grid-column:1/-1}
+.university-form .view-value{white-space:pre-wrap;overflow-wrap:anywhere}
+.university-career-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0}
+.university-career-tags li{display:flex;align-items:center;gap:6px;max-width:100%;background:#edf8f7;border:1px solid #c4e6e3;border-radius:16px;padding:4px 9px;font-size:13px;overflow-wrap:anywhere}
+.university-career-tags li span{min-width:0}.university-career-tags button{display:grid;place-items:center;flex-shrink:0;min-width:28px;min-height:28px;border-radius:50%;color:#28545b}
+.university-career-entry{display:flex;gap:8px}.university-career-entry .button{flex-shrink:0}
+.university-careers small,.university-requirements-link{font-size:12px;color:#64748b}.university-requirements-link{margin:0}.university-requirements-link a{color:#126d80;text-decoration:underline}
+.university-form-footer{display:flex;justify-content:flex-end;gap:10px;flex-shrink:0;padding:14px 22px;border-top:1px solid #e2e8f0;background:white}
+.university-form-dialog :focus-visible{outline:2px solid #168b97;outline-offset:2px}
+@media(max-width:600px){.university-form-grid{grid-template-columns:1fr}.university-form-body{padding:14px}.university-form-dialog>header{padding:14px}.university-form-footer{padding:12px}.university-form-dialog>header h2{font-size:17px}.university-form-footer .button{padding:10px 14px}}

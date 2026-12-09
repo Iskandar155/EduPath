@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-05",
+  "status": "blank_template_verified_not_expert_approved",
+  "automated_tests_passed": 7,
+  "source_profiles_preserved": 100,
+  "field_review_slots": 500,
+  "final_labels_assigned": 0,
+  "reviewer_identities_assigned": 0,
+  "checks": [
+    "All original machine_learning file hashes unchanged",
+    "Saved workbook contains exactly the original 100 profiles, five grades and five interest totals",
+    "All 500 field-score formulas have correct cached values and exact ID lookups",
+    "ID lookup recalculated after an in-memory profile change and was restored before saving",
+    "All review notes, proposed fields, final fields and reviewer metadata are blank",
+    "Dropdown validation, filters, frozen identifiers and absence of formula errors verified in exported XML",
+    "Three illustrative examples reproduce source values without assigning labels",
+    "All five worksheets rendered and visually reviewed, including right-side input columns",
+    "Saved XLSX reopened with the artifact runtime for additional visual inspection"
+  ],
+  "limitations": [
+    "Not interactively tested in native Microsoft Excel",
+    "Source cells are visually distinguished, not security-protected",
+    "Dropdown validation does not replace validation of a future completed review",
+    "Rubric needs qualified review; no training dataset exporter or retraining is enabled"
+  ],
+  "mysql_accessed": false,
+  "live_application_changed": false,
+  "models_retrained": false
+}

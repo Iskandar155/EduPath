@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "language": "en",
+      "width": 360,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 1024,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "threeSections": true,
+      "twoSelectors": true,
+      "stagesCollapsed": true,
+      "desktopColumnsOrMobileSwitch": true,
+      "keyboardDisclosure": true,
+      "allThreeOptionsPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "programmeSwitchExactGrades": true,
+      "allRowsAvailable": true,
+      "orAndAtLeastPreserved": true,
+      "fullConditionsAndTextOnlyAvailable": true,
+      "postSpmSelectionSynced": true,
+      "standaloneRoadmapUnchanged": true
+    },
+    {
+      "personalisedCards": true,
+      "programmeGuidanceUpdates": true,
+      "focusRefreshesAcademicAndAssessmentData": true
+    }
+  ],
+  "emptyState": true,
+  "noBrowserErrors": true,
+  "noDatabaseAccess": true,
+  "fixtureUnchanged": true
+}

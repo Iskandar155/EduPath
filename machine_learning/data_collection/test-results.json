@@ -1,0 +1,48 @@
+{
+  "run_date": "2026-12-05",
+  "scope": "Local research workflow only; software tests are not human approval",
+  "status": "passed",
+  "suites": [
+    {"command_arguments": "-m unittest discover -s machine_learning/data_collection -p test_*.py -v", "passed": 30, "failed": 0},
+    {"command_arguments": "machine_learning/review_workflow/verify_review_workbook.py", "passed": 7, "failed": 0},
+    {"command_arguments": "machine_learning/review_workflow/verify_five_profile_demo.py", "passed": 7, "failed": 0}
+  ],
+  "python_executable_used": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe",
+  "cli_smoke_checks": {
+    "init": "passed; created new empty local_workspace with both gates disabled",
+    "audit": "passed; zero profiles, zero reviews, zero resolutions, no errors"
+  },
+  "coverage": [
+    "Valid profile submission and persistence",
+    "Invalid grades, totals, dates, origin, keys and missing evidence",
+    "Duplicate IDs and duplicate feature fingerprints",
+    "Real collection default denial; missing/expired/altered approval or consent",
+    "Withdrawal blocks export even with a formerly approved bundle",
+    "Independent evidence packets contain no other reviewer decisions",
+    "Incomplete reviews, AI attestations, wrong rubric and inaccurate evidence rejected",
+    "Two distinct reviewers and separate coordinator",
+    "Ties/multiple fields retained; unresolved final labels remain null",
+    "Consensus does not conceal disagreement; documented adjudication path",
+    "Deferred reviews and nonfeature-dependent decisions cannot produce training exports",
+    "Default export rejection creates no CSV",
+    "Test-only authorised export validates exact feature whitelist and provenance",
+    "Wrong bundle approval, overwrite, tampered snapshot and concurrent writes rejected",
+    "Workspace audit detects orphan records and reports incomplete stages",
+    "Original ML CSVs, scripts, artifacts, rubrics and workbooks match protected hashes",
+    "src, server, shared, prisma, package files and Vite config unchanged during tests"
+  ],
+  "limitations": [
+    "Positive-path approvals, people and labels were artificial software fixtures in deleted temporary directories, not actual reviews",
+    "No genuine institution approval, consent, human reviewer independence or educational rationale was validated",
+    "No actual reviewed training dataset was exported",
+    "OS access control and institutional document authenticity remain manual responsibilities",
+    "Production frontend build and MySQL integration were not run because production was out of scope"
+  ],
+  "real_collection_enabled": false,
+  "research_training_export_enabled": false,
+  "actual_human_reviews_recorded": 0,
+  "actual_final_labels_assigned": 0,
+  "model_training_performed": false,
+  "mysql_accessed": false,
+  "data_uploaded": false
+}

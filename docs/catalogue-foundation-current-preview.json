@@ -1,0 +1,1738 @@
+{
+  "generatedAt": "2026-11-03T05:37:09.698Z",
+  "factsManifest": {
+    "version": 1,
+    "records": [
+      {
+        "offeringId": 1,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG UITM",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI005",
+          "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": "2026/2027",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "status": "VERIFIED",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+        }
+      },
+      {
+        "offeringId": 437,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI007",
+          "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "status": "VERIFIED",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+        }
+      },
+      {
+        "offeringId": 438,
+        "provider": "UiTM",
+        "programmeName": "ASASI KEJURUTERAAN",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI009",
+          "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "status": "VERIFIED",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+        }
+      },
+      {
+        "offeringId": 439,
+        "provider": "UiTM",
+        "programmeName": "ASASI TESL",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI020",
+          "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "status": "VERIFIED",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+        }
+      },
+      {
+        "offeringId": 440,
+        "provider": "UiTM",
+        "programmeName": "ASASI SAINS",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI080",
+          "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "status": "VERIFIED",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+        }
+      }
+    ]
+  },
+  "requirementsManifest": {
+    "version": 1,
+    "records": [
+      {
+        "offeringId": 1,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG UITM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "sourceTitle": "UiTM Pusat Asasi — PI005: entry requirements",
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI005",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ]
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "Mathematics",
+                    "Additional Mathematics",
+                    "English"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 1,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG UITM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "sourceTitle": "UiTM Pusat Asasi — PI005: entry requirements",
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI005",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ]
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "English",
+                    "Mathematics"
+                  ]
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Read both sections together: the general section also excludes Additional Mathematics from the three-subject count; the programme section lists English and Mathematics only. Ask UiTM to clarify this wording before applying. These are published targets, not a computed admission decision."
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 437,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "sourceTitle": "UiTM Pusat Asasi — PI007: entry requirements",
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI007",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ]
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "Mathematics",
+                    "Additional Mathematics",
+                    "English"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 437,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "sourceTitle": "UiTM Pusat Asasi — PI007: entry requirements",
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI007",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ]
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "English",
+                    "Mathematics"
+                  ]
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Read both sections together: the general section also excludes Additional Mathematics from the three-subject count; the programme section lists English and Mathematics only. Ask UiTM to clarify this wording before applying. These are published targets, not a computed admission decision."
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 438,
+        "provider": "UiTM",
+        "programmeName": "ASASI KEJURUTERAAN",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "sourceTitle": "UiTM Pusat Asasi — PI009: entry requirements",
+            "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+            "programmeCode": "PI009",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "minimum": "C",
+                  "count": 5
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 438,
+        "provider": "UiTM",
+        "programmeName": "ASASI KEJURUTERAAN",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "sourceTitle": "UiTM Pusat Asasi — PI009: entry requirements",
+            "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+            "programmeCode": "PI009",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Physics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Chemistry",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Mathematics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Additional Mathematics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "AT_LEAST",
+                  "count": 1,
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Physics",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Chemistry",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "A-"
+                    }
+                  ]
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 439,
+        "provider": "UiTM",
+        "programmeName": "ASASI TESL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "sourceTitle": "UiTM Pusat Asasi — PI020: entry requirements",
+            "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+            "programmeCode": "PI020",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "minimum": "C",
+                  "count": 5
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 439,
+        "provider": "UiTM",
+        "programmeName": "ASASI TESL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "sourceTitle": "UiTM Pusat Asasi — PI020: entry requirements",
+            "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+            "programmeCode": "PI020",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A"
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "English"
+                  ]
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ]
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "A written test and interview must be passed."
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 440,
+        "provider": "UiTM",
+        "programmeName": "ASASI SAINS",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "sourceTitle": "UiTM Pusat Asasi — PI080: entry requirements",
+            "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+            "programmeCode": "PI080",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "minimum": "C",
+                  "count": 5
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offeringId": 440,
+        "provider": "UiTM",
+        "programmeName": "ASASI SAINS",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "sourceTitle": "UiTM Pusat Asasi — PI080: entry requirements",
+            "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+            "programmeCode": "PI080",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Physics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Chemistry",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Biology",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Additional Mathematics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "AT_LEAST",
+                  "count": 1,
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Physics",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Chemistry",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Biology",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "A-"
+                    }
+                  ]
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "factsPreview": {
+    "previewHash": "544d984cf51d7dd684d09f528760ee22a5ae1e9c3e147a9433aa4a6702d990e3",
+    "counts": {
+      "UPDATE_REQUIRES_APPROVAL": 5,
+      "MATCH": 0,
+      "DUPLICATE_IN_FILE": 0
+    },
+    "rows": [
+      {
+        "offeringId": 1,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG UITM",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI005",
+          "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": "2026/2027",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim.",
+          "status": "VERIFIED"
+        },
+        "version": "822d14921aeeb47b55c51de0a538a4e3690c5627b494b0635b575778278c85a2",
+        "offeringUpdatedAt": "2026-10-24T05:34:11.136Z",
+        "action": "UPDATE_REQUIRES_APPROVAL",
+        "changes": [
+          {
+            "field": "campus",
+            "before": null,
+            "after": "UiTM Cawangan Selangor, Kampus Dengkil",
+            "previousStatus": null
+          },
+          {
+            "field": "duration",
+            "before": null,
+            "after": "2 semesters",
+            "previousStatus": null
+          }
+        ]
+      },
+      {
+        "offeringId": 437,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI007",
+          "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim.",
+          "status": "VERIFIED"
+        },
+        "version": "dd32080936ef132d651e41a2df605d6d01c86637f7757711f58f4aea862af589",
+        "offeringUpdatedAt": "2026-10-25T10:31:16.174Z",
+        "action": "UPDATE_REQUIRES_APPROVAL",
+        "changes": [
+          {
+            "field": "campus",
+            "before": null,
+            "after": "UiTM Cawangan Selangor, Kampus Dengkil",
+            "previousStatus": null
+          },
+          {
+            "field": "duration",
+            "before": null,
+            "after": "2 semesters",
+            "previousStatus": null
+          }
+        ]
+      },
+      {
+        "offeringId": 438,
+        "provider": "UiTM",
+        "programmeName": "ASASI KEJURUTERAAN",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI009",
+          "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim.",
+          "status": "VERIFIED"
+        },
+        "version": "418968794b5655d50c55b45479f680ab0328248441aaa7c6c095ab2bad6973ff",
+        "offeringUpdatedAt": "2026-10-25T10:31:16.183Z",
+        "action": "UPDATE_REQUIRES_APPROVAL",
+        "changes": [
+          {
+            "field": "campus",
+            "before": null,
+            "after": "UiTM Cawangan Selangor, Kampus Dengkil",
+            "previousStatus": null
+          },
+          {
+            "field": "duration",
+            "before": null,
+            "after": "2 semesters",
+            "previousStatus": null
+          }
+        ]
+      },
+      {
+        "offeringId": 439,
+        "provider": "UiTM",
+        "programmeName": "ASASI TESL",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI020",
+          "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim.",
+          "status": "VERIFIED"
+        },
+        "version": "5bedd5450e92a0d7092f9d41e2d07d296a128e4c9bd792ba8986c8f3f51e935b",
+        "offeringUpdatedAt": "2026-10-25T10:31:16.188Z",
+        "action": "UPDATE_REQUIRES_APPROVAL",
+        "changes": [
+          {
+            "field": "campus",
+            "before": null,
+            "after": "UiTM Cawangan Selangor, Kampus Dengkil",
+            "previousStatus": null
+          },
+          {
+            "field": "duration",
+            "before": null,
+            "after": "2 semesters",
+            "previousStatus": null
+          }
+        ]
+      },
+      {
+        "offeringId": 440,
+        "provider": "UiTM",
+        "programmeName": "ASASI SAINS",
+        "facts": {
+          "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+          "duration": "2 semesters"
+        },
+        "provenance": {
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+          "sourceTitle": "UiTM Pusat Asasi — PI080",
+          "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "academicSession": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim.",
+          "status": "VERIFIED"
+        },
+        "version": "a292a10e9535b96877fd893ed84ef24b2113c5d06fec05daf902db2ec16f520e",
+        "offeringUpdatedAt": "2026-10-25T10:31:16.193Z",
+        "action": "UPDATE_REQUIRES_APPROVAL",
+        "changes": [
+          {
+            "field": "campus",
+            "before": null,
+            "after": "UiTM Cawangan Selangor, Kampus Dengkil",
+            "previousStatus": null
+          },
+          {
+            "field": "duration",
+            "before": null,
+            "after": "2 semesters",
+            "previousStatus": null
+          }
+        ]
+      }
+    ]
+  },
+  "requirementsPreview": {
+    "previewHash": "d3ef4e4de8dd9390cc0e7f95ff9ed4218c2db190bf2432feda9e1291ad33f369",
+    "counts": {
+      "NEW": 5,
+      "MATCH": 0,
+      "REQUIRES_APPROVAL": 5,
+      "DUPLICATE_IN_FILE": 0
+    },
+    "rows": [
+      {
+        "offeringId": 1,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG UITM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI005: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI005",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "Mathematics",
+                    "Additional Mathematics",
+                    "English"
+                  ]
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "REQUIRES_APPROVAL",
+        "expectedVersion": "e6ad37a48d452cc089ba2ffc68b25eae91a95dcc7d0425278219af2db7f123e7"
+      },
+      {
+        "offeringId": 1,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG UITM",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": "2026/2027",
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI005: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI005",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "English",
+                    "Mathematics"
+                  ]
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Read both sections together: the general section also excludes Additional Mathematics from the three-subject count; the programme section lists English and Mathematics only. Ask UiTM to clarify this wording before applying. These are published targets, not a computed admission decision."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "REQUIRES_APPROVAL",
+        "expectedVersion": "39cbb9cf83e6cf3ca3aedc4cea7bd1fe8b2b2acfb797b0124700da5ddc3559d7"
+      },
+      {
+        "offeringId": 437,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI007: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI007",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "Mathematics",
+                    "Additional Mathematics",
+                    "English"
+                  ]
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 437,
+        "provider": "UiTM",
+        "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Distinction (A-) in English Language",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI007: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+            "programmeCode": "PI007",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A-"
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "English",
+                    "Mathematics"
+                  ]
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "Read both sections together: the general section also excludes Additional Mathematics from the three-subject count; the programme section lists English and Mathematics only. Ask UiTM to clarify this wording before applying. These are published targets, not a computed admission decision."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 438,
+        "provider": "UiTM",
+        "programmeName": "ASASI KEJURUTERAAN",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI009: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+            "programmeCode": "PI009",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 5,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 438,
+        "provider": "UiTM",
+        "programmeName": "ASASI KEJURUTERAAN",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI009: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+            "programmeCode": "PI009",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Physics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Chemistry",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Mathematics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Additional Mathematics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "AT_LEAST",
+                  "count": 1,
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Physics",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Chemistry",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "A-"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "REQUIRES_APPROVAL",
+        "expectedVersion": "d30819af3b91cbe93447c3b304a21cb65d22d8ac5533c4157442a195e4c9d0e2"
+      },
+      {
+        "offeringId": 439,
+        "provider": "UiTM",
+        "programmeName": "ASASI TESL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI020: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+            "programmeCode": "PI020",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 5,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 439,
+        "provider": "UiTM",
+        "programmeName": "ASASI TESL",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI020: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+            "programmeCode": "PI020",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "A"
+                },
+                {
+                  "type": "SUBJECT_COUNT",
+                  "qualification": "SPM",
+                  "count": 3,
+                  "minimum": "A-",
+                  "exclude": [
+                    "English"
+                  ]
+                },
+                {
+                  "type": "ANY",
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Mathematics",
+                      "minimum": "C"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "C"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "MANUAL",
+                  "text": "A written test and interview must be passed."
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "REQUIRES_APPROVAL",
+        "expectedVersion": "5530bffcc46941afcb94b66c747e842d9b1192e4a113a19adfb28dd34b559d77"
+      },
+      {
+        "offeringId": 440,
+        "provider": "UiTM",
+        "programmeName": "ASASI SAINS",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "GENERAL",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI080: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+            "programmeCode": "PI080",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "MANUAL",
+                  "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+                },
+                {
+                  "type": "CREDITS",
+                  "qualification": "SPM",
+                  "count": 5,
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Sejarah",
+                  "minimum": "E"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "NEW",
+        "expectedVersion": null
+      },
+      {
+        "offeringId": 440,
+        "provider": "UiTM",
+        "programmeName": "ASASI SAINS",
+        "requirement": {
+          "qualificationRoute": "SPM",
+          "scope": "PROGRAMME_SPECIFIC",
+          "verificationStatus": "VERIFIED",
+          "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+          "academicSession": null,
+          "verifiedAt": "2026-11-03T05:37:09.698Z",
+          "conditions": {
+            "officialText": "Be Malaysian citizen with Bumiputera status.",
+            "subjectGroups": [],
+            "minimumCGPA": null,
+            "muet": null,
+            "interview": null,
+            "additional": [],
+            "sourceTitle": "UiTM Pusat Asasi — PI080: entry requirements",
+            "sourcePages": null,
+            "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+            "programmeCode": "PI080",
+            "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+            "completeness": "PARTIAL",
+            "rules": {
+              "type": "ALL",
+              "children": [
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Physics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Chemistry",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Biology",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Additional Mathematics",
+                  "minimum": "B"
+                },
+                {
+                  "type": "AT_LEAST",
+                  "count": 1,
+                  "children": [
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Physics",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Chemistry",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Biology",
+                      "minimum": "A-"
+                    },
+                    {
+                      "type": "GRADE",
+                      "qualification": "SPM",
+                      "subject": "Additional Mathematics",
+                      "minimum": "A-"
+                    }
+                  ],
+                  "label": null
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "English",
+                  "minimum": "B"
+                },
+                {
+                  "type": "GRADE",
+                  "qualification": "SPM",
+                  "subject": "Bahasa Melayu",
+                  "minimum": "C"
+                }
+              ],
+              "label": null
+            }
+          }
+        },
+        "action": "REQUIRES_APPROVAL",
+        "expectedVersion": "c813707dd7bd67d8ea0b4f4481e8a77e834035db585c95919c73617c7630f367"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://asasi.uitm.edu.my/index.php/academic/introduction",
+      "hash": "8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c",
+      "title": "About Us",
+      "checkedAt": "2026-11-03T05:37:09.698Z"
+    },
+    {
+      "url": "https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view",
+      "hash": "52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984",
+      "title": "Kenali Kami",
+      "checkedAt": "2026-11-03T05:37:09.698Z"
+    },
+    {
+      "url": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+      "hash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+      "title": "Law Foundation",
+      "checkedAt": "2026-11-03T05:37:09.698Z"
+    },
+    {
+      "url": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+      "hash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+      "title": "Science Foundation",
+      "checkedAt": "2026-11-03T05:37:09.698Z"
+    },
+    {
+      "url": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+      "hash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+      "title": "Engineering Foundation",
+      "checkedAt": "2026-11-03T05:37:09.698Z"
+    },
+    {
+      "url": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+      "hash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+      "title": "TESL Foundation",
+      "checkedAt": "2026-11-03T05:37:09.698Z"
+    }
+  ],
+  "retainedApprovals": [],
+  "held": [
+    "Law source wording differs between general and specific subject exclusions; both are retained as separate partial verified source statements, with manual clarification required.",
+    "Undated policies do not establish current-session availability."
+  ],
+  "approvalHash": "cd8e1d36f22a3f36cafb4e3545e67ad1310dd16406be9bab1c7082f1b6b62e2b"
+}

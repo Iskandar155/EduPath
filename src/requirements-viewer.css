@@ -1,0 +1,27 @@
+.programme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.student-programme-card.course-section{margin:0;padding:20px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;box-shadow:0 2px 6px #0f172a03;min-width:0}
+.student-programme-card h3{font-size:16px;line-height:1.5;margin:0;color:#0f172a;overflow-wrap:anywhere}
+.student-programme-card .programme-provider{font-size:12px;font-weight:700;color:#2563eb;margin:6px 0 16px;letter-spacing:.04em}
+.student-programme-card .student-programme-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px;font-size:13px}
+.student-programme-facts>div{min-width:0}.student-programme-facts dt{font-size:12px;color:#64748b;margin-bottom:4px}.student-programme-facts dd{margin:0;color:#334155;line-height:1.6;overflow-wrap:anywhere}
+.student-programme-card .programme-disclosure{border:0;border-top:1px solid #f1f5f9;background:transparent;color:#1d4ed8;width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:12px 0 0}
+.programme-disclosure[aria-expanded=true] svg{transform:rotate(180deg)}
+.programme-expanded{border-top:1px solid #e2e8f0;margin-top:12px;padding-top:16px;animation:requirements-reveal .14s ease-out}
+.programme-requirements-viewer{min-width:0;font-size:13px;line-height:1.65;color:#334155}
+.requirements-route-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px;max-width:100%;scrollbar-width:thin}
+.requirements-route-tabs button{flex-shrink:0;min-height:44px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#475569;font:inherit;font-weight:600;padding:8px 12px;cursor:pointer}
+.requirements-route-tabs button[aria-selected=true]{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.requirements-highlights{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.requirements-highlights>div{padding:10px 12px;background:#f8fafc;border-radius:10px;flex:1 1 110px}.requirements-highlights span{font-size:11px;color:#64748b}.requirements-highlights strong{margin:3px 0 0;font-weight:650;font-size:16px;color:#0f172a}
+.requirements-summary-note{color:#64748b;font-size:12px}.requirements-subjects{padding-left:20px}
+.requirements-full{border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin-top:14px;overflow:hidden}
+.requirements-full>summary{min-height:48px;padding:12px;cursor:pointer;display:flex;gap:8px;align-items:center;font-weight:600;color:#1d4ed8}.requirements-full>summary::after{content:'+';margin-left:auto}.requirements-full[open]>summary::after{content:'−'}.requirements-full>summary span{font-size:11px;color:#64748b;font-weight:400}
+.requirement-record.student-programme-condition{padding:16px;margin:0;border:0;border-top:1px solid #e2e8f0;border-radius:0;overflow-wrap:anywhere;background:#fff}.requirement-record h4{margin:0 0 10px;font-size:13px;color:#0f172a}
+.requirement-record .requirement-rule{margin:8px 0;padding:8px 0 8px 12px;border-left:2px solid #cbd5e1;background:transparent}.requirement-record .requirement-rule strong{font-size:12px;color:#475569}.requirement-record ul{padding-left:18px}.requirement-record li{margin:6px 0}.requirement-record p{line-height:1.7}
+.requirement-source{font-size:12px;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;color:#64748b}.requirement-source a{display:inline-flex;align-items:center;gap:5px;min-height:32px}
+.requirement-record details>summary,.requirements-related>summary{min-height:44px;cursor:pointer;align-content:center;color:#475569;font-weight:600}.requirements-related{margin-top:16px;border-top:1px solid #e2e8f0}.requirements-related>section{margin-top:12px;padding:12px;background:#f8fafc;border-radius:10px}
+.programme-requirements-viewer [role=tabpanel]:focus-visible{outline:2px solid #2563eb;outline-offset:3px;border-radius:6px}
+@keyframes requirements-reveal{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.programme-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.student-programme-card.course-section{padding:16px}.student-programme-card .student-programme-facts{grid-template-columns:1fr}.requirement-record.student-programme-condition{padding:12px}.requirements-full>summary span{display:none}}
+@media(prefers-reduced-motion:reduce){.programme-expanded{animation:none}}

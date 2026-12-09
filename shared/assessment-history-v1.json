@@ -1,0 +1,813 @@
+{
+  "version": "career-interest-skills-v1",
+  "questions": [
+    {
+      "id": "Q1",
+      "section": "A",
+      "text": {
+        "bm": "Apakah aktiviti yang paling anda gemari?",
+        "en": "Which activities do you enjoy the most?"
+      },
+      "options": [
+        {
+          "id": "Q1_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Mencuba aplikasi, komputer atau teknologi baharu.",
+            "en": "Exploring new applications, computers, or technologies."
+          }
+        },
+        {
+          "id": "Q1_B",
+          "letter": "B",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Mengkaji tentang manusia, haiwan atau kesihatan.",
+            "en": "Learning about humans, animals, or health."
+          }
+        },
+        {
+          "id": "Q1_C",
+          "letter": "C",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Membina, memasang atau membaiki peralatan.",
+            "en": "Building, assembling, or repairing equipment."
+          }
+        },
+        {
+          "id": "Q1_D",
+          "letter": "D",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Menjual produk atau merancang perniagaan kecil.",
+            "en": "Selling products or planning a small business."
+          }
+        },
+        {
+          "id": "Q1_E",
+          "letter": "E",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Melukis, mereka bentuk atau menghasilkan kandungan kreatif.",
+            "en": "Drawing, designing, or creating content."
+          }
+        },
+        {
+          "id": "Q1_F",
+          "letter": "F",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Membantu, mengajar atau memberi nasihat kepada orang lain.",
+            "en": "Helping, teaching, or advising others."
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "section": "A",
+      "text": {
+        "bm": "Jika sekolah mengadakan pertandingan projek, projek manakah yang anda ingin sertai?",
+        "en": "If your school organized a project competition, which project would you choose?"
+      },
+      "options": [
+        {
+          "id": "Q2_A",
+          "letter": "A",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Menghasilkan robot atau alat elektronik.",
+            "en": "Creating robots or electronic devices."
+          }
+        },
+        {
+          "id": "Q2_B",
+          "letter": "B",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Mereka bentuk poster, animasi atau video.",
+            "en": "Designing posters, animations, or videos."
+          }
+        },
+        {
+          "id": "Q2_C",
+          "letter": "C",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Membangunkan aplikasi atau laman web.",
+            "en": "Developing applications or websites."
+          }
+        },
+        {
+          "id": "Q2_D",
+          "letter": "D",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Menjalankan eksperimen sains atau kesihatan.",
+            "en": "Conducting science or health experiments."
+          }
+        },
+        {
+          "id": "Q2_E",
+          "letter": "E",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Mengurus jualan atau mencari keuntungan projek.",
+            "en": "Managing sales or project profits."
+          }
+        },
+        {
+          "id": "Q2_F",
+          "letter": "F",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Menganjurkan aktiviti pendidikan atau kemasyarakatan.",
+            "en": "Organizing educational or community activities."
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "section": "A",
+      "text": {
+        "bm": "Subjek atau bidang manakah yang paling menarik minat anda?",
+        "en": "Which subjects or fields interest you the most?"
+      },
+      "options": [
+        {
+          "id": "Q3_A",
+          "letter": "A",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Biologi dan Sains Kesihatan.",
+            "en": "Biology and Health Sciences."
+          }
+        },
+        {
+          "id": "Q3_B",
+          "letter": "B",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Asas Sains Komputer dan Teknologi Maklumat.",
+            "en": "Computer Science Fundamentals and Information Technology."
+          }
+        },
+        {
+          "id": "Q3_C",
+          "letter": "C",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Fizik dan Reka Bentuk Teknologi.",
+            "en": "Physics and Design and Technology."
+          }
+        },
+        {
+          "id": "Q3_D",
+          "letter": "D",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Perniagaan, Ekonomi dan Perakaunan.",
+            "en": "Business, Economics, and Accounting."
+          }
+        },
+        {
+          "id": "Q3_E",
+          "letter": "E",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Pendidikan Seni Visual dan Reka Bentuk.",
+            "en": "Visual Arts and Design."
+          }
+        },
+        {
+          "id": "Q3_F",
+          "letter": "F",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Bahasa, Sejarah dan Pendidikan.",
+            "en": "Languages, History, and Education."
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "section": "B",
+      "text": {
+        "bm": "Apakah kemahiran yang anda rasa paling baik anda kuasai?",
+        "en": "Which skills do you believe you are best at?"
+      },
+      "options": [
+        {
+          "id": "Q4_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Menyelesaikan masalah menggunakan logik dan komputer.",
+            "en": "Solving problems using logic and computers."
+          },
+          "skill": {
+            "id": "LOGICAL_THINKING",
+            "text": {
+              "bm": "Pemikiran Logik",
+              "en": "Logical Thinking"
+            }
+          }
+        },
+        {
+          "id": "Q4_B",
+          "letter": "B",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Memahami dan menerangkan sesuatu kepada orang lain.",
+            "en": "Understanding and explaining concepts to others."
+          },
+          "skill": {
+            "id": "COMMUNICATION",
+            "text": {
+              "bm": "Komunikasi",
+              "en": "Communication"
+            }
+          }
+        },
+        {
+          "id": "Q4_C",
+          "letter": "C",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Menghasilkan idea, lukisan atau reka bentuk menarik.",
+            "en": "Creating interesting ideas, drawings, or designs."
+          },
+          "skill": {
+            "id": "CREATIVITY",
+            "text": {
+              "bm": "Kreativiti",
+              "en": "Creativity"
+            }
+          }
+        },
+        {
+          "id": "Q4_D",
+          "letter": "D",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Mengurus wang, masa atau merancang aktiviti.",
+            "en": "Managing money, time, or planning activities."
+          },
+          "skill": {
+            "id": "PLANNING",
+            "text": {
+              "bm": "Perancangan",
+              "en": "Planning"
+            }
+          }
+        },
+        {
+          "id": "Q4_E",
+          "letter": "E",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Memasang, membina atau membaiki peralatan.",
+            "en": "Assembling, building, or repairing equipment."
+          },
+          "skill": {
+            "id": "PRACTICAL_PROBLEM_SOLVING",
+            "text": {
+              "bm": "Penyelesaian Masalah Praktikal",
+              "en": "Practical Problem-Solving"
+            }
+          }
+        },
+        {
+          "id": "Q4_F",
+          "letter": "F",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Membuat pemerhatian dan menjalankan penyiasatan.",
+            "en": "Making observations and conducting investigations."
+          },
+          "skill": {
+            "id": "SCIENTIFIC_OBSERVATION",
+            "text": {
+              "bm": "Pemerhatian Saintifik",
+              "en": "Scientific Observation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "section": "B",
+      "text": {
+        "bm": "Apabila menghadapi masalah yang sukar, apakah tindakan yang biasa anda lakukan?",
+        "en": "When facing a difficult problem, what do you usually do?"
+      },
+      "options": [
+        {
+          "id": "Q5_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Menganalisis masalah secara logik untuk mencari penyelesaian.",
+            "en": "Analyze the problem logically to find a solution."
+          },
+          "skill": {
+            "id": "ANALYTICAL_THINKING",
+            "text": {
+              "bm": "Pemikiran Analitis",
+              "en": "Analytical Thinking"
+            }
+          }
+        },
+        {
+          "id": "Q5_B",
+          "letter": "B",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Menguji beberapa kaedah sehingga menemui penyelesaian.",
+            "en": "Test different methods until a solution is found."
+          },
+          "skill": {
+            "id": "TROUBLESHOOTING",
+            "text": {
+              "bm": "Penyelesaian Masalah Teknikal",
+              "en": "Troubleshooting"
+            }
+          }
+        },
+        {
+          "id": "Q5_C",
+          "letter": "C",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Mengumpul bukti dan menyiasat punca masalah.",
+            "en": "Gather evidence and investigate the cause."
+          },
+          "skill": {
+            "id": "INVESTIGATION",
+            "text": {
+              "bm": "Penyiasatan",
+              "en": "Investigation"
+            }
+          }
+        },
+        {
+          "id": "Q5_D",
+          "letter": "D",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Berbincang dan mendapatkan pandangan orang lain.",
+            "en": "Discuss the problem and seek others' opinions."
+          },
+          "skill": {
+            "id": "COLLABORATION",
+            "text": {
+              "bm": "Kerjasama",
+              "en": "Collaboration"
+            }
+          }
+        },
+        {
+          "id": "Q5_E",
+          "letter": "E",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Mencari pendekatan yang kreatif dan berbeza.",
+            "en": "Find creative and different approaches."
+          },
+          "skill": {
+            "id": "CREATIVE_PROBLEM_SOLVING",
+            "text": {
+              "bm": "Penyelesaian Masalah Kreatif",
+              "en": "Creative Problem-Solving"
+            }
+          }
+        },
+        {
+          "id": "Q5_F",
+          "letter": "F",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Menyusun strategi berdasarkan masa, kos dan hasil.",
+            "en": "Plan strategies based on time, cost, and outcomes."
+          },
+          "skill": {
+            "id": "STRATEGIC_PLANNING",
+            "text": {
+              "bm": "Perancangan Strategik",
+              "en": "Strategic Planning"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "section": "B",
+      "text": {
+        "bm": "Dalam tugasan berkumpulan, apakah peranan yang anda paling yakin boleh lakukan?",
+        "en": "In a group assignment, which role are you most confident in performing?"
+      },
+      "options": [
+        {
+          "id": "Q6_A",
+          "letter": "A",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Ketua kumpulan yang mengurus tugas dan jadual.",
+            "en": "Team leader who manages tasks and schedules."
+          },
+          "skill": {
+            "id": "LEADERSHIP",
+            "text": {
+              "bm": "Kepimpinan",
+              "en": "Leadership"
+            }
+          }
+        },
+        {
+          "id": "Q6_B",
+          "letter": "B",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Pereka bahan pembentangan dan visual.",
+            "en": "Designer of presentation materials and visuals."
+          },
+          "skill": {
+            "id": "VISUAL_DESIGN",
+            "text": {
+              "bm": "Reka Bentuk Visual",
+              "en": "Visual Design"
+            }
+          }
+        },
+        {
+          "id": "Q6_C",
+          "letter": "C",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Penyelesai masalah teknikal atau komputer.",
+            "en": "Technical or computer problem solver."
+          },
+          "skill": {
+            "id": "TECHNICAL_PROBLEM_SOLVING",
+            "text": {
+              "bm": "Penyelesaian Masalah Teknikal Komputer",
+              "en": "Technical Problem-Solving"
+            }
+          }
+        },
+        {
+          "id": "Q6_D",
+          "letter": "D",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Pembentang yang menerangkan hasil kepada orang lain.",
+            "en": "Presenter who explains results to others."
+          },
+          "skill": {
+            "id": "PUBLIC_SPEAKING",
+            "text": {
+              "bm": "Pengucapan Awam",
+              "en": "Public Speaking"
+            }
+          }
+        },
+        {
+          "id": "Q6_E",
+          "letter": "E",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Pembina model atau prototaip projek.",
+            "en": "Builder of models or project prototypes."
+          },
+          "skill": {
+            "id": "HANDS_ON_DEVELOPMENT",
+            "text": {
+              "bm": "Pembangunan Amali",
+              "en": "Hands-on Development"
+            }
+          }
+        },
+        {
+          "id": "Q6_F",
+          "letter": "F",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Penyelidik yang mengumpul dan menganalisis maklumat.",
+            "en": "Researcher who collects and analyzes information."
+          },
+          "skill": {
+            "id": "RESEARCH",
+            "text": {
+              "bm": "Penyelidikan",
+              "en": "Research"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "section": "B",
+      "text": {
+        "bm": "Antara kemahiran berikut, yang manakah anda paling yakin untuk gunakan dalam sesuatu projek?",
+        "en": "Which of the following skills are you most confident using in a project?"
+      },
+      "options": [
+        {
+          "id": "Q7_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Menulis arahan atau menggunakan komputer untuk menyelesaikan tugas.",
+            "en": "Writing instructions or using computers to complete tasks."
+          },
+          "skill": {
+            "id": "DIGITAL_SKILLS",
+            "text": {
+              "bm": "Kemahiran Digital",
+              "en": "Digital Skills"
+            }
+          }
+        },
+        {
+          "id": "Q7_B",
+          "letter": "B",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Membuat pengiraan dan merancang perbelanjaan.",
+            "en": "Performing calculations and planning expenses."
+          },
+          "skill": {
+            "id": "NUMERICAL_PLANNING",
+            "text": {
+              "bm": "Perancangan Berangka",
+              "en": "Numerical Planning"
+            }
+          }
+        },
+        {
+          "id": "Q7_C",
+          "letter": "C",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Memahami perasaan dan keperluan orang lain.",
+            "en": "Understanding other people's feelings and needs."
+          },
+          "skill": {
+            "id": "EMPATHY",
+            "text": {
+              "bm": "Empati",
+              "en": "Empathy"
+            }
+          }
+        },
+        {
+          "id": "Q7_D",
+          "letter": "D",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Menghasilkan idea dan reka bentuk yang unik.",
+            "en": "Creating unique ideas and designs."
+          },
+          "skill": {
+            "id": "CREATIVE_THINKING",
+            "text": {
+              "bm": "Pemikiran Kreatif",
+              "en": "Creative Thinking"
+            }
+          }
+        },
+        {
+          "id": "Q7_E",
+          "letter": "E",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Menggunakan alatan dan memahami cara sesuatu mesin berfungsi.",
+            "en": "Using tools and understanding how machines work."
+          },
+          "skill": {
+            "id": "MECHANICAL_APTITUDE",
+            "text": {
+              "bm": "Kecenderungan Mekanikal",
+              "en": "Mechanical Aptitude"
+            }
+          }
+        },
+        {
+          "id": "Q7_F",
+          "letter": "F",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Memerhati perubahan dan merekod hasil dengan teliti.",
+            "en": "Observing changes and recording results carefully."
+          },
+          "skill": {
+            "id": "ATTENTION_TO_DETAIL",
+            "text": {
+              "bm": "Ketelitian",
+              "en": "Attention to Detail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "section": "C",
+      "text": {
+        "bm": "Apakah jenis tugasan yang paling anda suka lakukan?",
+        "en": "What type of tasks do you enjoy doing the most?"
+      },
+      "options": [
+        {
+          "id": "Q8_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Menganalisis data atau membina sistem digital.",
+            "en": "Analyzing data or developing digital systems."
+          }
+        },
+        {
+          "id": "Q8_B",
+          "letter": "B",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Membuat eksperimen atau kajian saintifik.",
+            "en": "Conducting experiments or scientific research."
+          }
+        },
+        {
+          "id": "Q8_C",
+          "letter": "C",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Membina produk atau bekerja dengan mesin.",
+            "en": "Building products or working with machines."
+          }
+        },
+        {
+          "id": "Q8_D",
+          "letter": "D",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Merancang perniagaan atau mengurus organisasi.",
+            "en": "Planning a business or managing an organization."
+          }
+        },
+        {
+          "id": "Q8_E",
+          "letter": "E",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Mencipta visual, animasi atau reka bentuk.",
+            "en": "Creating visuals, animations, or designs."
+          }
+        },
+        {
+          "id": "Q8_F",
+          "letter": "F",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Mengajar, membimbing atau berinteraksi dengan masyarakat.",
+            "en": "Teaching, guiding, or interacting with communities."
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "section": "C",
+      "text": {
+        "bm": "Apakah persekitaran pekerjaan yang paling menarik minat anda?",
+        "en": "Which working environment interests you the most?"
+      },
+      "options": [
+        {
+          "id": "Q9_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Syarikat teknologi atau pembangunan perisian.",
+            "en": "Technology or software development company."
+          }
+        },
+        {
+          "id": "Q9_B",
+          "letter": "B",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Hospital, makmal atau pusat penyelidikan kesihatan.",
+            "en": "Hospital, laboratory, or health research center."
+          }
+        },
+        {
+          "id": "Q9_C",
+          "letter": "C",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Bengkel kejuruteraan, kilang atau tapak pembinaan.",
+            "en": "Engineering workshop, factory, or construction site."
+          }
+        },
+        {
+          "id": "Q9_D",
+          "letter": "D",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Pejabat korporat, bank atau syarikat perniagaan.",
+            "en": "Corporate office, bank, or business company."
+          }
+        },
+        {
+          "id": "Q9_E",
+          "letter": "E",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Studio reka bentuk, animasi atau produksi media.",
+            "en": "Design, animation, or media production studio."
+          }
+        },
+        {
+          "id": "Q9_F",
+          "letter": "F",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Sekolah, pusat kaunseling atau organisasi masyarakat.",
+            "en": "School, counseling center, or community organization."
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "section": "C",
+      "text": {
+        "bm": "Jika diberi peluang mempelajari kemahiran baharu, apakah yang paling anda ingin pelajari?",
+        "en": "If you had the opportunity to learn new skills, which would you choose?"
+      },
+      "options": [
+        {
+          "id": "Q10_A",
+          "letter": "A",
+          "category": "TECHNOLOGY",
+          "text": {
+            "bm": "Programming, Artificial Intelligence atau Cybersecurity.",
+            "en": "Programming, Artificial Intelligence, or Cybersecurity."
+          }
+        },
+        {
+          "id": "Q10_B",
+          "letter": "B",
+          "category": "HEALTH_SCIENCE",
+          "text": {
+            "bm": "Perubatan, Bioteknologi atau Sains Kesihatan.",
+            "en": "Medicine, Biotechnology, or Health Sciences."
+          }
+        },
+        {
+          "id": "Q10_C",
+          "letter": "C",
+          "category": "ENGINEERING",
+          "text": {
+            "bm": "Robotik, Elektronik atau Teknologi Kejuruteraan.",
+            "en": "Robotics, Electronics, or Engineering Technology."
+          }
+        },
+        {
+          "id": "Q10_D",
+          "letter": "D",
+          "category": "BUSINESS",
+          "text": {
+            "bm": "Keusahawanan, Kewangan atau Pengurusan.",
+            "en": "Entrepreneurship, Finance, or Management."
+          }
+        },
+        {
+          "id": "Q10_E",
+          "letter": "E",
+          "category": "CREATIVE",
+          "text": {
+            "bm": "Graphic Design, Animation atau Multimedia.",
+            "en": "Graphic Design, Animation, or Multimedia."
+          }
+        },
+        {
+          "id": "Q10_F",
+          "letter": "F",
+          "category": "EDUCATION_SOCIAL",
+          "text": {
+            "bm": "Pengajaran, Psikologi atau Komunikasi.",
+            "en": "Teaching, Psychology, or Communication."
+          }
+        }
+      ]
+    }
+  ]
+}

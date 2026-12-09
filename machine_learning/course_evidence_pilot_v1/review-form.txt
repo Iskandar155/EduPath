@@ -1,0 +1,50 @@
+PILOT CURRICULUM BRIDGE REVIEW - BLANK HUMAN WORKSHEET
+DRAFT. AI-assisted proposal is background evidence, not a human decision.
+Make a separate copy for each subject/offering and each independent reviewer.
+
+Use these existing programme/offering pairs only for this pilot:
+Computing:   413 / 375   UT6481006   UTM  Bachelor degree
+ICT:         322 / 284   UB4481001   UTHM Diploma
+Business:     64 / 1608  BA111       UiTM Diploma, Segamat
+Accounting:   40 / 639   AC110       UiTM Diploma, Alor Gajah
+Engineering: 399 / 361   UT6526003   UTM  Bachelor degree
+Null campuses in the mapping stay unknown; do not infer from university address.
+
+Programme/offering pair: __________________  Subject: __________________
+Actual reviewer reference: ________________  Review date: ______________
+Rubric revision reviewed: _________________
+
+1. University curriculum evidence
+   Exact URL and captured SHA256: _____________________________________
+   Document title/date, page/section: _________________________________
+   Actual content, in your own words: _________________________________
+   Award/code correspondence established how? _________________________
+   Does this apply to the exact campus/session? Evidence or gap: _______
+
+2. Form 3 evidence (separate from university admissions)
+   Exact URL, captured SHA256 and DSKP standard: _______________________
+   Ministry master/current applicability confirmed how? _______________
+   Does the recorded subject mean this curriculum (especially CS/ASK)? _
+   Relevant actual learning content: __________________________________
+
+3. Proposed bridge
+   What prior knowledge transfers, and what remains to be learned? _____
+   Is the bridge direct, partial, unsupported or conflicting? __________
+   Alternative interpretation / missing evidence: _____________________
+   Do not invent grades, weights, readiness labels or admission criteria.
+
+4. Reviewer decision (leave blank until genuinely reviewed)
+   Evidence status: __________________________________________________
+   Relevance decision and written rationale: __________________________
+   Remaining uncertainty / evidence to request: ________________________
+
+SEPARATE COORDINATOR RESOLUTION - after two independent reviews
+Reviewer references actually received: _________________________________
+Agreement / disagreement and reconciliation: ___________________________
+Actual coordinator reference and date: _________________________________
+Resolution and remaining limitations: __________________________________
+Real approval reference, if any: _______________________________________
+
+No final student target label is collected here. An approved subject bridge
+alone is not enough to label a student-course preparation case. Keep this
+worksheet separate from future student data and the Phase 4A training export.

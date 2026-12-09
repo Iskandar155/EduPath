@@ -1,0 +1,13 @@
+digraph Tree {
+node [shape=box, style="filled", color="black", fontname="helvetica"] ;
+edge [fontname="helvetica"] ;
+0 [label="relevant_mean <= 6.875\ngini = 0.665\nsamples = 5926\nvalue = [2172.0, 1809.0, 1945.0]\nclass = HIGHER_RECORDED_FOUNDATION", fillcolor="#fef8f4"] ;
+1 [label="relevant_mean <= 4.75\ngini = 0.499\nsamples = 3754\nvalue = [0.0, 1809.0, 1945.0]\nclass = PREPARATION_FOCUS", fillcolor="#f6f1fd"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label="gini = 0.0\nsamples = 1945\nvalue = [0, 0, 1945]\nclass = PREPARATION_FOCUS", fillcolor="#8139e5"] ;
+1 -> 2 ;
+3 [label="gini = 0.0\nsamples = 1809\nvalue = [0, 1809, 0]\nclass = MIXED_FOUNDATION", fillcolor="#39e581"] ;
+1 -> 3 ;
+4 [label="gini = 0.0\nsamples = 2172\nvalue = [2172, 0, 0]\nclass = HIGHER_RECORDED_FOUNDATION", fillcolor="#e58139"] ;
+0 -> 4 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+}

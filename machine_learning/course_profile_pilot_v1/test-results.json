@@ -1,0 +1,107 @@
+{
+  "phase": "4D.2",
+  "testedAt": "2026-12-08T12:03:12.006Z",
+  "tests": 33,
+  "passed": 33,
+  "failed": 0,
+  "exitCode": 0,
+  "includedSuites": [
+    "Phase4D.2:26 tests",
+    "Phase4D.1:7 preservation/design tests"
+  ],
+  "deliveredDataset": {
+    "profiles": 3,
+    "students": 12,
+    "pairs": 36,
+    "labels": 0,
+    "adoptedProfiles": 0,
+    "reviewReadyForFutureTraining": false,
+    "missingEvidence": [
+      {
+        "pairId": "SYN-BUS-010__CP-167-1822",
+        "allMissing": [
+          "MATH"
+        ],
+        "missingSupportingOrCentral": [
+          "MATH"
+        ]
+      },
+      {
+        "pairId": "SYN-BUS-010__CP-165-1812",
+        "allMissing": [
+          "MATH"
+        ],
+        "missingSupportingOrCentral": [
+          "MATH"
+        ]
+      },
+      {
+        "pairId": "SYN-BUS-010__CP-169-1836",
+        "allMissing": [
+          "MATH"
+        ],
+        "missingSupportingOrCentral": [
+          "MATH"
+        ]
+      },
+      {
+        "pairId": "SYN-BUS-011__CP-167-1822",
+        "allMissing": [
+          "SCI"
+        ],
+        "missingSupportingOrCentral": []
+      },
+      {
+        "pairId": "SYN-BUS-011__CP-165-1812",
+        "allMissing": [
+          "SCI"
+        ],
+        "missingSupportingOrCentral": []
+      },
+      {
+        "pairId": "SYN-BUS-011__CP-169-1836",
+        "allMissing": [
+          "SCI"
+        ],
+        "missingSupportingOrCentral": []
+      },
+      {
+        "pairId": "SYN-BUS-012__CP-167-1822",
+        "allMissing": [
+          "BI"
+        ],
+        "missingSupportingOrCentral": [
+          "BI"
+        ]
+      },
+      {
+        "pairId": "SYN-BUS-012__CP-165-1812",
+        "allMissing": [
+          "BI"
+        ],
+        "missingSupportingOrCentral": [
+          "BI"
+        ]
+      },
+      {
+        "pairId": "SYN-BUS-012__CP-169-1836",
+        "allMissing": [
+          "BI"
+        ],
+        "missingSupportingOrCentral": [
+          "BI"
+        ]
+      }
+    ]
+  },
+  "trainingPerformed": false,
+  "productionCodeChanged": false,
+  "mysqlAccessed": false,
+  "limitations": [
+    "Declaration validation does not authenticate a person or independently validate a judgement.",
+    "Review completion is not sufficient sample size or educational validity; no export or training is performed.",
+    "Missing non-emphasised grades remain null; future preprocessing must be fitted on training groups only."
+  ],
+  "testOutput": "TAP version 13\n# Subtest: all 120 real programmes and 232 exact offerings have unknown templates\nok 1 - all 120 real programmes and 232 exact offerings have unknown templates\n  ---\n  duration_ms: 24.8207\n  type: 'test'\n  ...\n# Subtest: five fields and fixed-level limits use actual inventory\nok 2 - five fields and fixed-level limits use actual inventory\n  ---\n  duration_ms: 1.5201\n  type: 'test'\n  ...\n# Subtest: pilot names identify leads, not academic features or labels\nok 3 - pilot names identify leads, not academic features or labels\n  ---\n  duration_ms: 0.6744\n  type: 'test'\n  ...\n# Subtest: taxonomy is shared and does not attach grade weights or cutoffs\nok 4 - taxonomy is shared and does not attach grade weights or cutoffs\n  ---\n  duration_ms: 0.2586\n  type: 'test'\n  ...\n# Subtest: proposal identities and nulls persist; original snapshots unchanged\nok 5 - proposal identities and nulls persist; original snapshots unchanged\n  ---\n  duration_ms: 73.0654\n  type: 'test'\n  ...\n# Subtest: same evidence remains same features regardless of programme identity\nok 6 - same evidence remains same features regardless of programme identity\n  ---\n  duration_ms: 1.556\n  type: 'test'\n  ...\n# Subtest: pair review is separate and blank, never a fabricated training label\nok 7 - pair review is separate and blank, never a fabricated training label\n  ---\n  duration_ms: 5.541\n  type: 'test'\n  ...\n# Subtest: initial dataset has 3 exact courses, 12 students, 36 unlabelled pairs\nok 8 - initial dataset has 3 exact courses, 12 students, 36 unlabelled pairs\n  ---\n  duration_ms: 18.843\n  type: 'test'\n  ...\n# Subtest: all ten actual grades are exercised; missing values remain null\nok 9 - all ten actual grades are exercised; missing values remain null\n  ---\n  duration_ms: 4.7347\n  type: 'test'\n  ...\n# Subtest: exact identity, official name, code and offering changes reject\nok 10 - exact identity, official name, code and offering changes reject\n  ---\n  duration_ms: 24.5928\n  type: 'test'\n  ...\n# Subtest: reusable profile validator accepts an existing non-Business offering, no fixed ID gate\nok 11 - reusable profile validator accepts an existing non-Business offering, no fixed ID gate\n  ---\n  duration_ms: 1.1276\n  type: 'test'\n  ...\n# Subtest: invalid grade, omitted subject, extra subject and missing reason reject\nok 12 - invalid grade, omitted subject, extra subject and missing reason reject\n  ---\n  duration_ms: 15.3998\n  type: 'test'\n  ...\n# Subtest: invalid emphasis, missing assumption, empty rationale and official claim reject\nok 13 - invalid emphasis, missing assumption, empty rationale and official claim reject\n  ---\n  duration_ms: 12.2727\n  type: 'test'\n  ...\n# Subtest: duplicates and missing Cartesian pairs reject\nok 14 - duplicates and missing Cartesian pairs reject\n  ---\n  duration_ms: 13.2129\n  type: 'test'\n  ...\n# Subtest: program IDs, names and arbitrary scores cannot enter predictors\nok 15 - program IDs, names and arbitrary scores cannot enter predictors\n  ---\n  duration_ms: 10.752\n  type: 'test'\n  ...\n# Subtest: unsupported real data, PII keys and fabricated independent validation reject\nok 16 - unsupported real data, PII keys and fabricated independent validation reject\n  ---\n  duration_ms: 7.8553\n  type: 'test'\n  ...\n# Subtest: unreviewed automatic label is invalid\nok 17 - unreviewed automatic label is invalid\n  ---\n  duration_ms: 3.4346\n  type: 'test'\n  ...\n# Subtest: completed test declarations pass, with missing essential grades explicitly deferred\nok 18 - completed test declarations pass, with missing essential grades explicitly deferred\n  ---\n  duration_ms: 7.6303\n  type: 'test'\n  ...\n# Subtest: DEFERRED stays blank, never a fourth model class\nok 19 - DEFERRED stays blank, never a fourth model class\n  ---\n  duration_ms: 7.0367\n  type: 'test'\n  ...\n# Subtest: cannot label a pair with supporting or central grade missing\nok 20 - cannot label a pair with supporting or central grade missing\n  ---\n  duration_ms: 7.083\n  type: 'test'\n  ...\n# Subtest: missing non-emphasised Science remains null and is disclosed, not imputed\nok 21 - missing non-emphasised Science remains null and is disclosed, not imputed\n  ---\n  duration_ms: 4.8006\n  type: 'test'\n  ...\n# Subtest: label provenance, timestamp, rationale, rubric and explicit adoption are required\nok 22 - label provenance, timestamp, rationale, rubric and explicit adoption are required\n  ---\n  duration_ms: 23.13\n  type: 'test'\n  ...\n# Subtest: profile adoption must precede pair judgements\nok 23 - profile adoption must precede pair judgements\n  ---\n  duration_ms: 5.0189\n  type: 'test'\n  ...\n# Subtest: profile editing invalidates adoption and dependent pair evidence\nok 24 - profile editing invalidates adoption and dependent pair evidence\n  ---\n  duration_ms: 3.1556\n  type: 'test'\n  ...\n# Subtest: student changes invalidate old pair labels; pair hash cannot be invented\nok 25 - student changes invalidate old pair labels; pair hash cannot be invented\n  ---\n  duration_ms: 5.7423\n  type: 'test'\n  ...\n# Subtest: identical academic patterns share group irrespective of student reference\nok 26 - identical academic patterns share group irrespective of student reference\n  ---\n  duration_ms: 5.6981\n  type: 'test'\n  ...\n# Subtest: course identity is not a predictor; same academic profiles yield same features\nok 27 - course identity is not a predictor; same academic profiles yield same features\n  ---\n  duration_ms: 2.7369\n  type: 'test'\n  ...\n# Subtest: CLI rejects training readiness for unreviewed data; hashes do not adopt\nok 28 - CLI rejects training readiness for unreviewed data; hashes do not adopt\n  ---\n  duration_ms: 315.8526\n  type: 'test'\n  ...\n# Subtest: explicit rebuild preserves source reviews and resets all adoptions in a new revision\nok 29 - explicit rebuild preserves source reviews and resets all adoptions in a new revision\n  ---\n  duration_ms: 66.1623\n  type: 'test'\n  ...\n# Subtest: delivered research worksheet remains unadopted with original catalogue hash\nok 30 - delivered research worksheet remains unadopted with original catalogue hash\n  ---\n  duration_ms: 6.9875\n  type: 'test'\n  ...\n# Subtest: all-deferred decisions do not qualify as labelled training evidence\nok 31 - all-deferred decisions do not qualify as labelled training evidence\n  ---\n  duration_ms: 6.6477\n  type: 'test'\n  ...\n# Subtest: subject assumption references cannot silently be swapped\nok 32 - subject assumption references cannot silently be swapped\n  ---\n  duration_ms: 2.4332\n  type: 'test'\n  ...\n# Subtest: original trained model artifact still matches its existing manifest, never loaded\nok 33 - original trained model artifact still matches its existing manifest, never loaded\n  ---\n  duration_ms: 4.4185\n  type: 'test'\n  ...\n1..33\n# tests 33\n# suites 0\n# pass 33\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 734.1156\n",
+  "stderr": ""
+}

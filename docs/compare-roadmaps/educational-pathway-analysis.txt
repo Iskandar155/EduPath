@@ -1,0 +1,82 @@
+EduPath — educational and career pathway comparison
+
+Summary
+Two cards: Pathway 1 / Academic Recommended Field and Pathway 2 / My Chosen Interest.
+Four sections initially visible: Academic Strengths, Career Interest Alignment,
+What You Will Study and Learning Challenges. Explore More contains Skills to
+Develop, up to three mapped Future Careers and 2–3 Recommended Preparation tips.
+One personalised insight compares academic foundations, recorded interests,
+learning experiences and a practical next step.
+
+Student-facing comparison explanations no longer mention the internal classifier,
+ranking or recommendation logic. Technical explanations remain in the standalone
+view, not in the comparison. SPM selectors/table, full AND/OR conditions, saved
+history links, roadmap stages and selection functionality remain available.
+
+Personalisation and safety
+- Related saved Form 3 grades use the existing field/subject mappings and grade order.
+  High grades are not called weak simply because another subject has a higher grade.
+  D/E/F grades receive supportive foundational practice suggestions, not admission
+  judgements. No Form 3 grade is compared against an SPM minimum.
+- Completed assessment scores use the existing scorer unchanged. Activities are
+  decoded directly from the student's chosen canonical answers. Self-reported skill
+  labels use their existing bilingual text. Missing evidence stays unavailable.
+- All six supported fields have distinct common learning areas, potential challenges,
+  skills and small exploration activities. These are general educational guidance,
+  explicitly not a verified module list or a promise about every programme.
+- The selected programme's recorded structure/description is accessible in What
+  You Will Study. Missing curriculum details remain explicit; none are invented.
+- Career names come only from the existing roadmap's programme mappings, maximum
+  three. Exact known role names receive general duty descriptions. Unknown names
+  state that a duty description is unavailable. No licensing or job guarantee.
+- Preparation highlights at most two subjects instead of listing every alternative.
+  Full recorded AND/OR, count, grade, labelled and additional conditions remain in
+  the unchanged SPM requirement renderer.
+- No MySQL record, schema, scoring, classification or ranking logic was changed.
+
+Application files changed in this update
+src/CompareRoadmaps.jsx
+src/pathwayGuidance.js
+src/pathwayLearning.js (new general educational descriptions)
+src/compare-roadmaps.css
+src/SpmPreparation.jsx (comparison labels only)
+src/EducationRoadmap.jsx (comparison-only headings/technical explanation visibility)
+server/roadmapAssessment.js (read-only canonical activity labels)
+
+Test files updated
+tests/node/pathwayGuidance.test.js
+tests/node/roadmapComparison.test.js
+scripts/test-compare-roadmaps.js
+
+Automated checks
+npm test: 222 passed, zero failed.
+Cases: Engineering/Business; Technology/Engineering; Health Science/Business;
+same field; tied and absent interests; different/high/low grade patterns;
+missing grades/requirements; all six fields in BM/English; selected programme
+changes; catalogue text preservation; only mapped careers; unchanged scoring.
+
+Desktop and mobile checks
+node scripts/test-compare-roadmaps.js: passed in BM/English at 360, 768, 1024, 1440px.
+Two cards, seven sections each, four initially visible, Explore More closed by
+default and keyboard-operable; no horizontal overflow, including expanded content.
+Programme switching and focus refresh update guidance; selectors and stages work.
+No browser runtime errors. Synthetic fixtures only, no database writes.
+Screenshots and outcomes: docs/compare-roadmaps/.
+
+Real database/API checks
+node scripts/test-spm-preparation.js: passed on repeat, read-only.
+18 offering audits across six fields matched stored conditions; completed
+assessment payload matched the student's database record. Database fingerprints
+matched before/after. Academic prediction and ranking stayed unchanged during
+interest exploration. Initial run encountered HTTP 502; API health subsequently
+reported connected, and the repeated full run passed. No proxy settings changed.
+No real saved snapshot was available for this test student; snapshot fallback
+was tested through a synthetic response without creating history.
+
+Build
+npm run build: passed; existing >500 kB bundle-size warning remains.
+
+Browser test prerequisite on this workstation
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+
+Open http://edupath.test:8080/student/roadmap and choose Compare Roadmaps.

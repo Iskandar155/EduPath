@@ -1,0 +1,749 @@
+{
+  "generatedAt": "2026-11-16T20:46:34.189Z",
+  "scope": "UTM_PARTTIME_DURATION_FILL_ONLY",
+  "sources": [
+    {
+      "file": "tmp/bulk-completion-2026-11-07/utm-guidebook-2025.pdf",
+      "url": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+      "title": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+      "sha256": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+      "checkedAt": "2026-11-16T20:46:34.189Z"
+    }
+  ],
+  "facts": [
+    {
+      "offeringId": 691,
+      "provider": "UTM",
+      "programmeName": "Diploma in Sport and Fitness",
+      "expectedOfferingVersion": "f0de3de23f37adea2d9ba4b9e81f994589e241e15a0ee3b7e0be4beab7f48aeb",
+      "facts": {
+        "duration": "3.5–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 141, Diploma in Sport and Fitness. Full time: \nMinimum : 5 semester (2 ½ Years)  \nMaximum : 8 semester (4 Years) \n \nPart Time: \nMinimum : 7 semester (3.5 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 692,
+      "provider": "UTM",
+      "programmeName": "Diploma in Sport and Fitness",
+      "expectedOfferingVersion": "ef4f7819f06299d89a51f949220050d3bbae5dca336334c42483b86edb011610",
+      "facts": {
+        "duration": "3.5–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 141, Diploma in Sport and Fitness. Full time: \nMinimum : 5 semester (2 ½ Years)  \nMaximum : 8 semester (4 Years) \n \nPart Time: \nMinimum : 7 semester (3.5 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 480,
+      "provider": "UTM",
+      "programmeName": "Diploma in Land Surveying",
+      "expectedOfferingVersion": "3c31b2b24b2be9cb7e22e9f32342425ff9f3d1b4cfd82f4dbd54c4dec4c927ed",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 212, Diploma in Land Surveying. Full Time \nMinimum : 6 semester (3 Years) \nMaximum : 9 semester (4 ½ Years) \n \nPart Time \nMinimum : 4 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 687,
+      "provider": "UTM",
+      "programmeName": "Diploma in Land Surveying",
+      "expectedOfferingVersion": "1dc45d1fb8de100289aa83ddec0ce726819f0c5a355694d57ffeaf5486726f2c",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 212, Diploma in Land Surveying. Full Time \nMinimum : 6 semester (3 Years) \nMaximum : 9 semester (4 ½ Years) \n \nPart Time \nMinimum : 4 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 688,
+      "provider": "UTM",
+      "programmeName": "Diploma in Land Surveying",
+      "expectedOfferingVersion": "2196818cfb185bed27af36ebf1b312957713c74e96b0dac8ab1c34a179481f43",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 212, Diploma in Land Surveying. Full Time \nMinimum : 6 semester (3 Years) \nMaximum : 9 semester (4 ½ Years) \n \nPart Time \nMinimum : 4 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 481,
+      "provider": "UTM",
+      "programmeName": "Diploma in Computer Science",
+      "expectedOfferingVersion": "9e75be2e06b5e25a4b1dc91982b07db260683b7c7841e1bf8590144f03b56c4e",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 307, Diploma in Computer Science. Full Time : \nMinimum : 5 semesters (2 ½ Years) \nMaximum : 8 semesters (4 Years) \n \nPart Time : \nMinimum : 8 Semester (4 Years) \nMaximum : 18 Semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 679,
+      "provider": "UTM",
+      "programmeName": "Diploma in Computer Science",
+      "expectedOfferingVersion": "94ab21ec44b6f8d42f02488518f343394709dc13f8f1575ebdae0509e04a230e",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 307, Diploma in Computer Science. Full Time : \nMinimum : 5 semesters (2 ½ Years) \nMaximum : 8 semesters (4 Years) \n \nPart Time : \nMinimum : 8 Semester (4 Years) \nMaximum : 18 Semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 680,
+      "provider": "UTM",
+      "programmeName": "Diploma in Computer Science",
+      "expectedOfferingVersion": "78284b567443239b1ede1cc0112cb2c306b7a13ea868fdea6eda6f3565b429e2",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 307, Diploma in Computer Science. Full Time : \nMinimum : 5 semesters (2 ½ Years) \nMaximum : 8 semesters (4 Years) \n \nPart Time : \nMinimum : 8 Semester (4 Years) \nMaximum : 18 Semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 477,
+      "provider": "UTM",
+      "programmeName": "Diploma in Civil Engineering",
+      "expectedOfferingVersion": "35959cc0d7537d615d435d74e9e8f6cc9b229d633608c803ccdf1a4f43dd6d75",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 34, Diploma in Civil Engineering. Full Time : \nMinimum : 5 Semesters (2.5 Years) \nMaximum : 8 Semesters (4 Years) \n \nPart Time : \nMinimum : 8 Semesters (4 Years) \nMaximum : 18 Semesters (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 673,
+      "provider": "UTM",
+      "programmeName": "Diploma in Civil Engineering",
+      "expectedOfferingVersion": "9cd51b5db4c4f9fb088d45a56c212986b3e93486a41187b4e66e5a4eed642143",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 34, Diploma in Civil Engineering. Full Time : \nMinimum : 5 Semesters (2.5 Years) \nMaximum : 8 Semesters (4 Years) \n \nPart Time : \nMinimum : 8 Semesters (4 Years) \nMaximum : 18 Semesters (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 674,
+      "provider": "UTM",
+      "programmeName": "Diploma in Civil Engineering",
+      "expectedOfferingVersion": "da540174f21c97f2d15ccff2aa9cb743a9aec5a61d1f963e8e4e58983fa1df66",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 34, Diploma in Civil Engineering. Full Time : \nMinimum : 5 Semesters (2.5 Years) \nMaximum : 8 Semesters (4 Years) \n \nPart Time : \nMinimum : 8 Semesters (4 Years) \nMaximum : 18 Semesters (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 681,
+      "provider": "UTM",
+      "programmeName": "Diploma in Property Management",
+      "expectedOfferingVersion": "f9afbeeba578b6b88688809a078ee71616873b3af5f562a8edfd749fd30c4749",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 288, Diploma in Property Management. Full-time \nMinimum: 5 semesters (2.5 Years) \nMaximum: 8 semesters (4 Years) \n \nPart-time \nMinimum: 8 semesters (4 Years) \nMaximum: 18 semesters (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 682,
+      "provider": "UTM",
+      "programmeName": "Diploma in Property Management",
+      "expectedOfferingVersion": "db2a5e109990db27f079cfae5b284753c733ba181362db731801c8c73ec7ee4b",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 288, Diploma in Property Management. Full-time \nMinimum: 5 semesters (2.5 Years) \nMaximum: 8 semesters (4 Years) \n \nPart-time \nMinimum: 8 semesters (4 Years) \nMaximum: 18 semesters (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 483,
+      "provider": "UTM",
+      "programmeName": "Diploma in Accounting",
+      "expectedOfferingVersion": "f72fd04259b7d390e2e72f13eebbf6bb19b6bc28e3d59993975448a805da6486",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 176, Diploma in Accounting. Full time: \nMinimum : 4 semester (2 Years)  \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 8 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 685,
+      "provider": "UTM",
+      "programmeName": "Diploma in Accounting",
+      "expectedOfferingVersion": "797bfbaacfed52186657455997a0d6afdf2b5ac6069e616c3b47cfcb9e592587",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 176, Diploma in Accounting. Full time: \nMinimum : 4 semester (2 Years)  \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 8 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 686,
+      "provider": "UTM",
+      "programmeName": "Diploma in Accounting",
+      "expectedOfferingVersion": "c360904da217dbfb55bc5257983fead189963e8231779f713a85fef7fd129bb6",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 176, Diploma in Accounting. Full time: \nMinimum : 4 semester (2 Years)  \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 8 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 484,
+      "provider": "UTM",
+      "programmeName": "Diploma in Islamic Studies Education",
+      "expectedOfferingVersion": "ebc068602c1eccef56838c52605f09b14788ee8889b18a8ae25c72aec3bcac15",
+      "facts": {
+        "duration": "3.5–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 194, Diploma in Islamic Studies Education. Minimum : 6 semester (3 Years) \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 7 semester (3 ½ Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 689,
+      "provider": "UTM",
+      "programmeName": "Diploma in Islamic Studies Education",
+      "expectedOfferingVersion": "090a7d8acd008002600ded1b7e9ae24f7027b3cd9081f530e1ee541ed3551a87",
+      "facts": {
+        "duration": "3.5–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 194, Diploma in Islamic Studies Education. Minimum : 6 semester (3 Years) \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 7 semester (3 ½ Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 690,
+      "provider": "UTM",
+      "programmeName": "Diploma in Islamic Studies Education",
+      "expectedOfferingVersion": "587ff401f3fe77eb84fc2b4dae6595fbccd40dd113cfa41ad26b7f659e5cfa0b",
+      "facts": {
+        "duration": "3.5–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 194, Diploma in Islamic Studies Education. Minimum : 6 semester (3 Years) \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 7 semester (3 ½ Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 479,
+      "provider": "UTM",
+      "programmeName": "Diploma in Mechanical Engineering",
+      "expectedOfferingVersion": "f222449f290a5dd1c787d4488342cabdada0b8bf0ea506f03c987fd05586ef13",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 98, Diploma in Mechanical Engineering. Full Time: \nMinimum : 5 semester (2.5 years)  \nMaximum : 8 semester (4 years) \n \nPart Time: \nMinimum : 8 semester (4 years)  \nMaximum : 18 semester (9 years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 677,
+      "provider": "UTM",
+      "programmeName": "Diploma in Mechanical Engineering",
+      "expectedOfferingVersion": "eca2f944b58625bb2d190ac768f4e462108e3e1c595e30ecbdcdc2d3df491db1",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 98, Diploma in Mechanical Engineering. Full Time: \nMinimum : 5 semester (2.5 years)  \nMaximum : 8 semester (4 years) \n \nPart Time: \nMinimum : 8 semester (4 years)  \nMaximum : 18 semester (9 years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 678,
+      "provider": "UTM",
+      "programmeName": "Diploma in Mechanical Engineering",
+      "expectedOfferingVersion": "a1a46eb5b9d4504a95e18c93cc806787d3053af71883fe7f74fb6de5bc271bc3",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 98, Diploma in Mechanical Engineering. Full Time: \nMinimum : 5 semester (2.5 years)  \nMaximum : 8 semester (4 years) \n \nPart Time: \nMinimum : 8 semester (4 years)  \nMaximum : 18 semester (9 years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 478,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electrical Engineering",
+      "expectedOfferingVersion": "78424c5bcbf97e7849de9161641fcac11f391157cc70b2eb4c30ee3d5dc9a1fc",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 76, Diploma in Electrical Engineering. Full Time: \nMinimum : 5 semester (2.5 years)  \nMaximum : 8 semester (4 years) \n \nPart Time: \nMinimum : 8 semester (4 years)  \nMaximum : 18 semester (9 \nyears)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 675,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electrical Engineering",
+      "expectedOfferingVersion": "c8d7f8b7158f48a094a703ff62594dfe26aa5754e5e5e6ae6cbbaf164e0f62dc",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 76, Diploma in Electrical Engineering. Full Time: \nMinimum : 5 semester (2.5 years)  \nMaximum : 8 semester (4 years) \n \nPart Time: \nMinimum : 8 semester (4 years)  \nMaximum : 18 semester (9 \nyears)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 676,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electrical Engineering",
+      "expectedOfferingVersion": "a7ef13f145d56898dd41863c774f6a991c3ecd279daaf1d6e5fb000bd9bd2c14",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 76, Diploma in Electrical Engineering. Full Time: \nMinimum : 5 semester (2.5 years)  \nMaximum : 8 semester (4 years) \n \nPart Time: \nMinimum : 8 semester (4 years)  \nMaximum : 18 semester (9 \nyears)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 482,
+      "provider": "UTM",
+      "programmeName": "Diploma in Technology Management",
+      "expectedOfferingVersion": "26b3a1e43a7d36a80fb878d0e4666c87d8ed72551d43f2db83336ed231c3e25c",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 159, Diploma in Technology Management. Full time: \nMinimum : 4 semester (2 Years)  \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 8 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 683,
+      "provider": "UTM",
+      "programmeName": "Diploma in Technology Management",
+      "expectedOfferingVersion": "226fb40c853b5a4fc5b1352edd4a5d2be699f1717c2aebfdac191508c6e3e705",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 159, Diploma in Technology Management. Full time: \nMinimum : 4 semester (2 Years)  \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 8 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    },
+    {
+      "offeringId": 684,
+      "provider": "UTM",
+      "programmeName": "Diploma in Technology Management",
+      "expectedOfferingVersion": "1ecc0630379d7cc76423cc2c752b6e78aecd64a4f8f429182f0f42178e05bb6c",
+      "facts": {
+        "duration": "4–9 years (part-time)"
+      },
+      "provenance": {
+        "sourceUrl": "https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf",
+        "sourceTitle": "UTM Diploma Academic Guidebook 2025/2026 — programme specifications",
+        "sourceHash": "22c46dca9f13458a4290a1c15a180592c83f946f5d233f4dd9a8a2ec3aef5e04",
+        "verifiedAt": "2026-11-16T20:46:34.189Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "PDF page 159, Diploma in Technology Management. Full time: \nMinimum : 4 semester (2 Years)  \nMaximum : 9 semester (4 ½ Years) \n \nPart Time: \nMinimum : 8 semester (4 Years) \nMaximum : 18 semester (9 Years)\nOnly the explicitly labelled part-time minimum/maximum years are used. Semester table discrepancies are retained in this evidence, not silently resolved. Historical 2025/2026 reference; not current intake confirmation."
+      }
+    }
+  ],
+  "identities": [],
+  "requirements": [],
+  "campusOfferings": [],
+  "mapping": [
+    {
+      "programmeId": 383,
+      "offeringId": 691,
+      "name": "Diploma in Sport and Fitness",
+      "page": 141,
+      "duration": "3.5–9 years (part-time)"
+    },
+    {
+      "programmeId": 383,
+      "offeringId": 692,
+      "name": "Diploma in Sport and Fitness",
+      "page": 141,
+      "duration": "3.5–9 years (part-time)"
+    },
+    {
+      "programmeId": 384,
+      "offeringId": 480,
+      "name": "Diploma in Land Surveying",
+      "page": 212,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 384,
+      "offeringId": 687,
+      "name": "Diploma in Land Surveying",
+      "page": 212,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 384,
+      "offeringId": 688,
+      "name": "Diploma in Land Surveying",
+      "page": 212,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 385,
+      "offeringId": 481,
+      "name": "Diploma in Computer Science",
+      "page": 307,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 385,
+      "offeringId": 679,
+      "name": "Diploma in Computer Science",
+      "page": 307,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 385,
+      "offeringId": 680,
+      "name": "Diploma in Computer Science",
+      "page": 307,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 386,
+      "offeringId": 477,
+      "name": "Diploma in Civil Engineering",
+      "page": 34,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 386,
+      "offeringId": 673,
+      "name": "Diploma in Civil Engineering",
+      "page": 34,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 386,
+      "offeringId": 674,
+      "name": "Diploma in Civil Engineering",
+      "page": 34,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 389,
+      "offeringId": 681,
+      "name": "Diploma in Property Management",
+      "page": 288,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 389,
+      "offeringId": 682,
+      "name": "Diploma in Property Management",
+      "page": 288,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 390,
+      "offeringId": 483,
+      "name": "Diploma in Accounting",
+      "page": 176,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 390,
+      "offeringId": 685,
+      "name": "Diploma in Accounting",
+      "page": 176,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 390,
+      "offeringId": 686,
+      "name": "Diploma in Accounting",
+      "page": 176,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 391,
+      "offeringId": 484,
+      "name": "Diploma in Islamic Studies Education",
+      "page": 194,
+      "duration": "3.5–9 years (part-time)"
+    },
+    {
+      "programmeId": 391,
+      "offeringId": 689,
+      "name": "Diploma in Islamic Studies Education",
+      "page": 194,
+      "duration": "3.5–9 years (part-time)"
+    },
+    {
+      "programmeId": 391,
+      "offeringId": 690,
+      "name": "Diploma in Islamic Studies Education",
+      "page": 194,
+      "duration": "3.5–9 years (part-time)"
+    },
+    {
+      "programmeId": 392,
+      "offeringId": 479,
+      "name": "Diploma in Mechanical Engineering",
+      "page": 98,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 392,
+      "offeringId": 677,
+      "name": "Diploma in Mechanical Engineering",
+      "page": 98,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 392,
+      "offeringId": 678,
+      "name": "Diploma in Mechanical Engineering",
+      "page": 98,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 393,
+      "offeringId": 478,
+      "name": "Diploma in Electrical Engineering",
+      "page": 76,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 393,
+      "offeringId": 675,
+      "name": "Diploma in Electrical Engineering",
+      "page": 76,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 393,
+      "offeringId": 676,
+      "name": "Diploma in Electrical Engineering",
+      "page": 76,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 396,
+      "offeringId": 482,
+      "name": "Diploma in Technology Management",
+      "page": 159,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 396,
+      "offeringId": 683,
+      "name": "Diploma in Technology Management",
+      "page": 159,
+      "duration": "4–9 years (part-time)"
+    },
+    {
+      "programmeId": 396,
+      "offeringId": 684,
+      "name": "Diploma in Technology Management",
+      "page": 159,
+      "duration": "4–9 years (part-time)"
+    }
+  ],
+  "manifestHash": "210ce4dee7f4bea54b4e9153c1e08af6005d48046efd70b51b87178b33ff4e18"
+}

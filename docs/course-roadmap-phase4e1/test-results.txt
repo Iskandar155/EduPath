@@ -1,0 +1,103 @@
+PHASE 4E.1 TEST RESULTS
+=====================
+Implementation/checks: 9-10 December 2026, Asia/Kuala_Lumpur.
+No migrations, seeds, student changes, catalogue writes or model retraining.
+
+Final targeted tests - PASS
+--------------------------
+node --test tests/node/courseRoadmapPresentation.test.js tests/node/coursePreparation.test.js tests/node/courseRoadmap.test.js
+26 passed / 26, 0 failed (32.26 seconds).
+Includes 10 new presentation assertions plus 16 existing preparation/roadmap
+assertions. Covers:
+- Frozen real UTM Data Engineering 414/376, UT6481002.
+- Six stages, CGPA/MUET and qualification-labelled grades without SPM equivalence.
+- Original six requirement records, full wording, rules and official source links.
+- Separate STPM / Matriculation / Foundation options and no invented Diploma.
+- ALL, ANY, AT_LEAST including mixed manual/structured alternative branches.
+- Text-only, missing, mismatched offering/code/session/source and invalid rules.
+- Ambiguous legacy subject groups retain the complete original in full details.
+- Honest career absence; sourced examples only (positive cases are mock fixtures).
+- EN/BM, historical snapshot immutability and exact PDF programme/offering identity.
+- ASSESSMENT/CUSTOM, stale evidence, ownership, concurrent saves and feature flag.
+
+Final browser tests - PASS
+-------------------------
+node --test --test-concurrency=1 tests/browser/courseRoadmapPresentation.test.js tests/browser/coursePreview.test.js
+2 passed / 2, 0 failed (74.19 seconds), Microsoft Edge headless.
+Actual React/Vite pages; frozen real catalogue for the Data Engineering test and
+mock records for the existing preview regression. Synthetic account/grades and
+API fixture call the actual existing preview/generate/save services. Saves stay
+in memory. No live student session or real MySQL save was used.
+Verified:
+- Selecting exact course/offering and generating all six stages.
+- Route links focus the correct Stage 3 route section.
+- Full-requirements button opens/focuses the disclosure; original text is readable.
+- Additional-condition disclosures preserve original wording.
+- English/BM at 390, 768 and 1440px, closed/open details without horizontal overflow.
+- Existing modes, assessment ties, offering switching, errors, feature-off and Save.
+- No browser runtime errors; original fixture and generated snapshot unchanged.
+Updated visual evidence: stage3-desktop.png and stage4-mobile.png.
+
+Frontend build - PASS
+---------------------
+npm run build
+Vite 6.4.3: 2349 modules; completed in 9.85 seconds on the final run.
+Non-blocking warning: JavaScript bundle remains over 500 kB (about 1,063 kB).
+Build regenerated dist output; no design or model changes were made for the warning.
+
+Full regression runs - NOT ALL GREEN
+-----------------------------------
+Initial npm test: 332 tests, 327 passed, 5 failed (94.06 seconds).
+Four were the previously documented studentScope contract mismatches below.
+The additional failure was fiveFieldIntegration.test.js:67: modelInvoked was false
+during the highly concurrent run. The adapter has a 15-second subprocess timeout
+and fails safely to unavailable; the caught failure did not expose a diagnostic
+cause, so a specific timeout is NOT established as fact.
+
+Isolated rerun:
+node --test tests/node/fiveFieldIntegration.test.js
+7/7 passed (56.10 seconds), including genuine authenticated Express -> Python
+predictions across both modes/all five fields. No assertions, model files,
+inference timeouts or ranking code were changed to make this pass.
+
+Full lower-concurrency rerun on 10 December:
+node --test --test-concurrency=2 tests/node/*.test.js
+332 tests, 328 passed, 4 failed (158.53 seconds).
+The model-invocation failure did not recur. This run preceded the one additional
+ambiguous-legacy-group assertion. The subsequent final targeted run above includes
+that assertion and the final small legacy rendering guard (26/26 pass).
+We do not claim a full 333-test all-green run.
+
+Unchanged failures: tests/node/studentScope.test.js
+  :24 academic parent exploration: expects two options; current hybrid returns zero.
+  :32 deprecated academic override: test expects a 422 rejection that no longer occurs.
+  :57 Engineering from grades only: expects ENGINEERING; hybrid lacks current interest.
+  :87 academic-only legacy save: current save guard requires completed assessment.
+Existing investigation: docs/course-recommendation-phase2/studentScope-regressions.txt.
+The tests assume an earlier academic-only legacy contract; production currently
+uses a hybrid readiness guard. Neither that logic nor those tests was changed.
+
+Concurrent SSR runs also emitted Vite WebSocket port 24678-in-use warnings.
+Affected rendering assertions passed; browser tests ran serially. No user server
+was stopped or port configuration changed to suppress these warnings.
+
+Data / compatibility checks
+---------------------------
+- Read-only Prisma inspection of offering 376 on 9 December: six requirements,
+  three structured, routes STPM/MATRICULATION/FOUNDATION; careers=[] and no career
+  enrichment. No student queries or writes in this check.
+- Snapshot builder, Generate/Save contracts, Prisma schema, model artifacts,
+  assessment scoring and saved records untouched.
+- Legacy roadmap/model/comparison tests passed in the full suite except the four
+  explicitly listed legacy studentScope contract regressions.
+- PDF writer identity/rule content tested using its document-interface fixture.
+  A visual PDF layout/download test was NOT performed in this phase.
+- No new external curriculum/career research or official-source reverification;
+  displayed verification statuses remain the existing catalogue evidence.
+
+Remaining limitations
+---------------------
+UTM Data Engineering still lacks sourced career examples and explicit documented
+programme-to-programme progression. Recorded qualification types are shown as
+alternatives, not guaranteed admission, progression or credit transfer. Unknown
+or text-only conditions remain accessible, not interpreted as invented rules.

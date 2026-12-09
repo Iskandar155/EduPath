@@ -1,0 +1,16 @@
+|--- central_mean <= 4.75
+|   |--- class: PREPARATION_PRIORITY
+|--- central_mean >  4.75
+|   |--- central_mean <= 6.88
+|   |   |--- supporting_mean <= 2.88
+|   |   |   |--- class: PREPARATION_PRIORITY
+|   |   |--- supporting_mean >  2.88
+|   |   |   |--- class: DEVELOPING_FOUNDATION
+|   |--- central_mean >  6.88
+|   |   |--- supporting_mean <= 4.75
+|   |   |   |--- supporting_mean <= 2.88
+|   |   |   |   |--- class: PREPARATION_PRIORITY
+|   |   |   |--- supporting_mean >  2.88
+|   |   |   |   |--- class: DEVELOPING_FOUNDATION
+|   |   |--- supporting_mean >  4.75
+|   |   |   |--- class: STRONG_FOUNDATION

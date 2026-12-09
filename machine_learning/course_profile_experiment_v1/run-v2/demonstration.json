@@ -1,0 +1,558 @@
+[
+  {
+    "scenario": "math-strong-languages-moderate",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "A",
+      "SCI": "B",
+      "BI": "C",
+      "BM": "C",
+      "HIST": "B"
+    },
+    "courses": [
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 2,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        167,
+        169
+      ],
+      [
+        165
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "languages-strong-math-moderate",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "C",
+      "SCI": "B",
+      "BI": "A",
+      "BM": "A",
+      "HIST": "B"
+    },
+    "courses": [
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 2,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        165,
+        169
+      ],
+      [
+        167
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "balanced-strong",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "A",
+      "SCI": "A",
+      "BI": "A",
+      "BM": "A",
+      "HIST": "A"
+    },
+    "courses": [
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        167,
+        165,
+        169
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "balanced-developing",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "B",
+      "SCI": "B",
+      "BI": "B",
+      "BM": "B",
+      "HIST": "B"
+    },
+    "courses": [
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        167,
+        165,
+        169
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "balanced-needs-preparation",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "E",
+      "SCI": "E",
+      "BI": "E",
+      "BM": "E",
+      "HIST": "E"
+    },
+    "courses": [
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "PREPARATION_PRIORITY",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 1.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "PREPARATION_PRIORITY",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 1.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "PREPARATION_PRIORITY",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 1.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        167,
+        165,
+        169
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "math-low-language-moderate",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "D",
+      "SCI": "B",
+      "BI": "C",
+      "BM": "C",
+      "HIST": "B"
+    },
+    "courses": [
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "PREPARATION_PRIORITY",
+        "rank": 2,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 1.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "PREPARATION_PRIORITY",
+        "rank": 2,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 1.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        165
+      ],
+      [
+        167,
+        169
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "missing-math",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": null,
+      "SCI": "B",
+      "BI": "A",
+      "BM": "A",
+      "HIST": "B"
+    },
+    "courses": [
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [
+          "MATH"
+        ],
+        "label": null,
+        "rank": null,
+        "modelLeafFractions": null,
+        "status": "DEFERRED_INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [
+          "MATH"
+        ],
+        "label": null,
+        "rank": null,
+        "modelLeafFractions": null,
+        "status": "DEFERRED_INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [
+          "MATH"
+        ],
+        "label": null,
+        "rank": null,
+        "modelLeafFractions": null,
+        "status": "DEFERRED_INSUFFICIENT_EVIDENCE"
+      }
+    ],
+    "tieGroups": [],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  },
+  {
+    "scenario": "missing-non-emphasised-science",
+    "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+    "grades": {
+      "MATH": "A",
+      "SCI": null,
+      "BI": "C",
+      "BM": "C",
+      "HIST": "B"
+    },
+    "courses": [
+      {
+        "programmeId": 167,
+        "offeringId": 1822,
+        "officialCode": "BA272",
+        "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836,
+        "officialCode": "BA274",
+        "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "STRONG_FOUNDATION",
+        "rank": 1,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 0.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 1.0
+        },
+        "status": "MODEL_PREDICTION"
+      },
+      {
+        "programmeId": 165,
+        "offeringId": 1812,
+        "officialCode": "BA270",
+        "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+        "field": "BUSINESS_STUDIES",
+        "missingRelevantGrades": [],
+        "label": "DEVELOPING_FOUNDATION",
+        "rank": 2,
+        "modelLeafFractions": {
+          "DEVELOPING_FOUNDATION": 1.0,
+          "PREPARATION_PRIORITY": 0.0,
+          "STRONG_FOUNDATION": 0.0
+        },
+        "status": "MODEL_PREDICTION"
+      }
+    ],
+    "tieGroups": [
+      [
+        167,
+        169
+      ],
+      [
+        165
+      ]
+    ],
+    "rankingMethod": "Dense rank of trained predicted classes. Equal classes tied; profile input order within ties is display-only.",
+    "leafFractionsMeaning": "Uncalibrated synthetic training-leaf class fractions, not admission or success probabilities."
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "reviewedOn": "2026-11-22",
+  "notice": "Copyright/trademarks remain with their respective owners. USER_PROVIDED identifies an uploaded asset, not a verified official-source licence. Educational identification does not imply endorsement or permission for public redistribution. Review asset usage terms before public deployment.",
+  "assets": [
+    {
+      "university": "UiTM",
+      "type": "logo",
+      "file": "/images/universities/uitm/logo-official.png",
+      "source": "https://uitm.edu.my/images/template/logo_uitm_850x366.png",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://uitm.edu.my/en/discover-uitm/corporate-information/uitm-logo",
+      "bytes": 81399,
+      "sha256": "6a311ff0e22402c06d8a5d3b230aa0089993a5ba51cebe5357cb09efc2bd74f7"
+    },
+    {
+      "university": "UiTM",
+      "type": "campus",
+      "file": "/images/universities/uitm/campus.jpg",
+      "source": "https://uitm.edu.my/images/background/Canseleri.jpg",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://uitm.edu.my/en/discover-uitm/about-uitm",
+      "bytes": 13054467,
+      "sha256": "0d95b98fd54849188cac34ed3b7220438e96b73635c024d8fd44edebcdc06d15"
+    },
+    {
+      "university": "UPSI",
+      "type": "logo",
+      "file": "/images/universities/upsi/logo.png",
+      "source": "https://www.upsi.edu.my/wp-content/uploads/2025/07/Logo-UPSI-2018-Confirm-With-Stroke.png",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://www.upsi.edu.my/legacy/",
+      "bytes": 303782,
+      "sha256": "d05605397c84dc23c6e95f3d176bc5074168c18fa4536af6c371bbd7c0749dd5"
+    },
+    {
+      "university": "UPSI",
+      "type": "campus",
+      "file": "/images/universities/upsi/campus.jpg",
+      "source": "https://www.upsi.edu.my/wp-content/uploads/2025/09/DJI_0502-2ii.jpg",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://www.upsi.edu.my/",
+      "bytes": 198376,
+      "sha256": "6eaf7e9a466b848589d610391d1d59457116bddd7390d33f75815f9f5fbcc783"
+    },
+    {
+      "university": "UTHM",
+      "type": "logo",
+      "file": "/images/universities/uthm/logo.png",
+      "source": "https://korporat.uthm.edu.my/images/phocadownload/Official-Logo-UTHM-2026.png",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://korporat.uthm.edu.my/en/downloads/8-logo/9-logo-rasmi-uthm",
+      "bytes": 278970,
+      "sha256": "4c9c6cdfdbe026dc150d8732f1a342f55206a7142eba2e56752b6ff23d2e3516"
+    },
+    {
+      "university": "UTHM",
+      "type": "campus",
+      "file": "/images/universities/uthm/student-residence.jpg",
+      "source": "user-provided:UTHMPIC.jpg",
+      "sourceType": "USER_PROVIDED",
+      "bytes": 1446323,
+      "sha256": "8a8e6f66dfc71abc3050490b8f4bf9f8dee2df4ba64c084bc63c35cabb16c844"
+    },
+    {
+      "university": "UTM",
+      "type": "logo",
+      "file": "/images/universities/utm/logo.png",
+      "source": "https://brand.utm.my/wp-content/uploads/sites/21/2025/10/LOGOUTM.png",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://brand.utm.my/use-of-logo/",
+      "bytes": 58155,
+      "sha256": "a638b0af11ff24ac2fba256ea3e59a3f1407c554dcbfe3887e391eb9fadf01f8"
+    },
+    {
+      "university": "UTM",
+      "type": "campus",
+      "file": "/images/universities/utm/campus.jpg",
+      "source": "https://www.utm.my/wp-content/uploads/sites/554/2019/01/utm.jpg",
+      "sourceType": "OFFICIAL_WEBSITE",
+      "sourcePage": "https://www.utm.my/about/",
+      "bytes": 154146,
+      "sha256": "92843d53ef28976dfd2755e1676b7dc599c21def82efa6c579d29812f36cee10"
+    }
+  ]
+}

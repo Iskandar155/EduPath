@@ -1,0 +1,20 @@
+{
+  "apiChecks": 61,
+  "browserChecks": [
+    "15 questions / five radio options",
+    "missing-answer validation",
+    "previous / next / review / submit",
+    "BM / English",
+    "database-backed refresh",
+    "five scores and ties (API)",
+    "original historical results preserved; no old question navigation",
+    "dashboard current result link",
+    "Explore Interest / Compare exact-field scores",
+    "360px / 768px / 1440px question, result and comparison layouts",
+    "no version labels in student UI",
+    "retired draft deep link safely returns to start",
+    "no JavaScript runtime errors"
+  ],
+  "dataUnchanged": true,
+  "errors": []
+}

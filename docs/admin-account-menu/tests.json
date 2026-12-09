@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "role": "ADMIN",
+  "checks": [
+    {
+      "avatarNameRoleChevronClickable": true,
+      "clickToggles": true,
+      "correctIdentity": true,
+      "outsideAndEscapeClose": true,
+      "focusRestored": true,
+      "arrowHomeEndAndWrap": true,
+      "tabExits": true,
+      "enterAndSpace": true,
+      "existingRoutesOnly": true
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "en",
+      "width": 480,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "en",
+      "width": 640,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 320,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 480,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 640,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 1024,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "insideViewport": true,
+      "aboveContent": true,
+      "touchTargets": true
+    },
+    {
+      "existingLogoutClearsBothStores": true,
+      "loginRedirect": true,
+      "protectedRouteAfterLogout": true,
+      "noBrowserErrors": true,
+      "logoUnchanged": true,
+      "noDatabaseAccess": true
+    }
+  ],
+  "readOnlyRequests": 64
+}

@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "realMysqlCounts": true,
+      "completedWithNewDraft": true,
+      "latestThreeOrdered": true,
+      "studentIsolation": true,
+      "authenticationAndRoleGuards": true,
+      "nextStepsFromRecords": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "bm",
+      "width": 1024,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "responsive": true,
+      "threeMetrics": true,
+      "latestThree": true
+    },
+    {
+      "allDashboardLinksNavigated": 10,
+      "emptyState": true,
+      "errorAndRetry": true,
+      "loadingState": true,
+      "noBrowserErrors": true,
+      "noBrowserWrites": true
+    }
+  ],
+  "allTestWritesRolledBack": true,
+  "databaseAndLogoUnchanged": true
+}

@@ -1,0 +1,1730 @@
+{
+  "scopeVersion": "five-field-reference-v2",
+  "programmesRead": 466,
+  "programmeCount": 125,
+  "offeringCount": 349,
+  "fields": {
+    "COMPUTING": 52,
+    "ICT": 6,
+    "BUSINESS_STUDIES": 115,
+    "ACCOUNTING": 29,
+    "ENGINEERING": 147
+  },
+  "universities": {
+    "UPSI": 4,
+    "UiTM": 219,
+    "UTM": 86,
+    "UTHM": 40
+  },
+  "externallyVerifiedCurriculumMappings": 0,
+  "humanApprovedMappings": 0,
+  "unknownSubjectMappings": 4188,
+  "excluded": [
+    {
+      "programmeId": 17,
+      "name": "Foundation in Science",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 18,
+      "name": "Diploma in Information Technology",
+      "reason": "OUTSIDE_DESTINATION_LEVELS"
+    },
+    {
+      "programmeId": 19,
+      "name": "Diploma in Business Management",
+      "reason": "OUTSIDE_DESTINATION_LEVELS"
+    },
+    {
+      "programmeId": 20,
+      "name": "Bachelor of Computer Science (Hons)",
+      "reason": "OUTSIDE_DESTINATION_LEVELS"
+    },
+    {
+      "programmeId": 21,
+      "name": "Bachelor of Software Engineering (Hons)",
+      "reason": "OUTSIDE_DESTINATION_LEVELS"
+    },
+    {
+      "programmeId": 22,
+      "name": "Bachelor of Civil Engineering (Hons)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 23,
+      "name": "Bachelor of Education (Hons) TESL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 24,
+      "name": "Bachelor of Business Administration (Hons)",
+      "reason": "OUTSIDE_DESTINATION_LEVELS"
+    },
+    {
+      "programmeId": 39,
+      "name": "ASASI UNDANG-UNDANG UITM",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 42,
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA TEKSTIL)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 43,
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA LOGAM HALUS)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 44,
+      "name": "DIPLOMA SENI HALUS",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 45,
+      "name": "DIPLOMA TEKNOLOGI PERCETAKAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 46,
+      "name": "DIPLOMA SENI REKA GRAFIK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 47,
+      "name": "DIPLOMA TEKNOLOGI SENI REKA FESYEN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 48,
+      "name": "DIPLOMA FOTOMEDIA KREATIF",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 49,
+      "name": "DIPLOMA TEKNOLOGI SENI REKA PERINDUSTRIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 50,
+      "name": "DIPLOMA PENTADBIRAN AWAM",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 51,
+      "name": "DIPLOMA PENTADBIRAN KORPORAT",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 52,
+      "name": "DIPLOMA BAHASA INGGERIS KOMUNIKASI PROFESIONAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 53,
+      "name": "DIPLOMA TEKNOLOGI POLIMER",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 54,
+      "name": "DIPLOMA MIKROBIOLOGI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 55,
+      "name": "DIPLOMA SAINS",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 56,
+      "name": "DIPLOMA TEKNOLOGI TEKSTIL DAN PAKAIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 57,
+      "name": "DIPLOMA TEKNOLOGI HIGIEN INDUSTRI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 58,
+      "name": "DIPLOMA TEKNOLOGI KIMIA PERINDUSTRIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 59,
+      "name": "DIPLOMA TEKNOLOGI INDUSTRI PERKAYUAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 60,
+      "name": "DIPLOMA KEUSAHAWANAN TANI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 61,
+      "name": "DIPLOMA PENGURUSAN INDUSTRI PERLADANGAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 62,
+      "name": "DIPLOMA TEKNOLOGI PENGELUARAN HERBA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 63,
+      "name": "DIPLOMA TEKNOLOGI AKUAKULTUR",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 70,
+      "name": "DIPLOMA PERANCANGAN BANDAR DAN WILAYAH",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 71,
+      "name": "DIPLOMA UKUR BAHAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 72,
+      "name": "DIPLOMA UKUR BANGUNAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 73,
+      "name": "DIPLOMA SAINS GEOMATIK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 74,
+      "name": "DIPLOMA TEKNOLOGI GEOSPATIAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 75,
+      "name": "DIPLOMA PENGURUSAN HARTANAH",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 76,
+      "name": "DIPLOMA TEKNOLOGI BINAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 77,
+      "name": "DIPLOMA TEKNOLOGI REKABENTUK DALAMAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 78,
+      "name": "DIPLOMA SENIBINA LANDSKAP",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 80,
+      "name": "DIPLOMA STATISTIK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 81,
+      "name": "DIPLOMA SAINS AKTUARI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 82,
+      "name": "DIPLOMA SAINS MATEMATIK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 83,
+      "name": "DIPLOMA PEMBANTU PEMBEDAHAN PERGIGIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 85,
+      "name": "DIPLOMA PENDIDIKAN AWAL KANAK-KANAK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 90,
+      "name": "DIPLOMA PENGURUSAN SENI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 91,
+      "name": "DIPLOMA TEKNOLOGI FILEM",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 92,
+      "name": "DIPLOMA TEKNOLOGI ANIMASI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 93,
+      "name": "DIPLOMA PENGURUSAN HOTEL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 94,
+      "name": "DIPLOMA PENGURUSAN PELANCONGAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 95,
+      "name": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 96,
+      "name": "DIPLOMA SENI KULINARI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 97,
+      "name": "DIPLOMA SENI PASTRI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 98,
+      "name": "DIPLOMA KEJURURAWATAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 99,
+      "name": "DIPLOMA TEKNOLOGI MAKMAL PERUBATAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 100,
+      "name": "DIPLOMA PENGIMEJAN PERUBATAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 101,
+      "name": "DIPLOMA KESIHATAN PERSEKITARAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 102,
+      "name": "DIPLOMA FISIOTERAPI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 103,
+      "name": "DIPLOMA PEMULIHAN CARA KERJA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 104,
+      "name": "DIPLOMA MUAMALAT",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 105,
+      "name": "DIPLOMA PENGURUSAN HALAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 106,
+      "name": "DIPLOMA PENDIDIKAN ISLAM",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 107,
+      "name": "DIPLOMA KOMUNIKASI DAN MEDIA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 108,
+      "name": "DIPLOMA TEKNOLOGI KOMUNIKASI MEDIA DIGITAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 109,
+      "name": "DIPLOMA SENI MUZIK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 110,
+      "name": "DIPLOMA FARMASI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 111,
+      "name": "DIPLOMA PENGURUSAN MAKLUMAT",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 112,
+      "name": "DIPLOMA INFORMATIK PERPUSTAKAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 113,
+      "name": "DIPLOMA PENGURUSAN SUKAN DAN REKREASI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 114,
+      "name": "DIPLOMA PENGAJIAN SUKAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 116,
+      "name": "SARJANA MUDA SENI REKA PERMAINAN KREATIF (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 117,
+      "name": "SARJANA MUDA SENI REKA GERAK KREATIF (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 118,
+      "name": "SARJANA MUDA SENI HALUS (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 119,
+      "name": "SARJANA MUDA SENI REKA GRAFIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 120,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA PERINDUSTRIAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 121,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 122,
+      "name": "SARJANA MUDA FOTOMEDIA KREATIF (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 123,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA TEKSTIL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 124,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA FESYEN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 125,
+      "name": "SARJANA MUDA PENTADBIRAN KORPORAT (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 126,
+      "name": "SARJANA MUDA PENTADBIRAN ALAM SEKITAR (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 127,
+      "name": "SARJANA MUDA SAINS PENTADBIRAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 128,
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI PROFESIONAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 129,
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA MELAYU KOMUNIKASI PROFESIONAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 130,
+      "name": "SARJANA MUDA BAHASA GUNAAN (KEPUJIAN) BAHASA ARAB KOMUNIKASI PROFESIONAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 131,
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI ANTARA BUDAYA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 132,
+      "name": "SARJANA MUDA SAINS BIOLOGI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 133,
+      "name": "SARJANA MUDA SAINS FIZIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 134,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI HIGIENE INDUSTRI DAN KESELAMATAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 135,
+      "name": "SARJANA MUDA SAINS KIMIA (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 136,
+      "name": "SARJANA MUDA SAINS TEKNOLOGI PERSEKITARAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 137,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN BIODIVERSITI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 138,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI MARIN LESTARI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 139,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MIKROBIOLOGI GUNAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 140,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) EKO-TEKNOLOGI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 141,
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 142,
+      "name": "SARJANA MUDA TEKNOLOGI POLIMER KEJURUTERAAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 143,
+      "name": "SARJANA MUDA SAINS BIOMOLEKUL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 144,
+      "name": "SARJANA MUDA SAINS KIMIA GUNAAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 145,
+      "name": "SARJANA MUDA SAINS DAN TEKNOLOGI MAKANAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 146,
+      "name": "SARJANA MUDA TEKNOLOGI SAINS BAHAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 147,
+      "name": "SARJANA MUDA SAINS FIZIK INDUSTRI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 148,
+      "name": "SARJANA MUDA SAINS KIMIA (ANALISIS FORENSIK) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 149,
+      "name": "SARJANA MUDA TEKNOLOGI PERABOT (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 150,
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 151,
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 152,
+      "name": "SARJANA MUDA TEKNOLOGI PINTAR PENGELUARAN TANAMAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 153,
+      "name": "SARJANA MUDA SAINS TEKNOLOGI HORTIKULTUR (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 154,
+      "name": "SARJANA MUDA TEKNOLOGI PENGURUSAN PERLADANGAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 155,
+      "name": "SARJANA MUDA SAINS AGRONOMI DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 156,
+      "name": "SARJANA MUDA SAINS PERNIAGAANTANI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 157,
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI TUMBUHAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 175,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN DAN SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 176,
+      "name": "SARJANA MUDA SAINS UKUR DAN GEOMATIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 177,
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 178,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SENIBINA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 179,
+      "name": "SARJANA MUDA SENIBINA DALAMAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 180,
+      "name": "SARJANA MUDA SENIBINA LANDSKAP (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 181,
+      "name": "SARJANA MUDA UKUR BANGUNAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 182,
+      "name": "SARJANA MUDA PENGURUSAN TAMAN DAN AMENITI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 183,
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 184,
+      "name": "SARJANA MUDA PENGURUSAN HARTA TANAH DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 185,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI PEMBINAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 186,
+      "name": "SARJANA MUDA SAINS GUNAAN PENGURUSAN PEMBINAAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 188,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 189,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 192,
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM PINTAR",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 193,
+      "name": "SARJANA MUDA STATISTIK ANALITIK DATA (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 194,
+      "name": "SARJANA MUDA SAINS AKTUARI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 195,
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 196,
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM MAKLUMAT",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 197,
+      "name": "SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 203,
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 204,
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN SENI DAN SENIREKA",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 205,
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN JASMANI DAN KESIHATAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 206,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM BIOLOGI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 207,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM FIZIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 208,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM MATEMATIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 209,
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM KIMIA (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 225,
+      "name": "SARJANA MUDA PENGARAHAN FILEM (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 226,
+      "name": "SARJANA MUDA SINEMATOGRAFI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 227,
+      "name": "SARJANA MUDA PENGURUSAN SENI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 228,
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 2D (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 229,
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 3D (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 230,
+      "name": "SARJANA MUDA PENULISAN KREATIF (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 231,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN PERKHIDMATAN MAKANAN DENGAN KEUSAHAWANAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 232,
+      "name": "SARJANA MUDA SAINS PENGURUSAN HOSPITALITI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 233,
+      "name": "SARJANA MUDA SAINS PENGURUSAN PELANCONGAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 234,
+      "name": "SARJANA MUDA SAINS PENGURUSAN PERKHIDMATAN MAKANAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 235,
+      "name": "SARJANA MUDA SAINS PENGURUSAN SENI KULINARI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 236,
+      "name": "SARJANA MUDA MUAMALAT (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 237,
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI HALAL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 238,
+      "name": "SARJANA MUDA UNDANG-UNDANG (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 239,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (KEWARTAWANAN) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 240,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERHUBUNGAN AWAM) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 241,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENYIARAN) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 242,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERIKLANAN) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 243,
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENERBITAN) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 244,
+      "name": "SARJANA MUDA KOMUNIKASI (LATIHAN INSTRUKSIONAL) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 245,
+      "name": "SARJANA MUDA KOMUNIKASI (KOMUNIKASI ANTARAPERSONAL) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 246,
+      "name": "SARJANA MUDA KOMUNIKASI (PENGURUSAN KOMUNIKASI ORGANISASI) (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 247,
+      "name": "SARJANA MUDA PRODUKSI MEDIA DIGITAL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 248,
+      "name": "SARJANA MUDA PENDIDIKAN SENI MUZIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 249,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN PERPUSTAKAAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 250,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN REKOD",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 251,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN SISTEM MAKLUMAT",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 252,
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN KANDUNGAN MAKLUMAT",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 253,
+      "name": "SARJANA MUDA PENGURUSAN SUKAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 254,
+      "name": "SARJANA MUDA SAINS SUKAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 255,
+      "name": "SARJANA MUDA KESIHATAN DAN KECERGASAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 256,
+      "name": "Ijazah Sarjana Muda Pendidikan (Seni) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 257,
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Animasi) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 258,
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Pengiklanan) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 259,
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Permainan Digital) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 260,
+      "name": "Diploma Bahasa Inggeris",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 261,
+      "name": "Ijazah Sarjana Muda Pendidikan (Kesusasteraan Melayu) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 262,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Melayu) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 263,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pengajaran Bahasa Inggeris Sebagai Bahasa Kedua) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 264,
+      "name": "Ijazah Sarjana Muda Bahasa Arab Dengan Pendidikan",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 265,
+      "name": "Ijazah Sarjana Muda Bahasa Cina Dengan Pendidikan",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 266,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Tamil) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 267,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Etnik) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 268,
+      "name": "Ijazah Sarjana Muda Komunikasi (Komunikasi Sosial) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 269,
+      "name": "Ijazah Sarjana Muda Komunikasi (Pembangunan Kandungan) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 270,
+      "name": "Diploma Pendidikan Awal Kanak-Kanak",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 271,
+      "name": "Ijazah Sarjana Muda Pendidikan (Awal Kanak-Kanak) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 272,
+      "name": "Ijazah Sarjana Muda Pendidikan (Bimbingan dan Kaunseling) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 273,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Khas) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 274,
+      "name": "Ijazah Sarjana Muda Psikologi dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 275,
+      "name": "Diploma Sains",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 276,
+      "name": "Diploma Sains (Matematik)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 277,
+      "name": "Diploma Teknologi Makmal",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 278,
+      "name": "Ijazah Sarjana Muda Pendidikan (Biologi) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 279,
+      "name": "Ijazah Sarjana Muda Pendidikan (Fizik) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 280,
+      "name": "Ijazah Sarjana Muda Pendidikan (Kimia) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 281,
+      "name": "Ijazah Sarjana Muda Pendidikan (Sains) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 282,
+      "name": "Ijazah Sarjana Muda Pendidikan (Matematik) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 283,
+      "name": "Ijazah Sarjana Muda Sains (Matematik) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 286,
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 287,
+      "name": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 288,
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Reka Bentuk Berbantukan Komputer) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 289,
+      "name": "Ijazah Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 291,
+      "name": "Diploma Muzik",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 292,
+      "name": "Diploma Tarian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 293,
+      "name": "Diploma Teater",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 294,
+      "name": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 295,
+      "name": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 296,
+      "name": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 298,
+      "name": "Ijazah Sarjana Muda Pendidikan ( Pengurusan Perniagaan) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 299,
+      "name": "Ijazah Sarjana Muda Pendidikan ( Perakaunan) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 300,
+      "name": "Ijazah Sarjana Muda Pendidikan (Ekonomi) Dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 301,
+      "name": "Diploma Turath Islami",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 302,
+      "name": "Sarjana Muda Pendidikan (Geografi) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 303,
+      "name": "Ijazah Sarjana Muda Pendidikan (Sejarah) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 304,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Moral) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 305,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Islam) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 306,
+      "name": "Sarjana Muda Pengajian Malaysia dengan Pendidikan",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 307,
+      "name": "Ijazah Sarjana Muda Pendidikan Tahfiz Al-Quran dan Qira'at dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 308,
+      "name": "Diploma Sains Sukan dan Kejurulatihan",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 309,
+      "name": "Ijazah Sarjana Muda Pendidikan (Sains Sukan) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 310,
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Jasmani) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 311,
+      "name": "Sarjana Muda Pendidikan (Sains Kejurulatihan) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 312,
+      "name": "Sarjana Muda Sains Sukan (Sains Kejurulatihan) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 313,
+      "name": "Sarjana Muda Sains Sukan (Pemulihan Sukan) dengan Kepujian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 314,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Reka Bentuk Teknologi",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 315,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Reka Cipta",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 316,
+      "name": "Ijazah Sarjana Muda Pendidikan (Ekonomi Rumah Tangga)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 317,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Sains Pertanian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 318,
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Pembangunan Pertanian",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 323,
+      "name": "Diploma Teknologi Animasi",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 325,
+      "name": "Diploma Sains Gunaan",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 327,
+      "name": "Sarjana Muda Sains Senibina",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 332,
+      "name": "Bachelor of Technology Internet of Things (IoT) With Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 335,
+      "name": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 338,
+      "name": "Bachelor of Technology in Oil and Gas Plant Operation with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 339,
+      "name": "Bachelor of Real Estate Management with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 340,
+      "name": "Bachelor of Technology Management (Construction) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 341,
+      "name": "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 342,
+      "name": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 343,
+      "name": "Bachelor of Technology Management with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 344,
+      "name": "Bachelor in Food Service Industry with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 345,
+      "name": "Bachelor in Food Service Technology with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 346,
+      "name": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 347,
+      "name": "Bachelor of Technology in Building Construction with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 348,
+      "name": "Bachelor of Technology in Electrical System Maintenance with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 349,
+      "name": "Bachelor of Technology in Industrial Electronic Automation with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 350,
+      "name": "Bachelor of Technology in Industrial Machining with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 351,
+      "name": "Bachelor of Technology in Refrigeration and Air Conditioning with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 352,
+      "name": "Bachelor of Technology in Welding with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 353,
+      "name": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 354,
+      "name": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 355,
+      "name": "Bachelor of Vocational Education (Catering) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 356,
+      "name": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 357,
+      "name": "Bachelor of Vocational Education (General Machining) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 358,
+      "name": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 364,
+      "name": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 365,
+      "name": "Bachelor of Science (Applied Physics) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 366,
+      "name": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 367,
+      "name": "Bachelor of Science (Food Technology) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 368,
+      "name": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 369,
+      "name": "Bachelor of Science (Industrial Statistics) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 370,
+      "name": "Bachelor of Science (Mathematics Technology) with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 381,
+      "name": "Bachelor of Technology in Furniture Design and Manufacturing with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 382,
+      "name": "Bachelor of Technology in Occupational Safety and Health with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 383,
+      "name": "Diploma in Sport and Fitness",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 384,
+      "name": "Diploma in Land Surveying",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 387,
+      "name": "Diploma in Architecture",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 388,
+      "name": "Diploma in Quantity Surveying",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 389,
+      "name": "Diploma in Property Management",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 391,
+      "name": "Diploma in Islamic Studies Education",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 396,
+      "name": "Diploma in Technology Management",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 397,
+      "name": "Diploma in Urban and Regional Planning",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 398,
+      "name": "Foundation Programme",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 418,
+      "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 419,
+      "name": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 420,
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 421,
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 422,
+      "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 424,
+      "name": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 425,
+      "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 426,
+      "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 427,
+      "name": "SARJANA MUDA SAINS (FIZIK) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 428,
+      "name": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 429,
+      "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 430,
+      "name": "SARJANA MUDA SAINS (KIMIA) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 431,
+      "name": "SARJANA MUDA SAINS (MATEMATIK) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 432,
+      "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 433,
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 434,
+      "name": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 435,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 436,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 437,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN AWAM) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 438,
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 439,
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 440,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (SAINS SUKAN) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 441,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (FIZIK) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 442,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (KIMIA) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 443,
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (MATEMATIK) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 444,
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 445,
+      "name": "SARJANA MUDA PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 446,
+      "name": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 453,
+      "name": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 454,
+      "name": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 486,
+      "name": "ASASI UNDANG-UNDANG (KPM)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 487,
+      "name": "ASASI KEJURUTERAAN",
+      "reason": "OUTSIDE_DESTINATION_LEVELS"
+    },
+    {
+      "programmeId": 488,
+      "name": "ASASI TESL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 489,
+      "name": "ASASI SAINS",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 490,
+      "name": "DIPLOMA REKA BENTUK SERAMIK INDUSTRI KREATIF",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 491,
+      "name": "DIPLOMA TEKNOLOGI MAKANAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 492,
+      "name": "DIPLOMA PENULISAN SKRIP",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 493,
+      "name": "DIPLOMA TEATER",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 494,
+      "name": "DIPLOMA ANIMASI",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 495,
+      "name": "DIPLOMA TARI PERSEMBAHAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 496,
+      "name": "DIPLOMA PRODUKSI AUDIO DIGITAL",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 497,
+      "name": "SARJANA MUDA TEKNOLOGI PERCETAKAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 498,
+      "name": "SARJANA MUDA PENGAJIAN BUDAYA VISUAL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 499,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 500,
+      "name": "SARJANA MUDA SENI REKA TEKNOLOGI BARANG KEMAS (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 501,
+      "name": "SARJANA MUDA SERAMIK PERINDUSTRIAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 505,
+      "name": "SARJANA MUDA PEMBEDAHAN PERGIGIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 506,
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI KREATIF (KEPUJIAN) PRODUKSI FILEM",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 507,
+      "name": "SARJANA MUDA PENULISAN SKRIN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 508,
+      "name": "SARJANA MUDA PERSEMBAHAN TEATER (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 509,
+      "name": "SARJANA MUDA REKAAN TEATERIKAL (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 510,
+      "name": "SARJANA MUDA TEKNOLOGI MAKMAL PERUBATAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 511,
+      "name": "SARJANA MUDA KESIHATAN DAN KESELAMATAN PERSEKITARAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 512,
+      "name": "SARJANA MUDA DIETETIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 513,
+      "name": "SARJANA MUDA KEJURURAWATAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 514,
+      "name": "SARJANA MUDA PENGIMEJAN PERUBATAN (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 515,
+      "name": "SARJANA MUDA FISIOTERAPI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 516,
+      "name": "SARJANA MUDA PEMULIHAN CARA KERJA(KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 517,
+      "name": "SARJANA MUDA OPTOMETRI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 518,
+      "name": "SARJANA MUDA SENI MUZIK KOMPOSISI (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 519,
+      "name": "SARJANA MUDA SENI MUZIK (KEPUJIAN) PERSEMBAHAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 520,
+      "name": "SARJANA MUDA PERNIAGAAN MUZIK (KEPUJIAN)",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 521,
+      "name": "SARJANA MUDA FARMASI DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 522,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 523,
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 524,
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIAN",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 528,
+      "name": "Bachelor of General Studies with Honours",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    },
+    {
+      "programmeId": 529,
+      "name": "Diploma Bahasa Etnik",
+      "reason": "NO_EXACT_REVIEWED_FIELD_IDENTITY"
+    }
+  ],
+  "limitation": "Local stored-source audit only. No official documents re-fetched. Stored verification flags concern their original purpose, not Form 3 foundational relevance. No curriculum bridge or human approval asserted."
+}

@@ -1,0 +1,112 @@
+EDUPATH PUBLIC REPOSITORY / FIRST SYNCHRONIZATION
+================================================
+Repository: https://github.com/Iskandar155/EduPath
+Initial synchronization prepared 10 December 2026.
+
+History and safety
+------------------
+The local folder had no .git repository. GitHub reported an empty repository and
+git ls-remote returned no refs. A new local main branch was initialized; origin
+was added only after those checks. No earlier local/remote commits were deleted
+or replaced. Push must be normal (never forced) and verified against remote main.
+
+Included
+--------
+React/Vite frontend, Express backend, Laravel scaffold retained for historical
+context, Prisma schema/migrations, reference seed code, catalogue source records,
+five-field/assessment/roadmap logic, tests, development scripts and documentation.
+Research scripts, synthetic CSV profiles, safe course-catalogue snapshots,
+synthetic evaluations/plots and small fitted joblib artifacts are retained.
+Joblib files are trusted local project artifacts, not packages to load from
+untrusted third parties. They contain synthetic-model state, not real students.
+The largest individual included asset is the existing UiTM campus photograph
+(approximately 13 MB); no file requires Git LFS or exceeds GitHub's 100 MB limit.
+Existing brand/university assets were not recreated or modified.
+
+Local-only exclusions (original files remain on disk)
+----------------------------------------------------
+- .env and variants, credentials/keys, database files/dumps, uploads and storage.
+- node_modules, vendor, Python .venv, caches, dist, tmp and local editor/OS files.
+- Local research review sessions/checkpoints/workspaces and any private exports.
+- docs screenshots, PDFs and HTML reports: may show real accounts; not public.
+- Catalogue-cleanup *result.json rollback/application audit files with machine
+  paths; single-assessment implementation-report.json with user-linked records.
+- Downloaded university/school curriculum PDFs/HTML and extracted page images:
+  redistribute only with appropriate permission. Source URL/citation inventories
+  and processing scripts remain; consult original official publications.
+- Research XLSX workbooks/inspection outputs and worksheet screenshot previews:
+  regenerate from the retained scripts/templates, not from real student records.
+- profile-input.json: local profile payload, not a public fixture.
+
+Specific omitted ML evidence
+----------------------------
+The following contain actual researcher-adoption references, private checkpoint
+paths or copies of those references. They are NOT silently redacted in-place,
+relabelled, reconstructed as approved evidence, or used to fabricate approval:
+  machine_learning/five_field_experiment_v1/input-v1/source.json
+  machine_learning/five_field_experiment_v1/run-v1/source.json
+  machine_learning/five_field_experiment_v1/run-v1/dataset.json
+  machine_learning/course_profile_experiment_v1/input-v1/source.json
+  machine_learning/course_profile_experiment_v1/run-*/adopted-source.json
+  machine_learning/course_profile_experiment_v1/run-*/dataset.json
+  machine_learning/course_profile_ai_drafts_v1/draft-v1/ai-suggestions.json
+Two pre-existing truncated evaluation JSON files from incomplete runs are omitted:
+  machine_learning/course_profile_experiment_v1/run-v1/evaluation.json
+  machine_learning/experimental_academic_interest/runs/provisional-v1-2026-12-05/evaluation.json
+The corresponding later complete runs/reports and original local artifacts remain.
+
+Reproducibility limitation - IMPORTANT
+-------------------------------------
+The public checkout is NOT a complete authenticated research evidence archive.
+The five-field model's private run-v1/source.json is integrity-checked against its
+manifest. Keeping combined.joblib alone does not make that integration runnable.
+Do not disable hash checks, fake adoption or substitute made-up reviewed sources.
+The local working project still has its original files and continues to work.
+New public clones can build the normal frontend/reference workflow, but tests
+importing private model source fixtures and reproduction of those specific runs
+require separately authorized local evidence or a future explicitly versioned,
+privacy-reviewed public evidence export. No such export is claimed here.
+ML flags remain OFF by default; unavailable private artifacts do not become fake
+predictions. Do not claim full public-clone test coverage from local test results.
+Synthetic labels remain simulation labels, not real educational ground truth.
+
+Credential hardening performed for this publication
+---------------------------------------------------
+Removed previously embedded demo account credentials from Login and README.
+Removed the default real-account password from the admin browser-check script;
+it now requires an explicit local EDUPATH_TEST_ADMIN_PASSWORD when password
+login is tested. Existing local accounts/passwords were NOT changed. Rotate any
+previously shared demo password yourself if those accounts remain in use.
+.env.example uses placeholders only. Git commit email uses the GitHub noreply
+address; global Git identity settings were not changed.
+
+Public staging workflow (Windows CMD)
+------------------------------------
+cd /d C:\laragon\www\EduPath
+git status --short
+git diff
+node --test --test-concurrency=2 tests/node/*.test.js
+npm run build
+git add <explicit-reviewed-paths>
+git diff --cached --stat
+git diff --cached
+node scripts/audit-public-stage.mjs
+node scripts/audit-public-stage.mjs --local-identity-check
+git commit -m "Describe the scoped change"
+git fetch origin
+git log --oneline --left-right HEAD...origin/main
+git push origin main
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+
+The optional local identity audit reads only account identifiers via Prisma,
+compares them in memory against staged bytes and never prints their values.
+It never modifies MySQL. Known generic role names are not personal names;
+that account's email, phone, IDs and password hash are still checked.
+All staged blobs are checked, not just new lines. Findings contain paths/categories
+only. Automated checks supplement manual review; they cannot guarantee the absence
+of every conceivable secret or indirect identifier. Never force-add ignored files.
+
+First-sync regression results are recorded in GITHUB-SYNC-TESTS.txt. Existing
+legacy failures must be reported, not removed to manufacture a passing suite.
+AGENTS.md records the user's requested test/audit/commit/push/report workflow.

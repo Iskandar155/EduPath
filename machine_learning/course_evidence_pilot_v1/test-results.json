@@ -1,0 +1,48 @@
+{
+  "recordedDate": "2026-12-08",
+  "scope": "RESEARCH_ONLY_PHASE_4B",
+  "runs": [
+    {
+      "command": "machine_learning\\.venv\\Scripts\\python.exe -X utf8 -m unittest discover -s machine_learning/course_evidence_pilot_v1 -p test_pilot.py -v",
+      "passed": 14,
+      "failed": 0,
+      "exitCode": 0,
+      "durationSeconds": 15.914
+    },
+    {
+      "command": "machine_learning\\.venv\\Scripts\\python.exe -X utf8 -m unittest discover -s machine_learning/course_evidence_v1 -p test_prepare.py -v",
+      "passed": 16,
+      "failed": 0,
+      "exitCode": 0,
+      "durationSeconds": 2.221
+    }
+  ],
+  "sourceCapture": {
+    "files": 9,
+    "pdfFiles": 8,
+    "htmlFiles": 1,
+    "initialPythonTlsFailures": ["uitm-business", "uitm-accounting", "uitm-mat112"],
+    "retry": "All three succeeded using PowerShell default Windows TLS verification. Initial failures retained in capture.json.",
+    "unresolvedDownloadFailuresForSelectedSources": 0,
+    "note": "Download success and content inspection do not constitute human approval or current offering verification."
+  },
+  "pdfVisualInspection": [
+    "utm-computing.pdf physical pages 40, 41",
+    "form3-math.pdf physical pages 52, 70",
+    "form3-cs.pdf physical page 40",
+    "form3-science.pdf physical page 89",
+    "utm-civil.pdf physical page 2",
+    "uthm-ict.pdf physical page 29",
+    "uitm-mat112.pdf physical page 1"
+  ],
+  "notPerformed": [
+    "Human curriculum/relevance approval",
+    "Authentication of school-hosted DSKP against the current Ministry master",
+    "Confirmation of all exact campus/session curriculum applicability",
+    "Student dataset collection or training export",
+    "Model training or activation",
+    "MySQL connection or writes",
+    "Frontend build or browser tests: no production changes"
+  ],
+  "preservation": "Pilot test compared source/server/shared/Prisma/prior-research hashes around builder execution. Original Phase 4A snapshot SHA256 is retained in review-2026-12-08/audit.json. No production write path exists in the pilot builder."
+}

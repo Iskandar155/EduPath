@@ -1,0 +1,27 @@
+{
+  "scope": "Separate illustrative AI-assisted five-profile demonstration",
+  "automated_checks": 7,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    "All protected original files match recorded SHA-256 hashes",
+    "Five profiles and all evidence cells exactly match original CSV",
+    "All 25 field entries have correct interest totals and AI markers",
+    "Reviewer IDs, approval/status fields and final targets remain empty",
+    "Case explanations and field explanations identify AI provenance",
+    "JSON evidence, cited subject grades and leading interests match source",
+    "Workbook contains no formulas, error cells or automatic target selection"
+  ],
+  "rendered_visual_review": {
+    "Case Review": "Selected left/right bands inspected; readable wrapped text",
+    "Field Review": "Selected right band and DEMO-005 left band inspected; readable wrapped text",
+    "Evidence": "All five rows inspected",
+    "Resolution": "Representative blank decision rows inspected",
+    "How to Use": "All guidance rows inspected"
+  },
+  "native_microsoft_excel": "Not tested",
+  "independent_human_reviews": 0,
+  "training_labels_assigned": 0,
+  "mysql_accessed": false,
+  "model_training_performed": false
+}

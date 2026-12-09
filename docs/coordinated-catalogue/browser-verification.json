@@ -1,0 +1,656 @@
+{
+  "passed": true,
+  "databaseWrites": 0,
+  "checks": [
+    {
+      "provider": "UiTM",
+      "search": "PI007",
+      "width": 360,
+      "offeringId": 437,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC110",
+      "width": 360,
+      "offeringId": 2,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 3
+    },
+    {
+      "provider": "UiTM",
+      "search": "CS264",
+      "width": 360,
+      "offeringId": 157,
+      "routes": "none expected; unavailable shown",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 0
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA4481001",
+      "width": 360,
+      "offeringId": 247,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": false,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6311001",
+      "width": 360,
+      "offeringId": 236,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 4
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145002",
+      "width": 360,
+      "offeringId": 234,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 5
+    },
+    {
+      "provider": "UTHM",
+      "search": "Diploma Kejuruteraan Awam",
+      "width": 360,
+      "offeringId": 281,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 1
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6345004",
+      "width": 360,
+      "offeringId": 305,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 6
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6521001",
+      "width": 360,
+      "offeringId": 295,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 0
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6481004",
+      "width": 360,
+      "offeringId": 321,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 6
+    },
+    {
+      "provider": "UTM",
+      "search": "Foundation",
+      "width": 360,
+      "offeringId": 360,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 1
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 360,
+      "offeringId": 348,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6526003",
+      "width": 360,
+      "offeringId": 361,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 4
+    },
+    {
+      "provider": "UiTM",
+      "search": "PI007",
+      "width": 768,
+      "offeringId": 437,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC110",
+      "width": 768,
+      "offeringId": 2,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 3
+    },
+    {
+      "provider": "UiTM",
+      "search": "CS264",
+      "width": 768,
+      "offeringId": 157,
+      "routes": "none expected; unavailable shown",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 0
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA4481001",
+      "width": 768,
+      "offeringId": 247,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": false,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6311001",
+      "width": 768,
+      "offeringId": 236,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 4
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145002",
+      "width": 768,
+      "offeringId": 234,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 5
+    },
+    {
+      "provider": "UTHM",
+      "search": "Diploma Kejuruteraan Awam",
+      "width": 768,
+      "offeringId": 281,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 1
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6345004",
+      "width": 768,
+      "offeringId": 305,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 6
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6521001",
+      "width": 768,
+      "offeringId": 295,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 0
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6481004",
+      "width": 768,
+      "offeringId": 321,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 6
+    },
+    {
+      "provider": "UTM",
+      "search": "Foundation",
+      "width": 768,
+      "offeringId": 360,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 1
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 768,
+      "offeringId": 348,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6526003",
+      "width": 768,
+      "offeringId": 361,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 4
+    },
+    {
+      "provider": "UiTM",
+      "search": "PI007",
+      "width": 1440,
+      "offeringId": 437,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC110",
+      "width": 1440,
+      "offeringId": 2,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 3
+    },
+    {
+      "provider": "UiTM",
+      "search": "CS264",
+      "width": 1440,
+      "offeringId": 157,
+      "routes": "none expected; unavailable shown",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 0
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA4481001",
+      "width": 1440,
+      "offeringId": 247,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": false,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6311001",
+      "width": 1440,
+      "offeringId": 236,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 4
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145002",
+      "width": 1440,
+      "offeringId": 234,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 5
+    },
+    {
+      "provider": "UTHM",
+      "search": "Diploma Kejuruteraan Awam",
+      "width": 1440,
+      "offeringId": 281,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 1
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6345004",
+      "width": 1440,
+      "offeringId": 305,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 6
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6521001",
+      "width": 1440,
+      "offeringId": 295,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 0
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6481004",
+      "width": 1440,
+      "offeringId": 321,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 6
+    },
+    {
+      "provider": "UTM",
+      "search": "Foundation",
+      "width": 1440,
+      "offeringId": 360,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 1
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 1440,
+      "offeringId": 348,
+      "routes": "visible",
+      "campusAvailable": false,
+      "durationAvailable": true,
+      "requirementRows": 2
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6526003",
+      "width": 1440,
+      "offeringId": 361,
+      "routes": "visible",
+      "campusAvailable": true,
+      "durationAvailable": true,
+      "requirementRows": 4
+    }
+  ],
+  "liveRoadmapCards": [
+    {
+      "offeringId": "46",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "48",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "49",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "50",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "51",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "160",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "161",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "162",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "163",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "164",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "172",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "173",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "174",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "175",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "176",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "177",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "178",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "179",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "180",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "181",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "182",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "183",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "184",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "185",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "186",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "361",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "362",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "363",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "364",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "365",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "366",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "367",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "368",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "369",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "370",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "371",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "372",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "373",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "374",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "412",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "413",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "414",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "420",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "485",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "486",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "487",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "488",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "489",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "490",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "491",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "514",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "515",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "516",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "517",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "518",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "519",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "520",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "521",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "522",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "523",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "524",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "525",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "526",
+      "nameMatchesLiveApi": true
+    },
+    {
+      "offeringId": "527",
+      "nameMatchesLiveApi": true
+    }
+  ],
+  "roadmapNote": "Existing saved roadmap read without changing recommendation history.",
+  "errors": []
+}

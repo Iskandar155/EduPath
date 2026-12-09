@@ -1,0 +1,13 @@
+{
+  "programmes": 5,
+  "offerings": 5,
+  "subjectRows": 60,
+  "evidenceCounts": {
+    "INSUFFICIENT_EVIDENCE": 55,
+    "EVIDENCE_SUPPORTED_CANDIDATE": 5
+  },
+  "humanApprovedMappings": 0,
+  "trainingLabels": 0,
+  "baselineSnapshotSha256": "04cbcfaa7b9facaef313bc7946c9ab3126ba6a734e16ff7f53c3eef66b09d57c",
+  "sourceFiles": 9
+}

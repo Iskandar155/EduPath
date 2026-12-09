@@ -1,0 +1,185 @@
+{
+  "auditedAt": "2026-12-09T04:41:24.574Z",
+  "operation": "READ_ONLY_CATALOGUE_NO_STUDENT_DATA",
+  "dataOrigin": "LIVE_MYSQL_CATALOGUE",
+  "levels": [
+    {
+      "level": "BACHELOR_DEGREE",
+      "field": "COMPUTING",
+      "visibleProgrammes": 14,
+      "matchedPilotProgrammes": 3,
+      "outsideMatchedPilot": 11
+    },
+    {
+      "level": "BACHELOR_DEGREE",
+      "field": "ICT",
+      "visibleProgrammes": 2,
+      "matchedPilotProgrammes": 2,
+      "outsideMatchedPilot": 0
+    },
+    {
+      "level": "BACHELOR_DEGREE",
+      "field": "BUSINESS_STUDIES",
+      "visibleProgrammes": 20,
+      "matchedPilotProgrammes": 3,
+      "outsideMatchedPilot": 17
+    },
+    {
+      "level": "BACHELOR_DEGREE",
+      "field": "ACCOUNTING",
+      "visibleProgrammes": 2,
+      "matchedPilotProgrammes": 2,
+      "outsideMatchedPilot": 0
+    },
+    {
+      "level": "BACHELOR_DEGREE",
+      "field": "ENGINEERING",
+      "visibleProgrammes": 55,
+      "matchedPilotProgrammes": 3,
+      "outsideMatchedPilot": 52
+    },
+    {
+      "level": "DIPLOMA",
+      "field": "COMPUTING",
+      "visibleProgrammes": 4,
+      "matchedPilotProgrammes": 0,
+      "outsideMatchedPilot": 4
+    },
+    {
+      "level": "DIPLOMA",
+      "field": "ICT",
+      "visibleProgrammes": 1,
+      "matchedPilotProgrammes": 0,
+      "outsideMatchedPilot": 1
+    },
+    {
+      "level": "DIPLOMA",
+      "field": "BUSINESS_STUDIES",
+      "visibleProgrammes": 7,
+      "matchedPilotProgrammes": 0,
+      "outsideMatchedPilot": 7
+    },
+    {
+      "level": "DIPLOMA",
+      "field": "ACCOUNTING",
+      "visibleProgrammes": 3,
+      "matchedPilotProgrammes": 0,
+      "outsideMatchedPilot": 3
+    },
+    {
+      "level": "DIPLOMA",
+      "field": "ENGINEERING",
+      "visibleProgrammes": 12,
+      "matchedPilotProgrammes": 0,
+      "outsideMatchedPilot": 12
+    }
+  ],
+  "pilot": [
+    {
+      "programmeId": 413,
+      "offeringId": 375,
+      "officialCode": "UT6481006",
+      "field": "COMPUTING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 414,
+      "offeringId": 376,
+      "officialCode": "UT6481002",
+      "field": "COMPUTING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 417,
+      "offeringId": 379,
+      "officialCode": "UT6481003",
+      "field": "COMPUTING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 187,
+      "offeringId": 1873,
+      "officialCode": "CS240",
+      "field": "ICT",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 363,
+      "offeringId": 325,
+      "officialCode": "UB6481001",
+      "field": "ICT",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 167,
+      "offeringId": 1822,
+      "officialCode": "BA272",
+      "field": "BUSINESS_STUDIES",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 165,
+      "offeringId": 1812,
+      "officialCode": "BA270",
+      "field": "BUSINESS_STUDIES",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 169,
+      "offeringId": 1836,
+      "officialCode": "BA274",
+      "field": "BUSINESS_STUDIES",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 115,
+      "offeringId": 1729,
+      "officialCode": "AC240",
+      "field": "ACCOUNTING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 449,
+      "offeringId": 411,
+      "officialCode": "UT6344001",
+      "field": "ACCOUNTING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 399,
+      "offeringId": 361,
+      "officialCode": "UT6526003",
+      "field": "ENGINEERING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 400,
+      "offeringId": 362,
+      "officialCode": "UT6522002",
+      "field": "ENGINEERING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    },
+    {
+      "programmeId": 404,
+      "offeringId": 366,
+      "officialCode": "UT6521001",
+      "field": "ENGINEERING",
+      "status": "EXACT_PROFILE_MATCH",
+      "serializedEvidenceMatches": true
+    }
+  ],
+  "visibleProgrammes": 120,
+  "matchedPilotProgrammes": 13
+}

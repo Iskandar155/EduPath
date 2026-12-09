@@ -1,0 +1,131 @@
+EduPath frontend redesign — 22 November 2026
+
+SCOPE
+Implemented in the existing React application. No backend implementation,
+Prisma schema, classification rules, university records, entry-requirement
+records, student records or recommendation snapshots were changed.
+No migration, import, seed, reset or persistent database write was performed.
+
+BEFORE / AFTER
+1. Long nested requirement disclosures -> compact programme card, qualification
+   tabs, conservative highlights and an initially collapsed Full Conditions view.
+2. All routes competing for attention -> only the selected route is rendered.
+   Available routes still come from the exact offering's backend requirements.
+3. Independently expanded programme cards -> one open card per catalogue or
+   roadmap recommendation group. Comparison columns have independent groups.
+4. Repeated student rendering logic -> shared ProgrammeRequirementsViewer in
+   student programme cards and CourseDetails; Roadmap and comparison reuse it.
+5. Dense metadata and large university banner -> compact catalogue heading,
+   two-column programme grid, primary search/level filters and optional filters.
+6. Heavy gradients/shadows/outlines -> shared blue/slate/teal design tokens,
+   restrained cards, thin borders, consistent spacing and visible focus states.
+7. Inline interest form -> labelled native modal with explicit forward/reverse
+   keyboard focus wrapping, Escape dismissal and focus restoration.
+8. Roadmap paragraphs -> compact stages and optional progression notes. Actual
+   recorded academic evidence supports the recommended-field summary. No new
+   confidence scores, academic strengths or model decisions were invented.
+
+REQUIREMENTS SAFETY
+The recursive renderer retains AND, OR and AT_LEAST boundaries and labels.
+Equal-grade subject groups retain their qualification, every subject, grade,
+operator and minimum count. Legacy minimumCount fields are now also displayed.
+Highlights are taken only from unconditional ALL branches; alternatives and
+conflicting thresholds are not turned into mandatory summary values.
+Full conditions retain rules, official excerpts, additional notes, legacy
+CGPA/MUET/interview fields, source links and applicable reference sessions.
+Partial-source information is labelled. Related-offering references remain
+separate; they are not merged into the selected offering's conditions.
+The source-link allowlist now also recognises MPM sources for KPM/STPM records.
+
+FILES CREATED
+src/ProgrammeRequirementsViewer.jsx — shared tabs, highlights and full conditions
+src/ProgrammeDisclosureGroup.jsx — one expanded programme per group
+src/AccessibleDialog.jsx — accessible interest modal and focus lifecycle
+src/requirementSummary.js — pure, conservative display-only summary helpers
+src/requirements-viewer.css — compact programme/requirement presentation
+src/design-system.css — shared responsive visual tokens and component styling
+tests/node/requirementSummary.test.js — summary semantics/immutability tests
+scripts/test-requirements-ui.js — read-only live browser/database verification
+
+EXISTING FILES MODIFIED
+src/StudentProgrammeView.jsx — compact card and shared viewer
+src/UniversityCourses.jsx — grouped cards, primary/optional filters, stable facets
+src/EducationRoadmap.jsx — grouped recommendations, modal, field summary, notes
+src/CourseDetails.jsx — shared viewer; existing facts and preparation retained
+src/EntryRequirements.jsx — shorter student group headings; same recursive logic
+src/studentProgramme.js — support the existing official MPM source domain
+src/App.jsx — compact university header while browsing programmes
+src/main.jsx — load the shared design-system stylesheet
+tests/node/studentProgramme.test.js — progressive-disclosure and nested-rule tests
+scripts/test-academic-roadmap.js — updated expansion selector for the new button
+
+GENERATED ARTIFACTS
+dist/ — regenerated production bundle
+docs/ui-redesign-2026-11-22/browser-tests.json — live browser/integrity results
+docs/ui-redesign-2026-11-22/ui/ — desktop, tablet and mobile screenshots
+docs/roadmap-2026-11-22/tests.json and test-coverage.json — rerun roadmap results
+docs/roadmap-2026-11-22/ui/ — rerun rollback-fixture screenshots
+tmp/pdfs/roadmap-test.pdf — existing automated roadmap report test output
+
+EXECUTED TESTS
+PASS: npm test — 133 tests; zero failures, skips or cancellations.
+PASS: npm run build — production build completed.
+PASS: npm run test:integration — 1,534 HTTP assertions, plus classifier, bcrypt,
+ownership, PDF, uploads and database checks. Temporary fixtures rolled back;
+existing-record fingerprint unchanged after disconnect/reconnect.
+PASS: node scripts/test-academic-roadmap.js — 30 HTTP assertions and 6 browser
+cases (1440/768/360 px, English/BM); actual MySQL + Express in rollback transaction.
+Covered all six interest fields, original prediction preservation, max-three,
+ownership, save/relogin, snapshot immutability, stale data and legacy redirect.
+PASS: node scripts/test-requirements-ui.js — 34 live read-only browser cases.
+Covered all four universities, selected-route rendering, original source text,
+collapsed/full conditions, route keyboard navigation, one-card disclosure,
+interest modal Tab/Escape/focus return, bilingual comparison and max-three.
+Student dashboard/profile/results/assessment/history/favorites and admin
+dashboard/students/catalogue/reports received non-mutating browser smoke tests.
+No uncaught browser errors or document-level horizontal overflow were observed.
+Desktop/mobile screenshots were visually inspected, including full conditions.
+
+DATA INTEGRITY
+Read-only UI test verified Laragon MySQL, hashed all Prisma model records before
+and after, and repeated the comparison after database reconnection.
+Before and after SHA-256:
+682a6a0e6ce6c3760ef3f8f3ff78c157ba6017dc027ad03ab136ecf992e0f6f4
+Live academic prediction equalled the existing predictor and stayed unchanged
+after interest exploration. Tree/roadmap engine/schema source hash stayed equal.
+
+FIXES FOUND DURING VERIFICATION
+- Native browser dialog Tab navigation could move focus outside the modal.
+  Explicit Tab/Shift+Tab wrapping was added and the browser suite rerun successfully.
+- Tailwind's outline utility affected the existing outline-button class.
+  Resting outlines were removed while keyboard focus outlines remain visible.
+- Legacy subject-group minimumCount could be omitted by the old presentation.
+  It is retained explicitly and covered by regression tests.
+
+LIMITATIONS
+- Vite still reports the existing large-JavaScript-chunk warning. Final main
+  bundle: 878.22 kB (252.92 kB gzip). Build succeeds; code splitting is separate work.
+- Browser verification used headless Microsoft Edge with responsive viewports,
+  not physical iOS/Android devices or Safari/Firefox.
+- Read-only page smoke tests do not mean every possible UI form submission was
+  re-executed. Existing mutation flows were exercised by the rollback integration
+  suite, not by modifying real student accounts through the live frontend.
+- Official programme wording remains in its original language. UI labels switch
+  BM/English; admission wording is not machine-translated or changed.
+
+COMMANDS
+npm test
+npm run build
+npm run test:integration
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-academic-roadmap.js
+node scripts/test-requirements-ui.js
+
+RUN LOCALLY
+Start the original Laragon MySQL and existing Nginx configuration, then run
+npm run dev only if the frontend/backend are not already running.
+Existing running services were reused; no duplicate Vite process was launched.
+Application: http://edupath.test:8080
+Frontend: http://localhost:5173
+API health: http://localhost:4000/api/health
+Refresh the browser to load the updated UI.

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "profile_id": "",
+  "data_origin": "SYNTHETIC_DEMO",
+  "grades": {
+    "mathematics": null,
+    "science": null,
+    "english": null,
+    "bahasa_melayu": null,
+    "history": null
+  },
+  "interest_totals": {
+    "Computing": null,
+    "ICT": null,
+    "Business": null,
+    "Accounting": null,
+    "Engineering": null
+  },
+  "missing_evidence": {},
+  "participant_experience": null,
+  "consent": {
+    "status": "NOT_APPLICABLE",
+    "evidence": null
+  },
+  "collection_date": "",
+  "source_reference": "",
+  "example_or_calibration_exposed": false
+}

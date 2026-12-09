@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "databaseWrites": 0,
+  "checks": [
+    {
+      "provider": "UiTM",
+      "search": "CS110",
+      "width": 360
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC110",
+      "width": 360
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 360
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Accounting",
+      "width": 360
+    },
+    {
+      "provider": "UPSI",
+      "search": "Pendidikan (Multimedia)",
+      "width": 360
+    },
+    {
+      "provider": "UPSI",
+      "search": "Pendidikan (Muzik)",
+      "width": 360
+    },
+    {
+      "provider": "UPSI",
+      "search": "Persembahan (Tarian)",
+      "width": 360
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6441001",
+      "width": 360
+    },
+    {
+      "provider": "UiTM",
+      "search": "CS110",
+      "width": 768
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC110",
+      "width": 768
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 768
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Accounting",
+      "width": 768
+    },
+    {
+      "provider": "UPSI",
+      "search": "Pendidikan (Multimedia)",
+      "width": 768
+    },
+    {
+      "provider": "UPSI",
+      "search": "Pendidikan (Muzik)",
+      "width": 768
+    },
+    {
+      "provider": "UPSI",
+      "search": "Persembahan (Tarian)",
+      "width": 768
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6441001",
+      "width": 768
+    },
+    {
+      "provider": "UiTM",
+      "search": "CS110",
+      "width": 1440
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC110",
+      "width": 1440
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 1440
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Accounting",
+      "width": 1440
+    },
+    {
+      "provider": "UPSI",
+      "search": "Pendidikan (Multimedia)",
+      "width": 1440
+    },
+    {
+      "provider": "UPSI",
+      "search": "Pendidikan (Muzik)",
+      "width": 1440
+    },
+    {
+      "provider": "UPSI",
+      "search": "Persembahan (Tarian)",
+      "width": 1440
+    },
+    {
+      "provider": "UTHM",
+      "search": "UB6441001",
+      "width": 1440
+    }
+  ],
+  "errors": []
+}

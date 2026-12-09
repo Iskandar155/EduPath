@@ -1,0 +1,5571 @@
+{
+  "generatedAt": "2026-11-07T05:44:32.568Z",
+  "passed": true,
+  "databaseWrites": 0,
+  "totalRecordsReviewed": 466,
+  "summary": [
+    {
+      "university": "UiTM",
+      "total": 259,
+      "missingCampus": 239,
+      "missingDuration": 233,
+      "missingRequirements": 247
+    },
+    {
+      "university": "UPSI",
+      "total": 67,
+      "missingCampus": 3,
+      "missingDuration": 1,
+      "missingRequirements": 4
+    },
+    {
+      "university": "UTHM",
+      "total": 65,
+      "missingCampus": 3,
+      "missingDuration": 0,
+      "missingRequirements": 4
+    },
+    {
+      "university": "UTM",
+      "total": 75,
+      "missingCampus": 6,
+      "missingDuration": 0,
+      "missingRequirements": 1
+    }
+  ],
+  "visibleSummary": [
+    {
+      "university": "UiTM",
+      "total": 258,
+      "missingCampus": 238,
+      "missingDuration": 233,
+      "missingRequirements": 246
+    },
+    {
+      "university": "UPSI",
+      "total": 67,
+      "missingCampus": 3,
+      "missingDuration": 1,
+      "missingRequirements": 4
+    },
+    {
+      "university": "UTHM",
+      "total": 64,
+      "missingCampus": 2,
+      "missingDuration": 0,
+      "missingRequirements": 3
+    },
+    {
+      "university": "UTM",
+      "total": 75,
+      "missingCampus": 6,
+      "missingDuration": 0,
+      "missingRequirements": 1
+    }
+  ],
+  "added": {
+    "campusValues": 91,
+    "durationValues": 69,
+    "requirements": 982,
+    "officialCodes": 13,
+    "offerings": 23
+  },
+  "newlyHasAllThreeFields": 115,
+  "programmesStillMissingFields": 264,
+  "visibleProgrammesStillMissingFields": 262,
+  "archivedThisRun": 0,
+  "deleted": 0,
+  "previouslyArchivedIds": [
+    22,
+    24
+  ],
+  "protectedDataUnchanged": true,
+  "allOldRequirementsUnchanged": 429,
+  "coverageDefinition": "Programme-level availability of campus, duration and at least one programme-specific condition; not full eligibility or proof of all offering/mode requirements. All offering gaps listed separately.",
+  "endpoints": [
+    {
+      "url": "http://localhost:5173",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080/api/health",
+      "status": 200
+    }
+  ],
+  "api": [
+    {
+      "provider": "UiTM",
+      "pages": 24
+    },
+    {
+      "provider": "UPSI",
+      "pages": 6
+    },
+    {
+      "provider": "UTHM",
+      "pages": 8
+    },
+    {
+      "provider": "UTM",
+      "pages": 15
+    }
+  ],
+  "apiOfferingCount": 605,
+  "visibleProgrammeCount": 464,
+  "reactRenderCount": 1210,
+  "checks": [
+    {
+      "offeringId": 1,
+      "programmeId": 39,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 4,
+      "programmeId": 42,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 2,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 3,
+      "programmeId": 41,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 6,
+      "programmeId": 44,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 5,
+      "programmeId": 43,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 7,
+      "programmeId": 45,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 11,
+      "programmeId": 49,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 9,
+      "programmeId": 47,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 8,
+      "programmeId": 46,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 10,
+      "programmeId": 48,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 12,
+      "programmeId": 50,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 13,
+      "programmeId": 51,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 17,
+      "programmeId": 55,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 15,
+      "programmeId": 53,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 16,
+      "programmeId": 54,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 14,
+      "programmeId": 52,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 18,
+      "programmeId": 56,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 20,
+      "programmeId": 58,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 24,
+      "programmeId": 62,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 22,
+      "programmeId": 60,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 21,
+      "programmeId": 59,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 23,
+      "programmeId": 61,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 19,
+      "programmeId": 57,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 29,
+      "programmeId": 67,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 25,
+      "programmeId": 63,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 26,
+      "programmeId": 64,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 27,
+      "programmeId": 65,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 28,
+      "programmeId": 66,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 30,
+      "programmeId": 68,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 35,
+      "programmeId": 73,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 32,
+      "programmeId": 70,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 31,
+      "programmeId": 69,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 33,
+      "programmeId": 71,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 36,
+      "programmeId": 74,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 34,
+      "programmeId": 72,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 40,
+      "programmeId": 78,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 42,
+      "programmeId": 80,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 38,
+      "programmeId": 76,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 37,
+      "programmeId": 75,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 39,
+      "programmeId": 77,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 41,
+      "programmeId": 79,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 44,
+      "programmeId": 82,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 46,
+      "programmeId": 84,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 43,
+      "programmeId": 81,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 47,
+      "programmeId": 85,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 45,
+      "programmeId": 83,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 48,
+      "programmeId": 86,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 50,
+      "programmeId": 88,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 51,
+      "programmeId": 89,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 52,
+      "programmeId": 90,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 49,
+      "programmeId": 87,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 53,
+      "programmeId": 91,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 54,
+      "programmeId": 92,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 59,
+      "programmeId": 97,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 56,
+      "programmeId": 94,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 55,
+      "programmeId": 93,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 60,
+      "programmeId": 98,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 57,
+      "programmeId": 95,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 58,
+      "programmeId": 96,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 61,
+      "programmeId": 99,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 65,
+      "programmeId": 103,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 62,
+      "programmeId": 100,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 64,
+      "programmeId": 102,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 63,
+      "programmeId": 101,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 66,
+      "programmeId": 104,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 71,
+      "programmeId": 109,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 67,
+      "programmeId": 105,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 69,
+      "programmeId": 107,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 68,
+      "programmeId": 106,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 70,
+      "programmeId": 108,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 72,
+      "programmeId": 110,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 73,
+      "programmeId": 111,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 75,
+      "programmeId": 113,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 78,
+      "programmeId": 116,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 74,
+      "programmeId": 112,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 76,
+      "programmeId": 114,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 77,
+      "programmeId": 115,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 82,
+      "programmeId": 120,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 81,
+      "programmeId": 119,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 84,
+      "programmeId": 122,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 79,
+      "programmeId": 117,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 80,
+      "programmeId": 118,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 83,
+      "programmeId": 121,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 89,
+      "programmeId": 127,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 88,
+      "programmeId": 126,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 85,
+      "programmeId": 123,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 90,
+      "programmeId": 128,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 87,
+      "programmeId": 125,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 86,
+      "programmeId": 124,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 96,
+      "programmeId": 134,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 94,
+      "programmeId": 132,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 92,
+      "programmeId": 130,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 95,
+      "programmeId": 133,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 93,
+      "programmeId": 131,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 91,
+      "programmeId": 129,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 97,
+      "programmeId": 135,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 100,
+      "programmeId": 138,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 98,
+      "programmeId": 136,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 99,
+      "programmeId": 137,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 101,
+      "programmeId": 139,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 102,
+      "programmeId": 140,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 105,
+      "programmeId": 143,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 106,
+      "programmeId": 144,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 103,
+      "programmeId": 141,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 107,
+      "programmeId": 145,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 104,
+      "programmeId": 142,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 108,
+      "programmeId": 146,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 110,
+      "programmeId": 148,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 109,
+      "programmeId": 147,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 114,
+      "programmeId": 152,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 111,
+      "programmeId": 149,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 112,
+      "programmeId": 150,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 113,
+      "programmeId": 151,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 116,
+      "programmeId": 154,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 115,
+      "programmeId": 153,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 117,
+      "programmeId": 155,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 118,
+      "programmeId": 156,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 120,
+      "programmeId": 158,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 119,
+      "programmeId": 157,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 123,
+      "programmeId": 161,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 124,
+      "programmeId": 162,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 122,
+      "programmeId": 160,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 121,
+      "programmeId": 159,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 126,
+      "programmeId": 164,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 125,
+      "programmeId": 163,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 130,
+      "programmeId": 168,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 129,
+      "programmeId": 167,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 127,
+      "programmeId": 165,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 128,
+      "programmeId": 166,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 131,
+      "programmeId": 169,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 132,
+      "programmeId": 170,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 134,
+      "programmeId": 172,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 133,
+      "programmeId": 171,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 135,
+      "programmeId": 173,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 137,
+      "programmeId": 175,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 136,
+      "programmeId": 174,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 138,
+      "programmeId": 176,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 139,
+      "programmeId": 177,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 144,
+      "programmeId": 182,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 140,
+      "programmeId": 178,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 142,
+      "programmeId": 180,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 141,
+      "programmeId": 179,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 143,
+      "programmeId": 181,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 146,
+      "programmeId": 184,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 147,
+      "programmeId": 185,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 149,
+      "programmeId": 187,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 145,
+      "programmeId": 183,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 150,
+      "programmeId": 188,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 148,
+      "programmeId": 186,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 152,
+      "programmeId": 190,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 151,
+      "programmeId": 189,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 153,
+      "programmeId": 191,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 156,
+      "programmeId": 194,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 154,
+      "programmeId": 192,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 155,
+      "programmeId": 193,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 158,
+      "programmeId": 196,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 162,
+      "programmeId": 200,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 161,
+      "programmeId": 199,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 160,
+      "programmeId": 198,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 159,
+      "programmeId": 197,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 157,
+      "programmeId": 195,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 163,
+      "programmeId": 201,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 167,
+      "programmeId": 205,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 164,
+      "programmeId": 202,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 165,
+      "programmeId": 203,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 166,
+      "programmeId": 204,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 168,
+      "programmeId": 206,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 170,
+      "programmeId": 208,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 172,
+      "programmeId": 210,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 174,
+      "programmeId": 212,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 173,
+      "programmeId": 211,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 169,
+      "programmeId": 207,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 171,
+      "programmeId": 209,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 176,
+      "programmeId": 214,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 177,
+      "programmeId": 215,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 178,
+      "programmeId": 216,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 175,
+      "programmeId": 213,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 179,
+      "programmeId": 217,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 180,
+      "programmeId": 218,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 182,
+      "programmeId": 220,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 181,
+      "programmeId": 219,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 184,
+      "programmeId": 222,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 183,
+      "programmeId": 221,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 185,
+      "programmeId": 223,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 186,
+      "programmeId": 224,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 190,
+      "programmeId": 228,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 188,
+      "programmeId": 226,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 191,
+      "programmeId": 229,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 192,
+      "programmeId": 230,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 189,
+      "programmeId": 227,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 187,
+      "programmeId": 225,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 197,
+      "programmeId": 235,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 193,
+      "programmeId": 231,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 196,
+      "programmeId": 234,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 194,
+      "programmeId": 232,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 195,
+      "programmeId": 233,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 198,
+      "programmeId": 236,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 202,
+      "programmeId": 240,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 199,
+      "programmeId": 237,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 201,
+      "programmeId": 239,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 200,
+      "programmeId": 238,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 203,
+      "programmeId": 241,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 204,
+      "programmeId": 242,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 209,
+      "programmeId": 247,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 206,
+      "programmeId": 244,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 205,
+      "programmeId": 243,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 210,
+      "programmeId": 248,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 207,
+      "programmeId": 245,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 208,
+      "programmeId": 246,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 214,
+      "programmeId": 252,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 213,
+      "programmeId": 251,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 211,
+      "programmeId": 249,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 215,
+      "programmeId": 253,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 216,
+      "programmeId": 254,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 212,
+      "programmeId": 250,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 437,
+      "programmeId": 486,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 441,
+      "programmeId": 490,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 217,
+      "programmeId": 255,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 438,
+      "programmeId": 487,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 439,
+      "programmeId": 488,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 440,
+      "programmeId": 489,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 442,
+      "programmeId": 491,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 446,
+      "programmeId": 495,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 443,
+      "programmeId": 492,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 445,
+      "programmeId": 494,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 447,
+      "programmeId": 496,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 444,
+      "programmeId": 493,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 451,
+      "programmeId": 500,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 449,
+      "programmeId": 498,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 452,
+      "programmeId": 501,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 448,
+      "programmeId": 497,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 450,
+      "programmeId": 499,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 453,
+      "programmeId": 502,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 457,
+      "programmeId": 506,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 459,
+      "programmeId": 508,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 454,
+      "programmeId": 503,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 456,
+      "programmeId": 505,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 458,
+      "programmeId": 507,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 455,
+      "programmeId": 504,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 461,
+      "programmeId": 510,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 463,
+      "programmeId": 512,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 462,
+      "programmeId": 511,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 460,
+      "programmeId": 509,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 464,
+      "programmeId": 513,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 465,
+      "programmeId": 514,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 467,
+      "programmeId": 516,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 471,
+      "programmeId": 520,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 469,
+      "programmeId": 518,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 470,
+      "programmeId": 519,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 466,
+      "programmeId": 515,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 468,
+      "programmeId": 517,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 475,
+      "programmeId": 524,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 472,
+      "programmeId": 521,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 473,
+      "programmeId": 522,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 474,
+      "programmeId": 523,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 620,
+      "programmeId": 57,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 619,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 625,
+      "programmeId": 197,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 621,
+      "programmeId": 65,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 622,
+      "programmeId": 68,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 624,
+      "programmeId": 195,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 623,
+      "programmeId": 79,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 626,
+      "programmeId": 504,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 630,
+      "programmeId": 94,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 628,
+      "programmeId": 87,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 627,
+      "programmeId": 86,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 632,
+      "programmeId": 96,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 631,
+      "programmeId": 95,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 629,
+      "programmeId": 93,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 633,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 635,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 636,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 634,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 638,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 637,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": "programme-17",
+      "programmeId": 17,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": "programme-18",
+      "programmeId": 18,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 219,
+      "programmeId": 257,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 639,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 640,
+      "programmeId": 40,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 218,
+      "programmeId": 256,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 222,
+      "programmeId": 260,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 221,
+      "programmeId": 259,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 224,
+      "programmeId": 262,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 220,
+      "programmeId": 258,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 223,
+      "programmeId": 261,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 225,
+      "programmeId": 263,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 228,
+      "programmeId": 266,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 227,
+      "programmeId": 265,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 226,
+      "programmeId": 264,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 229,
+      "programmeId": 267,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 230,
+      "programmeId": 268,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 231,
+      "programmeId": 269,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 232,
+      "programmeId": 270,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 234,
+      "programmeId": 272,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 237,
+      "programmeId": 275,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 233,
+      "programmeId": 271,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 235,
+      "programmeId": 273,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 236,
+      "programmeId": 274,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 239,
+      "programmeId": 277,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 238,
+      "programmeId": 276,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 240,
+      "programmeId": 278,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 242,
+      "programmeId": 280,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 241,
+      "programmeId": 279,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 243,
+      "programmeId": 281,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 244,
+      "programmeId": 282,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 246,
+      "programmeId": 284,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 247,
+      "programmeId": 285,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 245,
+      "programmeId": 283,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 248,
+      "programmeId": 286,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 249,
+      "programmeId": 287,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 250,
+      "programmeId": 288,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 254,
+      "programmeId": 292,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 255,
+      "programmeId": 293,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 252,
+      "programmeId": 290,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 251,
+      "programmeId": 289,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 253,
+      "programmeId": 291,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 260,
+      "programmeId": 298,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 256,
+      "programmeId": 294,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 257,
+      "programmeId": 295,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 259,
+      "programmeId": 297,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 261,
+      "programmeId": 299,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 258,
+      "programmeId": 296,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 262,
+      "programmeId": 300,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 263,
+      "programmeId": 301,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 265,
+      "programmeId": 303,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 266,
+      "programmeId": 304,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 264,
+      "programmeId": 302,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 267,
+      "programmeId": 305,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 268,
+      "programmeId": 306,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 272,
+      "programmeId": 310,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 269,
+      "programmeId": 307,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 270,
+      "programmeId": 308,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 271,
+      "programmeId": 309,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 273,
+      "programmeId": 311,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 275,
+      "programmeId": 313,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 274,
+      "programmeId": 312,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 276,
+      "programmeId": 314,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 279,
+      "programmeId": 317,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 277,
+      "programmeId": 315,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 278,
+      "programmeId": 316,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": "programme-19",
+      "programmeId": 19,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": "programme-21",
+      "programmeId": 21,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": "programme-20",
+      "programmeId": 20,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 280,
+      "programmeId": 318,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 553,
+      "programmeId": 529,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 672,
+      "programmeId": 260,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 281,
+      "programmeId": 319,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 282,
+      "programmeId": 320,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 284,
+      "programmeId": 322,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 283,
+      "programmeId": 321,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 286,
+      "programmeId": 324,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 285,
+      "programmeId": 323,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 287,
+      "programmeId": 325,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 291,
+      "programmeId": 329,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 289,
+      "programmeId": 327,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 288,
+      "programmeId": 326,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 292,
+      "programmeId": 330,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 290,
+      "programmeId": 328,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 294,
+      "programmeId": 332,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 297,
+      "programmeId": 335,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 295,
+      "programmeId": 333,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 293,
+      "programmeId": 331,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 296,
+      "programmeId": 334,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 298,
+      "programmeId": 336,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 303,
+      "programmeId": 341,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 300,
+      "programmeId": 338,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 301,
+      "programmeId": 339,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 302,
+      "programmeId": 340,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 299,
+      "programmeId": 337,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 304,
+      "programmeId": 342,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 310,
+      "programmeId": 348,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 306,
+      "programmeId": 344,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 308,
+      "programmeId": 346,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 307,
+      "programmeId": 345,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 309,
+      "programmeId": 347,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 305,
+      "programmeId": 343,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 314,
+      "programmeId": 352,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 311,
+      "programmeId": 349,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 312,
+      "programmeId": 350,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 313,
+      "programmeId": 351,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 315,
+      "programmeId": 353,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 316,
+      "programmeId": 354,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 319,
+      "programmeId": 357,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 322,
+      "programmeId": 360,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 318,
+      "programmeId": 356,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 317,
+      "programmeId": 355,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 320,
+      "programmeId": 358,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 321,
+      "programmeId": 359,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 323,
+      "programmeId": 361,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 324,
+      "programmeId": 362,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 325,
+      "programmeId": 363,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 327,
+      "programmeId": 365,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 326,
+      "programmeId": 364,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 328,
+      "programmeId": 366,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 330,
+      "programmeId": 368,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 329,
+      "programmeId": 367,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 333,
+      "programmeId": 371,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 334,
+      "programmeId": 372,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 332,
+      "programmeId": 370,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 331,
+      "programmeId": 369,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 336,
+      "programmeId": 374,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 335,
+      "programmeId": 373,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 340,
+      "programmeId": 378,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 338,
+      "programmeId": 376,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 339,
+      "programmeId": 377,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 337,
+      "programmeId": 375,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 341,
+      "programmeId": 379,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 343,
+      "programmeId": 381,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 342,
+      "programmeId": 380,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 344,
+      "programmeId": 382,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 559,
+      "programmeId": 329,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 558,
+      "programmeId": 326,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 563,
+      "programmeId": 333,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 561,
+      "programmeId": 331,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 560,
+      "programmeId": 330,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 565,
+      "programmeId": 334,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 564,
+      "programmeId": 337,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 562,
+      "programmeId": 328,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 567,
+      "programmeId": 357,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 569,
+      "programmeId": 355,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 570,
+      "programmeId": 358,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 571,
+      "programmeId": 356,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 568,
+      "programmeId": 354,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 566,
+      "programmeId": 336,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 574,
+      "programmeId": 360,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 573,
+      "programmeId": 346,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 577,
+      "programmeId": 365,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 572,
+      "programmeId": 353,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 576,
+      "programmeId": 370,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 575,
+      "programmeId": 362,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 349,
+      "programmeId": 387,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 578,
+      "programmeId": 369,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 345,
+      "programmeId": 383,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 346,
+      "programmeId": 384,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 347,
+      "programmeId": 385,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 348,
+      "programmeId": 386,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 350,
+      "programmeId": 388,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 354,
+      "programmeId": 392,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 351,
+      "programmeId": 389,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 352,
+      "programmeId": 390,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 353,
+      "programmeId": 391,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 355,
+      "programmeId": 393,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 357,
+      "programmeId": 395,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 359,
+      "programmeId": 397,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 356,
+      "programmeId": 394,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 358,
+      "programmeId": 396,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 360,
+      "programmeId": 398,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 361,
+      "programmeId": 399,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 367,
+      "programmeId": 405,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 364,
+      "programmeId": 402,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 362,
+      "programmeId": 400,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 363,
+      "programmeId": 401,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 366,
+      "programmeId": 404,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 365,
+      "programmeId": 403,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 369,
+      "programmeId": 407,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 373,
+      "programmeId": 411,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 368,
+      "programmeId": 406,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 370,
+      "programmeId": 408,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 371,
+      "programmeId": 409,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 372,
+      "programmeId": 410,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 377,
+      "programmeId": 415,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 379,
+      "programmeId": 417,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 374,
+      "programmeId": 412,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 376,
+      "programmeId": 414,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 375,
+      "programmeId": 413,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 378,
+      "programmeId": 416,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 380,
+      "programmeId": 418,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 385,
+      "programmeId": 423,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 381,
+      "programmeId": 419,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 384,
+      "programmeId": 422,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 382,
+      "programmeId": 420,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 383,
+      "programmeId": 421,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 388,
+      "programmeId": 426,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 386,
+      "programmeId": 424,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 387,
+      "programmeId": 425,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 391,
+      "programmeId": 429,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 390,
+      "programmeId": 428,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 389,
+      "programmeId": 427,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 393,
+      "programmeId": 431,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 392,
+      "programmeId": 430,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 396,
+      "programmeId": 434,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 394,
+      "programmeId": 432,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 395,
+      "programmeId": 433,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 397,
+      "programmeId": 435,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 398,
+      "programmeId": 436,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 403,
+      "programmeId": 441,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 400,
+      "programmeId": 438,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 401,
+      "programmeId": 439,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 399,
+      "programmeId": 437,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 402,
+      "programmeId": 440,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 404,
+      "programmeId": 442,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 405,
+      "programmeId": 443,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 408,
+      "programmeId": 446,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 409,
+      "programmeId": 447,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 407,
+      "programmeId": 445,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 406,
+      "programmeId": 444,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 414,
+      "programmeId": 452,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 413,
+      "programmeId": 451,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 411,
+      "programmeId": 449,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 410,
+      "programmeId": 448,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 412,
+      "programmeId": 450,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 415,
+      "programmeId": 453,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 477,
+      "programmeId": 386,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 480,
+      "programmeId": 384,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 479,
+      "programmeId": 392,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 417,
+      "programmeId": 454,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 478,
+      "programmeId": 393,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 416,
+      "programmeId": 454,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 481,
+      "programmeId": 385,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 485,
+      "programmeId": 399,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 484,
+      "programmeId": 391,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 482,
+      "programmeId": 396,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 486,
+      "programmeId": 400,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 483,
+      "programmeId": 390,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 489,
+      "programmeId": 404,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 488,
+      "programmeId": 403,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 487,
+      "programmeId": 401,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 491,
+      "programmeId": 410,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 490,
+      "programmeId": 408,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 492,
+      "programmeId": 415,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 493,
+      "programmeId": 416,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 494,
+      "programmeId": 421,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 496,
+      "programmeId": 418,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 497,
+      "programmeId": 423,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 495,
+      "programmeId": 422,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 498,
+      "programmeId": 425,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 501,
+      "programmeId": 429,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 504,
+      "programmeId": 449,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 500,
+      "programmeId": 426,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 499,
+      "programmeId": 420,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 502,
+      "programmeId": 432,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 503,
+      "programmeId": 446,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 509,
+      "programmeId": 436,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 506,
+      "programmeId": 447,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 505,
+      "programmeId": 448,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 508,
+      "programmeId": 528,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 510,
+      "programmeId": 435,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 507,
+      "programmeId": 527,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 512,
+      "programmeId": 444,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 516,
+      "programmeId": 401,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 514,
+      "programmeId": 399,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 511,
+      "programmeId": 438,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 513,
+      "programmeId": 449,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 515,
+      "programmeId": 400,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 522,
+      "programmeId": 411,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 517,
+      "programmeId": 402,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 520,
+      "programmeId": 408,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 519,
+      "programmeId": 403,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 518,
+      "programmeId": 404,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 521,
+      "programmeId": 409,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 523,
+      "programmeId": 410,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 524,
+      "programmeId": 412,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 525,
+      "programmeId": 450,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 527,
+      "programmeId": 452,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 526,
+      "programmeId": 451,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 528,
+      "programmeId": 413,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 534,
+      "programmeId": 420,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 529,
+      "programmeId": 414,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 530,
+      "programmeId": 415,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 533,
+      "programmeId": 419,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 531,
+      "programmeId": 416,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 532,
+      "programmeId": 418,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 540,
+      "programmeId": 424,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 538,
+      "programmeId": 425,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 537,
+      "programmeId": 423,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 536,
+      "programmeId": 422,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 535,
+      "programmeId": 421,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 539,
+      "programmeId": 426,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 545,
+      "programmeId": 434,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 543,
+      "programmeId": 432,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 541,
+      "programmeId": 428,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 542,
+      "programmeId": 429,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 544,
+      "programmeId": 433,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 546,
+      "programmeId": 413,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 548,
+      "programmeId": 453,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 547,
+      "programmeId": 432,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 552,
+      "programmeId": 528,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 550,
+      "programmeId": 448,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 549,
+      "programmeId": 447,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 551,
+      "programmeId": 527,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 673,
+      "programmeId": 386,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 671,
+      "programmeId": 398,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 675,
+      "programmeId": 393,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 670,
+      "programmeId": 398,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 676,
+      "programmeId": 393,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 674,
+      "programmeId": 386,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 677,
+      "programmeId": 392,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 680,
+      "programmeId": 385,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 682,
+      "programmeId": 389,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 678,
+      "programmeId": 392,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 679,
+      "programmeId": 385,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 681,
+      "programmeId": 389,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 684,
+      "programmeId": 396,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 687,
+      "programmeId": 384,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 686,
+      "programmeId": 390,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 685,
+      "programmeId": 390,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 688,
+      "programmeId": 384,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 683,
+      "programmeId": 396,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": "programme-23",
+      "programmeId": 23,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 691,
+      "programmeId": 383,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 689,
+      "programmeId": 391,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 690,
+      "programmeId": 391,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    },
+    {
+      "offeringId": 692,
+      "programmeId": 383,
+      "databaseListDetailAndReact": true,
+      "languages": [
+        "bm",
+        "en"
+      ]
+    }
+  ]
+}

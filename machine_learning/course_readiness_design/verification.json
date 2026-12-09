@@ -1,0 +1,331 @@
+{
+  "designDate": "2026-12-05",
+  "timezone": "Asia/Kuala_Lumpur",
+  "scope": "DESIGN_ONLY",
+  "checks": {
+    "status": "PASS",
+    "jsonSyntax": "PASS",
+    "localSchemaReferenceCount": 24,
+    "sourceReferenceCount": 51,
+    "existingTestFileReferences": 8,
+    "futureAcceptanceCases": 40,
+    "canonicalFieldsMatch": true,
+    "gradeScaleMatches": true,
+    "fallbackCategoryNull": true,
+    "eligibilityUndetermined": true,
+    "formalSchemaValidation": "NOT_RUN_NO_INSTALLED_DRAFT2020_12_VALIDATOR",
+    "sourceReferences": [
+      {
+        "path": "shared/assessmentV2.js",
+        "line": 3,
+        "anchor": "export const V2_FIELDS=['COMPUTING','ICT','BUSINESS_STUDIES','ACCOUNTING','ENGINEERING'];"
+      },
+      {
+        "path": "shared/assessmentV2.js",
+        "line": 11,
+        "anchor": "const text=["
+      },
+      {
+        "path": "server/assessmentVersions.js",
+        "line": 16,
+        "anchor": "export function scoreVersion(version,answers){"
+      },
+      {
+        "path": "src/CareerAssessment.jsx",
+        "line": 53,
+        "anchor": "const start=()=>run(async()=>{const result=await api('/student/assessments',{token,method:'POST',body:{}});setSearch({attempt:resu"
+      },
+      {
+        "path": "server/assessmentRoutes.js",
+        "line": 105,
+        "anchor": "app.post(base, ...guards, asyncRoute(async (req, res) => {"
+      },
+      {
+        "path": "server/roadmapAssessment.js",
+        "line": 4,
+        "anchor": "export async function roadmapAssessment(db,userId) {"
+      },
+      {
+        "path": "src/CareerAssessment.jsx",
+        "line": 28,
+        "anchor": "<div className=\"career-actions\">{top.map(f=><Link className=\"button outline\" key={f} to={'/student/roadmap?interest='+f}>{scopeNam"
+      },
+      {
+        "path": "src/App.jsx",
+        "line": 143,
+        "anchor": "try { accept(await api('/student/academic-results', { token })); }"
+      },
+      {
+        "path": "server/academicResults.js",
+        "line": 37,
+        "anchor": "export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute) {"
+      },
+      {
+        "path": "prisma/schema.prisma",
+        "line": 53,
+        "anchor": "model AcademicResult {"
+      },
+      {
+        "path": "shared/academics.js",
+        "line": 2,
+        "anchor": "export const GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'C+', 'C', 'D', 'E', 'F'];"
+      },
+      {
+        "path": "server/academicTree.js",
+        "line": 15,
+        "anchor": "export const ACADEMIC_TREE = {"
+      },
+      {
+        "path": "server/decisionTree.js",
+        "line": 6,
+        "anchor": "export { predictAcademicDirection, ACADEMIC_TREE } from './academicTree.js';"
+      },
+      {
+        "path": "server/roadmapEngine.js",
+        "line": 104,
+        "anchor": "export async function generateRoadmaps(db,userId,interestField=null,academicField=null) {"
+      },
+      {
+        "path": "server/hybridRoadmap.js",
+        "line": 9,
+        "anchor": "export const HYBRID_WEIGHTS={interest:0.5,academic:0.3,preparation:0.2};"
+      },
+      {
+        "path": "server/roadmapEngine.js",
+        "line": 115,
+        "anchor": "const selectedAcademicField=hybrid.primaryField,academicOptions=[];"
+      },
+      {
+        "path": "server/roadmapEngine.js",
+        "line": 37,
+        "anchor": "function ranked(rows,field,preferredRoutes=[]) {"
+      },
+      {
+        "path": "shared/roadmap.js",
+        "line": 7,
+        "anchor": "export const FIELD_SUBJECTS={"
+      },
+      {
+        "path": "prisma/schema.prisma",
+        "line": 130,
+        "anchor": "model DegreeProgramme {"
+      },
+      {
+        "path": "shared/studentScope.js",
+        "line": 19,
+        "anchor": "export function programmeSubfield(programme) {"
+      },
+      {
+        "path": "server/catalogueVisibility.js",
+        "line": 11,
+        "anchor": "export const referenceOfferingWhere = {"
+      },
+      {
+        "path": "server/recommendationEvidence.js",
+        "line": 4,
+        "anchor": "export function hasProgrammeEvidence(o) {"
+      },
+      {
+        "path": "shared/catalogueCompleteness.js",
+        "line": 38,
+        "anchor": "export function programmeCompleteness(o){"
+      },
+      {
+        "path": "server/roadmapEngine.js",
+        "line": 16,
+        "anchor": "export function roadmapOfferingVisible(o) {"
+      },
+      {
+        "path": "shared/catalogueCompleteness.js",
+        "line": 19,
+        "anchor": "export function applicableRequirement(r,o){"
+      },
+      {
+        "path": "server/courseDetails.js",
+        "line": 54,
+        "anchor": "export function publicCourse(o,academics=[]) {"
+      },
+      {
+        "path": "server/catalogue.js",
+        "line": 132,
+        "anchor": "export const offeringInclude = { source: true, requirements: { orderBy: { id: 'asc' } }, programme: { include: { provider: true, u"
+      },
+      {
+        "path": "shared/entryRequirements.js",
+        "line": 21,
+        "anchor": "export function evaluateRule(rule, input = {}) {"
+      },
+      {
+        "path": "src/SpmPreparation.jsx",
+        "line": 15,
+        "anchor": "function GradeValues({subject,t}){return <><span className=\"spm-future-grade\">{t('Sasaran SPM masa hadapan','Future SPM target')}:"
+      },
+      {
+        "path": "server/roadmapEngine.js",
+        "line": 59,
+        "anchor": "export function progressionEdges(postSpm,degrees,rows) {"
+      },
+      {
+        "path": "src/EducationRoadmap.jsx",
+        "line": 78,
+        "anchor": "useEffect(()=>{const version=++requestVersion.current;setData(null);setError(null);setMode(requestedInterest&&!planId?'INTEREST':'"
+      },
+      {
+        "path": "server/roadmapRoutes.js",
+        "line": 24,
+        "anchor": "app.post('/api/student/roadmaps/explore',...guards,asyncRoute(async(req,res)=>{"
+      },
+      {
+        "path": "server/academicResults.js",
+        "line": 28,
+        "anchor": "export function academicFreshness(recommendation, results) {"
+      },
+      {
+        "path": "server/recommendationQueries.js",
+        "line": 6,
+        "anchor": "export async function orderedRecommendations(db,{where,include,take}={}){"
+      },
+      {
+        "path": "server/index.js",
+        "line": 162,
+        "anchor": "app.get('/api/student/recommendations/latest', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {"
+      },
+      {
+        "path": "prisma/schema.prisma",
+        "line": 264,
+        "anchor": "model Recommendation {"
+      },
+      {
+        "path": "server/roadmapRoutes.js",
+        "line": 12,
+        "anchor": "const where=userId=>({userId,decisionTrace:{path:'$.roadmapVersion',equals:ROADMAP_VERSION}});"
+      },
+      {
+        "path": "shared/roadmap.js",
+        "line": 3,
+        "anchor": "export const ROADMAP_VERSION='academic-roadmap-v1';"
+      },
+      {
+        "path": "src/HistoricalEducationRoadmap.jsx",
+        "line": 69,
+        "anchor": "if (saved?.decisionTrace?.roadmapSnapshot) return <Navigate to={'/student/roadmap?plan='+saved.id} replace/>;"
+      },
+      {
+        "path": "server/index.js",
+        "line": 183,
+        "anchor": "if (recommendation.decisionTrace?.roadmapSnapshot) {"
+      },
+      {
+        "path": "server/roadmapReport.js",
+        "line": 17,
+        "anchor": "export function writeRoadmapReport(doc,snapshot) {"
+      },
+      {
+        "path": "src/EducationRoadmap.jsx",
+        "line": 68,
+        "anchor": "function CurrentRoadmap() {"
+      },
+      {
+        "path": "src/CompareRoadmaps.jsx",
+        "line": 10,
+        "anchor": "export default function CompareRoadmaps({data,t,language,selections,onSpmSelect,renderJourney,savedRoadmaps}) {"
+      },
+      {
+        "path": "src/pathwayGuidance.js",
+        "line": 13,
+        "anchor": "export function pathwayGuidance(data,plan,selectedId,t,language='en') {"
+      },
+      {
+        "path": "src/StudentProgrammeView.jsx",
+        "line": 10,
+        "anchor": "export default function StudentProgrammeView({ course, savedName, loading = false, error = false, onRetry, institutionLabel, showU"
+      },
+      {
+        "path": "src/SpmPreparation.jsx",
+        "line": 23,
+        "anchor": "export default function SpmPreparation({plan,selectedId,onSelect,academics=[],snapshot=false,t=(bm,en)=>en}){"
+      },
+      {
+        "path": "src/StudentDashboard.jsx",
+        "line": 29,
+        "anchor": "api('/student/dashboard',{token}).then(value=>{if(active)setData(value);}).catch(e=>{if(active)setError(e.message);}).finally(()=>"
+      },
+      {
+        "path": "server/studentDashboard.js",
+        "line": 34,
+        "anchor": "export async function studentDashboard(db,user,recommendationInclude) {"
+      },
+      {
+        "path": "src/App.jsx",
+        "line": 249,
+        "anchor": "useEffect(() => { api('/student/recommendations', { token }).then((d) => setItems(d.recommendations)).catch((e) => show(e.message,"
+      },
+      {
+        "path": "server/index.js",
+        "line": 113,
+        "anchor": "registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute);"
+      },
+      {
+        "path": "shared/entryRequirements.js",
+        "line": 55,
+        "anchor": "export function checkRequirement(requirement,input={}) {"
+      }
+    ],
+    "designDocumentHashes": [
+      {
+        "path": "machine_learning/course_readiness_design/README.txt",
+        "sha256": "2e6f919fc65908ab7b76a6a0e5e975ec19ac4d16a253a2ceff955ca97890697f"
+      },
+      {
+        "path": "machine_learning/course_readiness_design/acceptance-plan.txt",
+        "sha256": "cb72f843205079b7cae1f481672e6c64276c6009894a916691f1201f7b9f08da"
+      },
+      {
+        "path": "machine_learning/course_readiness_design/design-report.txt",
+        "sha256": "f46297ce008f71dee71409e699be8532dc8d09e6a9a4ec9db01af14659ed706e"
+      },
+      {
+        "path": "machine_learning/course_readiness_design/proposed-ml-contract.schema.json",
+        "sha256": "441c0d68455a8c4355ef95535e6064811eb1ef9294bcba7f7746d84479f92aa4"
+      }
+    ]
+  },
+  "integrity": {
+    "fileCount": 321,
+    "aggregateSHA256": "53b9c1181b7269ab81ffe38613a6e81797783fe5642c5a780e3d27a8be3e2949",
+    "scope": [
+      "src",
+      "server",
+      "shared",
+      "prisma",
+      "machine_learning",
+      "tests"
+    ],
+    "excluded": [
+      ".venv",
+      "__pycache__",
+      "course_readiness_design"
+    ],
+    "coverage": "Document-finalisation interval only. The earlier 321-file initial hash snapshot was not retained across a tool-session refresh, so a whole-task baseline comparison is NOT claimed.",
+    "initialBaselineComparison": "NOT_AVAILABLE",
+    "gitDiff": "NOT_AVAILABLE_NO_GIT_REPOSITORY"
+  },
+  "notRun": [
+    "Production application tests",
+    "Frontend build/browser checks",
+    "MySQL connection or live catalogue audit",
+    "Prisma migrations or seed",
+    "Model training/evaluation/integration",
+    "Formal Draft 2020-12 schema validation (validator not installed)"
+  ],
+  "futureAcceptancePlan": "40 proposed cases; none claimed as executed",
+  "changes": "Only new design documents under machine_learning/course_readiness_design. No application source, Prisma, datasets, models, research records or database writes performed.",
+  "remainingDecisions": [
+    "Destination-level UX",
+    "Reviewed course-specific academic relevance map",
+    "Human-calibrated preparation rubric and coverage policy",
+    "Approved course-pair collection/review protocol",
+    "Future evaluation/release gates",
+    "Save idempotency design"
+  ]
+}

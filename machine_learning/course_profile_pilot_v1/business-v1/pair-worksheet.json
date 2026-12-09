@@ -1,0 +1,2432 @@
+[
+  {
+    "pairId": "SYN-BUS-001__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-001",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-9e8c1a9b2aec4c9c"
+    },
+    "evidence": {
+      "studentHash": "a67bb846bcdced8bb2b42f7ccbcc5d234acaca88ad74bcfbbfa285b58e91620e",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "A+",
+        "SCI": "B",
+        "BI": "C",
+        "BM": "C+",
+        "HIST": "B+"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 10,
+        "SCI": 6,
+        "BI": 5,
+        "BM": 5.5,
+        "HIST": 7
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-001__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-001",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-9e8c1a9b2aec4c9c"
+    },
+    "evidence": {
+      "studentHash": "a67bb846bcdced8bb2b42f7ccbcc5d234acaca88ad74bcfbbfa285b58e91620e",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "A+",
+        "SCI": "B",
+        "BI": "C",
+        "BM": "C+",
+        "HIST": "B+"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 10,
+        "SCI": 6,
+        "BI": 5,
+        "BM": 5.5,
+        "HIST": 7
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-001__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-001",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-9e8c1a9b2aec4c9c"
+    },
+    "evidence": {
+      "studentHash": "a67bb846bcdced8bb2b42f7ccbcc5d234acaca88ad74bcfbbfa285b58e91620e",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "A+",
+        "SCI": "B",
+        "BI": "C",
+        "BM": "C+",
+        "HIST": "B+"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 10,
+        "SCI": 6,
+        "BI": 5,
+        "BM": 5.5,
+        "HIST": 7
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-002__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-002",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-0ab41625a2ee34cc"
+    },
+    "evidence": {
+      "studentHash": "6c4bdcae99f91ad639f1b3dfba9e9f740d71044344e6100185f6b21e33569091",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "A",
+        "SCI": "C",
+        "BI": "B",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 9,
+        "SCI": 5,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-002__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-002",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-0ab41625a2ee34cc"
+    },
+    "evidence": {
+      "studentHash": "6c4bdcae99f91ad639f1b3dfba9e9f740d71044344e6100185f6b21e33569091",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "A",
+        "SCI": "C",
+        "BI": "B",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 9,
+        "SCI": 5,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-002__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-002",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-0ab41625a2ee34cc"
+    },
+    "evidence": {
+      "studentHash": "6c4bdcae99f91ad639f1b3dfba9e9f740d71044344e6100185f6b21e33569091",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "A",
+        "SCI": "C",
+        "BI": "B",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 9,
+        "SCI": 5,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-003__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-003",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-936f139d068971c8"
+    },
+    "evidence": {
+      "studentHash": "ae8feff18a7ec0e499a1d746740f8fc63036845cb60ba3e64dfa8c65c6de79f1",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "C",
+        "SCI": "B",
+        "BI": "A+",
+        "BM": "A",
+        "HIST": "A-"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 5,
+        "SCI": 6,
+        "BI": 10,
+        "BM": 9,
+        "HIST": 8
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-003__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-003",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-936f139d068971c8"
+    },
+    "evidence": {
+      "studentHash": "ae8feff18a7ec0e499a1d746740f8fc63036845cb60ba3e64dfa8c65c6de79f1",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "C",
+        "SCI": "B",
+        "BI": "A+",
+        "BM": "A",
+        "HIST": "A-"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 5,
+        "SCI": 6,
+        "BI": 10,
+        "BM": 9,
+        "HIST": 8
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-003__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-003",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-936f139d068971c8"
+    },
+    "evidence": {
+      "studentHash": "ae8feff18a7ec0e499a1d746740f8fc63036845cb60ba3e64dfa8c65c6de79f1",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "C",
+        "SCI": "B",
+        "BI": "A+",
+        "BM": "A",
+        "HIST": "A-"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 5,
+        "SCI": 6,
+        "BI": 10,
+        "BM": 9,
+        "HIST": 8
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-004__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-004",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-4b61ced9fa5ddcf2"
+    },
+    "evidence": {
+      "studentHash": "931116cd48ac0e0dfd9894281727e10322b47cf28bd8c159976f4acecd991964",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "B",
+        "SCI": "C",
+        "BI": "A-",
+        "BM": "A+",
+        "HIST": "B+"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 5,
+        "BI": 8,
+        "BM": 10,
+        "HIST": 7
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-004__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-004",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-4b61ced9fa5ddcf2"
+    },
+    "evidence": {
+      "studentHash": "931116cd48ac0e0dfd9894281727e10322b47cf28bd8c159976f4acecd991964",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "B",
+        "SCI": "C",
+        "BI": "A-",
+        "BM": "A+",
+        "HIST": "B+"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 5,
+        "BI": 8,
+        "BM": 10,
+        "HIST": 7
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-004__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-004",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-4b61ced9fa5ddcf2"
+    },
+    "evidence": {
+      "studentHash": "931116cd48ac0e0dfd9894281727e10322b47cf28bd8c159976f4acecd991964",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "B",
+        "SCI": "C",
+        "BI": "A-",
+        "BM": "A+",
+        "HIST": "B+"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 5,
+        "BI": 8,
+        "BM": 10,
+        "HIST": 7
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-005__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-005",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-e74b7397eca761ed"
+    },
+    "evidence": {
+      "studentHash": "abe379d58d01dbee9cc57f7fa04029da4ccc62da09dcd1727b39ca7a4b2c46fc",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "B",
+        "SCI": "B",
+        "BI": "B",
+        "BM": "B",
+        "HIST": "B"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 6,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 6
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-005__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-005",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-e74b7397eca761ed"
+    },
+    "evidence": {
+      "studentHash": "abe379d58d01dbee9cc57f7fa04029da4ccc62da09dcd1727b39ca7a4b2c46fc",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "B",
+        "SCI": "B",
+        "BI": "B",
+        "BM": "B",
+        "HIST": "B"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 6,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 6
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-005__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-005",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-e74b7397eca761ed"
+    },
+    "evidence": {
+      "studentHash": "abe379d58d01dbee9cc57f7fa04029da4ccc62da09dcd1727b39ca7a4b2c46fc",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "B",
+        "SCI": "B",
+        "BI": "B",
+        "BM": "B",
+        "HIST": "B"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 6,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 6
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-006__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-006",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-f339133080be7340"
+    },
+    "evidence": {
+      "studentHash": "db141c62e87b594d8ab741047db4166d97deffa1099b3e3b48efabb547c9c271",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "B+",
+        "SCI": "A",
+        "BI": "C+",
+        "BM": "B",
+        "HIST": "A"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 7,
+        "SCI": 9,
+        "BI": 5.5,
+        "BM": 6,
+        "HIST": 9
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-006__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-006",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-f339133080be7340"
+    },
+    "evidence": {
+      "studentHash": "db141c62e87b594d8ab741047db4166d97deffa1099b3e3b48efabb547c9c271",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "B+",
+        "SCI": "A",
+        "BI": "C+",
+        "BM": "B",
+        "HIST": "A"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 7,
+        "SCI": 9,
+        "BI": 5.5,
+        "BM": 6,
+        "HIST": 9
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-006__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-006",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-f339133080be7340"
+    },
+    "evidence": {
+      "studentHash": "db141c62e87b594d8ab741047db4166d97deffa1099b3e3b48efabb547c9c271",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "B+",
+        "SCI": "A",
+        "BI": "C+",
+        "BM": "B",
+        "HIST": "A"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 7,
+        "SCI": 9,
+        "BI": 5.5,
+        "BM": 6,
+        "HIST": 9
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-007__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-007",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-3d6a712127251213"
+    },
+    "evidence": {
+      "studentHash": "f5f05911c81e86c34a7218fea0124db9e451556a70412f8ad25f7142ea7889b5",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "C+",
+        "SCI": "C",
+        "BI": "B+",
+        "BM": "C",
+        "HIST": "D"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 5.5,
+        "SCI": 5,
+        "BI": 7,
+        "BM": 5,
+        "HIST": 3
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-007__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-007",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-3d6a712127251213"
+    },
+    "evidence": {
+      "studentHash": "f5f05911c81e86c34a7218fea0124db9e451556a70412f8ad25f7142ea7889b5",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "C+",
+        "SCI": "C",
+        "BI": "B+",
+        "BM": "C",
+        "HIST": "D"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 5.5,
+        "SCI": 5,
+        "BI": 7,
+        "BM": 5,
+        "HIST": 3
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-007__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-007",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-3d6a712127251213"
+    },
+    "evidence": {
+      "studentHash": "f5f05911c81e86c34a7218fea0124db9e451556a70412f8ad25f7142ea7889b5",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "C+",
+        "SCI": "C",
+        "BI": "B+",
+        "BM": "C",
+        "HIST": "D"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 5.5,
+        "SCI": 5,
+        "BI": 7,
+        "BM": 5,
+        "HIST": 3
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-008__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-008",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-1c774b1a93bbb238"
+    },
+    "evidence": {
+      "studentHash": "d90c9e4e7f84982155d7e9a61e1ec9e55c6df761e88591cd6a828d0724edcd5d",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "D",
+        "SCI": "E",
+        "BI": "D",
+        "BM": "C",
+        "HIST": "E"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 3,
+        "SCI": 1,
+        "BI": 3,
+        "BM": 5,
+        "HIST": 1
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-008__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-008",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-1c774b1a93bbb238"
+    },
+    "evidence": {
+      "studentHash": "d90c9e4e7f84982155d7e9a61e1ec9e55c6df761e88591cd6a828d0724edcd5d",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "D",
+        "SCI": "E",
+        "BI": "D",
+        "BM": "C",
+        "HIST": "E"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 3,
+        "SCI": 1,
+        "BI": 3,
+        "BM": 5,
+        "HIST": 1
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-008__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-008",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-1c774b1a93bbb238"
+    },
+    "evidence": {
+      "studentHash": "d90c9e4e7f84982155d7e9a61e1ec9e55c6df761e88591cd6a828d0724edcd5d",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "D",
+        "SCI": "E",
+        "BI": "D",
+        "BM": "C",
+        "HIST": "E"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 3,
+        "SCI": 1,
+        "BI": 3,
+        "BM": 5,
+        "HIST": 1
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-009__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-009",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-4904dba3f62990f0"
+    },
+    "evidence": {
+      "studentHash": "0e91e92c4279462b9b16bb451bc78f142a96a8e90feba20d63fada7c32eb980f",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "F",
+        "SCI": "E",
+        "BI": "F",
+        "BM": "D",
+        "HIST": "E"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 0,
+        "SCI": 1,
+        "BI": 0,
+        "BM": 3,
+        "HIST": 1
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-009__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-009",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-4904dba3f62990f0"
+    },
+    "evidence": {
+      "studentHash": "0e91e92c4279462b9b16bb451bc78f142a96a8e90feba20d63fada7c32eb980f",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "F",
+        "SCI": "E",
+        "BI": "F",
+        "BM": "D",
+        "HIST": "E"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 0,
+        "SCI": 1,
+        "BI": 0,
+        "BM": 3,
+        "HIST": 1
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-009__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-009",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-4904dba3f62990f0"
+    },
+    "evidence": {
+      "studentHash": "0e91e92c4279462b9b16bb451bc78f142a96a8e90feba20d63fada7c32eb980f",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "F",
+        "SCI": "E",
+        "BI": "F",
+        "BM": "D",
+        "HIST": "E"
+      },
+      "missingReasons": {}
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 0,
+        "SCI": 1,
+        "BI": 0,
+        "BM": 3,
+        "HIST": 1
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-010__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-010",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-363d6d3f6e819306"
+    },
+    "evidence": {
+      "studentHash": "d6230c0a941a0562336128e1d7923882bdb3bd0de946afe24af4bd9747d3d217",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": null,
+        "SCI": "B",
+        "BI": "A",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {
+        "MATH": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": null,
+        "SCI": 6,
+        "BI": 9,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": true,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-010__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-010",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-363d6d3f6e819306"
+    },
+    "evidence": {
+      "studentHash": "d6230c0a941a0562336128e1d7923882bdb3bd0de946afe24af4bd9747d3d217",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": null,
+        "SCI": "B",
+        "BI": "A",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {
+        "MATH": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": null,
+        "SCI": 6,
+        "BI": 9,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": true,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-010__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-010",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-363d6d3f6e819306"
+    },
+    "evidence": {
+      "studentHash": "d6230c0a941a0562336128e1d7923882bdb3bd0de946afe24af4bd9747d3d217",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": null,
+        "SCI": "B",
+        "BI": "A",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {
+        "MATH": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": null,
+        "SCI": 6,
+        "BI": 9,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": true,
+        "SCI": false,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-011__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-011",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-6898afb72c5f0205"
+    },
+    "evidence": {
+      "studentHash": "fe336aeb463de6030ef4abbe21979621961e6e1ad92e533db70412cedc7a5e19",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "A",
+        "SCI": null,
+        "BI": "B",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {
+        "SCI": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 9,
+        "SCI": null,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": true,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-011__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-011",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-6898afb72c5f0205"
+    },
+    "evidence": {
+      "studentHash": "fe336aeb463de6030ef4abbe21979621961e6e1ad92e533db70412cedc7a5e19",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "A",
+        "SCI": null,
+        "BI": "B",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {
+        "SCI": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 9,
+        "SCI": null,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": true,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-011__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-011",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-6898afb72c5f0205"
+    },
+    "evidence": {
+      "studentHash": "fe336aeb463de6030ef4abbe21979621961e6e1ad92e533db70412cedc7a5e19",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "A",
+        "SCI": null,
+        "BI": "B",
+        "BM": "B",
+        "HIST": "C"
+      },
+      "missingReasons": {
+        "SCI": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 9,
+        "SCI": null,
+        "BI": 6,
+        "BM": 6,
+        "HIST": 5
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": true,
+        "BI": false,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-012__CP-167-1822",
+    "context": {
+      "studentRef": "SYN-BUS-012",
+      "courseProfileRef": "CP-167-1822",
+      "programmeId": 167,
+      "offeringId": 1822,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-29f0d7627450114a"
+    },
+    "evidence": {
+      "studentHash": "bb03f7b0991982ca570bd3bc66258e69f4f389cab0b43464fbeda45db1349718",
+      "courseHash": "24c1c90c3ea37685c1b37eec9ed63d90e32d9833fda1c44a7148539f19634c00",
+      "grades": {
+        "MATH": "B",
+        "SCI": "B",
+        "BI": null,
+        "BM": "B",
+        "HIST": "A"
+      },
+      "missingReasons": {
+        "BI": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 6,
+        "BI": null,
+        "BM": 6,
+        "HIST": 9
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": true,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "SUPPORTING",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-012__CP-165-1812",
+    "context": {
+      "studentRef": "SYN-BUS-012",
+      "courseProfileRef": "CP-165-1812",
+      "programmeId": 165,
+      "offeringId": 1812,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-29f0d7627450114a"
+    },
+    "evidence": {
+      "studentHash": "bb03f7b0991982ca570bd3bc66258e69f4f389cab0b43464fbeda45db1349718",
+      "courseHash": "d1c399439d3a65bc75cb700975a71426b85bd7bfcf6918c47d3d99520b55cf06",
+      "grades": {
+        "MATH": "B",
+        "SCI": "B",
+        "BI": null,
+        "BM": "B",
+        "HIST": "A"
+      },
+      "missingReasons": {
+        "BI": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 6,
+        "BI": null,
+        "BM": 6,
+        "HIST": 9
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": true,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "SUPPORTING",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "CENTRAL",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  },
+  {
+    "pairId": "SYN-BUS-012__CP-169-1836",
+    "context": {
+      "studentRef": "SYN-BUS-012",
+      "courseProfileRef": "CP-169-1836",
+      "programmeId": 169,
+      "offeringId": 1836,
+      "field": "BUSINESS_STUDIES",
+      "qualificationLevel": "BACHELOR_DEGREE",
+      "studentGroup": "ACADEMIC-29f0d7627450114a"
+    },
+    "evidence": {
+      "studentHash": "bb03f7b0991982ca570bd3bc66258e69f4f389cab0b43464fbeda45db1349718",
+      "courseHash": "259b8886732f9b4952fc1e6e7ec102579a89a800e9e25a74ace6e3d0d118fa92",
+      "grades": {
+        "MATH": "B",
+        "SCI": "B",
+        "BI": null,
+        "BM": "B",
+        "HIST": "A"
+      },
+      "missingReasons": {
+        "BI": "Intentionally absent in a synthetic missing-evidence scenario."
+      }
+    },
+    "features": {
+      "gradePoints": {
+        "MATH": 6,
+        "SCI": 6,
+        "BI": null,
+        "BM": 6,
+        "HIST": 9
+      },
+      "gradeMissing": {
+        "MATH": false,
+        "SCI": false,
+        "BI": true,
+        "BM": false,
+        "HIST": false
+      },
+      "courseEmphasis": {
+        "MATH": "CENTRAL",
+        "SCI": "NOT_EMPHASISED",
+        "BI": "CENTRAL",
+        "BM": "SUPPORTING",
+        "HIST": "NOT_EMPHASISED"
+      }
+    },
+    "provenance": {
+      "studentOrigin": "SYNTHETIC_DEMO",
+      "academicProfileBasis": "RESEARCH_ASSUMPTION",
+      "requirementsUse": "INFORMATIONAL_ONLY",
+      "independentlyValidated": false
+    },
+    "decision": {
+      "status": "NOT_REVIEWED",
+      "targetLabel": null,
+      "rationale": null,
+      "academicStrengths": [],
+      "preparationNeeds": [],
+      "uncertainty": [],
+      "labelOrigin": "UNREVIEWED",
+      "actualResearcherRef": null,
+      "reviewedAt": null,
+      "rubricRevision": null,
+      "explicitlyAdopted": false,
+      "reviewedEvidenceHash": null
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "version": "business-course-experiment-v1",
+  "labelOrigin": "SYNTHETIC_POLICY_GENERATED",
+  "productionEnabled": false,
+  "sourceSha256": "a7f6725212207f06b6f8815cb7592b41353dcc6176c4f6ca5c08e1c76efbef0d",
+  "modelSha256": "d1e25b53d434782d249e7759c0be3bef01684d94c500af7680d2ef57fc5f3596",
+  "datasetSha256": "51cdb3aa9114686c0a0428a954fd80c47d2f74e66ec1a856cecc3d1c6e80fbe3",
+  "policySha256": "4491abd5b402d5e73fc57e93b595726b62993341f827621f7d29b8174911c00f",
+  "sklearnVersion": "1.9.1",
+  "numpyVersion": "2.5.5",
+  "features": [
+    "grade_MATH",
+    "grade_SCI",
+    "grade_BI",
+    "grade_BM",
+    "grade_HIST",
+    "emphasis_MATH",
+    "emphasis_SCI",
+    "emphasis_BI",
+    "emphasis_BM",
+    "emphasis_HIST",
+    "missing_MATH",
+    "missing_SCI",
+    "missing_BI",
+    "missing_BM",
+    "missing_HIST",
+    "central_mean",
+    "supporting_mean"
+  ],
+  "labels": [
+    "PREPARATION_PRIORITY",
+    "DEVELOPING_FOUNDATION",
+    "STRONG_FOUNDATION"
+  ],
+  "warning": "Agreement with synthetic simulation labels, NOT real educational suitability, admission eligibility or success probability.",
+  "originalFilesPreserved": 26,
+  "sourceCodeHashes": {
+    "contract.py": "096bad21615d784f06ce80107bcd6d19851639e0e468a304891140ebb0a15080",
+    "dataset.py": "eec4d91757c0f6c9579144e87f8e401324ecd9b26d581c435d76f8f0a14609e4",
+    "predict.py": "a86cff2e29c0be16dd9a57954336f75633c97c8091345fa8d6ebe71d11f9e69f",
+    "train.py": "85d4ad9870bfd1d9c32bce77a3aea4dd83c8a42717226df086e9b0a8eb5c4f1d"
+  }
+}

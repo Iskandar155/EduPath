@@ -1,0 +1,18 @@
+/* Student sidebar only: leave EduPath branding, page grids and Admin styles intact. */
+.sidebar.student-sidebar{overflow:hidden}
+.student-sidebar>.brand-logo,.student-sidebar>.mobile-close{flex-shrink:0}
+.sidebar.student-sidebar .student-navigation{display:flex;flex-direction:column;flex:1;min-height:0;gap:0;margin-top:4px}
+.student-nav-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d5e2f2 transparent;padding:2px 4px 10px}
+.student-nav-group+.student-nav-group{margin-top:22px}
+.student-nav-group h2{margin:0 12px 8px;font-size:10px;font-weight:700;line-height:1.5;letter-spacing:.14em;color:#73839a}
+.student-nav-items{display:grid;gap:4px}
+.sidebar.student-sidebar .student-menu-item{display:flex;align-items:center;width:100%;min-height:44px;gap:11px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#44566f;font-size:13px;line-height:1.45;font-weight:500;text-align:left;box-shadow:none;transition:background-color .15s,color .15s}
+.student-menu-item>svg{width:20px;height:20px;flex:0 0 20px}
+.student-menu-item>span{min-width:0;overflow-wrap:break-word}
+.sidebar.student-sidebar .student-menu-item:hover{background:#f1f6fc;color:#1e518c}
+.sidebar.student-sidebar .student-menu-item.active{background:#eaf3ff;color:#164e8c;font-weight:650;box-shadow:inset 3px 0 #76a9e3}
+.sidebar.student-sidebar .student-menu-item:focus-visible{outline:2px solid #4c8dcc;outline-offset:2px}
+.student-nav-system{flex-shrink:0;margin-top:auto;padding:14px 4px 0;border-top:1px solid #e7eef6}
+.sidebar.student-sidebar .student-nav-system .logout{margin-top:4px}
+@media(max-width:960px){.student-nav-scroll{padding-bottom:12px}.student-nav-system{padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media(prefers-reduced-motion:reduce){.sidebar.student-sidebar .student-menu-item{transition:none}}

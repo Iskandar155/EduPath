@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "allNineRoutes": true,
+      "requestedGroupOrder": true,
+      "activeRouteCorrect": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "logoLoads": true,
+      "iconsAligned": true,
+      "softBlueActive": true,
+      "logoutVisible": true,
+      "noOverflow": true,
+      "keyboard": "desktop"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "logoLoads": true,
+      "iconsAligned": true,
+      "softBlueActive": true,
+      "logoutVisible": true,
+      "noOverflow": true,
+      "keyboard": "desktop"
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "logoLoads": true,
+      "iconsAligned": true,
+      "softBlueActive": true,
+      "logoutVisible": true,
+      "noOverflow": true,
+      "keyboard": "trap/escape/focus-return"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "logoLoads": true,
+      "iconsAligned": true,
+      "softBlueActive": true,
+      "logoutVisible": true,
+      "noOverflow": true,
+      "keyboard": "trap/escape/focus-return"
+    },
+    {
+      "width": 360,
+      "height": 480,
+      "logoLoads": true,
+      "iconsAligned": true,
+      "softBlueActive": true,
+      "logoutVisible": true,
+      "noOverflow": true,
+      "keyboard": "trap/escape/focus-return"
+    },
+    {
+      "mobileLinkClosesDrawer": true,
+      "logoutClearsSession": true,
+      "protectedRedirect": true,
+      "logoFileUnchanged": true
+    }
+  ],
+  "errors": [],
+  "databaseWrites": 0
+}

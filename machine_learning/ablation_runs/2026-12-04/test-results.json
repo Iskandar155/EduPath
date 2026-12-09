@@ -1,0 +1,22 @@
+{
+  "evaluation_type": "SYNTHETIC_PROTOTYPE_ABLATION",
+  "command": "./machine_learning/.venv/Scripts/python.exe -m unittest discover -s machine_learning -p test_*.py -v",
+  "exit_code": 0,
+  "tests_passed": 25,
+  "new_ablation_tests": 8,
+  "existing_prototype_tests": 17,
+  "coverage": [
+    "Original combined-model metrics and feature importance reproduced",
+    "Original CSV, labelled copy, scripts and artifacts have identical before/after hashes",
+    "Shared 80/20 split, disjoint five-fold validation confined to training IDs",
+    "Correct features and equal 36-candidate search budgets for all ablations",
+    "Confusion matrices independently reconstructed from saved predictions",
+    "1000 in-memory grade changes leave simulated targets unchanged",
+    "Imputation remains fitted to training only",
+    "Overlapping splits and existing output directories rejected",
+    "All existing prototype regression tests"
+  ],
+  "unchanged": ["Original prototype and artifacts", "CSV data", "MySQL", "Live classifier", "Education Roadmap", "Student records and saved recommendations"],
+  "live_application_tests": "Not run: offline evaluation only, no application changes",
+  "labelling_rubric": "Draft only; not validated or applied to any student"
+}

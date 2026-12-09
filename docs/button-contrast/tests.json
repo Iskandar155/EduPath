@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "scheme": "light",
+      "language": "en",
+      "width": 360,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "light",
+      "language": "en",
+      "width": 768,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "light",
+      "language": "en",
+      "width": 1440,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "light",
+      "language": "bm",
+      "width": 360,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "light",
+      "language": "bm",
+      "width": 768,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "light",
+      "language": "bm",
+      "width": 1440,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "dark",
+      "language": "en",
+      "width": 360,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "dark",
+      "language": "en",
+      "width": 768,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "dark",
+      "language": "en",
+      "width": 1440,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "dark",
+      "language": "bm",
+      "width": 360,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "dark",
+      "language": "bm",
+      "width": 768,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    },
+    {
+      "scheme": "dark",
+      "language": "bm",
+      "width": 1440,
+      "normalContrast": 5.17,
+      "whiteLabelAndIcon": true,
+      "hoverAndFocus": true,
+      "anchorNavigation": true,
+      "dashboardNavigation": true
+    }
+  ],
+  "retryContrast": true,
+  "noBrowserErrors": true,
+  "noDatabaseAccess": true
+}

@@ -1,0 +1,202 @@
+{
+  "checkedAt": "2026-11-21T18:44:06.257Z",
+  "instance": [
+    {
+      "db": "edupath",
+      "version": "8.4.3",
+      "port": 3306,
+      "datadir": "C:\\laragon\\data\\mysql-8.4\\",
+      "lowerCaseTableNames": 1
+    }
+  ],
+  "tables": [
+    {
+      "db": "edupath",
+      "name": "_prisma_migrations",
+      "estimatedRows": 3
+    },
+    {
+      "db": "edupath",
+      "name": "academicresult",
+      "estimatedRows": 23
+    },
+    {
+      "db": "edupath",
+      "name": "assessmentattempt",
+      "estimatedRows": 2
+    },
+    {
+      "db": "edupath",
+      "name": "careeranswer",
+      "estimatedRows": 20
+    },
+    {
+      "db": "edupath",
+      "name": "careerquestion",
+      "estimatedRows": 10
+    },
+    {
+      "db": "edupath",
+      "name": "degreeprogramme",
+      "estimatedRows": 317
+    },
+    {
+      "db": "edupath",
+      "name": "educationpathway",
+      "estimatedRows": 6
+    },
+    {
+      "db": "edupath",
+      "name": "educationprovider",
+      "estimatedRows": 5
+    },
+    {
+      "db": "edupath",
+      "name": "favorite",
+      "estimatedRows": 1
+    },
+    {
+      "db": "edupath",
+      "name": "pathwayprogrammerelation",
+      "estimatedRows": 0
+    },
+    {
+      "db": "edupath",
+      "name": "programmeentryrequirement",
+      "estimatedRows": 6115
+    },
+    {
+      "db": "edupath",
+      "name": "programmeimportlog",
+      "estimatedRows": 5680
+    },
+    {
+      "db": "edupath",
+      "name": "programmeoffering",
+      "estimatedRows": 1041
+    },
+    {
+      "db": "edupath",
+      "name": "programmesource",
+      "estimatedRows": 45
+    },
+    {
+      "db": "edupath",
+      "name": "recommendation",
+      "estimatedRows": 7
+    },
+    {
+      "db": "edupath",
+      "name": "report",
+      "estimatedRows": 8
+    },
+    {
+      "db": "edupath",
+      "name": "studentprofile",
+      "estimatedRows": 1
+    },
+    {
+      "db": "edupath",
+      "name": "subject",
+      "estimatedRows": 10
+    },
+    {
+      "db": "edupath",
+      "name": "subjectpackage",
+      "estimatedRows": 5
+    },
+    {
+      "db": "edupath",
+      "name": "university",
+      "estimatedRows": 4
+    },
+    {
+      "db": "edupath",
+      "name": "user",
+      "estimatedRows": 2
+    }
+  ],
+  "checks": [
+    {
+      "model": "User",
+      "count": 2
+    },
+    {
+      "model": "StudentProfile",
+      "count": 1
+    },
+    {
+      "model": "Subject",
+      "count": 10
+    },
+    {
+      "model": "AcademicResult",
+      "count": 10
+    },
+    {
+      "model": "CareerQuestion",
+      "count": 10
+    },
+    {
+      "model": "CareerAnswer",
+      "count": 10
+    },
+    {
+      "model": "AssessmentAttempt",
+      "count": 2
+    },
+    {
+      "model": "SubjectPackage",
+      "count": 5
+    },
+    {
+      "model": "EducationPathway",
+      "count": 6
+    },
+    {
+      "model": "DegreeProgramme",
+      "count": 473
+    },
+    {
+      "model": "EducationProvider",
+      "count": 5
+    },
+    {
+      "model": "ProgrammeOffering",
+      "count": 1043
+    },
+    {
+      "model": "ProgrammeSource",
+      "count": 46
+    },
+    {
+      "model": "ProgrammeEntryRequirement",
+      "count": 7118
+    },
+    {
+      "model": "PathwayProgrammeRelation",
+      "count": 0
+    },
+    {
+      "model": "ProgrammeImportLog",
+      "count": 7047
+    },
+    {
+      "model": "University",
+      "count": 4
+    },
+    {
+      "model": "Recommendation",
+      "count": 7
+    },
+    {
+      "model": "Favorite",
+      "count": 1
+    },
+    {
+      "model": "Report",
+      "count": 8
+    }
+  ],
+  "readOnly": true
+}

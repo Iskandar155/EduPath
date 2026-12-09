@@ -1,0 +1,60 @@
+Synthetic profiles and simulated targets only. Metrics measure agreement with a proxy labelling rule, not real educational suitability, admission probability, expert validation or performance on real students. Not for live use.
+
+|--- interest_computing <= 11.50
+|   |--- interest_accounting <= 11.50
+|   |   |--- interest_ict <= 12.50
+|   |   |   |--- interest_business <= 11.50
+|   |   |   |   |--- interest_engineering <= 9.50
+|   |   |   |   |   |--- interest_computing <= 8.00
+|   |   |   |   |   |   |--- interest_accounting <= 5.50
+|   |   |   |   |   |   |   |--- class: Business
+|   |   |   |   |   |   |--- interest_accounting >  5.50
+|   |   |   |   |   |   |   |--- class: ICT
+|   |   |   |   |   |--- interest_computing >  8.00
+|   |   |   |   |   |   |--- interest_computing <= 10.50
+|   |   |   |   |   |   |   |--- class: Accounting
+|   |   |   |   |   |   |--- interest_computing >  10.50
+|   |   |   |   |   |   |   |--- class: Computing
+|   |   |   |   |--- interest_engineering >  9.50
+|   |   |   |   |   |--- mathematics <= 5.25
+|   |   |   |   |   |   |--- class: ICT
+|   |   |   |   |   |--- mathematics >  5.25
+|   |   |   |   |   |   |--- history <= 5.25
+|   |   |   |   |   |   |   |--- interest_computing <= 10.00
+|   |   |   |   |   |   |   |   |--- class: Business
+|   |   |   |   |   |   |   |--- interest_computing >  10.00
+|   |   |   |   |   |   |   |   |--- class: Engineering
+|   |   |   |   |   |   |--- history >  5.25
+|   |   |   |   |   |   |   |--- class: Engineering
+|   |   |   |--- interest_business >  11.50
+|   |   |   |   |--- interest_engineering <= 14.50
+|   |   |   |   |   |--- class: Business
+|   |   |   |   |--- interest_engineering >  14.50
+|   |   |   |   |   |--- class: Engineering
+|   |   |--- interest_ict >  12.50
+|   |   |   |--- class: ICT
+|   |--- interest_accounting >  11.50
+|   |   |--- interest_engineering <= 11.50
+|   |   |   |--- class: Accounting
+|   |   |--- interest_engineering >  11.50
+|   |   |   |--- interest_accounting <= 13.00
+|   |   |   |   |--- class: Engineering
+|   |   |   |--- interest_accounting >  13.00
+|   |   |   |   |--- class: Accounting
+|--- interest_computing >  11.50
+|   |--- interest_business <= 13.50
+|   |   |--- interest_ict <= 13.50
+|   |   |   |--- interest_engineering <= 14.50
+|   |   |   |   |--- interest_engineering <= 12.50
+|   |   |   |   |   |--- class: Computing
+|   |   |   |   |--- interest_engineering >  12.50
+|   |   |   |   |   |--- interest_engineering <= 13.50
+|   |   |   |   |   |   |--- class: Accounting
+|   |   |   |   |   |--- interest_engineering >  13.50
+|   |   |   |   |   |   |--- class: Computing
+|   |   |   |--- interest_engineering >  14.50
+|   |   |   |   |--- class: Engineering
+|   |   |--- interest_ict >  13.50
+|   |   |   |--- class: ICT
+|   |--- interest_business >  13.50
+|   |   |--- class: Business

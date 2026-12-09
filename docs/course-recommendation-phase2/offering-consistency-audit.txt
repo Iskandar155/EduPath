@@ -1,0 +1,130 @@
+PHASE 2 OFFERING CONSISTENCY AUDIT
+Date: 2026-12-06 (Asia/Kuala_Lumpur)
+
+Scope
+-----
+Read-only course preview only. No Phase 3 save endpoint, schema changes, seeds,
+database writes, student record reads, catalogue edits or feature-flag changes.
+
+Findings
+--------
+1. CoursePreview previously expanded every offering without highlighting the
+   selected one. Kuala Lumpur appeared before Johor Bahru in ID order even when
+   Johor Bahru was selected. The selection summary showed campus only, so the
+   surrounding duration and requirements looked ambiguous.
+2. Backend grouping already deduplicates by programme ID; requirement records
+   are scoped by offeringId and applicable qualification/session. No evidence
+   was found that Kuala Lumpur requirements were copied into Johor Bahru.
+3. publicCourse resolves stored facts by offering identityKey, but its legacy
+   duration fallback is DegreeProgramme.duration. A general programme value
+   cannot establish a particular campus/mode's duration. This preview now
+   exposes that value separately and never uses it as offering duration.
+
+Read-only catalogue inspection and service-output check
+------------------------------------------------------
+Prisma reads found programme 385, Diploma in Computer Science, UTM.
+Its programme duration and officialCode are null.
+The preview service returns two visible offerings for this programme:
+
+offeringId 679: UTM Kuala Lumpur, Part-time, 4-9 years (part-time), session null.
+Requirements 2541/2542 belong to 679; stored status UNVERIFIED.
+offeringId 680: UTM Johor Bahru, Part-time, 4-9 years (part-time), session null.
+Requirements 2543/2544 belong to 680; stored status UNVERIFIED.
+
+Both own identityKey entries contain that duration. Seeing the same duration
+after switching between them is therefore consistent with the stored records,
+not evidence that one campus's data is being copied to the other.
+
+Stored duration provenance refers to the UTM Diploma Academic Guidebook
+2025/2026, page 307:
+https://studentdiploma.utmspace.edu.my/wp-content/uploads/2025/07/buku-akademik-2025-_compressed.pdf
+Stored part-time requirement source:
+https://space.utm.my/wp-content/uploads/2025/10/Diploma-Separuh-Masa-Terkini_compressed.pdf
+
+These are stored source references inspected locally, NOT independently
+re-downloaded or revalidated official documents during this UI audit. Historical
+2025/2026 reference is not evidence of a current intake. No current correctness
+or admission eligibility is asserted. Existing warnings remain visible.
+
+Other records remain unchanged: offering 347 has an offering-specific 2.5-year
+duration but no campus; 481 has no campus and no requirements. Existing visibility
+rules exclude these incomplete records from the preview; no facts were copied
+from them to 679/680 and no visibility gates were bypassed.
+
+The service-output check used real catalogue rows through Prisma, with an empty
+academic fixture and CUSTOM mode. It did not query any student account, grades
+or assessment. Browser tests used synthetic fixtures, not a real student session.
+
+Changes
+-------
+src/CoursePreview.jsx
+  Highlight selected offering; resolve exact programmeId/offeringId consistently.
+  Show its campus, mode, duration, session and own requirements. Other offerings
+  are explicitly labelled not selected and collapsed. Reset offering disclosures
+  on switches. Show programme-level duration separately, with a scope warning.
+  Selection summary reuses the same offering facts renderer. English/BM labels.
+src/coursePreviewModel.js
+  Shared exact-identity resolver; reject offerings belonging to another programme.
+src/course-preview.css
+  Scoped selected/alternative offering styles; retain responsive grid and theme.
+server/courseRecommendation.js
+  Remove programme-duration fallback only from this preview, add programmeReference.
+  Missing offering duration remains missing; legacy publicCourse stays unchanged.
+tests/fixtures/courseRecommendation.js
+  Two synthetic campuses with different modes, sessions, durations and rules.
+tests/node/courseRecommendation.test.js
+  Identity isolation, compound-rule preservation, no duration borrowing, absent
+  and null duration coverage, existing visibility behaviour and input preservation.
+tests/node/coursePreviewFrontend.test.js
+  Exact selection, summary/card agreement, alternative collapse, BM rendering,
+  mismatched identity rejection and switching requirements.
+tests/browser/coursePreview.test.js
+  Actual Edge interaction, campus A -> B -> A, own requirements, reset disclosure
+  state, selected offering at desktop/tablet/mobile widths; existing mode coverage.
+docs/course-recommendation-phase1/sample-preview.mock.json
+  Regenerated synthetic response matching the revised preview contract.
+docs/course-recommendation-phase2/offering-consistency-audit.txt
+  This report.
+
+Tests and build
+---------------
+PASS: 43 tests with:
+node --test tests/node/courseRecommendation.test.js tests/node/coursePreviewFrontend.test.js tests/node/courseDetails.test.js
+
+PASS: 22 regression tests with:
+node --test tests/node/assessmentV2.test.js tests/node/roadmapComparison.test.js tests/node/studentNavigation.test.js
+
+PASS: final service-only rerun, 27/27 (included in the 43 above, not extra tests):
+node --test tests/node/courseRecommendation.test.js
+
+PASS: 1 Edge browser scenario, synthetic API interception, no database connection.
+PowerShell commands used:
+$env:EDUPATH_PLAYWRIGHT_MODULE = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.js'
+node --test tests/browser/coursePreview.test.js
+
+Browser checks include exact campus/mode/duration and different requirement
+excerpts after switching, plus no horizontal overflow at 390/768/1440 pixels.
+It also covers mode navigation, ties, language, errors/retry and feature-off.
+No unexpected write requests or page runtime errors were observed.
+
+PASS: npm run build (2343 modules). Existing >500 kB bundle warning remains.
+Some SSR regression tests log an occupied HMR port 24678; assertions pass and
+no existing development process was stopped.
+
+During test development, the expanded browser assertion initially inspected an
+excerpt still inside a nested collapsed disclosure. The test now opens that
+disclosure as a user would, then verifies the actual selected excerpt. A null
+duration fixture also revealed the existing completeness gate excludes that
+offering; coverage now asserts exclusion rather than assuming it remains visible.
+Final targeted runs above pass; these test expectations did not require changing
+legacy visibility rules or hiding failed production behaviour.
+
+Remaining limits
+----------------
+- No independent revalidation of official UTM documents/current intakes here.
+- Missing catalogue facts remain missing; no records were corrected or invented.
+- Preview is still local selection only, behind the existing flag. No saved
+  course-anchored roadmap or Phase 3 persistence has been implemented.
+- Full npm test was not rerun. Four pre-existing studentScope regressions are
+  documented separately in studentScope-regressions.txt and remain unresolved;
+  this task did not change their tests or the legacy hybrid roadmap contract.

@@ -1,0 +1,1367 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "offeringId": 222,
+      "provider": "UPSI",
+      "programmeName": "Diploma Bahasa Inggeris",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2150 / UA4224001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 222,
+      "provider": "UPSI",
+      "programmeName": "Diploma Bahasa Inggeris",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred A- di peringkat SPM dalam mata pelajaran Bahasa Inggeris\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nLulus Ujian Khas dan temu duga yang ditetapkan",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2150 / UA4224001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "A-"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus Ujian Khas dan temu duga yang ditetapkan"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 259,
+      "provider": "UPSI",
+      "programmeName": "Diploma Keusahawanan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2212 / UA4345001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 259,
+      "provider": "UPSI",
+      "programmeName": "Diploma Keusahawanan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C dalam dua (2) mata pelajaran berikut di peringkat SPM:\n• Matematik/ Matematik Tambahan\n• Bahasa Inggeris",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2212 / UA4345001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "C"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 270,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Sukan dan Kejurulatihan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2039 / UA4813001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 270,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Sukan dan Kejurulatihan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\n1. Mendapat sekurang-kurangnya Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Sains Tambahan/ Sains/ Fizik/ Biologi/ Kimia/ Sains Sukan\ndan\nMendapat sekurang-kurangnya Gred C dalam mana-mana satu (1) mata pelajaran lain di peringkat SPM\ndan\nMendapat sekurang-kurangnya Gred E dalam dua (2) mata pelajaran berikut di peringkat SPM\n• Bahasa Inggeris\n• Matematik\ndan\nSekurang-kurangnya mewakili negeri dalam bidang sukan dalam tempoh dua (2) tahun terkini.\natau\n2. Mendapat sekurang-kurangnya Gred E dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Sains Tambahan/ Sains/ Fizik/ Biologi/ Kimia/ Sains Sukan\ndan\nMendapat sekurang-kurangnya Gred E dalam mana-mana satu (1) mata pelajaran lain di peringkat SPM\ndan\nMendapat sekurang-kurangnya Gred E dalam dua (2) mata pelajaran berikut di peringkat SPM\n• Bahasa Inggeris\n• Matematik\ndan\nSekurang-kurangnya pernah dan sedang menyertai kejohanan sukan utama peringkat Kebangsaan/ Asia/ Dunia atau\nSekurang-kurangnya sedang bernaung di bawah kelab/ persatuan sukan utama negeri/negara yang terikat dengan jadual latihan\natau\n3. Mendapat sekurang-kurangnya PNGK 3.00 dan lulus semua kursus di peringkat Pra Diploma Sains Sukan dan Kejurulatihan\ndan\n4. Lulus temu duga dan ujian kecergasan fizikal yang ditetapkan",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2039 / UA4813001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "65–66",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "1. Mendapat sekurang-kurangnya Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Sains Tambahan/ Sains/ Fizik/ Biologi/ Kimia/ Sains Sukan\ndan\nMendapat sekurang-kurangnya Gred C dalam mana-mana satu (1) mata pelajaran lain di peringkat SPM\ndan\nMendapat sekurang-kurangnya Gred E dalam dua (2) mata pelajaran berikut di peringkat SPM\n• Bahasa Inggeris\n• Matematik\ndan\nSekurang-kurangnya mewakili negeri dalam bidang sukan dalam tempoh dua (2) tahun terkini.\natau\n2. Mendapat sekurang-kurangnya Gred E dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Sains Tambahan/ Sains/ Fizik/ Biologi/ Kimia/ Sains Sukan\ndan\nMendapat sekurang-kurangnya Gred E dalam mana-mana satu (1) mata pelajaran lain di peringkat SPM\ndan\nMendapat sekurang-kurangnya Gred E dalam dua (2) mata pelajaran berikut di peringkat SPM\n• Bahasa Inggeris\n• Matematik\ndan\nSekurang-kurangnya pernah dan sedang menyertai kejohanan sukan utama peringkat Kebangsaan/ Asia/ Dunia atau\nSekurang-kurangnya sedang bernaung di bawah kelab/ persatuan sukan utama negeri/negara yang terikat dengan jadual latihan\natau\n3. Mendapat sekurang-kurangnya PNGK 3.00 dan lulus semua kursus di peringkat Pra Diploma Sains Sukan dan Kejurulatihan\ndan\n4. Lulus temu duga dan ujian kecergasan fizikal yang ditetapkan"
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 232,
+      "provider": "UPSI",
+      "programmeName": "Diploma Pendidikan Awal Kanak-Kanak",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2520 / UA4143001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 232,
+      "provider": "UPSI",
+      "programmeName": "Diploma Pendidikan Awal Kanak-Kanak",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred B dalam dua (2) mata pelajaran berikut di peringkat SPM:\n• Bahasa Melayu\n• Bahasa Inggeris\ndan\nMinimum Gred C+ dalam dua (2) mata pelajaran berikut di peringkat SPM:\n• Matematik\n• Sains/ Fizik/ Kimia/ Biologi/ Sains Tambahan\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Sejarah\n• Pendidikan Islam\n• Pendidikan Moral\n• Pend. Al-Quran dan Al-Sunnah\n• Pend. Syariah Islamiah\n• Tasawwur Islam\n• Usul Al-Din\n• Al-Syariah\n• Manahij Al-Ulum Al-Islamiah\n• Al-Lughah Al-Arabiah Al-Mu’asirah\n• Al-Adab Wa Al-Balaghah\n• Hifz Al-Quran\n• Maharat Al-Quran\n• Turath Dirasat Al-Islamiah\n• Turath Al-Quran Wa Al-Sunnah\n• Turath Bahasa Arab\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran lain di peringkat SPM.\ndan\nLulus ujian khas dan temu duga yang ditetapkan",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2520 / UA4143001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "66",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "Minimum Gred B dalam dua (2) mata pelajaran berikut di peringkat SPM:\n• Bahasa Melayu\n• Bahasa Inggeris\ndan\nMinimum Gred C+ dalam dua (2) mata pelajaran berikut di peringkat SPM:\n• Matematik\n• Sains/ Fizik/ Kimia/ Biologi/ Sains Tambahan\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Sejarah\n• Pendidikan Islam\n• Pendidikan Moral\n• Pend. Al-Quran dan Al-Sunnah\n• Pend. Syariah Islamiah\n• Tasawwur Islam\n• Usul Al-Din\n• Al-Syariah\n• Manahij Al-Ulum Al-Islamiah\n• Al-Lughah Al-Arabiah Al-Mu’asirah\n• Al-Adab Wa Al-Balaghah\n• Hifz Al-Quran\n• Maharat Al-Quran\n• Turath Dirasat Al-Islamiah\n• Turath Al-Quran Wa Al-Sunnah\n• Turath Bahasa Arab\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran lain di peringkat SPM.\ndan\nLulus ujian khas dan temu duga yang ditetapkan"
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 237,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2000 / UA4440001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 237,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Fizik\n• Kimia\n• Biologi\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Matematik Tambahan\n• Lukisan Kejuruteraan\n• Pengajian Kejuruteraan Awam\n• Pengajian Kejuruteraan Mekanikal\n• Pengajian Kejuruteraan Elektrik dan Elektronik\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Inggeris",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2000 / UA4440001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "67",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fizik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Kimia",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Biologi",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 238,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains (Matematik)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2002 / UA4461001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 238,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains (Matematik)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred E dalam dua (2) mata pelajaran berikut di peringkat SPM:\n• Matematik Tambahan\n• Bahasa Inggeris",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2002 / UA4461001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "67",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik Tambahan",
+                "minimum": "E"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 239,
+      "provider": "UPSI",
+      "programmeName": "Diploma Teknologi Makmal",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2003 / UA4545001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 239,
+      "provider": "UPSI",
+      "programmeName": "Diploma Teknologi Makmal",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred C dalam mana-mana satu (1) mata pelajaran berikut di peringkat SPM:\n• Fizik\n• Kimia\n• Biologi\n• Sains Tambahan\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Inggeris",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2003 / UA4545001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "67",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fizik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Kimia",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Biologi",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 247,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Komputer",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2813 / UA4481001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 247,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Komputer",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred C dalam mana-mana dua (2) mata pelajaran berikut di peringkat SPM:\n• Matematik Tambahan\n• Sains Komputer\n• Produksi Multimedia\n• Grafik Berkomputer/ Reka Bentuk Grafik Digital\n• Sains\n• Kimia\n• Fizik\n• Biologi\n• Prinsip Perakaunan\n• Pengajian Kejuruteraan Mekanikal\n• Pengajian Kejuruteraan Awam\n• Pengajian Kejuruteraan Elektrik dan Elektronik\n• Teknologi Kejuruteraan/ Asas Kelestarian\n• Lukisan Kejuruteraan\n• Grafik Komunikasi Teknikal\n• Perniagaan\n• Pengajian Keusahawanan\n• Reka Cipta\n• Sains Tambahan\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Inggeris",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2813 / UA4481001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "68",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "Minimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMinimum Gred C dalam mana-mana dua (2) mata pelajaran berikut di peringkat SPM:\n• Matematik Tambahan\n• Sains Komputer\n• Produksi Multimedia\n• Grafik Berkomputer/ Reka Bentuk Grafik Digital\n• Sains\n• Kimia\n• Fizik\n• Biologi\n• Prinsip Perakaunan\n• Pengajian Kejuruteraan Mekanikal\n• Pengajian Kejuruteraan Awam\n• Pengajian Kejuruteraan Elektrik dan Elektronik\n• Teknologi Kejuruteraan/ Asas Kelestarian\n• Lukisan Kejuruteraan\n• Grafik Komunikasi Teknikal\n• Perniagaan\n• Pengajian Keusahawanan\n• Reka Cipta\n• Sains Tambahan\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Inggeris"
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 246,
+      "provider": "UPSI",
+      "programmeName": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2160 / UA4481002",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 246,
+      "provider": "UPSI",
+      "programmeName": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMendapat sekurang-kurangnya Gred C dalam mana-mana dua (2) mata pelajaran yang belum diambil kira pada peringkat SPM.\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Inggeris\ndan\nWajib menghantar portfolio mengikut format yang telah ditetapkan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2160 / UA4481002",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "68",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "Minimum Gred C di peringkat SPM dalam mata pelajaran Matematik\ndan\nMendapat sekurang-kurangnya Gred C dalam mana-mana dua (2) mata pelajaran yang belum diambil kira pada peringkat SPM.\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Bahasa Inggeris\ndan\nWajib menghantar portfolio mengikut format yang telah ditetapkan."
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 253,
+      "provider": "UPSI",
+      "programmeName": "Diploma Muzik",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2112 / UA4212001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 253,
+      "provider": "UPSI",
+      "programmeName": "Diploma Muzik",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nLulus Ujian Khas (permainan alat muzik atau nyanyian) dan ujian pendengaran muzik (aural test)",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2112 / UA4212001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "69",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus Ujian Khas (permainan alat muzik atau nyanyian) dan ujian pendengaran muzik (aural test)"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 254,
+      "provider": "UPSI",
+      "programmeName": "Diploma Tarian",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2125 / UA4212002",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 254,
+      "provider": "UPSI",
+      "programmeName": "Diploma Tarian",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nLulus Ujian Khas dan Temu Duga",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2125 / UA4212002",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "69",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus Ujian Khas dan Temu Duga"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 255,
+      "provider": "UPSI",
+      "programmeName": "Diploma Teater",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2126 / UA4212003",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 255,
+      "provider": "UPSI",
+      "programmeName": "Diploma Teater",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nLulus Ujian Khas dan Temu Duga",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2126 / UA4212003",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "69",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus Ujian Khas dan Temu Duga"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 263,
+      "provider": "UPSI",
+      "programmeName": "Diploma Turath Islami",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "Calon mestilah memiliki Sijil Pelajaran Malaysia (SPM) dengan mendapat sekurang-kurangnya TIGA (3) kepujian termasuk Bahasa Melayu dan lulus dalam mata pelajaran Sejarah.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2201 / UA4220001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "64",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 263,
+      "provider": "UPSI",
+      "programmeName": "Diploma Turath Islami",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-25T10:30:00.000Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM UNIVERSITI DAN\nMinimum Gred C dalam mana-mana dua (2) mata pelajaran berikut pada peringkat SPM:\n• Bahasa Arab/ Bahasa Arab Tinggi/ Turath Bahasa Arab/ Al-Lughah Al-Arabiyyah Al-Mu’asirah/ Bahasa Arab (Komunikasi)/ Al-Adab Wa Al-Balaghah\n• Pendidikan Islam/ Pendidikan Syari’ah Islamiah/ Hifz Al-Quran/ Usul Al-Din/ Pendidikan Al-Quran dan Al-Sunnah/ Maharat Al-Quran/ Al-Syariah/ Tasawwur Islam/ Manahij Al-Ulum Al-Islamiah/ Turath Al-Dirasat Islamiah/ Turath Al-Quran dan Al-Sunnah\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nLulus ujian khas atau temuduga",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Reviewed printed programme code: A2201 / UA4220001",
+            "2026 document; a particular academic intake is not stated. Complex alternatives and special tests require manual review."
+          ],
+          "sourceTitle": "Buku Panduan & Syarat Kemasukan UPSI 2026 — Diploma",
+          "sourcePages": "69",
+          "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "Minimum Gred C dalam mana-mana dua (2) mata pelajaran berikut pada peringkat SPM:\n• Bahasa Arab/ Bahasa Arab Tinggi/ Turath Bahasa Arab/ Al-Lughah Al-Arabiyyah Al-Mu’asirah/ Bahasa Arab (Komunikasi)/ Al-Adab Wa Al-Balaghah\n• Pendidikan Islam/ Pendidikan Syari’ah Islamiah/ Hifz Al-Quran/ Usul Al-Din/ Pendidikan Al-Quran dan Al-Sunnah/ Maharat Al-Quran/ Al-Syariah/ Tasawwur Islam/ Manahij Al-Ulum Al-Islamiah/ Turath Al-Dirasat Islamiah/ Turath Al-Quran dan Al-Sunnah\ndan\nMinimum Gred E di peringkat SPM dalam mata pelajaran Matematik\ndan\nLulus ujian khas atau temuduga"
+          }
+        }
+      }
+    }
+  ]
+}

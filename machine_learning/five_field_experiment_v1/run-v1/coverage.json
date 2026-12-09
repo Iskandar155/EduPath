@@ -1,0 +1,239 @@
+{
+  "inventory": "Frozen 2026-12-08 snapshot, not fresh MySQL",
+  "programmes": 120,
+  "pilot": 13,
+  "perField": {
+    "COMPUTING": {
+      "catalogue": 18,
+      "degrees": 14,
+      "pilot": [
+        {
+          "programmeId": 413,
+          "offeringId": 375,
+          "officialCode": "UT6481006",
+          "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "COMPUTING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "1ea0fe9011bd55d2774de561c6a93cc86ca1f5b72c56776b27dcfe251195a57f",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 414,
+          "offeringId": 376,
+          "officialCode": "UT6481002",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "COMPUTING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "0644c979ea21f9df3e16645f2f5f27356bf48ae988d76b415e931444b34b1de8",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 417,
+          "offeringId": 379,
+          "officialCode": "UT6481003",
+          "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "COMPUTING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "4964c3c7f413597c0da166fd28113afa2f7176f47a9e6dd9e7d70c9f6f5eaf58",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        }
+      ],
+      "distinctEmphasisProfiles": 2
+    },
+    "ICT": {
+      "catalogue": 3,
+      "degrees": 2,
+      "pilot": [
+        {
+          "programmeId": 187,
+          "offeringId": 1873,
+          "officialCode": "CS240",
+          "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+          "university": "UiTM",
+          "field": "ICT",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UiTM SHAH ALAM, SELANGOR",
+          "academicSession": null,
+          "description": null,
+          "catalogueSnapshotHash": "fe5da2cf8f5cbc4bd470d380236000cb0cbb0cf3048d17dccbeef4ab6618834a",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 363,
+          "offeringId": 325,
+          "officialCode": "UB6481001",
+          "name": "Bachelor of Information Technology with Honours",
+          "university": "UTHM",
+          "field": "ICT",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTHM Main Campus Parit Raja",
+          "academicSession": null,
+          "description": null,
+          "catalogueSnapshotHash": "cd2937b18c8a4e819588e3eea370146fd4a8ea3a2dac51961f1c13ef4f573de9",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        }
+      ],
+      "distinctEmphasisProfiles": 1
+    },
+    "BUSINESS_STUDIES": {
+      "catalogue": 27,
+      "degrees": 20,
+      "pilot": [
+        {
+          "programmeId": 167,
+          "offeringId": 1822,
+          "officialCode": "BA272",
+          "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+          "university": "UiTM",
+          "field": "BUSINESS_STUDIES",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+          "academicSession": null,
+          "description": null,
+          "catalogueSnapshotHash": "91389d8f2a9f8e543b4f5adaf3ef428ae10c38f5747c90ed9a90afe2c07469e1",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 165,
+          "offeringId": 1812,
+          "officialCode": "BA270",
+          "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+          "university": "UiTM",
+          "field": "BUSINESS_STUDIES",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+          "academicSession": null,
+          "description": null,
+          "catalogueSnapshotHash": "5e5abefecc17796707cb39ab86e0ff8101a4569f4f8ad312589eb6c5107db51b",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 169,
+          "offeringId": 1836,
+          "officialCode": "BA274",
+          "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+          "university": "UiTM",
+          "field": "BUSINESS_STUDIES",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+          "academicSession": null,
+          "description": null,
+          "catalogueSnapshotHash": "55bb054e2fdf53e86d949c0dd8cab6da7cdbbd6d63c1dea1172f51ecb9578344",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        }
+      ],
+      "distinctEmphasisProfiles": 3
+    },
+    "ACCOUNTING": {
+      "catalogue": 5,
+      "degrees": 2,
+      "pilot": [
+        {
+          "programmeId": 115,
+          "offeringId": 1729,
+          "officialCode": "AC240",
+          "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+          "university": "UiTM",
+          "field": "ACCOUNTING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+          "academicSession": null,
+          "description": null,
+          "catalogueSnapshotHash": "18416652779b2382ce977898d5a277e9573de4780150607340597a2e219e47b8",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 449,
+          "offeringId": 411,
+          "officialCode": "UT6344001",
+          "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "ACCOUNTING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "bb331c9025d67b7a622268af9dca1b03537b0f319c60cd28d88b9267ed0f5cbf",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        }
+      ],
+      "distinctEmphasisProfiles": 1
+    },
+    "ENGINEERING": {
+      "catalogue": 67,
+      "degrees": 55,
+      "pilot": [
+        {
+          "programmeId": 399,
+          "offeringId": 361,
+          "officialCode": "UT6526003",
+          "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "ENGINEERING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "7257b9ca6f919032cecda84f6a6a1a30bef4f26aa50b91f75d0d141845ac90a5",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 400,
+          "offeringId": 362,
+          "officialCode": "UT6522002",
+          "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "ENGINEERING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "596986e459bb844a81eec1f7f286c5390b513f032bbfe951901068b3b2663fdb",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        },
+        {
+          "programmeId": 404,
+          "offeringId": 366,
+          "officialCode": "UT6521001",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+          "university": "UTM",
+          "field": "ENGINEERING",
+          "level": "BACHELOR_DEGREE",
+          "campus": "UTM Johor Bahru",
+          "academicSession": "2026/2027",
+          "description": null,
+          "catalogueSnapshotHash": "32e62add90520321e74fb04a60a5aa7460659ba57fd1c0e2162b280e05246131",
+          "catalogueReference": "../course_coverage_v2/catalogue-2026-12-08/visible-courses.json",
+          "factStatus": "RECORDED_CATALOGUE_NOT_NEW_OFFICIAL_VERIFICATION"
+        }
+      ],
+      "distinctEmphasisProfiles": 1
+    }
+  },
+  "outsidePilot": "All 107 other programmes remain in source catalogue and in unchanged application browsing. No prediction claimed.",
+  "limitations": "ICT/Accounting/Engineering profiles are internally identical; all their within-field predictions tie. This is not full-catalogue Top3 retrieval."
+}

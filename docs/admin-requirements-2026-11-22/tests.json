@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "httpAssertions": 35,
+  "browserChecks": [
+    {
+      "width": 1440,
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "bm",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "lang": "bm",
+      "passed": true
+    },
+    {
+      "width": 360,
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "width": 360,
+      "lang": "bm",
+      "passed": true
+    }
+  ],
+  "crud": "Create, read, edit, confirmed delete, cancel delete, reload persistence",
+  "studentCatalogueUpdated": true,
+  "roadmapUpdated": true,
+  "databaseBefore": "8e6df9777339fb3d6a3b0a15d1c7f5ec960a261ba28a88976f8154748512ace6",
+  "databaseAfter": "8e6df9777339fb3d6a3b0a15d1c7f5ec960a261ba28a88976f8154748512ace6",
+  "databaseUnchanged": true
+}

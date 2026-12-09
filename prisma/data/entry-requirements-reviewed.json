@@ -1,0 +1,4181 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "offeringId": 375,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "40",
+          "programmeCode": "UT6481006",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "STPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics (T)",
+                "minimum": "B-",
+                "qualification": "STPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Information and Communications Technology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 375,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "40",
+          "programmeCode": "UT6481006",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 375,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "40",
+          "programmeCode": "UT6481006",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 375,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "42",
+          "programmeCode": "UT6481006",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 3,
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma Sains Komputer, Kejuruteraan Perisian, Teknologi Maklumat, Sistem Maklumat atau Sains dan Teknologi dari UTM/IPT/setaraf. Pengiktirafan bidang perlu disahkan."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti, tempoh sah MUET lima tahun, transkrip semua semester dan Diploma/surat tamat pengajian melalui UPUOnline; pengecualian kredit ditentukan UTM."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 376,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "44",
+          "programmeCode": "UT6481002",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "STPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics (T)",
+                "minimum": "B-",
+                "qualification": "STPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Information and Communications Technology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 376,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "44",
+          "programmeCode": "UT6481002",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 376,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "44",
+          "programmeCode": "UT6481002",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 377,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481004",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "STPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics (T)",
+                "minimum": "B-",
+                "qualification": "STPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Information and Communications Technology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 377,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481004",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 377,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:32.409Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481004",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 377,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "46",
+          "programmeCode": "UT6481004",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 3,
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma Sains Komputer, Kejuruteraan Perisian, Teknologi Maklumat, Sistem Maklumat atau Sains dan Teknologi dari UTM/IPT/setaraf. Pengiktirafan bidang perlu disahkan."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti, tempoh sah MUET lima tahun, transkrip semua semester dan Diploma/surat tamat pengajian melalui UPUOnline; pengecualian kredit ditentukan UTM."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 378,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481005",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "STPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics (T)",
+                "minimum": "B-",
+                "qualification": "STPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Information and Communications Technology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 378,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481005",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 378,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481005",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 378,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "46",
+          "programmeCode": "UT6481005",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 3,
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma Sains Komputer, Kejuruteraan Perisian, Teknologi Maklumat, Sistem Maklumat atau Sains dan Teknologi dari UTM/IPT/setaraf. Pengiktirafan bidang perlu disahkan."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti, tempoh sah MUET lima tahun, transkrip semua semester dan Diploma/surat tamat pengajian melalui UPUOnline; pengecualian kredit ditentukan UTM."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 379,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481003",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "STPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics (T)",
+                "minimum": "B-",
+                "qualification": "STPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Information and Communications Technology",
+                    "minimum": "B-",
+                    "qualification": "STPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 379,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481003",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "MATRICULATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "MATRICULATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 379,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "45",
+          "programmeCode": "UT6481003",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 2.8,
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "FOUNDATION"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Physics",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Chemistry",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Science",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computing",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Computer Programming",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Database",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Digital Technology",
+                    "minimum": "B-",
+                    "qualification": "FOUNDATION"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti mesti dipenuhi. MUET bermula Sesi 1 2021, sah lima tahun dari tarikh keputusan. Semak jenis kelayakan Asasi yang diterima pada halaman 18."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 379,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "Memenuhi Syarat Am Universiti serta KEPERLUAN KHAS PROGRAM",
+          "sourceTitle": "UTM Buku Syarat Kemasukan Sarjana Muda 2026/2027",
+          "sourceHash": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+          "sourcePages": "46",
+          "programmeCode": "UT6481003",
+          "sessionBasis": "EXPLICIT_SESSION",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "minimum": 3,
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Mathematics",
+                "minimum": "B-",
+                "qualification": "DIPLOMA"
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma Sains Komputer, Kejuruteraan Perisian, Teknologi Maklumat, Sistem Maklumat atau Sains dan Teknologi dari UTM/IPT/setaraf. Pengiktirafan bidang perlu disahkan."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti, tempoh sah MUET lima tahun, transkrip semua semester dan Diploma/surat tamat pengajian melalui UPUOnline; pengecualian kredit ditentukan UTM."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 360,
+      "provider": "UTM",
+      "programmeName": "Foundation Programme",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/foundation/",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:41.749Z",
+        "conditions": {
+          "officialText": "5 credits including Bahasa Melayu at SPM Level; AND",
+          "sourceTitle": "UTMSPACE Foundation: Malaysian entry requirements",
+          "sourceHash": "06db052e319449ee889f4e39a666e1fbee3384125199198b7a9fa2939da793b6",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "minimum": "C",
+                "count": 5
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Sejarah",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "A Malaysian citizen"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "subject": "Mathematics",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Chemistry",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Physics",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Additional Mathematics",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      }
+                    ],
+                    "label": "Physical Science"
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "subject": "Mathematics",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "subject": "Chemistry",
+                            "minimum": "C",
+                            "qualification": "SPM"
+                          },
+                          {
+                            "type": "GRADE",
+                            "subject": "Physics",
+                            "minimum": "C",
+                            "qualification": "SPM"
+                          }
+                        ],
+                        "label": null
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Biology",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Additional Mathematics",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      }
+                    ],
+                    "label": "Life Science"
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "CREDITS",
+                        "qualification": "SPM",
+                        "minimum": "C",
+                        "count": 4
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Mathematics",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "English",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      }
+                    ],
+                    "label": "Social Science"
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 281,
+      "provider": "UTHM",
+      "programmeName": "Diploma Kejuruteraan Awam",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=25:diploma-of-civil-engineering&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Kejuruteraan Awam — specific entry requirements",
+          "sourceHash": "5f4b874d413ebd9462212c25fd6a3f4af46484e1c1fefb05b7bf1cc37fc1c2cb",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 2,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 282,
+      "provider": "UTHM",
+      "programmeName": "Diploma Kejuruteraan Elektrik",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=132:diploma-of-electrical-engineering&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Kejuruteraan Elektrik — specific entry requirements",
+          "sourceHash": "e559ba361ec370cf3fe5bc02880fc344ffeb0a6f873634b58626298ef95f54b7",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 2,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Calon TIDAK buta warna; semak syarat keupayaan amali dengan universiti."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 283,
+      "provider": "UTHM",
+      "programmeName": "Diploma Kejuruteraan Mekanikal",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=133:diploma-of-mechanical-engineering&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Kejuruteraan Mekanikal — specific entry requirements",
+          "sourceHash": "1ac6bb9d5e259ce5cc55542cd00327accfb82da76e04cd2c313ad089c854989b",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 2,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 284,
+      "provider": "UTHM",
+      "programmeName": "Diploma Teknologi Maklumat",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=144:diploma-of-information-technology&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Teknologi Maklumat — specific entry requirements",
+          "sourceHash": "0a9610a5ab2417c21dd3231450c65f5862bd70392bf91d21ddac209b94a1297e",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "SUBJECT_COUNT",
+                "qualification": "SPM",
+                "count": 2,
+                "minimum": "C",
+                "exclude": [
+                  "Matematik",
+                  "Bahasa Melayu",
+                  "Sejarah"
+                ]
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 285,
+      "provider": "UTHM",
+      "programmeName": "Diploma Teknologi Animasi",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=145:diploma-of-animation-technology&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Teknologi Animasi — specific entry requirements",
+          "sourceHash": "6d6975fe7ad7ed1071bbd9412b0ff0bf27964cd807a740018c342f674fea19cf",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "SUBJECT_COUNT",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C",
+                "exclude": [
+                  "Bahasa Melayu",
+                  "Sejarah"
+                ]
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus temuduga ATAU ujian ATAU sebarang penilaian yang ditentukan oleh pihak universiti."
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Calon TIDAK buta warna; semak syarat keupayaan amali dengan universiti."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 286,
+      "provider": "UTHM",
+      "programmeName": "Diploma Teknologi Kejuruteraan Kimia",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=147:diploma-of-chemical-engineering-technology&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Teknologi Kejuruteraan Kimia — specific entry requirements",
+          "sourceHash": "09876a2d10557d8d9b70de42fca86047d564949f4d18360ba24b61745a61fe6f",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Kimia",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 287,
+      "provider": "UTHM",
+      "programmeName": "Diploma Sains Gunaan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=146:diploma-of-applied-science&catid=9",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:45.642Z",
+        "conditions": {
+          "officialText": "MEMENUHI SYARAT AM DAN SYARAT KHAS UNIVERSITI",
+          "sourceTitle": "UTHM Diploma Sains Gunaan — specific entry requirements",
+          "sourceHash": "35f9d17688ec76c0949c36fbf936b1e7f955af39ebd7e3bf434483367610803c",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "AT_LEAST",
+                "count": 2,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "SUBJECT_COUNT",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C",
+                "exclude": [
+                  "Bahasa Melayu",
+                  "Sejarah"
+                ]
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Syarat am universiti dan keupayaan menjalankan kerja amali mesti disahkan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 418,
+      "provider": "KPM",
+      "programmeName": "Jurusan Sains",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "PENDING_VERIFICATION",
+        "sourceUrl": "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/Program%20Matrikulasi%2013022025.pdf",
+        "academicSession": null,
+        "verifiedAt": null,
+        "conditions": {
+          "officialText": "Syarat Minimum",
+          "sourceTitle": "Program Matrikulasi KPM — brochure 13 February 2025",
+          "sourceHash": "90f40bf1049a334219060fe0becf301d97f6acea8e3600356be1545abd7db360",
+          "sourcePages": "2",
+          "programmeCode": null,
+          "sessionBasis": "HISTORICAL_SOURCE",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ANY",
+            "children": [
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Bahasa Melayu",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik",
+                    "minimum": "B",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "AT_LEAST",
+                    "count": 1,
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "subject": "Fizik",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Biologi",
+                        "minimum": "C",
+                        "qualification": "SPM"
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sejarah",
+                    "minimum": "E",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": "Sistem Dua Semester"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Bahasa Melayu",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "E",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "E",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "AT_LEAST",
+                    "count": 1,
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "subject": "Fizik",
+                        "minimum": "E",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Biologi",
+                        "minimum": "E",
+                        "qualification": "SPM"
+                      },
+                      {
+                        "type": "GRADE",
+                        "subject": "Sains Komputer",
+                        "minimum": "E",
+                        "qualification": "SPM"
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sejarah",
+                    "minimum": "E",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": "Sistem Empat Semester"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 419,
+      "provider": "KPM",
+      "programmeName": "Jurusan Sains Komputer",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "PENDING_VERIFICATION",
+        "sourceUrl": "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/Program%20Matrikulasi%2013022025.pdf",
+        "academicSession": null,
+        "verifiedAt": null,
+        "conditions": {
+          "officialText": "Syarat Minimum",
+          "sourceTitle": "Program Matrikulasi KPM — brochure 13 February 2025",
+          "sourceHash": "90f40bf1049a334219060fe0becf301d97f6acea8e3600356be1545abd7db360",
+          "sourcePages": "3",
+          "programmeCode": null,
+          "sessionBasis": "HISTORICAL_SOURCE",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Sains Komputer",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Sejarah",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Teknologi Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Perniagaan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Prinsip Perakaunan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Tasawwur Islam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Syariah Islamiah",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Ekonomi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 420,
+      "provider": "KPM",
+      "programmeName": "Jurusan Kejuruteraan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "PENDING_VERIFICATION",
+        "sourceUrl": "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/Program%20Matrikulasi%2013022025.pdf",
+        "academicSession": null,
+        "verifiedAt": null,
+        "conditions": {
+          "officialText": "Syarat Minimum",
+          "sourceTitle": "Program Matrikulasi KPM — brochure 13 February 2025",
+          "sourceHash": "90f40bf1049a334219060fe0becf301d97f6acea8e3600356be1545abd7db360",
+          "sourcePages": "4",
+          "programmeCode": null,
+          "sessionBasis": "HISTORICAL_SOURCE",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "B",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Fizik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Kimia",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Sejarah",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 1,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Geografi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Seni Visual",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Syariah Islamiah",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Prinsip Perakaunan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Ekonomi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Keusahawanan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Perniagaan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 421,
+      "provider": "KPM",
+      "programmeName": "Jurusan Perakaunan Profesional",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "PENDING_VERIFICATION",
+        "sourceUrl": "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/Program%20Matrikulasi%2013022025.pdf",
+        "academicSession": null,
+        "verifiedAt": null,
+        "conditions": {
+          "officialText": "Syarat Minimum",
+          "sourceTitle": "Program Matrikulasi KPM — brochure 13 February 2025",
+          "sourceHash": "90f40bf1049a334219060fe0becf301d97f6acea8e3600356be1545abd7db360",
+          "sourcePages": "5",
+          "programmeCode": null,
+          "sessionBasis": "HISTORICAL_SOURCE",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "A-",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "A",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik Tambahan",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Sejarah",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 3,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Geografi",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Prinsip Perakaunan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Ekonomi",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Perniagaan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Keusahawanan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Tasawwur Islam",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Usul Al-Din",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Syariah Islamiah",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Al-Syariah",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Seni Visual",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "A",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "LULUS ujian aptitud dan temuduga yang dilaksanakan oleh Bahagian Matrikulasi"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 422,
+      "provider": "KPM",
+      "programmeName": "Jurusan Perakaunan",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "PENDING_VERIFICATION",
+        "sourceUrl": "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/Program%20Matrikulasi%2013022025.pdf",
+        "academicSession": null,
+        "verifiedAt": null,
+        "conditions": {
+          "officialText": "Syarat Minimum",
+          "sourceTitle": "Program Matrikulasi KPM — brochure 13 February 2025",
+          "sourceHash": "90f40bf1049a334219060fe0becf301d97f6acea8e3600356be1545abd7db360",
+          "sourcePages": "6",
+          "programmeCode": null,
+          "sessionBasis": "HISTORICAL_SOURCE",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Matematik",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "GRADE",
+                "subject": "Sejarah",
+                "minimum": "E",
+                "qualification": "SPM"
+              },
+              {
+                "type": "AT_LEAST",
+                "count": 3,
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Fizik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Kimia",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Biologi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Komputer",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pertanian",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Rumah Tangga",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Cipta",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Sains Sukan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Geografi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Prinsip Perakaunan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Ekonomi",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Perniagaan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Keusahawanan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Tasawwur Islam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Usul Al-Din",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Syariah Islamiah",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Al-Quran dan Al-Sunnah",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Al-Syariah",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pendidikan Seni Visual",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Lukisan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Rekabentuk Kraf",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Bentuk Industri",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Reka Bentuk Grafik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Multimedia Kreatif",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Hifz Al-Quran",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Maharat Al-Quran",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 1,
+      "provider": "UiTM",
+      "programmeName": "ASASI UNDANG-UNDANG UITM",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "PENDING_VERIFICATION",
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+        "academicSession": "2026/2027",
+        "verifiedAt": null,
+        "conditions": {
+          "officialText": "Be Malaysian citizen with Bumiputera status.",
+          "sourceTitle": "UiTM Pusat Asasi: Law Foundation (PI005)",
+          "sourceHash": null,
+          "sourcePages": null,
+          "programmeCode": "PI005",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Inggeris",
+                "minimum": "A-",
+                "qualification": "SPM"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  },
+                  {
+                    "type": "GRADE",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C",
+                    "qualification": "SPM"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "SUBJECT_COUNT",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "A-",
+                "exclude": [
+                  "Matematik",
+                  "Matematik Tambahan",
+                  "Bahasa Inggeris"
+                ]
+              },
+              {
+                "type": "MANUAL",
+                "text": "Malaysian citizen with Bumiputera status. Resolve differing exclusions in general/programme wording with UiTM; current intake verification pending."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 429,
+      "provider": "KPM",
+      "programmeName": "Tingkatan 6 (Bidang STEM)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://www.moe.gov.my/index.php/syarat-kemasukan",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:49.421Z",
+        "conditions": {
+          "officialText": "Lulus SPM dengan mendapat sekurang-kurangnya kepujian bagi mata pelajaran Bahasa Melayu.",
+          "sourceTitle": "KPM Syarat Kemasukan ke Tingkatan 6",
+          "sourceHash": "f6fa6afc7874400a74d99e66ddf6e932d39cd479b3d5130e9b126697c4853926",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM. Berumur 17 hingga 20 tahun pada 1 Januari tahun semasa. Murid berkeperluan khas mempunyai syarat berbeza; rujuk sumber rasmi."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 429,
+      "provider": "KPM",
+      "programmeName": "Tingkatan 6 (Bidang STEM)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://www.moe.gov.my/index.php/syarat-kemasukan",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:49.421Z",
+        "conditions": {
+          "officialText": "Bidang STEM",
+          "sourceTitle": "KPM Syarat Kemasukan ke Tingkatan 6",
+          "sourceHash": "f6fa6afc7874400a74d99e66ddf6e932d39cd479b3d5130e9b126697c4853926",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "minimum": "C",
+                "count": 3
+              },
+              {
+                "type": "MANUAL",
+                "text": "Tiga kepujian dengan jumlah mata gred tidak melebihi 18 unit bagi tiga mata pelajaran dalam kumpulan yang ditetapkan. Kumpulan subjek dan unit mesti disahkan oleh KPM/pusat."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 429,
+      "provider": "KPM",
+      "programmeName": "Tingkatan 6 (Bidang STEM)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "SUBJECT_SELECTION",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://mpmweb.mpm.edu.my/images/dokumen/calon-peperiksaan/stpm/Peraturan_dan_skema/Peraturan_dan_Skema_STPM_2026_FINAL_752026.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:49.421Z",
+        "conditions": {
+          "officialText": "Sekolah tidak dibenarkan meneruskan tawaran peperiksaan kertas alternatif bertulis ini sehingga mendapat kelulusan MPM.",
+          "sourceTitle": "MPM Peraturan dan Skema STPM mulai 2026",
+          "sourceHash": "f8500ea23a02bbb654222839d6dff16e33510242087f1c008d41c5379d2e1903",
+          "sourcePages": "25, sections 25.4–25.5",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "Pakej subjek bergantung pada pusat. Subjek luar pakej dengan kertas alternatif bertulis memerlukan kebenaran MPM; jika tidak tersedia, calon perlu urus perpindahan pusat. Ini bukan syarat masuk ijazah."
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 430,
+      "provider": "KPM",
+      "programmeName": "Tingkatan 6 (Bidang Sains Sosial)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://www.moe.gov.my/index.php/syarat-kemasukan",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:49.421Z",
+        "conditions": {
+          "officialText": "Lulus SPM dengan mendapat sekurang-kurangnya kepujian bagi mata pelajaran Bahasa Melayu.",
+          "sourceTitle": "KPM Syarat Kemasukan ke Tingkatan 6",
+          "sourceHash": "f6fa6afc7874400a74d99e66ddf6e932d39cd479b3d5130e9b126697c4853926",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "subject": "Bahasa Melayu",
+                "minimum": "C",
+                "qualification": "SPM"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM. Berumur 17 hingga 20 tahun pada 1 Januari tahun semasa. Murid berkeperluan khas mempunyai syarat berbeza; rujuk sumber rasmi."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 430,
+      "provider": "KPM",
+      "programmeName": "Tingkatan 6 (Bidang Sains Sosial)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://www.moe.gov.my/index.php/syarat-kemasukan",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:49.421Z",
+        "conditions": {
+          "officialText": "Bidang Sains Sosial",
+          "sourceTitle": "KPM Syarat Kemasukan ke Tingkatan 6",
+          "sourceHash": "f6fa6afc7874400a74d99e66ddf6e932d39cd479b3d5130e9b126697c4853926",
+          "sourcePages": null,
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "minimum": "C",
+                "count": 3
+              },
+              {
+                "type": "MANUAL",
+                "text": "Sekolah Menengah Harian: tiga kepujian dan jumlah mata gred maksimum 12 unit bagi kumpulan ditetapkan. Sekolah agama dan murid berkeperluan khas mempunyai syarat berbeza; rujuk sumber."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 430,
+      "provider": "KPM",
+      "programmeName": "Tingkatan 6 (Bidang Sains Sosial)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "SUBJECT_SELECTION",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://mpmweb.mpm.edu.my/images/dokumen/calon-peperiksaan/stpm/Peraturan_dan_skema/Peraturan_dan_Skema_STPM_2026_FINAL_752026.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-10-24T05:32:49.421Z",
+        "conditions": {
+          "officialText": "Sekolah tidak dibenarkan meneruskan tawaran peperiksaan kertas alternatif bertulis ini sehingga mendapat kelulusan MPM.",
+          "sourceTitle": "MPM Peraturan dan Skema STPM mulai 2026",
+          "sourceHash": "f8500ea23a02bbb654222839d6dff16e33510242087f1c008d41c5379d2e1903",
+          "sourcePages": "25, sections 25.4–25.5",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "MANUAL",
+            "text": "Pakej subjek bergantung pada pusat. Subjek luar pakej dengan kertas alternatif bertulis memerlukan kebenaran MPM; jika tidak tersedia, calon perlu urus perpindahan pusat. Ini bukan syarat masuk ijazah."
+          }
+        }
+      }
+    }
+  ]
+}

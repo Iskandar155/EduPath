@@ -1,0 +1,354 @@
+{
+  "passed": true,
+  "checks": 69,
+  "results": [
+    {
+      "page": "login",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "login",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "login",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "register",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "register",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "register",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-dashboard",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-navigation",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-profile",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-academic-results",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-career-assessment",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-universities",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-roadmap",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-history",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-favorites",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-settings",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "student-dashboard",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-navigation",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-profile",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-academic-results",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-career-assessment",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-universities",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-roadmap",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-history",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-favorites",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-settings",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "student-dashboard",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-profile",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-academic-results",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-career-assessment",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-universities",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-roadmap",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-history",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-favorites",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "student-settings",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "loading",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "connection-error",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-dashboard",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-navigation",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-students",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-academic-information",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-entry-requirements",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-catalogue",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-programmes",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-universities",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-subject-packages",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-pathways",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-reports",
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "admin-dashboard",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-navigation",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-students",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-academic-information",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-entry-requirements",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-catalogue",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-programmes",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-universities",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-subject-packages",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-pathways",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-reports",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "admin-dashboard",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-students",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-academic-information",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-entry-requirements",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-catalogue",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-programmes",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-universities",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-subject-packages",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-pathways",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "page": "admin-reports",
+      "width": 1440,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "apiWrites": 0,
+  "originalLogoUnchanged": true
+}

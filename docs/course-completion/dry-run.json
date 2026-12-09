@@ -1,0 +1,3732 @@
+{
+  "generatedAt": "2026-11-04T21:39:56.774Z",
+  "scope": "Source-reviewed missing campus/duration/requirements only; no overwrites, deletes, schema changes or intake approval changes.",
+  "facts": [
+    {
+      "offeringId": 348,
+      "provider": "UTM",
+      "programmeName": "Diploma in Civil Engineering",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 5. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "f24fd538525093480612ee045b3f1d5829023fc69cf45f737261196aff9618fe"
+    },
+    {
+      "offeringId": 355,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electrical Engineering",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 6. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "cdf27e692d96dee592dc7dc21609c9cefca5fd2a936330ab92f6a3d02ab4144b"
+    },
+    {
+      "offeringId": 356,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electronic Engineering",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 7. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "be7610547aa9cb3be7fa05e75d491210c383cf909dc48755e4801a852b26b518"
+    },
+    {
+      "offeringId": 354,
+      "provider": "UTM",
+      "programmeName": "Diploma in Mechanical Engineering",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 8. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "5f5b188b1d0ce438a8e5b6878f9f52979d338dfff6172ee9b31e3f69fc49a96d"
+    },
+    {
+      "offeringId": 357,
+      "provider": "UTM",
+      "programmeName": "Diploma in Chemical Engineering",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 9. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "d5fc92f780507d9d91d94df2d9462f85b2a9c7ce7d420b89bb95812c5e3c3d45"
+    },
+    {
+      "offeringId": 347,
+      "provider": "UTM",
+      "programmeName": "Diploma in Computer Science",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 11. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "a09b2647da95ee6dba78c5e4adbf6a6cc2b4c149411022a3166312b97015de99"
+    },
+    {
+      "offeringId": 358,
+      "provider": "UTM",
+      "programmeName": "Diploma in Technology Management",
+      "facts": {
+        "duration": "2 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 12. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "245bc8d8f65a4c52e84791d38ea4f5db50d9fc27d76c9732492440e5d0508daf"
+    },
+    {
+      "offeringId": 352,
+      "provider": "UTM",
+      "programmeName": "Diploma in Accounting",
+      "facts": {
+        "duration": "2 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 13. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "638c516003cf72de87320db29f586ace6df0e3456fb5bddd5ee854da4b079e8c"
+    },
+    {
+      "offeringId": 353,
+      "provider": "UTM",
+      "programmeName": "Diploma in Islamic Studies Education",
+      "facts": {
+        "duration": "3 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 14. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "80fd3950c1f484f9731b8818a3c5c409c06948f8a075d2c7afda08972814f659"
+    },
+    {
+      "offeringId": 345,
+      "provider": "UTM",
+      "programmeName": "Diploma in Sport and Fitness",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 15. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "74089e186d39b0928dc5946d4045d0c6b3b7fcf5d334fc261e009dd005f14042"
+    },
+    {
+      "offeringId": 349,
+      "provider": "UTM",
+      "programmeName": "Diploma in Architecture",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 16. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "d118ba206ffacf401f8eb341e0beae8e2ba9ba4a06bc47dbb681af4bc35e8648"
+    },
+    {
+      "offeringId": 359,
+      "provider": "UTM",
+      "programmeName": "Diploma in Urban and Regional Planning",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 17. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "b83d5f4c3c8581a9469a5d1703e7c4d7f24678215f231d8bef8bac070445a7e5"
+    },
+    {
+      "offeringId": 346,
+      "provider": "UTM",
+      "programmeName": "Diploma in Land Surveying",
+      "facts": {
+        "duration": "3 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 18. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "22ad2d465a126985bca0d2e41e91a15f7ebcd0785f3a128786e02b4a3337ef31"
+    },
+    {
+      "offeringId": 350,
+      "provider": "UTM",
+      "programmeName": "Diploma in Quantity Surveying",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 19. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "0ef8d24b1dde8538a500f3e76f6299aec60c8a3fcaf00ca95f1aab08b487aa15"
+    },
+    {
+      "offeringId": 351,
+      "provider": "UTM",
+      "programmeName": "Diploma in Property Management",
+      "facts": {
+        "duration": "2.5 years"
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+        "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 20. Bilingual programme directory matched to this existing source-linked award. Local-applicant page heading gives the duration. Not applied to separate part-time offerings. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "07e95d9efd26cc39cddb0acdff3029e0c0579dfc4e5696fd9282726f6c2b4bb8"
+    },
+    {
+      "offeringId": 41,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SAINS KOMPUTER",
+      "facts": {
+        "duration": "2.5 years / 5 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://fskm.uitm.edu.my/v5/images/Syarat_Kemasukan/Diploma/CS110-1.jpg",
+        "sourceTitle": "UiTM FSKM CS110 entry requirements — updated January 2026",
+        "sourceHash": "bd032dca56f633b5a3a7052c81d8de8d5c9bfe0fb9ef81fbe367bda10cf3d455",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 1. Exact code CS110 / UE4481001 and diploma award printed on programme sheet. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "26d1f133ff4a1dbc8091250e83b9208a985facbbfd8e64f768eb0cb06f3f363b"
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "facts": {
+        "duration": "8 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+        "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 2. Exact faculty programme identity and printed code AT20 / UA6145015 reviewed. Existing name and internal IDs retained. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "098634c7b0a4781257ae1d3c824a5d294872bbf7ab751b073614b924826f655d"
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "facts": {
+        "duration": "8 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+        "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Reviewed page(s) 3. Exact faculty programme identity and printed code AT46 / UA6145023 reviewed. Existing name and internal IDs retained. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "9cc4e16f645e7c3b24ef2f9de059391a0948347e82a96164dbbe1aaf3069cd8f"
+    },
+    {
+      "offeringId": 308,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "facts": {
+        "campus": "UTHM Main Campus Parit Raja",
+        "duration": "4 Years"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=45:bachelor-of-creative-multimedia-technology-with-education-with-honour&catid=30",
+        "sourceTitle": "UTHM Sarjana Muda Teknologi Multimedia Kreatif dengan Pendidikan dengan Kepujian",
+        "sourceHash": "9101ff99939635c515f7bca3dc7318ffaf1e0ccb545cb879c0d4cc7380a04b95",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "9122e7e6ff3c18c250ca5a957a140da32066c732a155cda4de5dc54720b97b7b"
+    },
+    {
+      "offeringId": 573,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "facts": {
+        "campus": "UTHM Main Campus Parit Raja",
+        "duration": "4 Years"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=45:bachelor-of-creative-multimedia-technology-with-education-with-honour&catid=30",
+        "sourceTitle": "UTHM Sarjana Muda Teknologi Multimedia Kreatif dengan Pendidikan dengan Kepujian",
+        "sourceHash": "9101ff99939635c515f7bca3dc7318ffaf1e0ccb545cb879c0d4cc7380a04b95",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "91f6560a4a9e4c90aa5885a5e64fbc00a61f058c869fd9313b457e0f18180032"
+    },
+    {
+      "offeringId": 312,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Industrial Machining with Honours",
+      "facts": {
+        "campus": "UTHM Main Campus Parit Raja"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=86:bachelor-of-technology-in-industrial-machining-with-honours&catid=30",
+        "sourceTitle": "UTHM Sarjana Muda Teknologi Pemesinan Industri Dengan Kepujian",
+        "sourceHash": "bb782ed686e2e960d3c12a5756357bff427c722ea1415693346252fe601b2b8a",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "312d030c7e5652b6699a1978b4b42812174c962f11bb99547dccb7f0eb371230"
+    },
+    {
+      "offeringId": 327,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Applied Physics) with Honours",
+      "facts": {
+        "campus": "UTHM Pagoh Campus",
+        "duration": "3 Years"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=165:bachelor-degree-applied-physics-with-honours&catid=30",
+        "sourceTitle": "UTHM Sarjana Muda Sains (Fizik Gunaan) Dengan Kepujian",
+        "sourceHash": "3d8baa4a6b6fb206373bd6eb2bbc6a804b117cbf863f3929219e62691c1ed99e",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "f06cde13d2fc09f41b7ae236f18f7ad8345c659d9ee5b605f0dda14933f321f0"
+    },
+    {
+      "offeringId": 577,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Applied Physics) with Honours",
+      "facts": {
+        "campus": "UTHM Pagoh Campus",
+        "duration": "3 Years"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=165:bachelor-degree-applied-physics-with-honours&catid=30",
+        "sourceTitle": "UTHM Sarjana Muda Sains (Fizik Gunaan) Dengan Kepujian",
+        "sourceHash": "3d8baa4a6b6fb206373bd6eb2bbc6a804b117cbf863f3929219e62691c1ed99e",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "e18f1c8c11db866e2bede52f3cd5fbe0624703e73fd339d37fc53613d4720dc0"
+    },
+    {
+      "offeringId": 335,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+      "facts": {
+        "campus": "UTHM Pagoh Campus, Muar",
+        "duration": "4 Years"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=31:bachelor-of-civil-engineering-technology-construction-with-honours&catid=30",
+        "sourceTitle": "UTHM SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+        "sourceHash": "bd05fb6e450606844f1e95c9984c57f05124b5beec88c8915e437a5fa4b45402",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "3353b7f58a8be381008aef0fa90dac65ad5468c0fbb90ce27065c3833c0e061a"
+    },
+    {
+      "offeringId": 343,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Furniture Design and Manufacturing with Honours",
+      "facts": {
+        "campus": "UTHM Pagoh Campus, Muar",
+        "duration": "3.5 Years"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=208:bachelor-of-technology-in-furniture-design-and-manufacturing-with-honours-bnx&catid=30",
+        "sourceTitle": "UTHM SARJANA MUDA TEKNOLOGI REKA BENTUK DAN PEMBUATAN PERABOT DENGAN KEPUJIAN",
+        "sourceHash": "f2e87d3c00b98a3024e98eb1de1e74dd0f97e4738adc25986dfbf842acee5b99",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official Malay award heading, existing official programme code and exact programme-detail URL matched. Explicit local student quick-info fields; English heading discrepancies are not used to merge awards. Not evidence of a current intake."
+      },
+      "expectedOfferingVersion": "5f22474fffda79b30a91e3034b97c1cb74ce9e8316230b56a7700b761d9fcdb7"
+    }
+  ],
+  "identities": [],
+  "requirements": [
+    {
+      "offeringId": 348,
+      "provider": "UTM",
+      "programmeName": "Diploma in Civil Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Civil Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "5",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 348,
+      "provider": "UTM",
+      "programmeName": "Diploma in Civil Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Civil Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "5",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Satu kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "E"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Dua kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal. Jika Matematik hanya lulus, wajib mengambil dan lulus Matematik Pengukuhan."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Sumber menetapkan keupayaan melaksanakan kerja amali dan menyenaraikan ketidakupayaan yang boleh menyukarkannya. Semak penilaian keupayaan dan sokongan dengan universiti; EduPath tidak membuat penilaian perubatan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 355,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electrical Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Electrical Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "6",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 355,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electrical Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Electrical Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "6",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Satu kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "E"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Dua kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal. Jika Matematik hanya lulus, wajib mengambil dan lulus Matematik Pengukuhan."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Sumber menetapkan keupayaan melaksanakan kerja amali dan menyenaraikan ketidakupayaan yang boleh menyukarkannya. Semak penilaian keupayaan dan sokongan dengan universiti; EduPath tidak membuat penilaian perubatan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 356,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electronic Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Electronic Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "7",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 356,
+      "provider": "UTM",
+      "programmeName": "Diploma in Electronic Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Electronic Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "7",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Satu kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "E"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Dua kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal. Jika Matematik hanya lulus, wajib mengambil dan lulus Matematik Pengukuhan."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Sumber menetapkan keupayaan melaksanakan kerja amali dan menyenaraikan ketidakupayaan yang boleh menyukarkannya. Semak penilaian keupayaan dan sokongan dengan universiti; EduPath tidak membuat penilaian perubatan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 354,
+      "provider": "UTM",
+      "programmeName": "Diploma in Mechanical Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Mechanical Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "8",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 354,
+      "provider": "UTM",
+      "programmeName": "Diploma in Mechanical Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Mechanical Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "8",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Satu kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "E"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Dua kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal. Jika Matematik hanya lulus, wajib mengambil dan lulus Matematik Pengukuhan."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Sumber menetapkan keupayaan melaksanakan kerja amali dan menyenaraikan ketidakupayaan yang boleh menyukarkannya. Semak penilaian keupayaan dan sokongan dengan universiti; EduPath tidak membuat penilaian perubatan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 357,
+      "provider": "UTM",
+      "programmeName": "Diploma in Chemical Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Chemical Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "9",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 357,
+      "provider": "UTM",
+      "programmeName": "Diploma in Chemical Engineering",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Chemical Engineering, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "9",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Satu kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal."
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "E"
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Dua kepujian (C) dalam mata pelajaran Sains Tulen / Sains Gunaan / Teknikal. Jika Matematik hanya lulus, wajib mengambil dan lulus Matematik Pengukuhan."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Sumber menetapkan keupayaan melaksanakan kerja amali dan menyenaraikan ketidakupayaan yang boleh menyukarkannya. Semak penilaian keupayaan dan sokongan dengan universiti; EduPath tidak membuat penilaian perubatan."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 347,
+      "provider": "UTM",
+      "programmeName": "Diploma in Computer Science",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Computer Science, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "11",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 347,
+      "provider": "UTM",
+      "programmeName": "Diploma in Computer Science",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Computer Science, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "11",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Satu lagi mata pelajaran minimum C, berasingan daripada Matematik."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Nota sumber: calon yang hanya lulus Matematik tanpa sijil berkaitan perlu mengambil dan lulus Matematik Pengukuhan. Matematik setara dalam sijil berkaitan boleh dipertimbangkan oleh universiti. Keutamaan boleh diberikan bagi kepujian subjek pengkomputeran. Semakan manual diperlukan untuk pengecualian ini."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 358,
+      "provider": "UTM",
+      "programmeName": "Diploma in Technology Management",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Technology Management, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "12",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 358,
+      "provider": "UTM",
+      "programmeName": "Diploma in Technology Management",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Technology Management, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "12",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Dua mata pelajaran minimum C yang belum dikira bagi kepujian syarat am."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 352,
+      "provider": "UTM",
+      "programmeName": "Diploma in Accounting",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Accounting, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "13",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 352,
+      "provider": "UTM",
+      "programmeName": "Diploma in Accounting",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Accounting, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "13",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Satu lagi mata pelajaran minimum C, berasingan daripada Matematik."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 353,
+      "provider": "UTM",
+      "programmeName": "Diploma in Islamic Studies Education",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Islamic Studies Education, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "14",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 5,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 353,
+      "provider": "UTM",
+      "programmeName": "Diploma in Islamic Studies Education",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Islamic Studies Education, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "14",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Empat mata pelajaran minimum C; baca bersama syarat am lima kepujian termasuk Bahasa Melayu."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Jika tidak mendapat kepujian Bahasa Arab atau tidak mengambilnya di SPM, wajib mengambil dan lulus Pengukuhan Bahasa Arab."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 345,
+      "provider": "UTM",
+      "programmeName": "Diploma in Sport and Fitness",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Sport and Fitness, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "15",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 345,
+      "provider": "UTM",
+      "programmeName": "Diploma in Sport and Fitness",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Sport and Fitness, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "15",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus temu duga dan ujian kecergasan. Pengecualian ujian kecergasan boleh diberi kepada wakil negara/negeri/persatuan/kelab peringkat kebangsaan, tertakluk kelulusan universiti."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 349,
+      "provider": "UTM",
+      "programmeName": "Diploma in Architecture",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Architecture, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "16",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 349,
+      "provider": "UTM",
+      "programmeName": "Diploma in Architecture",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Architecture, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "16",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Minimum C dalam dua mata pelajaran."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian dan temu duga universiti."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 359,
+      "provider": "UTM",
+      "programmeName": "Diploma in Urban and Regional Planning",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Urban and Regional Planning, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "17",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 359,
+      "provider": "UTM",
+      "programmeName": "Diploma in Urban and Regional Planning",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Urban and Regional Planning, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "17",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Dua mata pelajaran minimum C yang belum dikira bagi kepujian syarat am."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 346,
+      "provider": "UTM",
+      "programmeName": "Diploma in Land Surveying",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Land Surveying, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "18",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 346,
+      "provider": "UTM",
+      "programmeName": "Diploma in Land Surveying",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Land Surveying, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "18",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Satu lagi mata pelajaran minimum C, berasingan daripada Matematik."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Tidak rabun warna dan tiada ketidakupayaan fizikal yang menyukarkan kerja amali; penilaian oleh universiti."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 350,
+      "provider": "UTM",
+      "programmeName": "Diploma in Quantity Surveying",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Quantity Surveying, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "19",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 350,
+      "provider": "UTM",
+      "programmeName": "Diploma in Quantity Surveying",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Quantity Surveying, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "19",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Satu lagi mata pelajaran minimum C, berasingan daripada Matematik."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 351,
+      "provider": "UTM",
+      "programmeName": "Diploma in Property Management",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am Diploma in Property Management, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "20",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 351,
+      "provider": "UTM",
+      "programmeName": "Diploma in Property Management",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Diploma in Property Management, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Only the SPM column and its general/footnote conditions are represented here. Other local and international routes are not inferred."
+          ],
+          "sourceTitle": "SPACE UTM Diploma entry requirements — local applicants",
+          "sourcePages": "20",
+          "sourceHash": "de79a399fd726ef6293e979139bb4b6614999d5e7a52ee6f5dfceb416fdc4dd2",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Dua mata pelajaran minimum C yang belum dikira bagi kepujian syarat am."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 41,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SAINS KOMPUTER",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://fskm.uitm.edu.my/v5/images/Syarat_Kemasukan/Diploma/CS110-1.jpg",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat am DIPLOMA SAINS KOMPUTER, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "UiTM FSKM CS110 entry requirements — updated January 2026",
+          "sourcePages": "1",
+          "sourceHash": "bd032dca56f633b5a3a7052c81d8de8d5c9bfe0fb9ef81fbe367bda10cf3d455",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Terbuka kepada keturunan Melayu, Anak Negeri Sabah, Anak Negeri Sarawak dan Orang Asli sahaja. Syarat lulus Sejarah terpakai mulai SPM 2013."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 41,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SAINS KOMPUTER",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://fskm.uitm.edu.my/v5/images/Syarat_Kemasukan/Diploma/CS110-1.jpg",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus DIPLOMA SAINS KOMPUTER, laluan SPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap."
+          ],
+          "sourceTitle": "UiTM FSKM CS110 entry requirements — updated January 2026",
+          "sourcePages": "1",
+          "sourceHash": "bd032dca56f633b5a3a7052c81d8de8d5c9bfe0fb9ef81fbe367bda10cf3d455",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "C"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fizik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Kimia",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Biologi",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fundamentals of Programming",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Programming & Development Tools",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Information and Communication Technology",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Komputer",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Grafik Komunikasi Teknikal",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Reka Cipta",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Pengajian Kejuruteraan Awam",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Pengajian Kejuruteraan Mekanikal",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Rekabentuk Grafik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Produksi Multimedia",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Dua kepujian dalam mata pelajaran lain, berasingan daripada Matematik, Bahasa Inggeris dan satu mata pelajaran pilihan yang telah dikira."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 41,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SAINS KOMPUTER",
+      "requirement": {
+        "qualificationRoute": "OTHER",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://fskm.uitm.edu.my/v5/images/Syarat_Kemasukan/Diploma/CS110-1.jpg",
+        "academicSession": "2026/2027",
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus DIPLOMA SAINS KOMPUTER, laluan OTHER. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Continuation: https://fskm.uitm.edu.my/v5/images/Syarat_Kemasukan/Diploma/CS110-2.jpg",
+            "Continuation SHA256: f160a6e93f394d564e2f2db982d6b81d53f7fcd34f395e2af97f33c60035ffe9"
+          ],
+          "sourceTitle": "UiTM FSKM CS110 entry requirements — updated January 2026",
+          "sourcePages": "1–2",
+          "sourceHash": "bd032dca56f633b5a3a7052c81d8de8d5c9bfe0fb9ef81fbe367bda10cf3d455",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ANY",
+            "children": [
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MANUAL",
+                    "text": "Sijil Pengaturcaraan Komputer atau Sijil Teknologi Maklumat UiTM, CGPA sekurang-kurangnya 2.70, dan satu tahun pengalaman kerja pengkomputeran."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus Naik Taraf (LNT) Pra Diploma Sains UiTM AS007/AS008 atau Pra Diploma Sains (STEM C & Sastera) AS002/AS003."
+              },
+              {
+                "type": "MANUAL",
+                "text": "APEL: lulus penilaian aptitud dan portfolio MQA; umur sekurang-kurangnya 20 pada tahun permohonan; pengalaman kerja Sains dan Teknologi minimum lima tahun; lulus temu duga fakulti."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian, laluan STPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT20 / UA6145015",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "2",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "STPM",
+                "minimum": 2.5
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "B"
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Minimum C dalam mana-mana dua subjek: Matematik Tambahan / Sains Komputer / Produksi Multimedia / Sains / Kimia / Fizik / Biologi / Prinsip Perakaunan / Ekonomi / Lukisan Kejuruteraan / Grafik Komunikasi Teknikal / Perniagaan / Pengajian Keusahawanan / Reka Cipta / Asas Kelestarian. Sumber juga memberi alternatif satu subjek kejuruteraan: Pengajian Kejuruteraan Mekanikal / Pengajian Kejuruteraan Awam / Pengajian Kejuruteraan Elektrik dan Elektronik. Struktur alternatif ini perlu disahkan dengan UPSI sebelum keputusan kelayakan."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian, laluan MATRICULATION. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT20 / UA6145015",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "2",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "MATRICULATION",
+                "minimum": 2.5
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "B"
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Minimum C dalam mana-mana dua subjek: Matematik Tambahan / Sains Komputer / Produksi Multimedia / Sains / Kimia / Fizik / Biologi / Prinsip Perakaunan / Ekonomi / Lukisan Kejuruteraan / Grafik Komunikasi Teknikal / Perniagaan / Pengajian Keusahawanan / Reka Cipta / Asas Kelestarian. Sumber juga memberi alternatif satu subjek kejuruteraan: Pengajian Kejuruteraan Mekanikal / Pengajian Kejuruteraan Awam / Pengajian Kejuruteraan Elektrik dan Elektronik. Struktur alternatif ini perlu disahkan dengan UPSI sebelum keputusan kelayakan."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian, laluan FOUNDATION. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT20 / UA6145015",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "2",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Asasi atau Foundation IPTS: minimum PNGK 2.50."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "B"
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Minimum C dalam mana-mana dua subjek: Matematik Tambahan / Sains Komputer / Produksi Multimedia / Sains / Kimia / Fizik / Biologi / Prinsip Perakaunan / Ekonomi / Lukisan Kejuruteraan / Grafik Komunikasi Teknikal / Perniagaan / Pengajian Keusahawanan / Reka Cipta / Asas Kelestarian. Sumber juga memberi alternatif satu subjek kejuruteraan: Pengajian Kejuruteraan Mekanikal / Pengajian Kejuruteraan Awam / Pengajian Kejuruteraan Elektrik dan Elektronik. Struktur alternatif ini perlu disahkan dengan UPSI sebelum keputusan kelayakan."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian, laluan STAM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT20 / UA6145015",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "2",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Minimum Jayyid di peringkat STAM."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "B"
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Minimum C dalam mana-mana dua subjek: Matematik Tambahan / Sains Komputer / Produksi Multimedia / Sains / Kimia / Fizik / Biologi / Prinsip Perakaunan / Ekonomi / Lukisan Kejuruteraan / Grafik Komunikasi Teknikal / Perniagaan / Pengajian Keusahawanan / Reka Cipta / Asas Kelestarian. Sumber juga memberi alternatif satu subjek kejuruteraan: Pengajian Kejuruteraan Mekanikal / Pengajian Kejuruteraan Awam / Pengajian Kejuruteraan Elektrik dan Elektronik. Struktur alternatif ini perlu disahkan dengan UPSI sebelum keputusan kelayakan."
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian, laluan DIPLOMA. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT20 / UA6145015",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "2",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "DIPLOMA",
+                "minimum": 2.5
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma institusi diiktiraf dalam salah satu bidang: Sains Komputer; Teknologi Maklumat; Kejuruteraan Perisian; Kejuruteraan; Sains; Sains (Matematik); Teknologi Makmal atau setara"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 248,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "OTHER",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian, laluan OTHER. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT20 / UA6145015",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "2",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Laluan DVM sahaja: Diploma Vokasional Malaysia institusi diiktiraf, PNGK Akademik minimum 3.00 dalam bidang Sains Komputer; Teknologi Maklumat; Kejuruteraan Perisian atau setara. Wajib kursus bridging Matematik sebelum bergraduat bagi kesetaraan SPM."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian, laluan STPM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT46 / UA6145023",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "3",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "STPM",
+                "minimum": 2.5
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "AT_LEAST",
+                    "count": 2,
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik Tambahan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains Komputer",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Produksi Multimedia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Kimia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Fizik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Biologi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Prinsip Perakaunan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Ekonomi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Lukisan Kejuruteraan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Grafik Komunikasi Teknikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Perniagaan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Keusahawanan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Reka Cipta",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Asas Kelestarian",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Mekanikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Awam",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                        "minimum": "C"
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "MATRICULATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian, laluan MATRICULATION. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT46 / UA6145023",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "3",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "MATRICULATION",
+                "minimum": 2.5
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "AT_LEAST",
+                    "count": 2,
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik Tambahan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains Komputer",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Produksi Multimedia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Kimia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Fizik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Biologi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Prinsip Perakaunan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Ekonomi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Lukisan Kejuruteraan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Grafik Komunikasi Teknikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Perniagaan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Keusahawanan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Reka Cipta",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Asas Kelestarian",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Mekanikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Awam",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                        "minimum": "C"
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "FOUNDATION",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian, laluan FOUNDATION. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT46 / UA6145023",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "3",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Asasi atau Foundation IPTS: minimum PNGK 2.50."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "AT_LEAST",
+                    "count": 2,
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik Tambahan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains Komputer",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Produksi Multimedia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Kimia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Fizik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Biologi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Prinsip Perakaunan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Ekonomi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Lukisan Kejuruteraan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Grafik Komunikasi Teknikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Perniagaan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Keusahawanan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Reka Cipta",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Asas Kelestarian",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Mekanikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Awam",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                        "minimum": "C"
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian, laluan STAM. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT46 / UA6145023",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "3",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Minimum Jayyid di peringkat STAM."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "AT_LEAST",
+                    "count": 2,
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik Tambahan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains Komputer",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Produksi Multimedia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Sains",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Kimia",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Fizik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Biologi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Prinsip Perakaunan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Ekonomi",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Lukisan Kejuruteraan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Grafik Komunikasi Teknikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Perniagaan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Keusahawanan",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Reka Cipta",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Asas Kelestarian",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Mekanikal",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Awam",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Pengajian Kejuruteraan Elektrik dan Elektronik",
+                        "minimum": "C"
+                      }
+                    ],
+                    "label": null
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Bahasa Inggeris",
+                    "minimum": "E"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "DIPLOMA",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian, laluan DIPLOMA. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT46 / UA6145023",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "3",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "CGPA",
+                "qualification": "DIPLOMA",
+                "minimum": 2.5
+              },
+              {
+                "type": "MANUAL",
+                "text": "Diploma institusi diiktiraf dalam salah satu bidang: Multimedia; Teknologi Maklumat; Reka Bentuk dan Pembangunan Permainan; Multimedia Kreatif; Sains; Sains (Matematik); Teknologi Makmal; Keusahawanan; Pendidikan Awal Kanak-kanak (UPSI)"
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 249,
+      "provider": "UPSI",
+      "programmeName": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "requirement": {
+        "qualificationRoute": "OTHER",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/06/FKMT.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-04T21:39:56.774Z",
+        "conditions": {
+          "officialText": "Syarat khusus Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian, laluan OTHER. Syarat dan alternatif yang disemak ditunjukkan dalam struktur peraturan; rujuk sumber rasmi untuk teks asal dan keputusan kemasukan.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Maklumat rujukan yang disemak; bukan pengesahan pengambilan sesi semasa. Liputan semua laluan kemasukan belum lengkap.",
+            "Printed programme identifiers: AT46 / UA6145023",
+            "Faculty admission sheet linked by UPSI central admissions; matches existing programme-specific faculty URL."
+          ],
+          "sourceTitle": "UPSI FKMT official bachelor programme requirements",
+          "sourcePages": "3",
+          "sourceHash": "6812fe4579e3c32d2fca5dc9107b7eb8025b546254e71c8a8cdac25a1350cb4e",
+          "programmeCode": null,
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Laluan DVM sahaja: Diploma Vokasional Malaysia institusi diiktiraf, PNGK Akademik minimum 3.00 dalam bidang Multimedia; Teknologi Maklumat; Reka Bentuk dan Pembangunan Permainan; Multimedia Kreatif. Wajib kursus bridging Matematik sebelum bergraduat bagi kesetaraan SPM."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Memenuhi syarat am UPSI; syarat am tidak digantikan oleh syarat khusus ini."
+              },
+              {
+                "type": "MANUAL",
+                "text": "Melepasi tahap minimum MEdSI dan lulus temu duga."
+              },
+              {
+                "type": "MUET",
+                "scale": "CEFR",
+                "minimum": 2
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    }
+  ],
+  "held": [
+    {
+      "offeringId": 41,
+      "field": "campus",
+      "reason": "Faculty programme image and HTML location list differ (including Sabah). Multiple campuses require separately evidenced offerings, not assigning a random campus."
+    },
+    {
+      "programmeId": 350,
+      "field": "duration",
+      "reason": "Official page states 4 years but 2026 admission book lists 7 semesters. No conversion or choice between conflicting statements."
+    }
+  ],
+  "programmesToInsert": [],
+  "deletions": [],
+  "relationshipMigrations": [],
+  "manifestHash": "d6df42687b19dcea65fa2af044fec7833df76a11fe6e2491de2a2ec938ec4c1f"
+}

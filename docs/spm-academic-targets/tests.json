@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "completedAssessmentMatchesOwnedDatabaseRecord": true,
+      "assessmentStatus": "COMPLETED"
+    },
+    {
+      "actualMySqlRequirementsMatched": true,
+      "interestFields": 5,
+      "readOnlyPreviewPreservesPrediction": true
+    },
+    {
+      "liveCourseSelector": true,
+      "exactSubjectGradeCards": true,
+      "fullSelectedSpmRequirementsAccessible": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "noOverflow": true,
+      "spmStageRetained": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "noOverflow": true,
+      "spmStageRetained": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "noOverflow": true,
+      "spmStageRetained": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "noOverflow": true,
+      "spmStageRetained": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "noOverflow": true,
+      "spmStageRetained": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "noOverflow": true,
+      "spmStageRetained": true
+    },
+    {
+      "interestOwnTargets": true,
+      "comparisonPerCourse": true,
+      "selectionsSynchronized": true,
+      "comparisonResponsiveBilingual": true
+    },
+    {
+      "savedSnapshotUiFixturePassed": true,
+      "realSavedSnapshotTest": "Not available for this student; no snapshot was created"
+    },
+    {
+      "syntheticUiOnly": true,
+      "showAllTargetsAndGroupMembers": true,
+      "exactCreditPass": true,
+      "atLeastCountPreserved": true
+    }
+  ],
+  "audit": [
+    {
+      "field": "COMPUTING",
+      "offeringId": 246,
+      "programmeId": 284,
+      "requirements": [
+        80,
+        81
+      ],
+      "cards": 3,
+      "subjects": 2
+    },
+    {
+      "field": "COMPUTING",
+      "offeringId": 419,
+      "programmeId": 456,
+      "requirements": [
+        36
+      ],
+      "cards": 7,
+      "subjects": 26
+    },
+    {
+      "field": "COMPUTING",
+      "offeringId": 247,
+      "programmeId": 285,
+      "requirements": [
+        78,
+        79
+      ],
+      "cards": 3,
+      "subjects": 2
+    },
+    {
+      "field": "ICT",
+      "offeringId": 284,
+      "programmeId": 322,
+      "requirements": [
+        31
+      ],
+      "cards": 3,
+      "subjects": 2
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "offeringId": 259,
+      "programmeId": 297,
+      "requirements": [
+        66,
+        67
+      ],
+      "cards": 5,
+      "subjects": 5
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "offeringId": 1606,
+      "programmeId": 64,
+      "requirements": [
+        12690,
+        12689
+      ],
+      "cards": 0,
+      "subjects": 0
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "offeringId": 621,
+      "programmeId": 65,
+      "requirements": [
+        12396,
+        12395
+      ],
+      "cards": 0,
+      "subjects": 0
+    },
+    {
+      "field": "ACCOUNTING",
+      "offeringId": 421,
+      "programmeId": 458,
+      "requirements": [
+        38
+      ],
+      "cards": 6,
+      "subjects": 32
+    },
+    {
+      "field": "ACCOUNTING",
+      "offeringId": 619,
+      "programmeId": 40,
+      "requirements": [
+        12391,
+        12390
+      ],
+      "cards": 0,
+      "subjects": 0
+    },
+    {
+      "field": "ACCOUNTING",
+      "offeringId": 422,
+      "programmeId": 459,
+      "requirements": [
+        39
+      ],
+      "cards": 5,
+      "subjects": 39
+    },
+    {
+      "field": "ENGINEERING",
+      "offeringId": 281,
+      "programmeId": 319,
+      "requirements": [
+        28
+      ],
+      "cards": 3,
+      "subjects": 19
+    },
+    {
+      "field": "ENGINEERING",
+      "offeringId": 420,
+      "programmeId": 457,
+      "requirements": [
+        37
+      ],
+      "cards": 8,
+      "subjects": 27
+    },
+    {
+      "field": "ENGINEERING",
+      "offeringId": 438,
+      "programmeId": 487,
+      "requirements": [
+        381,
+        173
+      ],
+      "cards": 3,
+      "subjects": 2
+    }
+  ],
+  "errors": [],
+  "databaseWrites": 0,
+  "databaseUnchanged": true
+}

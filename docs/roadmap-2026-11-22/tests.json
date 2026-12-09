@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "httpAssertions": 30,
+  "browserChecks": [
+    {
+      "width": 1440,
+      "lang": "en",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "lang": "bm",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "bm",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "lang": "en",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "lang": "bm",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    }
+  ],
+  "protectedDatabaseUnchanged": true
+}

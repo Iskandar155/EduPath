@@ -1,0 +1,20 @@
+Provisional synthetic-label agreement only. NOT expert-reviewed, real educational suitability, admission probability or actual student outcomes. No live activation.
+|--- science <= 8.50
+|   |--- english <= 9.50
+|   |   |--- mathematics <= 5.25
+|   |   |   |--- class: ICT
+|   |   |--- mathematics >  5.25
+|   |   |   |--- english <= 5.75
+|   |   |   |   |--- class: Engineering
+|   |   |   |--- english >  5.75
+|   |   |   |   |--- class: Business
+|   |--- english >  9.50
+|   |   |--- class: ICT
+|--- science >  8.50
+|   |--- science <= 9.50
+|   |   |--- english <= 8.50
+|   |   |   |--- class: Computing
+|   |   |--- english >  8.50
+|   |   |   |--- class: Computing
+|   |--- science >  9.50
+|   |   |--- class: Computing

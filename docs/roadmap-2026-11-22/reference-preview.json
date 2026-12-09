@@ -1,0 +1,184 @@
+{
+  "hash": "7b793a470f7e7104515bd1c61dfd74d2756f35cc7e03013512a7d49393464590",
+  "plan": {
+    "version": 1,
+    "rows": [
+      {
+        "id": 39,
+        "code": "PI005",
+        "provider": "UiTM",
+        "level": "FOUNDATION",
+        "fields": {
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ]
+        },
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/academic/about-us",
+        "evidence": "Exact foundation law code identified by UiTM. EduPath taxonomy mapping to social sciences is a curated broad-field interpretation, not degree acceptance.",
+        "name": "ASASI UNDANG-UNDANG UITM",
+        "beforeHash": "928adca5b881d64c6c07534d91e937700959561286c58ce8b7ddcc4923c4ae43",
+        "before": {
+          "categories": []
+        }
+      },
+      {
+        "id": 486,
+        "code": "PI007",
+        "provider": "UiTM",
+        "level": "FOUNDATION",
+        "fields": {
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ]
+        },
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/academic/about-us",
+        "evidence": "Exact foundation law code identified by UiTM; curated social-science taxonomy mapping, not a guaranteed progression route.",
+        "name": "ASASI UNDANG-UNDANG (KPM)",
+        "beforeHash": "2f350291d854be04d25fd8d38eb1ffe0e33d796162e91b9580180ae8154be833",
+        "before": {
+          "categories": []
+        }
+      },
+      {
+        "id": 487,
+        "code": "PI009",
+        "provider": "UiTM",
+        "level": "FOUNDATION",
+        "fields": {
+          "categories": [
+            "ENGINEERING"
+          ]
+        },
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/academic/about-us",
+        "evidence": "Exact foundation engineering programme identified. Broad field alignment only.",
+        "name": "ASASI KEJURUTERAAN",
+        "beforeHash": "4881237ff29537c13f861eb55326186ecfe23772eb926cc698d5fbfdafdb74ff",
+        "before": {
+          "categories": []
+        }
+      },
+      {
+        "id": 488,
+        "code": "PI020",
+        "provider": "UiTM",
+        "level": "FOUNDATION",
+        "fields": {
+          "categories": [
+            "EDUCATION_SOCIAL"
+          ]
+        },
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/academic/about-us",
+        "evidence": "Exact Teaching English as a Second Language foundation identified. Curated education taxonomy mapping.",
+        "name": "ASASI TESL",
+        "beforeHash": "6c1eba69468360c47c708e15b33b0c47dd6f9095f4ba25b48c4717c7707aded6",
+        "before": {
+          "categories": []
+        }
+      },
+      {
+        "id": 489,
+        "code": "PI080",
+        "provider": "UiTM",
+        "level": "FOUNDATION",
+        "fields": {
+          "categories": [
+            "HEALTH_SCIENCE",
+            "TECHNOLOGY",
+            "ENGINEERING"
+          ]
+        },
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation?print=1&tmpl=component",
+        "evidence": "Programme-specific study prospects list health/medicine/pharmacy, computer science, civil and electrical engineering faculties. Field alignment only, not named degree acceptance.",
+        "name": "ASASI SAINS",
+        "beforeHash": "478bd1b0bf6e8eba243e1b5ed95991245a817e21ecf721bd4244e7bef9292125",
+        "before": {
+          "categories": []
+        }
+      },
+      {
+        "id": 472,
+        "code": null,
+        "provider": "KPM",
+        "level": "STPM",
+        "fields": {
+          "duration": "1.5 years (3 semesters)",
+          "categories": [
+            "TECHNOLOGY",
+            "ENGINEERING",
+            "HEALTH_SCIENCE"
+          ]
+        },
+        "sourceUrl": "https://www.moe.gov.my/index.php/tempoh-pengajian",
+        "evidence": "KPM states 1.5 years and three semesters. STEM mapping is curated from the existing KPM STEM stream and its stored entry conditions; actual subject package and degree prerequisites still apply.",
+        "name": "Tingkatan 6 (Bidang STEM)",
+        "beforeHash": "62453da9fc22a7ea82ac4b8ec777c667d24ac0598fb47acd019b407ee96c3427",
+        "before": {
+          "duration": null,
+          "categories": []
+        }
+      },
+      {
+        "id": 473,
+        "code": null,
+        "provider": "KPM",
+        "level": "STPM",
+        "fields": {
+          "duration": "1.5 years (3 semesters)",
+          "categories": [
+            "BUSINESS",
+            "CREATIVE",
+            "EDUCATION_SOCIAL"
+          ]
+        },
+        "sourceUrl": "https://www.moe.gov.my/index.php/tempoh-pengajian",
+        "evidence": "KPM states 1.5 years and three semesters. Social-science field mapping is exploratory and conditional on the actual centre subject package, not a degree progression guarantee.",
+        "name": "Tingkatan 6 (Bidang Sains Sosial)",
+        "beforeHash": "79c6f216e08c90f730901ca5752d46cd596f18349d8eecebd53792610dac2b06",
+        "before": {
+          "duration": null,
+          "categories": []
+        }
+      },
+      {
+        "id": 413,
+        "code": "UT6481006",
+        "provider": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "fields": {
+          "careers": [
+            "Software Engineer",
+            "System Analyst",
+            "Software Tester"
+          ]
+        },
+        "sourceUrl": "https://comp.utm.my/bachelor-in-software-engineering-w-honours/",
+        "evidence": "Three career examples listed in the exact UTM software-engineering programme page. No employment or professional-registration guarantee.",
+        "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+        "beforeHash": "41e80d9ebad1d9a897aa64ca948db13a9ab2586281b684d9df44eaa3e84f5b60",
+        "before": {
+          "careers": []
+        }
+      },
+      {
+        "id": 399,
+        "code": "UT6526003",
+        "provider": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "fields": {
+          "careers": [
+            "Civil Engineer"
+          ]
+        },
+        "sourceUrl": "https://civil.utm.my/undergraduate/programme/",
+        "evidence": "The exact UTM Bachelor of Civil Engineering page describes civil-engineer career opportunities. No admission, registration or employment guarantee.",
+        "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+        "beforeHash": "c445ba72f64c7e6c0f7b0cb25e44648263f58d78aae79deb438be23fbe8e4747",
+        "before": {
+          "careers": []
+        }
+      }
+    ],
+    "reviewedAt": "2026-11-22",
+    "scope": "Fill only; no grades, requirements, campus, names, IDs, students or history are changed."
+  }
+}

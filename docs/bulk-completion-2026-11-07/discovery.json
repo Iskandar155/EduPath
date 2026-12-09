@@ -1,0 +1,213 @@
+[
+  {
+    "key": "uitm",
+    "url": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+    "error": "fetch failed"
+  },
+  {
+    "key": "upsi",
+    "url": "https://kemasukan.upsi.edu.my/?page_id=1121",
+    "file": "tmp/bulk-completion-2026-11-07/upsi.html",
+    "sha256": "84973a26ac8a6a86134c3a9a60f95a51a7c5ab0d1fd131c020718e37c8e84a7d",
+    "checkedAt": "2026-11-06T19:47:17.749Z",
+    "links": [
+      {
+        "text": "DIPLOMA",
+        "row": "",
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf"
+      },
+      {
+        "text": "INTERNATIONAL",
+        "row": "",
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2025/11/Syarat-Kemasukan.pdf"
+      },
+      {
+        "text": "SYARAT KHAS MENGIKUT FAKULTI",
+        "row": "",
+        "url": "https://kemasukan.upsi.edu.my/?page_id=1121#"
+      }
+    ]
+  },
+  {
+    "key": "upsi-bhea",
+    "url": "https://bhea.upsi.edu.my/syarat-sarjana-muda-2/",
+    "file": "tmp/bulk-completion-2026-11-07/upsi-bhea.html",
+    "sha256": "09ce0c53cb10cafc7c03144cce9f1b5e232ef3088cda0d468a46e15b4babece8",
+    "checkedAt": "2026-11-06T19:47:17.635Z",
+    "links": [
+      {
+        "text": "English",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/syarat-sarjana-muda-2/"
+      },
+      {
+        "text": "Malay",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/syarat-sarjana-muda/?lang=ms"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SM_KOMUNIKASI_SOSIAL.pdf"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SMP_KESUSASTERAAN_MELAYU.pdf"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SMP_BAHASA_MELAYU.pdf"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SMP_BAHASA_INGGERIS.pdf"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SMP_BAHASA_ARAB.pdf"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SMP_BAHASA_CINA.pdf"
+      },
+      {
+        "text": "…pdf",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/admission/syarat_degree_2021/FBK/SMP_BAHASA_TAMIL.pdf"
+      },
+      {
+        "text": "English",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/syarat-sarjana-muda-2/"
+      },
+      {
+        "text": "Malay",
+        "row": "",
+        "url": "https://bhea.upsi.edu.my/syarat-sarjana-muda/?lang=ms"
+      }
+    ]
+  },
+  {
+    "key": "utm",
+    "url": "https://admission.utm.my/entry-requirements-ug-malaysian/",
+    "file": "tmp/bulk-completion-2026-11-07/utm.html",
+    "sha256": "6cb2a30cd93f481c11ff871b2b80eba486e5381f68a13eaa8eb8bf81d0b6688b",
+    "checkedAt": "2026-11-06T19:47:16.984Z",
+    "links": [
+      {
+        "text": "Download - BUKU SYARAT KEMASUKAN SYARAT KHAS SARJANA MUDA UTM SESI 2026/2027",
+        "row": "",
+        "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf"
+      }
+    ]
+  },
+  {
+    "key": "uthm",
+    "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program",
+    "file": "tmp/bulk-completion-2026-11-07/uthm.html",
+    "sha256": "7ccd7fa4255e8ddb46319f51570ed96bdc6a02a3213987557160e772afce47e4",
+    "checkedAt": "2026-11-06T19:47:17.796Z",
+    "links": [
+      {
+        "text": "Skip to main content",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program#tm-main"
+      },
+      {
+        "text": "",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program#tm-dialog-mobile"
+      },
+      {
+        "text": "Kemasukan Admissions",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "Senarai dan Syarat ProgramProgram List and Requirements",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "Pelajar Students",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "Pautan Quick Link",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "Senarai dan Syarat ProgramProgram List and Requirements",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI KEJURUTERAAN AWAM DAN ALAM BINA (FKAAB)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK (FKEE)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI KEJURUTERAAN MEKANIKAL DAN PEMBUATAN (FKMP)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI PENGURUSAN TEKNOLOGI DAN PERNIAGAAN (FPTP)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI PENDIDIKAN TEKNIKAL DAN VOKASIONAL (FPTV)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI SAINS KOMPUTER DAN TEKNOLOGI MAKLUMAT (FSKTM)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI SAINS GUNAAN DAN TEKNOLOGI (FAST)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "FAKULTI TEKNOLOGI KEJURUTERAAN (FTK)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "PUSAT PENGAJIAN DIPLOMA (PPD)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program"
+      },
+      {
+        "text": "Booklet Syarat Kemasukan dan Senarai Program UTHM (Diploma & Sarjana Muda)",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf"
+      },
+      {
+        "text": "",
+        "row": "",
+        "url": "https://ppa.uthm.edu.my/index.php/kemasukan/warganegara/senarai-dan-syarat-program#"
+      }
+    ]
+  }
+]

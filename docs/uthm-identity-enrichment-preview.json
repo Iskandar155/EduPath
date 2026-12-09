@@ -1,0 +1,1666 @@
+{
+  "databaseWrites": 0,
+  "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+  "rows": [
+    {
+      "internalCode": "DAA",
+      "officialCode": "UB4526001",
+      "name": "DIPLOMA KEJURUTERAAN AWAM",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        12,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 319,
+      "currentName": "Diploma Kejuruteraan Awam",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        281
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "DAE",
+      "officialCode": "UB4522001",
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        13,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 320,
+      "currentName": "Diploma Kejuruteraan Elektrik",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        282
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "DAG",
+      "officialCode": "UB4213001",
+      "name": "DIPLOMA TEKNOLOGI ANIMASI",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        16,
+        118,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 323,
+      "currentName": "Diploma Teknologi Animasi",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        285
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "DAK",
+      "officialCode": "UB4524001",
+      "name": "DIPLOMA TEKNOLOGI KEJURUTERAAN KIMIA",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        14,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 324,
+      "currentName": "Diploma Teknologi Kejuruteraan Kimia",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        286
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "DAM",
+      "officialCode": "UB4521002",
+      "name": "DIPLOMA KEJURUTERAAN MEKANIKAL",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        13,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 321,
+      "currentName": "Diploma Kejuruteraan Mekanikal",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        283
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "DAT",
+      "officialCode": "UB4481001",
+      "name": "DIPLOMA TEKNOLOGI MAKLUMAT",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        15,
+        118,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 322,
+      "currentName": "Diploma Teknologi Maklumat",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        284
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "DAU",
+      "officialCode": "UB4545001",
+      "name": "DIPLOMA SAINS GUNAAN",
+      "level": "DIPLOMA",
+      "page": 6,
+      "requirementCandidatePages": [
+        15,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 325,
+      "currentName": "Diploma Sains Gunaan",
+      "currentCode": null,
+      "proposedFaculty": "Pusat Pengajian Diploma",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        287
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BFF",
+      "officialCode": "UB6526001",
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 6,
+      "requirementCandidatePages": [
+        17,
+        48,
+        71,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 326,
+      "currentName": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Awam dan Alam Bina",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        288
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BFR",
+      "officialCode": "UB6581001",
+      "name": "SARJANA MUDA SAINS SENIBINA",
+      "level": "BACHELOR_DEGREE",
+      "page": 6,
+      "requirementCandidatePages": [
+        18,
+        49,
+        72,
+        93
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 327,
+      "currentName": "Sarjana Muda Sains Senibina",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Awam dan Alam Bina",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        289
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BEA",
+      "officialCode": "UB6523005",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK (ROBOTIK DAN SISTEM KECERDASAN BUATAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 6,
+      "requirementCandidatePages": [
+        19,
+        50,
+        73,
+        94,
+        119
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 329,
+      "currentName": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Elektrik dan Elektronik",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        291
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BEJ",
+      "officialCode": "UB6523001",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 6,
+      "requirementCandidatePages": [
+        19,
+        50,
+        73,
+        94,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 331,
+      "currentName": "Bachelor of Electronic Engineering with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Elektrik dan Elektronik",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        293
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BES",
+      "officialCode": "UB6523006",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK (SEMIKONDUKTOR DAN REKA BENTUK LITAR BERSEPADU) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        19,
+        50,
+        73,
+        94,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 330,
+      "currentName": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Elektrik dan Elektronik",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        292
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BEV",
+      "officialCode": "UB6522001",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        19,
+        50,
+        73,
+        94,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 328,
+      "currentName": "Bachelor of Electrical Engineering with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Elektrik dan Elektronik",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        290
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BDC",
+      "officialCode": "UB6525002",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AERONAUTIK (PENERBANGAN PROFESIONAL) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        22,
+        52,
+        74,
+        95,
+        109
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 335,
+      "currentName": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Mekanikal dan Pembuatan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        297
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BDD",
+      "officialCode": "UB6521001",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        20,
+        51,
+        73,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 333,
+      "currentName": "Bachelor of Mechanical Engineering with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Mekanikal dan Pembuatan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        295
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BDG",
+      "officialCode": "UB6524002",
+      "name": "SARJANA MUDA TEKNOLOGI OPERASI LOJI MINYAK DAN GAS DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        23,
+        53,
+        76,
+        97,
+        110,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 338,
+      "currentName": "Bachelor of Technology in Oil and Gas Plant Operation with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Mekanikal dan Pembuatan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        300
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BDJ",
+      "officialCode": "UB6521003",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (LOJI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        21,
+        51,
+        74,
+        95,
+        108,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 337,
+      "currentName": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Mekanikal dan Pembuatan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        299
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BDM",
+      "officialCode": "UB6525001",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AERONAUTIK (PENYENGGARAAN PESAWAT TERBANG) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        21,
+        51,
+        74,
+        95,
+        108,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 334,
+      "currentName": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Mekanikal dan Pembuatan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        296
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BDX",
+      "officialCode": "UB6525003",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PEMBUATAN PESAWAT) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 7,
+      "requirementCandidatePages": [
+        21,
+        51,
+        74,
+        95,
+        108,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 336,
+      "currentName": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Kejuruteraan Mekanikal dan Pembuatan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        298
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBJ",
+      "officialCode": "UB6522004",
+      "name": "SARJANA MUDA TEKNOLOGI PENYELENGGARAAN SISTEM ELEKTRIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        81,
+        101,
+        113,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 348,
+      "currentName": "Bachelor of Technology in Electrical System Maintenance with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        310
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBN",
+      "officialCode": "UB6523004",
+      "name": "SARJANA MUDA TEKNOLOGI AUTOMASI ELEKTRONIK INDUSTRI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        81,
+        101,
+        113,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 349,
+      "currentName": "Bachelor of Technology in Industrial Electronic Automation with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        311
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BPA",
+      "officialCode": "UB6345004",
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        24,
+        42,
+        54,
+        76,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 343,
+      "currentName": "Bachelor of Technology Management with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pengurusan Teknologi dan Perniagaan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        305
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BPB",
+      "officialCode": "UB6345001",
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI (PENGELUARAN DAN OPERASI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        24,
+        42,
+        54,
+        76,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 342,
+      "currentName": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pengurusan Teknologi dan Perniagaan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        304
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BPC",
+      "officialCode": "UB6345002",
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI (PEMBINAAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        24,
+        42,
+        55,
+        77,
+        97,
+        110,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 340,
+      "currentName": "Bachelor of Technology Management (Construction) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pengurusan Teknologi dan Perniagaan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        302
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BPD",
+      "officialCode": "UB6345003",
+      "name": "SARJANA MUDA PENGURUSAN HARTA TANAH DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        25,
+        42,
+        56,
+        77,
+        120
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 339,
+      "currentName": "Bachelor of Real Estate Management with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pengurusan Teknologi dan Perniagaan",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        301
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBA",
+      "officialCode": "UB6146002",
+      "name": "SARJANA MUDA PENDIDIKAN VOKASIONAL (PEMESINAN AM) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        25,
+        57,
+        78,
+        98,
+        110,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 357,
+      "currentName": "Bachelor of Vocational Education (General Machining) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        319
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBB",
+      "officialCode": "UB6146003",
+      "name": "SARJANA MUDA PENDIDIKAN VOKASIONAL (BINAAN BANGUNAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        26,
+        57,
+        78,
+        98,
+        111,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 354,
+      "currentName": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        316
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBC",
+      "officialCode": "UB6146006",
+      "name": "SARJANA MUDA PENDIDIKAN VOKASIONAL (KATERING) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        27,
+        58,
+        79,
+        99,
+        111,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 355,
+      "currentName": "Bachelor of Vocational Education (Catering) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        317
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBD",
+      "officialCode": "UB6146004",
+      "name": "SARJANA MUDA PENDIDIKAN VOKASIONAL (KIMPALAN DAN FABRIKASI LOGAM) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        27,
+        59,
+        79,
+        99,
+        112,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 358,
+      "currentName": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        320
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBE",
+      "officialCode": "UB6145001",
+      "name": "SARJANA MUDA PENDIDIKAN VOKASIONAL (ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        28,
+        59,
+        80,
+        100,
+        112,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 356,
+      "currentName": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        318
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBG",
+      "officialCode": "UB6146001",
+      "name": "SARJANA MUDA PENDIDIKAN VOKASIONAL (PENYEJUKBEKUAN DAN PENYAMANAN UDARA) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 8,
+      "requirementCandidatePages": [
+        29,
+        60,
+        81,
+        100,
+        112,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 353,
+      "currentName": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        315
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BIW",
+      "officialCode": "UB6481005",
+      "name": "SARJANA MUDA SAINS KOMPUTER (TEKNOLOGI WEB) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        31,
+        44,
+        62,
+        85,
+        103,
+        115,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 362,
+      "currentName": "Bachelor of Computer Science (Web Technology) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Komputer dan Teknologi Maklumat",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        324
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBO",
+      "officialCode": "UB6521005",
+      "name": "SARJANA MUDA TEKNOLOGI PEMESINAN INDUSTRI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        82,
+        101,
+        113,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 350,
+      "currentName": "Bachelor of Technology in Industrial Machining with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        312
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBQ",
+      "officialCode": "UB6811002",
+      "name": "SARJANA MUDA INDUSTRI PERKHIDMATAN MAKANAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        83,
+        102,
+        114,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 344,
+      "currentName": "Bachelor in Food Service Industry with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        306
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBS",
+      "officialCode": "UB6811001",
+      "name": "SARJANA MUDA TEKNOLOGI PERKHIDMATAN MAKANAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        82,
+        101,
+        114,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 345,
+      "currentName": "Bachelor in Food Service Technology with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        307
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBT",
+      "officialCode": "UB6400001",
+      "name": "SARJANA MUDA TEKNOLOGI MULTIMEDIA KREATIF DENGAN PENDIDIKAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        29,
+        43,
+        61,
+        83,
+        102,
+        114,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 346,
+      "currentName": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        308
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBX",
+      "officialCode": "UB6521006",
+      "name": "SARJANA MUDA TEKNOLOGI KIMPALAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        82,
+        101,
+        113,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 352,
+      "currentName": "Bachelor of Technology in Welding with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        314
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBY",
+      "officialCode": "UB6582001",
+      "name": "SARJANA MUDA TEKNOLOGI PEMBINAAN BANGUNAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        82,
+        101,
+        113,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 347,
+      "currentName": "Bachelor of Technology in Building Construction with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        309
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BBZ",
+      "officialCode": "UB6522003",
+      "name": "SARJANA MUDA TEKNOLOGI PENYEJUKAN DAN PENYAMANAN UDARA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        81,
+        100,
+        113,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 351,
+      "currentName": "Bachelor of Technology in Refrigeration and Air Conditioning with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Pendidikan Teknikal dan Vokasional",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        313
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BIK",
+      "officialCode": "UB6481002",
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        31,
+        44,
+        62,
+        85,
+        103,
+        115,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": null,
+      "currentName": null,
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Komputer dan Teknologi Maklumat",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [],
+      "action": "AWARD_RENAME_REQUIRES_REVIEW",
+      "note": "BIK is Software Engineering in this book, but the website says Computer Science (Software Engineering). Do not silently merge or duplicate."
+    },
+    {
+      "internalCode": "BIM",
+      "officialCode": "UB6481003",
+      "name": "SARJANA MUDA SAINS KOMPUTER (PENGKOMPUTERAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        30,
+        44,
+        62,
+        84,
+        103,
+        115,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 360,
+      "currentName": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Komputer dan Teknologi Maklumat",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        322
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BIS",
+      "officialCode": "UB6481004",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KESELAMATAN MAKLUMAT) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        31,
+        44,
+        62,
+        85,
+        103,
+        115,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 359,
+      "currentName": "Bachelor of Computer Science (Information Security) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Komputer dan Teknologi Maklumat",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        321
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BIT",
+      "officialCode": "UB6481001",
+      "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        30,
+        43,
+        61,
+        84,
+        103,
+        115,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 363,
+      "currentName": "Bachelor of Information Technology with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Komputer dan Teknologi Maklumat",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [
+        325
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWA",
+      "officialCode": "UB6461001",
+      "name": "SARJANA MUDA SAINS (MATEMATIK TEKNOLOGI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        32,
+        45,
+        63,
+        86,
+        104,
+        115,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 370,
+      "currentName": "Bachelor of Science (Mathematics Technology) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        332
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWC",
+      "officialCode": "UB6441001",
+      "name": "SARJANA MUDA SAINS (FIZIK GUNAAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        32,
+        45,
+        63,
+        86,
+        104,
+        116,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 365,
+      "currentName": "Bachelor of Science (Applied Physics) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        327
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWD",
+      "officialCode": "UB6541001",
+      "name": "SARJANA MUDA SAINS (TEKNOLOGI MAKANAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        33,
+        64,
+        86,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 367,
+      "currentName": "Bachelor of Science (Food Technology) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        329
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWK",
+      "officialCode": "UB6442001",
+      "name": "SARJANA MUDA SAINS KIMIA INDUSTRI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        33,
+        45,
+        64,
+        87,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 368,
+      "currentName": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        330
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWQ",
+      "officialCode": "UB6462001",
+      "name": "SARJANA MUDA SAINS (STATISTIK INDUSTRI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        34,
+        46,
+        65,
+        87,
+        105,
+        116,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 369,
+      "currentName": "Bachelor of Science (Industrial Statistics) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        331
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWS",
+      "officialCode": "UB6462002",
+      "name": "SARJANA MUDA SAINS (ANALITIK DATA KOMPUTASI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        34,
+        46,
+        65,
+        87,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 364,
+      "currentName": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        326
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BWW",
+      "officialCode": "UB6421001",
+      "name": "SARJANA MUDA SAINS (KEPELBAGAIAN BIOLOGI DAN PEMULIHARAAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        35,
+        47,
+        65,
+        88,
+        105,
+        116,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 366,
+      "currentName": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Gunaan dan Teknologi",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        328
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNA",
+      "officialCode": "UB6526003",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (ALAM SEKITAR) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        35,
+        66,
+        88,
+        105,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 374,
+      "currentName": "Bachelor of Civil Engineering Technology (Environment) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        336
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNB",
+      "officialCode": "UB6526004",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PERKHIDMATAN BANGUNAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        35,
+        66,
+        88,
+        106,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 372,
+      "currentName": "Bachelor of Civil Engineering Technology (Building Services) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        334
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNC",
+      "officialCode": "UB6526002",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        36,
+        66,
+        89,
+        106,
+        122
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 373,
+      "currentName": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        335
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BND",
+      "officialCode": "UB6523002",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (AUTOMASI INDUSTRI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        36,
+        67,
+        89,
+        106,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 377,
+      "currentName": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        339
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNE",
+      "officialCode": "UB6522002",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK (KUASA ELEKTRIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        36,
+        67,
+        89,
+        106,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 375,
+      "currentName": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        337
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNF",
+      "officialCode": "UB6523003",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (KOMUNIKASI DAN KOMPUTER) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 10,
+      "requirementCandidatePages": [
+        37,
+        67,
+        89,
+        106,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 376,
+      "currentName": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        338
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNG",
+      "officialCode": "UB6521002",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (AUTOMOTIF) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 11,
+      "requirementCandidatePages": [
+        37,
+        67,
+        90,
+        106,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 379,
+      "currentName": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        341
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNM",
+      "officialCode": "UB6521004",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 11,
+      "requirementCandidatePages": [
+        37,
+        67,
+        90,
+        106,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 380,
+      "currentName": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        342
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNN",
+      "officialCode": "UB6524001",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN KIMIA (BIOTEKNOLOGI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 11,
+      "requirementCandidatePages": [
+        38,
+        68,
+        90,
+        107,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 371,
+      "currentName": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        333
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNS",
+      "officialCode": "UB6862001",
+      "name": "SARJANA MUDA TEKNOLOGI KESELAMATAN DAN KESIHATAN PEKERJAAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 11,
+      "requirementCandidatePages": [
+        40,
+        69,
+        91,
+        107,
+        117,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 382,
+      "currentName": "Bachelor of Technology in Occupational Safety and Health with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        344
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNT",
+      "officialCode": "UB6525004",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN PENGANGKUTAN REL DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 11,
+      "requirementCandidatePages": [
+        39,
+        69,
+        91,
+        107,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 378,
+      "currentName": "Bachelor of Engineering Technology in Rail Transportation with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        340
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    },
+    {
+      "internalCode": "BNX",
+      "officialCode": "UB6543001",
+      "name": "SARJANA MUDA TEKNOLOGI REKA BENTUK DAN PEMBUATAN PERABOT DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 11,
+      "requirementCandidatePages": [
+        40,
+        70,
+        92,
+        107,
+        117,
+        123
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": 381,
+      "currentName": "Bachelor of Technology in Furniture Design and Manufacturing with Honours",
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Teknologi Kejuruteraan",
+      "proposedCampus": "Pagoh",
+      "offeringIds": [
+        343
+      ],
+      "action": "IDENTITY_ENRICHMENT_REQUIRES_APPROVAL",
+      "note": "Identity, faculty and campus mapping only; semester availability not established."
+    }
+  ],
+  "matched": 61,
+  "unresolved": [
+    {
+      "internalCode": "BIK",
+      "officialCode": "UB6481002",
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "page": 9,
+      "requirementCandidatePages": [
+        31,
+        44,
+        62,
+        85,
+        103,
+        115,
+        121
+      ],
+      "source": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+      "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+      "matchedProgrammeId": null,
+      "currentName": null,
+      "currentCode": null,
+      "proposedFaculty": "Fakulti Sains Komputer dan Teknologi Maklumat",
+      "proposedCampus": "Parit Raja",
+      "offeringIds": [],
+      "action": "AWARD_RENAME_REQUIRES_REVIEW",
+      "note": "BIK is Software Engineering in this book, but the website says Computer Science (Software Engineering). Do not silently merge or duplicate."
+    }
+  ],
+  "directoryOnly": [
+    {
+      "id": 332,
+      "name": "Bachelor of Technology Internet of Things (IoT) With Honours",
+      "note": "Not a matched identity in this book; preserve and review, not deactivate."
+    },
+    {
+      "id": 341,
+      "name": "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+      "note": "Not a matched identity in this book; preserve and review, not deactivate."
+    },
+    {
+      "id": 361,
+      "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+      "note": "Not a matched identity in this book; preserve and review, not deactivate."
+    }
+  ],
+  "sourceCaveat": "Offerings are subject to the semester specified by each faculty (printed p.8)."
+}

@@ -1,0 +1,631 @@
+EDUPATH: SHARED COURSE ACADEMIC-PREPARATION ARCHITECTURE
+=====================================================
+Inspection date: 2026-12-05 (Asia/Kuala_Lumpur)
+Status: Design proposal only. No production implementation or model training.
+Repository: C:\laragon\www\EduPath
+
+0. DECISION SUMMARY AND BOUNDARIES
+----------------------------------
+Use one student-course preparation service for both workflows. Resolve the field
+first, then obtain trustworthy in-scope course candidates, assess each candidate's
+academic preparation, present at most three distinct courses, and build a roadmap
+from the student's explicit course/offering selection.
+
+Workflow A's field comes from the current completed Career Assessment. Workflow
+B's field comes from the student's manual choice. The academic model must not
+change that field. Same grades + same field + same course evidence must produce
+the same preparation result in both workflows. Interest percentages remain a
+separate explanation of preference, not features predicting academic readiness.
+
+The learning unit is a STUDENT-COURSE-EVIDENCE SNAPSHOT, not a student alone.
+The proposed target is a reviewable academic-preparation category, NOT a field,
+programme ID, admission outcome, aptitude judgement or success probability.
+Existing field-classification trees and their synthetic targets are incompatible.
+
+This inspection is static: no database connection, catalogue refresh, mutation,
+browser session, production API execution or training was performed. Findings
+describe source behaviour, not a live inventory or a claim that every record has
+adequate sources. All paths below are relative to the repository above; line
+references identify the inspected revision and may move after future edits.
+
+1. CURRENT ARCHITECTURE FINDINGS
+--------------------------------
+1.1 Assessment and field evidence
+shared/assessmentV2.js:3 defines the canonical five field keys:
+  COMPUTING, ICT, BUSINESS_STUDIES, ACCOUNTING, ENGINEERING.
+BUSINESS_STUDIES is the application's key for the visible label Business; do not
+introduce a competing BUSINESS field key into student-facing scope contracts.
+shared/assessmentV2.js:11 contains the existing 15 questions, three per field.
+server/assessmentVersions.js:16 scores current answers as five totals of 3..15
+and percentages total/15*100. Ties are retained in primaryTies; primary is null
+when more than one field shares the top score. Preserve this scoring unchanged.
+
+src/CareerAssessment.jsx:53 starts/resumes a current attempt; its save/submit
+handlers call /student/assessments/:id and /:id/submit. See
+server/assessmentRoutes.js:105, :134 and :144 for ownership, draft revisions,
+completion and stored answers/analysis/questionnaire snapshots. Completion does
+not create a new current-format recommendation automatically. The older
+assessment recommendation path rejects current assessments with ROADMAP_REQUIRED.
+
+server/roadmapAssessment.js:4 reads the latest completed current-questionnaire
+attempt and checks its saved analysis structure. Legacy completed results are
+not converted into five-field results. src/CareerAssessment.jsx:28 links each
+top interest to /student/roadmap?interest=FIELD. Today that enters the same manual
+INTEREST exploration path; it does not retain an explicit assessment-origin mode.
+
+1.2 Academic Results and classification
+src/App.jsx:143 reads /student/academic-results; save/add/delete handlers use the
+existing owned-result API. server/academicResults.js:37 registers that API.
+Grades are persisted per student and subject, not a compulsory five-subject list.
+Custom subjects are supported. prisma/schema.prisma:53 declares AcademicResult;
+its unique userId/subjectId relationship prevents duplicate owned subject results.
+Subject and StudentProfile information must remain unchanged.
+
+shared/academics.js:2 defines A+, A, A-, B+, B, C+, C, D, E, F; :3 defines the
+project's grade points. They are internal ordering/preparation values, not
+official university admission thresholds. Missing grades are not F or zero.
+
+server/academicTree.js:15 is a predefined academic tree, explicitly not trained.
+academicFeatures (:20) uses available canonical subject codes and missing branches;
+predictAcademicDirection (:31) returns broad categories and an explanation path.
+server/decisionTree.js:6 re-exports it. Keep this existing classifier intact; a
+future course-preparation service is a separate task, not a rename of this tree.
+
+1.3 Current recommended roadmap is hybrid, not strongest-interest-only
+server/roadmapEngine.js:104 loads grades, packages, offerings and assessment.
+server/hybridRoadmap.js:9 defines provisional weights of 0.5 interest, 0.3 broad
+academic alignment and 0.2 field-level grade preparation. Effective weights vary
+with availability. Its READY condition requires current interest evidence and at
+least three recorded grades; ties use stable field order for primary selection.
+server/roadmapEngine.js:115 uses hybrid.primaryField for the RECOMMENDED roadmap.
+The deprecated academicField input does not override it (:113).
+
+Consequently the present recommended field can differ from the highest assessment
+interest. That is a functional mismatch with the newly confirmed Workflow A, not
+a bug to silently patch during this design task. A future new workflow bypasses
+hybrid field selection; it need not delete or rewrite the original classifier.
+The comment in server/roadmapAssessment.js saying assessment does not feed ranking
+is out of date relative to its actual use by generateRoadmaps/hybridRoadmap.
+
+1.4 Programme ranking is not course-specific academic evaluation
+server/roadmapEngine.js:37 ranks catalogue rows using field identity (100),
+structured requirement availability (+2), and a matching prior route (+5).
+Grades are not an argument to this ranking function. Stable record IDs break ties.
+buildRoadmap (:81) picks up to three post-SPM options with level diversity, and
+up to three degree options. These are separate layers, not three alternative
+target courses chosen before constructing a single course-centred roadmap.
+
+shared/roadmap.js:7 defines FIELD_SUBJECTS, shared field-level preparation prompts.
+Computing/ICT share MATH, CS, BI; Business/Accounting share MATH, BI, BM.
+This is not a reviewed per-course curriculum map. Neither a programme name nor
+these broad prompts is sufficient to infer course-specific academic demands.
+
+1.5 Catalogue identity, evidence and route conditions
+prisma/schema.prisma:130 DegreeProgramme holds internal programmeCode, officialCode,
+level, fieldOfStudy, duration and catalogueMetadata. ProgrammeOffering (:169)
+holds campus/session/mode and belongs to a programme. Requirements (:205) belong
+to offerings and qualification routes; their JSON retains conditional rules.
+PathwayProgrammeRelation (:221) holds explicit offering-to-offering links.
+
+shared/studentScope.js:19 programmeSubfield uses the reviewed central identity
+map in shared/studentProgrammeScope.json, with name/level/university/code/field
+guards. A mismatched or unmapped record returns null. Do not replace this with
+broad TECHNOLOGY/BUSINESS category matching or fuzzy name-only assumptions.
+University scope is UiTM, UTM, UTHM, UPSI. KPM may supply an intermediate STPM or
+matriculation pathway; it must not become an invented fifth target university.
+
+server/catalogueVisibility.js:11 provides reference-offering filters, independent
+of current-intake approval. server/recommendationEvidence.js:4 checks programme
+identity/source evidence. shared/catalogueCompleteness.js:38 requires meaningful
+campus, duration, name, institution and an applicable requirement for VISIBLE.
+server/roadmapEngine.js:16 combines these checks, with a narrow KPM exception.
+Therefore missing metadata can currently reduce available course options.
+
+applicableRequirement in shared/catalogueCompleteness.js:19 checks matching
+offering, programme code if recorded, session, source and meaningful conditions.
+displayRequirements (:56) can display sourced educational references without a
+VERIFIED intake status. Reference-visible is NOT equivalent to fully verified
+admission rules or complete coverage of every route. Preserve that distinction.
+
+server/courseDetails.js:54 publicCourse resolves facts/provenance and exposes
+requirements/preparation. /api/courses and /api/courses/:id are registered in
+registerCourseRoutes (:122). These list/detail APIs are reference catalogues, not
+a trained personalised ranking service. server/catalogue.js:132 offeringInclude
+is the existing relation-loading shape to reuse where appropriate.
+
+shared/entryRequirements.js:21 evaluateRule handles ALL, ANY, AT_LEAST and leaves.
+checkRequirement (:55) explicitly refuses Form 3 admission eligibility inference.
+requirementPlanning (:63) flattens verified grade leaves for preparation targets;
+this flattened list alone MUST NOT become a future course decision rule because
+it loses alternative/group semantics. Carry the full conditions.rules tree and
+original official text through every new contract. src/SpmPreparation.jsx:15
+already labels current Form 3 grades separately from future SPM targets.
+
+server/roadmapEngine.js:59 progressionEdges only treats explicitly sourced,
+verified links as specific progression connections. A degree accepting a DIPLOMA
+qualification does not prove that every displayed diploma leads to that degree.
+
+1.6 Frontend selection, save and history hazards
+src/EducationRoadmap.jsx:78 loads current, explored or saved plans. :101 explores
+a field; :104 saves field/academicField/revision only, without a selected target
+programme or offering. SPM selector state is local and is not a saved course anchor.
+server/roadmapRoutes.js:24 preview is read-only. :28 saving re-generates inside a
+transaction, checks revision, and creates a Recommendation with a JSON snapshot.
+Currently :32 requires hybrid READY even for a custom interest plan. :35 chooses
+the recommended plan whenever present, and :37 takes its first degree for the
+programmeId. This cannot implement the explicit selected-course requirement.
+
+Snapshots retain academics and catalogue information. server/academicResults.js:28
+computes academic freshness without overwriting history. server/recommendationQueries.js:6
+preserves ownership and ordering. server/index.js:162, :167, :170 and :176 expose
+latest/history/detail/PDF endpoints. prisma/schema.prisma:264 Recommendation has
+optional programme/package/pathway links and decisionTrace JSON; matchPercentage
+is a required legacy integer, not a readiness probability. Current roadmap saves
+use 0. Do not reinterpret or display that sentinel as a new score.
+
+server/roadmapRoutes.js:12 and :48 filter by one ROADMAP_VERSION. Merely changing
+shared/roadmap.js:3 would hide/reject earlier snapshots. Historical viewers also
+redirect snapshot records (src/HistoricalEducationRoadmap.jsx:69) into the current
+viewer. Future integration needs version-dispatched readers, not a global version
+replacement. PDFs dispatch to writeRoadmapReport (server/index.js:183 and
+server/roadmapReport.js:17). Include reports in compatibility testing.
+
+1.7 Existing research does not provide this target
+machine_learning/future_labelling_rubric.txt defines FIELD exploration labels and
+is a draft, not an approved preparation rubric. data_collection/research-schema.json
+requires two genuine human reviews, approval and separate resolution for a final
+FIELD. Its target vocabulary and evidence requirements cannot accept course
+readiness without an explicitly reviewed new protocol. Keep its gates unchanged.
+
+experimental_academic_interest/README.txt describes provisional synthetic FIELD
+targets, not course labels. The original CSV, AI demonstration workbooks, old
+evaluation and saved trees do not establish course readiness. Do not load those
+models, map their five classes to readiness, or infer accuracy for this new task.
+
+2. PROPOSED SHARED FLOW
+-----------------------
+  A: completed assessment -> unique strongest field, or explicit choice among ties
+  B: manual choice -------> validated supported field (no assessment prerequisite)
+                              |
+                     saved Form 3 evidence snapshot
+                              |
+                 same catalogue candidate resolver
+                              |
+             same academic preparation service per course
+                              |
+               deterministic option presentation, max 3
+                              |
+                   explicit course/offering choice
+                              |
+             course-anchored pathway graph + immutable save
+
+2.1 Field resolution contract
+A reads the latest owned completed CURRENT questionnaire on the server. A unique
+top field resolves automatically. For ties, return NEEDS_FIELD_SELECTION with all
+tied fields. Do not sort away ties or use grades to declare a different interest
+winner. Choosing outside those ties is allowed by switching explicitly to B.
+No current complete assessment -> ASSESSMENT_REQUIRED for A only, with a link to
+complete it and an available manual-route alternative. Old six-category records
+remain history, never substituted into the new field resolver.
+
+B validates the manually selected canonical field. An absent assessment is not an
+error. Optional available assessment context can explain preference separately,
+but cannot alter preparation output, course order, or permission to save B.
+
+2.2 What is a course? Product decision to confirm before implementation
+Retain programmeId AND offeringId. A programme is a course identity; an offering
+is its campus/session/mode-specific evidence. Show at most three DISTINCT
+programme IDs, with offering alternatives within a card, not three duplicate
+campus entries occupying all recommendation slots.
+
+Use an explicit targetQualificationLevel. Recommended initial UI default is
+BACHELOR_DEGREE as the destination; a separately selected DIPLOMA destination is
+possible. This is a proposed default, not a confirmed requirement or code change.
+Do not silently mix unrelated levels or invent a degree when only a diploma is
+available. Agree this UX before implementation; keep level mandatory in the
+proposed API so the engine cannot make an invisible assumption.
+
+2.3 Candidate resolution and data quality
+Resolve active mapped programmes inside the chosen field and four universities.
+Reuse identity guards, official-source references and offering-specific route
+applicability. Start with current visibility filters to avoid silently expanding
+the published catalogue. Expose an honest reason when fewer than three qualify:
+NO_MAPPED_COURSES, INCOMPLETE_COURSE_FACTS, or MISSING_ROUTE_INFORMATION, with an
+option to explore another field/level or request catalogue review.
+
+Missing grade evidence is NOT a course exclusion. Missing curriculum/preparation
+mapping is NOT proof of poor preparation. Such otherwise-valid courses remain
+explorable with an insufficient-evidence message and no predicted category.
+Pending intake approval must not automatically prohibit educational reference
+display. Conversely, pending/reference requirements must not be called verified
+eligibility. Keep source URL, session, verification and completeness distinct.
+
+2.4 Academic preparation and future eligibility are separate outputs
+Preparation uses Form 3 results and reviewed course learning relevance. Official
+SPM/STPM/diploma rules describe later qualifications. Never call gradeMeets with
+a Form 3 grade against an SPM minimum. Do not derive 'minimum Form 3 Maths B'
+from an official 'SPM Maths B'. Missing future Physics/Additional Mathematics is
+a future study-planning topic, not an automatic current deficiency or rejection.
+
+Preserve ALL/ANY/AT_LEAST, qualification scale, counts, exceptions, interviews,
+MUET, CGPA, official text, source and uncertainty. Unsupported/manual conditions
+remain manual. Unknown or partial requirements must be visibly marked. A valid
+reference does not certify the student currently satisfies university selection.
+
+2.5 Ranking and roadmap construction
+The classifier returns one preparation judgement per pair. A separate, documented
+presenter chooses up to three distinct courses; it must never use class labels as
+programme IDs. During fallback, all field-valid options are unscored exploration
+options (see section 5). If a future validated model is activated, reviewed
+preparation categories may softly order options, with unknown evidence shown as
+unknown rather than worse than Needs Preparation. Tied options use stable official
+code/name/ID order labelled 'display order', not a meaningful superiority claim.
+Always allow browsing other valid options, including greater-preparation courses.
+Do not use readiness as an eligibility filter or hide weak-grade course options.
+
+After the student selects an offered candidate, anchor the roadmap to that exact
+programme/offering. Build Form 4 preparation and future SPM targets from cited
+evidence; use verified explicit progression links for course-to-course edges.
+Accepted qualification routes may be shown as general gateways, clearly separate
+from confirmed programme links. If the chosen destination has no documented
+route, retain the destination and show the gap; never attach an unrelated pathway.
+Each recommendation layer can retain up to three evidenced alternatives. For
+degree destinations the selected degree is the anchor, not a fresh top-three
+degree ranking that can silently replace the choice.
+
+3. PROPOSED ML INPUT/OUTPUT AND FEATURE BOUNDARIES
+-------------------------------------------------
+See proposed-ml-contract.schema.json for a draft pair-level data contract. It is
+not wired to Express, Prisma, Python training or the existing research exporter.
+
+3.1 Input sources
+- Form 3 evidence: owned saved result ID/reference, canonical subject, grade,
+  result timestamp, grading-scale version. Never accept another student's userId
+  or grades from a client as authoritative. Model rows use pseudonymous keys.
+- Selected field: canonical five-field enum, one-hot encoded inside a future
+  training-only-fitted pipeline. It conditions the task, not the target class.
+- Course: programme/offering identity, qualification level, source hashes, session
+  and scope-map revision retained as context/provenance, not ID predictors.
+- Course-specific relevance: a NEW, separately reviewed manifest describing which
+  available Form 3 subjects relate to that course's documented learning demands.
+  Reference official curriculum/module material and record the review rationale.
+  This manifest does not yet exist. The existing field map is not a substitute.
+
+Do not invent subject weightings or demand grades. Proposed manifest nodes state
+RELEVANT, NOT_ESTABLISHED or UNKNOWN with sources/review references, not arbitrary
+required grade cutoffs. No records are populated in this design. Requirements
+may motivate future preparation topics but do not mechanically supply Form 3
+relevance labels or numerical learning-demand scores.
+
+3.2 Candidate feature dictionary (freeze after review, before training)
+Base grade inputs: mathematics/MATH, science/SCI, english/BI, bahasa_melayu/BM,
+history/HIST. Preserve all other actual subjects outside this minimal vector;
+review CS and DT as possible optional features because production has variable
+subject lists. The old five-subject CSV cannot establish practical computing,
+engineering design or accounting skills. Never infer them from a name or score.
+
+For a reviewed canonical subject vocabulary, encode:
+- grade using the existing versioned GRADE_POINTS ordering, not admission units;
+- an observed/missing flag;
+- a course-relevance category (reviewed relevant / not established / unknown);
+- selected field and explicit destination level.
+Course-specific features are these source-backed subject relevance descriptors,
+not course IDs or university prestige. Identical reviewed descriptors may give
+identical predictions for two courses; that is an honest feature limitation.
+Do not fabricate new distinctions merely to produce different recommendations.
+
+Reject conflicting duplicate canonical subjects. Map custom subjects only through
+an approved alias map; keep unmapped subjects as available but unencoded evidence.
+Null stays null in the contract. An eventual estimator-specific imputation, if
+approved, is fitted on training folds only and accompanied by missingness flags;
+it must never report a guessed grade to a student. First release should abstain
+if required evidence coverage for a reviewed course cannot be met. The required
+coverage policy needs human calibration; do not assume 'any three grades' suffices.
+
+Do NOT use: interest totals/percentages, mode A/B, questionnaire attempt ID,
+student/reviewer identity, programme/offering ID, approval flags, target-derived
+preparation scores, earlier model predictions, or post-prediction outcomes as
+model predictors. IDs/source versions support joins, leakage grouping and audits
+only. Interest remains upstream field selection, so it is not lost from the
+workflow even though it is deliberately outside the academic-preparation model.
+
+The JSON Schema checks shape, not the truth of evidence. Future service validation
+must also enforce unique canonical subjects, resolve every source/review reference,
+check course/offering ownership and field/level correspondence, verify provenance
+hashes and mapping review state, and require an approved rubric before emitting a
+SUPPORTED_STRENGTH explanation. A nonempty reviewRef is not proof of human review.
+RecordedAt means the persisted result timestamp, not an invented examination date.
+Keep raw/encoded ML rows separate from full requirement and roadmap snapshots;
+the pair-level schema intentionally does not duplicate the existing requirement
+AST definition. The course response/saved snapshot must retain that AST unchanged.
+
+3.3 Output and abstention
+Proposed preparation target classes, subject to rubric calibration:
+- STRONG_FOUNDATION: recorded relevant foundations support exploration under the
+  approved rubric, with no unresolved essential evidence gap. Not university-ready.
+- DEVELOPING_FOUNDATION: a mixed relevant academic pattern with identifiable
+  strengths and preparation opportunities. Not an average admission score.
+- PREPARATION_PRIORITY: recorded relevant difficulties suggest additional learning
+  support. Not unsuitable, not permanently excluded, not a prediction of failure.
+
+INSUFFICIENT_EVIDENCE is a service status and reason, NOT an ordered fourth target
+class interpreted as weak ability. Deferred/ambiguous human targets remain null.
+Model unavailable/out-of-domain/unknown course mapping -> fallback or abstention.
+Model metadata includes feature schema, rubric, mapping and artifact versions;
+no model version or accuracy is fabricated now. Do not expose raw leaf proportions
+as confidence, admission probability or suitability percentages.
+
+Each course response contains observed strengths (only justified by a reviewed
+interpretation), preparation needs, missing evidence, source-linked future rules,
+limitations, method (transparent reference / future experimental model) and
+eligibilityStatus=FUTURE_ELIGIBILITY_NOT_YET_DETERMINED. Explanation assertions
+must cite an actual subject result or course evidence reference. A tree path
+explains the model's decision, not a causal claim about educational success.
+
+4. GENUINE LABEL REQUIREMENTS AND RESEARCH LIMITATIONS
+------------------------------------------------------
+4.1 New target, new protocol
+Reuse conventions, not old labels, from future_labelling_rubric.txt and the local
+human-review workflow: frozen evidence packets, two independent reviewers,
+blinding, explicit rationale, uncertainty, coordinator resolution and provenance.
+Prepare a SEPARATE approved course-preparation protocol/schema in a future phase.
+Do not relax data_collection export gates or insert synthetic readiness into its
+field-label export. Existing study workspaces, TEST records and artifacts stay
+untouched; no assumption is made that local research storage is empty.
+
+4.2 How labelled examples could genuinely be obtained
+Obtain appropriate institutional/research approval and consent for real Form 3
+data, including required guardian/participant arrangements. Collect only approved
+pseudonymous academic evidence with date and scale. Keep any identity linkage
+outside training storage under authorised custody; no names/IC/email/phone.
+First curate a source-backed, human-reviewed course relevance manifest. Recruit
+appropriately qualified subject educators/guidance reviewers and course-domain
+reviewers. Their qualifications and actual participation must be documented,
+never generated or assumed by this design.
+
+Use a separate calibration pilot to agree grade-to-evidence anchors, essential
+coverage and boundary examples for each learning-demand pattern. No numeric
+boundaries are invented here. Then freeze the rubric and sample new student-course
+pairs across all five fields, institutions, available grade patterns, missing
+subjects and course variants. Do not sample only high-performing or high-interest
+students. Estimate required sample size from a pilot, class coverage and learning
+curves; 100 synthetic students do not establish a sufficient sample size.
+
+Each reviewer independently receives the same grade snapshot, selected field,
+course curriculum relevance and separate future qualification references. Hide
+old synthetic targets, predictions and interest totals when judging ACADEMIC
+preparation to avoid recreating the interest-label shortcut. Workflow preference
+is recorded outside the target. If practical evidence is essential but unavailable
+at deployment, defer or redesign the feature collection; do not hallucinate it.
+
+Record per pair: pseudonymous profile key; programme/offering/source hashes;
+data origin; actual reviewer reference/date; rubric revision; observed relevant
+grades; source-linked course evidence; strengths; preparation needs; missing
+evidence; proposed category or null; uncertainty; written rationale and status.
+Two reviews do not automatically certify correctness. Keep disagreements intact;
+an actual coordinator documents agreement/adjudication, or leaves a deferred
+target blank. Ambiguous categories must not be randomly forced into training.
+Report exclusion counts and resulting selection bias.
+
+Synthetic profiles can support interface/rubric exercises but remain synthetic,
+even if later reviewed by humans. AI examples are not independent human labels.
+Reviewed preparation categories represent educational judgement, not observed
+admission/success outcomes. Outcome validation would require a separate study.
+
+4.3 Future evaluation design, not executed now
+Split by STUDENT before fitting: all course pairs, attempts and derived variants
+of one person stay in one partition. More course pairs do not create more
+independent students. Prevent duplicated profile/near-duplicate source leakage.
+Use group-aware cross-validation within training for hyperparameter selection;
+fit all preprocessing within those folds. Freeze an untouched holdout once.
+Keep calibration/AI-exposed cases out of independent evaluation.
+
+Evaluate both known-course/new-student generalisation and, separately, held-out
+course families/offerings and later-time or school cohorts where relevant.
+Group related campuses/versions of the same programme for course holdouts. Course
+source snapshots must reflect information available at prediction time. If course
+coverage is too small for that evaluation, state the limitation rather than claim
+cold-start generalisation.
+
+Compare a majority baseline, transparent approved rubric baseline where available,
+grades-only model, course-context-only model, and joint grades/course-context
+Decision Tree. This is a new ablation, not the previous academic-vs-interest test.
+Report train/holdout accuracy, per-class precision/recall/F1, macro F1, confusion
+matrix, tree depth/leaves, grouped-CV dispersion, class distribution and abstention
+coverage. Report severe preparation-category errors and per-field/course/missing-
+evidence performance. Assess reviewer agreement separately from model agreement.
+Feature importance is descriptive, not evidence that a feature causes readiness.
+
+Counterfactual checks later: vary relevant grades with field/course fixed; vary
+irrelevant grades; change reviewed course demands with grades fixed; vary interest
+without changing selected field (preparation must remain unchanged); compare modes
+A/B; weaken grades and confirm no course disappears. Do not force importance to
+increase or tune on a repeatedly viewed synthetic holdout. Training and release
+metrics/thresholds must be agreed before viewing new test outcomes. No new
+accuracy, consent, reviewer approval or readiness labels exist in this report.
+
+5. SAFE FALLBACK DESIGN (NOT IMPLEMENTED)
+----------------------------------------
+Without an approved preparation rubric/model, provide transparent course reference
+cards, not a disguised new classifier. Resolve the selected field, keep source-
+supported mapped options, show up to three distinct courses in a stable order
+with a 'View other courses' link. Explain the order is not a measured suitability
+ranking. Do not rank by invented academic weights or require intake approval.
+
+For each option:
+1. Show saved relevant subject grades only where a reviewed course relevance map
+   supports the connection. Without that map, show recorded results separately
+   and state that course-specific preparation cannot yet be determined.
+2. Describe observed grades factually. Only call one a 'strength' or a 'preparation
+   priority' if an approved interpretive rubric supports it; otherwise use neutral
+   wording, e.g. 'Your recorded Mathematics grade: [saved grade]'.
+3. Quote/reference available official future requirements with qualifications and
+   AND/OR alternatives intact. Unknown requirements are unknown, not easier entry.
+4. Suggest reviewing documented subject topics and discussing subject choices
+   with a teacher. Do not infer the school offers a subject or that the student
+   already has practical skills. Keep curriculum facts and guidance distinct.
+5. Return readinessCategory=null, method=TRANSPARENT_REFERENCE, no percentage,
+   and explicitly undetermined future admission eligibility.
+
+Example wording templates (placeholders, not a student judgement):
+EN: 'You recorded [grade] in [subject]. The course material references [topic].
+     Review these foundations with your teacher as you plan Form 4 and Form 5.
+     Form 3 results do not establish university entry eligibility.'
+BM: 'Gred [subjek] yang anda rekodkan ialah [gred]. Maklumat kursus merujuk
+     kepada [topik]. Bincangkan persediaan asas ini dengan guru untuk Tingkatan
+     4 dan 5. Keputusan Tingkatan 3 tidak menentukan kelayakan masuk universiti.'
+No course map: 'Course-specific academic preparation information is not yet
+available.' / 'Maklumat persediaan akademik khusus kursus belum tersedia.'
+
+Weak results never remove a field-valid course. With no academic results, show
+reference exploration and a save-results prompt, not a personalised judgement.
+With zero valid catalogue options, show zero; with one or two, show one or two.
+A course can remain useful to explore even when no model can judge it.
+
+6. FUTURE INTEGRATION PLAN WITH FILE REFERENCES
+-----------------------------------------------
+All additions/edits below are PROPOSED, not made by this task.
+
+New modules, following existing Express/shared conventions:
+- shared/coursePreparationContract.js: five-field keys, method/status/version
+  contracts and explanation message keys (reuse existing enums).
+- server/coursePreparation.js: owned evidence -> per-course preparation/fallback;
+  pure orchestration, no implicit DB writes or legacy field-model loading.
+- server/courseCandidates.js: exact reviewed identity, offering and source checks;
+  dedupe per programme, up-to-three presenter, no weak-grade exclusion.
+- server/courseRoadmapRoutes.js: role-guarded preview/select/save endpoints.
+- shared/courseAcademicEvidence.json: only after source review; versioned course
+  relevance manifest, no fabricated entries, not a replacement for field scope.
+- A research-only course_preparation protocol directory in a separately approved
+  phase. No proposed training or serving code is created now.
+
+Existing files to reuse/adapt after approval:
+- src/CareerAssessment.jsx:28: carry explicit ASSESSMENT selection origin and
+  tied-field choice to roadmap, without modifying the question set or scoring.
+- src/EducationRoadmap.jsx:68: new mode/course selection and explicit target-level
+  state; separate preview from save; carry offering ID and revision. Preserve
+  responsive UI and BM/English; do not change sidebar/branding.
+- src/CompareRoadmaps.jsx:10 and src/pathwayGuidance.js:13: consume distinct
+  selected-course snapshots; do not call Workflow A an academic-predicted field.
+- src/StudentProgrammeView.jsx:10, src/SpmPreparation.jsx:23: reuse course facts,
+  source/requirement detail and alternative-aware presentation. Do not flatten
+  compound conditions into an all-required checklist.
+- src/StudentDashboard.jsx:29 and server/studentDashboard.js:34: link to correct
+  mode and saved course, not a freshly recalculated or invented recommendation.
+- src/App.jsx:249, src/HistoricalEducationRoadmap.jsx:69, src/roadmapModel.js:
+  preserve old history readers and introduce explicit new-version dispatch.
+- server/index.js:113: register future guarded routes; :162-184 maintain owned
+  history/detail and dispatch PDF by snapshot version.
+- server/roadmapRoutes.js:12, :28, :48: keep old saves/readers intact during rollout;
+  later use a version registry rather than equality to a single current version.
+- server/roadmapEngine.js:16, :43, :59: reuse visibility, course shape and explicit
+  graph evidence checks, but do not use ranked() or hybrid.primaryField to implement
+  the new academic-preparation/interest-only field semantics.
+- server/roadmapAssessment.js:4, server/academicResults.js:37: reuse owned reads.
+- shared/studentScope.js:19, server/catalogue.js:132, server/courseDetails.js:54,
+  shared/catalogueCompleteness.js:19, shared/entryRequirements.js:55: reuse identity,
+  factual display and qualification guardrails. Fix no existing data in this task.
+- server/roadmapReport.js:17 and any report snapshot adapters: support new selected
+  course and preparation explanations while rendering old saved facts unchanged.
+- prisma/schema.prisma:264: existing Recommendation.decisionTrace can hold an
+  additional versioned snapshot. No migration is necessary for this proposal.
+  Reassess only if later requirements demand separately queryable new entities.
+
+6.1 Proposed HTTP boundary (not registered)
+POST /api/student/course-recommendations/preview
+  {mode: ASSESSMENT|CUSTOM, targetQualificationLevel,
+   selectedField?: canonical field}
+  For A, selectedField may resolve a server-verified top-score tie only. For B it
+  is required. Reject unsupported field/level, forged userId/grade inputs and
+  unexpected keys. Server reads saved grades and latest compatible assessment.
+  Response: resolved field/source/ties; input revision; evidence warnings;
+  zero..three course cards with offering choices; method and non-admission notice.
+
+POST /api/student/course-roadmaps/preview
+  {mode, targetQualificationLevel, selectedField?, programmeId, offeringId,
+   recommendationRevision}
+  Revalidate selection belongs to this scope and offering belongs to programme;
+  return a course-anchored plan or STALE_INPUTS. Never trust a client-provided
+  recommendation score, requirement text, readiness label or source status.
+
+POST /api/student/course-roadmaps
+  Same explicit selection + latest previewRevision + idempotencyKey.
+  Re-read/revalidate evidence and chosen course in a transaction, recompute the
+  revision, and append one new Recommendation. A requires current assessment;
+  B does not. Both require owned academic evidence for a personalised saved plan;
+  evidence gaps use explicit fallback, not a false readiness classification.
+  Same idempotent request must not create duplicate history. Decide persistence
+  of idempotency keys before implementation; JSON-only storage requires careful
+  transaction/concurrency design, not an untested promise of exactly-once writes.
+
+Authentication/ownership: reuse authenticate + allow('STUDENT'), derive user ID
+only from validated auth. Unknown course=404; invalid inputs=422; stale revision
+or changed assessment/course source=409. Reads/previews never create records.
+
+6.2 Snapshot, integrity and preservation
+Use a NEW snapshot kind/version (proposed course-roadmap-v1) alongside existing
+academic-roadmap-v1 and legacy recommendation formats. Snapshot includes:
+- mode, selected field/source and assessment attempt/hash for A (optional separate
+  contextual assessment for B, not a save prerequisite);
+- grade snapshot and timestamps, field-scope and course-map versions;
+- exact selected programme/offering IDs, level and source/session fingerprints;
+- ordered candidate identities and selection, facts and full requirement ASTs;
+- preparation output, fallback reason, rubric/model/feature schema identifiers;
+- verified progression links vs general gateways; generated time and revision.
+
+Set Recommendation.programmeId to the selected programme, not degrees[0]. Do not
+invent subjectPackageId/pathwayId links where no existing valid mapping exists;
+use nullable links and documented snapshot content. Keep legacy matchPercentage
+untouched; a new snapshot can explicitly declare no percentage is meaningful.
+Hash relevant academics, assessment selection evidence, course facts/requirements,
+pathway evidence, mappings and method versions. Exclude generatedAt from stable
+input hashing. Stale previews require refresh; they never rewrite older saves.
+
+Historical GETs and PDFs render stored facts with version-aware adapters. New
+catalogue visibility, revised requirements and active field restrictions must not
+erase old snapshots. Freshness notices may compare current data read-only; they
+must not replace historical content or recalculate an old judgement silently.
+
+7. RECOMMENDED PHASES AND ACCEPTANCE GATES
+-----------------------------------------
+Phase 0 - This deliverable: inspect and design only. No runtime behaviour changed.
+Phase 1 - Confirm course level/selection UX, class semantics, source policy and
+  missing-data coverage. Review course relevance evidence; label all undecided
+  mappings unknown. Obtain research/privacy approvals before real collection.
+Phase 2 - Separately authorise the transparent fallback implementation behind an
+  OFF-by-default feature flag. Add new endpoints and version readers first; use
+  mocked/synthetic fixtures and no database writes without an approved test plan.
+  Release only after mode parity, ownership, history/PDF and requirement tests.
+Phase 3 - Implement an independent course-pair review workflow with two reviewers
+  and resolution. Freeze rubric, source manifest, sampling and evaluation plan.
+  Retain unresolved cases and keep synthetic/AI/real provenance separate.
+Phase 4 - After a new request, train research-only DecisionTreeClassifier models
+  on legitimately reviewed targets. No legacy tree reuse or production import.
+  Perform grouped evaluation and error review; publish limitations even if poor.
+Phase 5 - Explicitly approved shadow evaluation, no student-visible predictions or
+  overwritten histories. Assess benefit versus the transparent baseline.
+Phase 6 - Explicit release approval only after acceptance gates. Keep fallback
+  available; audit versioned outputs. Rollback switches new predictions off,
+  retains new and old saved readers, and never deletes recommendation history.
+
+8. CHECKS AND REMAINING LIMITATIONS
+-----------------------------------
+See verification.json for checks actually executed and acceptance-plan.txt for
+future test cases. No new production tests, ML accuracy results or UI passes are
+claimed. Existing tests were inspected as integration references, not evidence
+that a not-yet-implemented engine works. No frontend build is needed for new TXT/
+JSON design documents; it does not validate the proposed statistical target.
+
+Repository has no .git metadata at this location, so git diff is unavailable.
+The finalisation integrity check covers existing application, Prisma, tests and
+research files, including ignored artifacts. Its scope and limitations are in
+verification.json; it is not a historical git diff or a database audit. All file
+edits made for this task are confined to this new design directory. There was no
+schema migration, seed or DB connection. This is a source-level design, not a
+live programme-coverage audit.
+
+Unresolved: approved course level UX; source-backed course relevance mappings;
+calibrated preparation anchors; genuine course-pair reviews and consent; sufficient
+independent students/course coverage; estimator missing-data policy; release
+criteria and idempotency storage details. Until resolved, transparent reference
+guidance is defensible; a claimed validated course-readiness classifier is not.

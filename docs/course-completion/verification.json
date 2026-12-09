@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-11-04T21:48:42.499Z",
+  "passed": true,
+  "databaseWrites": 0,
+  "endpointChecks": [
+    {
+      "url": "http://localhost:5173",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080",
+      "status": 200
+    },
+    {
+      "url": "http://edupath.test:8080/api/health",
+      "status": 200
+    }
+  ],
+  "apiChecks": [
+    {
+      "provider": "UiTM",
+      "listRows": 258,
+      "visibleOfferingsVerified": 256,
+      "pages": 22
+    },
+    {
+      "provider": "UPSI",
+      "listRows": 67,
+      "visibleOfferingsVerified": 64,
+      "pages": 6
+    },
+    {
+      "provider": "UTHM",
+      "listRows": 85,
+      "visibleOfferingsVerified": 85,
+      "pages": 8
+    },
+    {
+      "provider": "UTM",
+      "listRows": 150,
+      "visibleOfferingsVerified": 149,
+      "pages": 13
+    }
+  ],
+  "detailRowsVerified": 41,
+  "protectedDataUnchanged": true,
+  "oldRequirementsUnchanged": 343,
+  "newRequirements": 63,
+  "factRows": 41,
+  "gaps": {
+    "UiTM": {
+      "offerings": 256,
+      "campusMissing": 250,
+      "durationMissing": 234,
+      "offeringsWithoutRequirements": 247,
+      "programmesWithoutRequirements": 250
+    },
+    "UPSI": {
+      "offerings": 64,
+      "campusMissing": 64,
+      "durationMissing": 51,
+      "offeringsWithoutRequirements": 45,
+      "programmesWithoutRequirements": 48
+    },
+    "UTHM": {
+      "offerings": 85,
+      "campusMissing": 32,
+      "durationMissing": 4,
+      "offeringsWithoutRequirements": 18,
+      "programmesWithoutRequirements": 4
+    },
+    "UTM": {
+      "offerings": 149,
+      "campusMissing": 86,
+      "durationMissing": 129,
+      "offeringsWithoutRequirements": 114,
+      "programmesWithoutRequirements": 40
+    }
+  },
+  "totals": {
+    "programmes": 466,
+    "offerings": 554,
+    "requirements": 406
+  },
+  "authenticationWithoutToken": 401
+}

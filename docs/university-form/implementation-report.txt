@@ -1,0 +1,72 @@
+EduPath - Simplified Admin University Form
+24 November 2026
+
+Implemented
+- Dedicated Add, Edit and View university modal, replacing the generic JSON editor.
+- Basic Information, Location & Website, Additional Information and Status sections.
+- Two-column desktop / single-column mobile fields, fixed header/footer and
+  scrollable body bounded by the viewport. Native accessible dialog with Escape
+  dismissal, keyboard trapping and focus restoration.
+- Career tags: Enter/Add, individual removal, duplicate validation, saved draft
+  handling and readable tags in View. Names containing commas remain one career.
+- Explicit request whitelist excludes entryRequirements, IDs and programme relations.
+- Link to existing Manage Programme Entry Requirements. That page does not currently
+  support preselection through the URL, so the link opens its existing selector.
+- BM and English labels, required field validation and save/error feedback.
+
+Database / API
+University.entryRequirements and careerOpportunities are existing nullable Prisma
+Json fields. The existing Express update route parses a partial schema and passes
+only supplied fields to Prisma. Omitted requirements therefore remain unchanged;
+no default empty array is introduced. The existing API needed no behavioural change.
+Career tags continue to be saved as a JSON string array using that API.
+No migrations, columns removed, seeds, resets or permanent record edits occurred.
+The existing restriction to UiTM, UTM, UTHM and UPSI codes is preserved. A code
+already present in the catalogue cannot be added again.
+
+Files added
+src/UniversityForm.jsx
+src/universityForm.css
+shared/universityForm.js
+tests/node/university-form.test.js
+scripts/test-university-form.js
+
+Files updated
+src/App.jsx - university-specific modal; removed obsolete requirements field/config
+src/adminPresentation.js - removed unused JSON/comma-separated university labels
+scripts/test-admin-workspace.js - updated selectors/validation for the new form
+
+Tests
+PASS npm test: 176 tests, 0 failures.
+PASS npm run build. Existing large-bundle warning remains (~941 kB main JS).
+PASS dedicated real-MySQL/browser test: Add and Edit, nonempty requirements
+preservation, unchanged programme requirements/relationships, Enter/Add/remove tags,
+duplicate rejection, commas retained, pending tag saved, reload persistence,
+readable View, Entry Requirements navigation, student-write rejection, invalid URL.
+PASS BM/English at 360, 768 and 1440 pixels: no outer horizontal overflow, modal
+inside viewport, close/save controls remain visible while body scrolls.
+PASS student Universities and Roadmap page loading; no browser runtime errors.
+PASS existing Admin workspace regression: nine routes, BM/English responsive
+navigation, authentication, View/Add validation, search, report preview/download,
+and mocked management mutations. No production mutation APIs were executed by
+that regression harness; the dedicated form test above used rollback-only writes.
+Real test writes were isolated in a transaction and rolled back. All tracked record
+fingerprints matched after rollback. To test creation when all four valid university
+codes exist, one code was freed inside that transaction only; nothing was committed.
+Browser screenshots were visually reviewed for mobile and desktop layout.
+
+Evidence
+docs/university-form/tests.json
+docs/university-form/edit-en-360.png
+docs/university-form/edit-en-1440.png
+docs/university-form/edit-bm-360.png
+docs/admin-workspace/tests.json (existing Admin regression harness)
+
+Re-run (PowerShell, application services already running)
+npm test
+npm run build
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-university-form.js
+node scripts/test-admin-workspace.js
+
+Open http://edupath.test:8080/admin/universities

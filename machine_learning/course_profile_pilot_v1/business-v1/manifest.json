@@ -1,0 +1,46 @@
+{
+  "version": "business-pair-pilot-v1",
+  "purpose": "SYNTHETIC_RESEARCH_WORKSHEET_NOT_TRAINING_EXPORT",
+  "catalogueFileSha256": "09dff6162ed02112d1654a6815783e0183d9e411881e053d828f93db57f0fffe",
+  "gradeScale": [
+    "A+",
+    "A",
+    "A-",
+    "B+",
+    "B",
+    "C+",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "subjectCodes": [
+    "MATH",
+    "SCI",
+    "BI",
+    "BM",
+    "HIST"
+  ],
+  "plan": {
+    "profileIds": [
+      "CP-167-1822",
+      "CP-165-1812",
+      "CP-169-1836"
+    ],
+    "studentRefs": [
+      "SYN-BUS-001",
+      "SYN-BUS-002",
+      "SYN-BUS-003",
+      "SYN-BUS-004",
+      "SYN-BUS-005",
+      "SYN-BUS-006",
+      "SYN-BUS-007",
+      "SYN-BUS-008",
+      "SYN-BUS-009",
+      "SYN-BUS-010",
+      "SYN-BUS-011",
+      "SYN-BUS-012"
+    ]
+  },
+  "trainingEnabled": false
+}

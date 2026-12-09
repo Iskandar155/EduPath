@@ -1,0 +1,68 @@
+EduPath Compare Roadmaps — compact three-section interface
+
+Implemented
+1. Comparison Summary: compact similarities, differences and preparation cards.
+   Empty facts/cards are omitted. Long fact lists expand on demand. Existing
+   grades and the Decision Tree explanation remain available inside a disclosure.
+2. SPM Requirements Comparison: exactly two programme selectors, five subject
+   rows initially with Show All Subjects, and separate expandable full conditions
+   for each selected offering. Required subjects and alternative-group contexts
+   are distinguished. AND/OR, minimum counts, exclusions, labelled conditions,
+   text-only requirements, additional notes and sources remain accessible.
+3. Roadmap Comparison: Decision Tree and My Interest side by side above 800px;
+   a two-button switch on smaller screens. All six stages start collapsed in
+   comparison mode. Existing stage contents and selection actions are reused.
+   Up to three options remain accessible in each recommendation layer.
+
+The duplicated SPM selectors/cards within both comparison roadmaps were replaced
+with a link back to the single comparison table. Programme selections remain
+synchronized with the existing standalone roadmaps. Saved roadmap navigation
+and ranking explanations remain under an expandable area in the third section.
+Normal Recommended/My Interest views retain their existing expanded stages.
+
+Application source files
+src/EducationRoadmap.jsx — use three-section comparison, retain standalone views
+src/CompareRoadmaps.jsx — summary, shared SPM table and responsive roadmap lanes
+src/JourneyStage.jsx — shared stage wrapper; disclosure only in comparison mode
+src/roadmapComparison.js — read-only summary presentation
+src/compare-roadmaps.css — scoped compact layout and mobile roadmap switching
+src/SpmPreparation.jsx — compact table and complete offering-specific SPM details
+
+Tests added/updated
+tests/fixtures/compareRoadmaps.js — synthetic fixture; never production data
+tests/node/roadmapComparison.test.js
+tests/node/spmPreparation.test.js
+scripts/test-compare-roadmaps.js
+scripts/test-spm-preparation.js
+scripts/test-academic-roadmap.js — adapt existing optional regression to disclosure UI
+
+Verification
+- npm test: 211 passed, zero failed.
+- npm run build: passed; existing large-bundle warning remains.
+- Synthetic browser regression: EN/BM at 360, 768, 1024 and 1440px. Exactly three
+  sections, two selectors, closed default stages, desktop columns, mobile switch,
+  keyboard disclosure, all three layer options, no horizontal overflow/errors.
+- Selector changes update exact grades; post-SPM selection synchronizes with the
+  table and standalone view. Full OR/AT_LEAST rules, credit exclusions, notes and
+  text-only requirements remain available. Empty records do not invent targets.
+- Read-only MySQL/API/browser regression: 18 offering audits across six interest
+  fields; UI requirement records matched stored MySQL conditions. Interest
+  previews preserved the existing recommended plan and academic prediction.
+  Existing-record fingerprint matched before/after; no database writes.
+- No saved snapshot existed for the tested live student. Historical display was
+  tested using a synthetic snapshot response; no history record was created.
+- Source screenshots and JSON outcomes are in this directory and
+  docs/spm-academic-targets/tests.json.
+
+Safety
+No backend, schema, Decision Tree, recommendation generation or MySQL records
+were modified. No migrations, seeds or database reset commands were run.
+
+Commands
+npm test
+npm run build
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-compare-roadmaps.js
+node scripts/test-spm-preparation.js
+
+Open http://edupath.test:8080/student/roadmap and choose Compare Roadmaps.

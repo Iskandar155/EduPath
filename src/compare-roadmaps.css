@@ -1,0 +1,39 @@
+.roadmap-comparison{display:grid;gap:16px;margin:18px 0;scroll-margin-top:18px}
+.roadmap-comparison>.compare-section,.roadmap-comparison>.spm-comparison{margin:0;padding:20px;border:1px solid #dce6f0;border-radius:14px;background:white;min-width:0}
+.roadmap-comparison h2{font-size:18px;margin:0 0 14px}.roadmap-comparison h3{font-size:14px;margin:0 0 8px}.roadmap-comparison p{font-size:12px;line-height:1.6;margin:6px 0}
+.compare-summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;align-items:start}
+.compare-summary-cards>article{padding:14px;border:1px solid #e1eaf2;border-radius:10px;background:#f8fbfe;min-width:0}
+.compare-summary-cards>article.compare-preparation{background:#f2fafa}
+.personalised-pathways{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.personalised-pathways>article:nth-child(2){background:#f2fafa}
+.personalised-pathways h3{margin:6px 0;font-size:17px}
+.pathway-guidance-list{margin-top:12px}.pathway-guidance-list h4{font-size:13px;margin:0;color:#195b72}
+.academic-journey .pathway-guidance-list ul{padding-left:17px;margin:5px 0;font-size:12px;line-height:1.6}
+.pathway-guidance-list li+li{margin-top:5px}.guidance-programme{overflow-wrap:anywhere;color:#52697c}
+.compare-personal-guidance{background:#f0f7fc;border-radius:10px;padding:14px;margin-top:12px}
+.academic-journey .pathway-guidance-list details,.academic-journey .compare-personal-guidance>details{margin:6px 0 0;padding:0;background:transparent}
+.compare-personal-guidance .panel{padding:10px 0;margin:0;border:0;background:transparent;box-shadow:none}
+.academic-journey .guidance-explore{margin:12px 0 0;padding:0;border-top:1px solid #dbe8ef;background:transparent}
+.guidance-explore>summary{padding:10px 0;min-height:44px;font-weight:650;color:#176779}
+.academic-journey .guidance-catalogue{margin:6px 0;padding:0;background:transparent}
+.guidance-catalogue p{white-space:pre-wrap;overflow-wrap:anywhere}.guidance-note{color:#516a7a;font-size:11px!important}
+.compare-fact{display:grid;gap:2px;font-size:12px;margin-top:8px;overflow-wrap:anywhere}.compare-fact>strong{font-weight:600;color:#3a6075}.compare-fact>span{color:#496478}
+.roadmap-comparison summary{font-size:12px;line-height:1.5;cursor:pointer}.compare-summary-cards .panel{border:0;padding:8px 0;margin:0;background:transparent;box-shadow:none}.compare-summary-cards .panel h2{font-size:14px}
+.roadmap-comparison .spm-comparison-selectors{gap:12px;margin:8px 0}.roadmap-comparison .spm-course-selector{margin:6px 0}.roadmap-comparison .spm-course-selector label{font-size:12px}.roadmap-comparison .spm-course-selector select{margin-top:2px}
+.roadmap-comparison .spm-comparison-table th,.roadmap-comparison .spm-comparison-table td{padding:8px;font-size:12px}.roadmap-comparison .spm-comparison-table small{font-size:11px;line-height:1.4}
+.roadmap-comparison .spm-comparison-table .spm-choice-note{color:#176e73}.roadmap-comparison .spm-comparison-table th:first-child{width:30%}
+.compare-full-requirements{margin-top:10px;font-size:12px}.compare-full-requirements>div{padding:12px;border-radius:9px;background:#f8fafc}.compare-full-requirements .requirement-record{margin-bottom:12px;overflow-wrap:anywhere}
+.compare-roadmaps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.compare-roadmaps-grid>div{min-width:0}
+.academic-journey .roadmap-comparison .journey-plan{padding:12px;border-radius:12px}.roadmap-comparison .journey-plan-heading{padding:4px 4px 12px}.roadmap-comparison .journey-plan-heading>span{font-size:11px}.academic-journey .roadmap-comparison .journey-plan-heading h2{font-size:20px;margin:5px 0}.roadmap-comparison .journey-plan-heading p{display:none}
+.academic-journey .roadmap-comparison .compare-stage{padding:0;margin:7px 0;border-radius:9px}.compare-stage>summary{padding:12px;font-size:13px;font-weight:600;min-height:44px}.compare-stage>summary .journey-step{width:23px;height:23px;font-size:11px;margin-left:8px}.compare-stage-content{padding:0 12px 12px}
+.academic-journey .roadmap-comparison .journey-arrow{display:none}.roadmap-comparison .journey-options{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}.academic-journey .roadmap-comparison .journey-option{padding:12px}.roadmap-comparison .journey-option h4{font-size:14px}
+.academic-journey .roadmap-comparison .journey-plan-heading{padding:2px 4px 8px}
+.academic-journey .roadmap-comparison .spm-comparison-table ul{margin:0;padding:0;list-style:none;line-height:1.4}
+.academic-journey .roadmap-comparison .spm-comparison-table li{margin:0;padding:0}.academic-journey .roadmap-comparison .spm-comparison-table li+li{margin-top:5px}
+.academic-journey .roadmap-comparison .compare-full-requirements,.academic-journey .roadmap-comparison .compare-history{padding:0;margin:8px 0 0;background:#f8fbfe;border:1px solid #e3ebf2;border-radius:9px}
+.academic-journey .roadmap-comparison .compare-full-requirements>summary,.academic-journey .roadmap-comparison .compare-history>summary{padding:10px;min-height:44px}
+.academic-journey .roadmap-comparison .compare-preparation>details,.academic-journey .roadmap-comparison .compare-fact>details{padding:0;margin:8px 0 0;background:transparent}
+.compare-mobile-switch{display:none}.compare-history{border-top:1px solid #e4ebf1;margin-top:12px;padding-top:8px}.compare-history .panel{border:0;padding:8px;margin:0;box-shadow:none}
+.roadmap-comparison :is(button,a,select,summary):focus-visible{outline:2px solid #237bb5;outline-offset:3px}
+@media(max-width:800px){.compare-roadmaps-grid{grid-template-columns:1fr}.compare-roadmaps-grid>[data-active=false]{display:none}.compare-mobile-switch{display:flex;gap:8px;margin:0 0 12px}.compare-mobile-switch button{flex:1;border:1px solid #cddfeb;background:#fff;color:#245972;border-radius:9px;min-height:44px;font-size:13px;padding:8px}.compare-mobile-switch button[aria-pressed=true]{background:#e7f5f5;border-color:#258b90;color:#145d65;font-weight:650}}
+@media(max-width:600px){.roadmap-comparison>.compare-section,.roadmap-comparison>.spm-comparison{padding:14px}.compare-summary-cards{grid-template-columns:1fr}.roadmap-comparison .spm-comparison-table th,.roadmap-comparison .spm-comparison-table td{padding:7px 5px}.roadmap-comparison h2{font-size:17px}}

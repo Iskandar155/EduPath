@@ -1,0 +1,111 @@
+PHASE 4D.2 LOCAL RESEARCH WORKSPACE
+Files: manifest.json, course-profiles.json, synthetic-students.json,
+       pair-worksheet.json. Validation is implemented in validation.mjs.
+
+RECORDED FACTS
+The frozen Phase 4D catalogue contains:
+167/1822 - UiTM BA272 SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)
+165/1812 - UiTM BA270 SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)
+169/1836 - UiTM BA274 SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)
+All three selected offerings record UiTM KAMPUS PUNCAK ALAM, SELANGOR.
+All are BUSINESS_STUDIES / BACHELOR_DEGREE. Session and description are null.
+The source is the existing 2026-12-08 snapshot, not a fresh official-source audit
+or live MySQL query. A catalogue file hash and exact offering-specific fact hash
+protect against silently substituting another campus or course. No programme
+fact, requirement, or existing record is altered by the research preparation.
+
+PROPOSED RESEARCH EMPHASIS (NOT OFFICIAL REQUIREMENTS)
+               MATH         SCI             BI          BM          HIST
+Finance        CENTRAL      NOT_EMPHASISED  SUPPORTING  SUPPORTING  NOT_EMPHASISED
+Marketing      SUPPORTING   NOT_EMPHASISED  CENTRAL     CENTRAL     NOT_EMPHASISED
+Operations     CENTRAL      NOT_EMPHASISED  CENTRAL     SUPPORTING  NOT_EMPHASISED
+Each assertion has an assumption reference and rationale. Each assumption records
+claim, basis and limitation. The sixth assumption covers exact offering scope.
+NOT_EMPHASISED is a limited research choice, NOT absence of official relevance.
+These choices intentionally expose a hypothesis to review; they are not training
+labels. Changing them does not automatically assign any label or ranking.
+
+PROFILE ADOPTION
+review.status = PROPOSED initially; every other review field is null.
+After an actual decision: ADOPTED_RESEARCH_PROVISIONAL, actualResearcherRef,
+adoptedAt, rationale, reviewedContentHash. Profile content hash excludes only
+the review object, so changes to assumptions, facts, revision or emphasis make
+adoption stale. Claims and reasons are free text; the actual reviewer must check
+their semantic truth and consistency. Hashes do not prove educational validity.
+proposalOrigin remains AI_ASSISTED_PROPOSAL to preserve how the draft began.
+
+SYNTHETIC STUDENTS
+SYN-BUS-001..012 are newly created artificial identifiers, not student accounts.
+Only grades, synthetic scenario text, missing explanations and provenance exist.
+No name, IC, phone, email, address or actual student record is copied. Unexpected
+fields are rejected. Real collection is disabled in this workflow. Do not put
+personal information in free text; a validator cannot reliably identify every name.
+Five raw grades follow shared/academics.js exactly:
+A+, A, A-, B+, B, C+, C, D, E, F. Missing is null and must have a reason.
+Points: 10,9,8,7,6,5.5,5,3,1,0 respectively. F=0; missing=null, never zero.
+
+PAIR STRUCTURE
+pairId identifies one student x one exact course profile. The full Cartesian
+product must exist; no duplicates, dropped rows or orphan identities.
+context: student/course references, exact programmeId/offeringId, field, level,
+  studentGroup. Context is NOT a model input block.
+evidence: source-content hashes, raw grades, missing reasons.
+features: ONLY gradePoints (five values), gradeMissing (five booleans),
+  courseEmphasis (five categories). No IDs/names, institution, admission rules,
+  interest score, judgement, author or workflow mode may appear in this object.
+provenance: SYNTHETIC_DEMO, RESEARCH_ASSUMPTION, INFORMATIONAL_ONLY,
+  independentlyValidated:false. This is not editable expert approval.
+decision: separate review state and target, rationale, strengths, preparation
+  needs, uncertainty, provenance, actual reviewer, date, rubric revision,
+  explicit adoption flag and reviewed evidence hash.
+
+No training matrix is exported now. A future encoder must read only the three
+feature dictionaries, one-hot encode course emphasis, and fit any missing-value
+preprocessing using training groups only. Never flatten the whole pair JSON into
+features. Do not put targetLabel, class decisions or provenance into inputs.
+studentGroup is derived from the five raw grade values, so repeated synthetic
+academic patterns share a grouping identity even under different studentRefs.
+Keep all pairs from each group on one side of a future split. Course-held-out
+evaluation is a separate future test, not achieved by student grouping alone.
+
+DECISION STATES
+NOT_REVIEWED: all decision fields remain blank/default. Target is null.
+LABELLED: one of STRONG_FOUNDATION / DEVELOPING_FOUNDATION / PREPARATION_PRIORITY,
+  actual researcher reference, rationale and grade-specific evidence, UTC review
+  time, rubric revision, explicit adoption and matching evidence hash required.
+DEFERRED: completed researcher decision with the same provenance requirements,
+  but target must remain null. Reasons explain why no class is justified.
+No function calculates a target from grades or emphasis. The initial worksheet
+has 36 NOT_REVIEWED rows, NOT six automatically completed deferrals.
+
+VALIDATION / PREFLIGHT
+validate checks structural consistency, exact catalogue facts, allowed subject
+keys/grades, assumptions, source hashes, Cartesian completeness, derived features,
+adoption/label provenance, and stale reviewed evidence. It does not authenticate
+the researcher or prove a rationale is educationally sound.
+validate --training-ready additionally rejects incomplete profile/pair reviews
+and requires at least one adopted non-deferred label. This checks REVIEW
+COMPLETENESS only, not sufficient sample size, balanced classes, research approval,
+external validity or permission to train. It never exports or trains a model.
+An all-deferred worksheet cannot pass this preflight.
+
+Missing MATH (010) and BI (012) affect six pairs under the CURRENT hypotheses.
+They cannot receive a non-null label without actual evidence or an explicitly
+revised research profile. Missing SCI (011) affects three additional pairs; it
+remains visible even when a reviewer chooses a non-deferred label. Weak grades
+do not trigger rejection. Missing/weak academic evidence never changes actual
+course access or existing application behaviour.
+
+EXPANSION
+The validators look up any exact identity in the 120-course snapshot, not just
+the Business IDs. makeCourseProfile and makePairs accept additional profiles.
+Remaining 11 candidates are in ../course_profile_design_v1/proposal-v1/
+pilot-candidates.json: Computing3, ICT2, Accounting3, Engineering3. No profiles
+or labels for them are silently generated. For each: read existing content,
+curate five explicit assumptions and scope, preserve unknowns, then obtain actual
+profile adoption and pair judgements in a new revision. Twelve students x14
+courses would make 168 pairs; this phase generates ONLY 36.
+ICT has two visible degrees and one diploma; don't mix levels to fill three.
+Accounting degrees only number two. Same five-subject profiles legitimately tie.
+Topic differences do not justify artificial opposite grade emphasis. If further
+subjects or feature types are needed, version the contract, not ad hoc columns.

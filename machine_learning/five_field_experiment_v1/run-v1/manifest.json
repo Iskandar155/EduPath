@@ -1,0 +1,24 @@
+{
+  "version": "five-field-experiment-v1",
+  "productionEnabled": false,
+  "labelOrigin": "SYNTHETIC_POLICY_GENERATED",
+  "sklearnVersion": "1.9.1",
+  "sourceSha256": "79bb008eb46b426f01f3287e68a02f132f511fdac95cf452641afdc795f9789b",
+  "datasetSha256": "b10c127c5e7ebe4c29533b3218bfaa24fac8fa04dee8b2fe5277a25a5a8d09b3",
+  "models": {
+    "grade_only": "35e4976e8e4810475c7509ee1ae2ba04bc354bd6ff581ef9ebff6a0d5dce0968",
+    "course_only": "c173cc1d35ce3b3edb73b0bc7e116d836ba11cfd9105046d770c37acf29a5767",
+    "combined": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+    "dummy": "e44093602fb6b664fd9576afaa6159a1e362d43aa8ce0b0076827d701809efea"
+  },
+  "preservedFileCount": 319,
+  "codeHashes": {
+    "C:\\laragon\\www\\EduPath\\machine_learning\\five_field_experiment_v1\\experiment.py": "30cdb75d68c18155616b4e480c081154eb57fa6572bfa1e1d7206e5abb422cec",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\five_field_experiment_v1\\train_expanded.py": "c5a9000dca6aa323b8d1c50a4845880e7e704d672497e2c7bb01030041237f16",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_experiment_v1\\contract.py": "096bad21615d784f06ce80107bcd6d19851639e0e468a304891140ebb0a15080",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_experiment_v1\\dataset.py": "eec4d91757c0f6c9579144e87f8e401324ecd9b26d581c435d76f8f0a14609e4",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_experiment_v1\\predict.py": "a86cff2e29c0be16dd9a57954336f75633c97c8091345fa8d6ebe71d11f9e69f",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_experiment_v1\\test_experiment.py": "aa0f1d5cfc2e036d3815cbc24608deef392a4d69622edc2660603faf91413c53",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_experiment_v1\\train.py": "85d4ad9870bfd1d9c32bce77a3aea4dd83c8a42717226df086e9b0a8eb5c4f1d"
+  }
+}

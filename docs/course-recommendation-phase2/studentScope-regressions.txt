@@ -1,0 +1,58 @@
+STUDENTSCOPE REGRESSION INVESTIGATION - 2026-12-05
+================================================
+Command: node --test tests/node/studentScope.test.js
+Actual result: 13 tests, 9 pass, 4 fail. The same four failures were recorded in
+Phase 1 before this frontend existed. No old tests or legacy engine were edited.
+This is a contract mismatch, not evidence that the new preview should imitate
+the old expectations or that failing assertions should simply be removed.
+
+1. tests/node/studentScope.test.js:24
+   "academic parents require explicit exploration, never an invented subfield prediction"
+   Assertion at :27 expects academicOptions.length === 2. Actual value is 0.
+   server/roadmapEngine.js:113-115 explicitly treats academicField as deprecated
+   and uses hybrid.primaryField with academicOptions=[]. The fixture has no
+   assessmentAttempt repository, so roadmapAssessment returns UNAVAILABLE and
+   hybrid produces no primary. The test assumes the earlier explicit academic
+   parent-to-subfield selection contract, not the current hybrid contract.
+
+2. tests/node/studentScope.test.js:32
+   "outside-scope or missing academic result remains intact; all five interests can be explored read-only"
+   Assertion at :36 expects generateRoadmaps(db,1,null,'ICT') to reject (422).
+   The fourth argument is deprecated academicField, deliberately ignored in
+   server/roadmapEngine.js:113. interestField is still validated at :114; the first
+   HEALTH_SCIENCE rejection assertion remains valid. The failure is the obsolete
+   override-argument rejection expectation, not failure to validate CUSTOM fields
+   in the new preview (which has its own strict input and tests).
+
+3. tests/node/studentScope.test.js:57
+   "existing Engineering prediction directly produces an Engineering roadmap, never rewrites grades or other outcomes"
+   Assertion at :60 expects academicField='ENGINEERING' and an academicOptions
+   list solely from strong grades. Actual academicField is null. The original
+   predictAcademicDirection result remains Engineering and is not overwritten;
+   the primary roadmap field now comes from rankHybridFields. Its READY condition
+   (server/hybridRoadmap.js:28) requires current completed interest evidence AND
+   at least three grades. This fixture supplies grades only. Academic prediction
+   and hybrid primary field are different outputs; the test conflates them.
+
+4. tests/node/studentScope.test.js:87
+   "save handler accepts an exact Engineering preview without inventing an interest choice (mock database only)"
+   Invocation at :93 receives 422 instead of creating a recommendation. The mock
+   supplies no current assessment. server/roadmapRoutes.js:32 explicitly rejects
+   saving unless snapshot.hybrid.status is READY. The test's earlier academic-only
+   save contract conflicts with that existing guard. No actual database is used.
+
+Disposition and follow-up
+-------------------------
+Preserve both current production behaviour and these failing tests in this task.
+The owner needs a separate decision on the intended legacy hybrid contract before
+revising its implementation/specification and updating corresponding assertions
+with meaningful replacement coverage. Adding an arbitrary assessment fixture or
+deleting assertions just to turn tests green would hide the contract question.
+
+The new preview is deliberately different: ASSESSMENT follows current expressed
+interest, CUSTOM needs no assessment, and neither mode saves a roadmap. Phase 2
+must not bypass the old save guard. Course-anchored saving needs a separately
+approved future endpoint and version-compatible history/report handling.
+
+No MySQL records, assessment results, academicTree.js, legacy roadmap service,
+saved snapshots or historical test expectations were changed during investigation.

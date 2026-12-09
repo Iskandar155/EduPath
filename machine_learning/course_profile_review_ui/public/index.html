@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EduPath · Local Research Review</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body><header><div class="wrap"><p class="eyebrow">EDUPATH · RESEARCH ONLY</p><h1>Business pilot review</h1><p>Review proposed course profiles, then make your own judgements on 36 synthetic pairs. No model training or admission decisions.</p></div></header>
+<div class="wrap">
+ <aside class="notice">This tool is separate from the student application. All academic emphasis is a research assumption, not an official university requirement. Nothing is adopted automatically.</aside>
+ <section class="toolbar" aria-label="Researcher and navigation"><label>Your actual researcher reference <input id="researcher" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Enter your own pseudonymous reference" aria-describedby="researcher-help"></label><small id="researcher-help">3–40 uppercase letters, digits, hyphens or underscores; start with a letter. Do not use student names or contact details.</small>
+ <nav aria-label="Review stages"><button data-view="profiles" type="button">1. Course profiles</button><button data-view="pairs" type="button">2. Pair reviews</button><button data-view="ai" type="button">AI Draft Suggestions</button><button data-view="export" type="button">3. Validate &amp; export</button><button id="reload" class="secondary" type="button">Reload saved state</button></nav></section>
+ <section id="progress" aria-label="Review progress"></section>
+ <p id="message" role="status" aria-live="polite"></p>
+ <main id="content" aria-busy="true"><p>Loading local research workspace…</p></main>
+ <footer><p id="checkpoint"></p><p>Submitted actions are saved as new local checkpoints. Unsaved typing is not retained. No MySQL or production EduPath changes.</p></footer>
+</div></body></html>

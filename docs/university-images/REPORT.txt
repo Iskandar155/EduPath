@@ -1,0 +1,103 @@
+UNIVERSITY IMAGES — 22 November 2026
+
+SUBSEQUENT UTHM PHOTO REPLACEMENT
+The user supplied UTHMPIC.jpg. UTHM now uses student-residence.jpg and its
+640/1280 WebP copies, not the earlier fountain photo described below.
+Caption and descriptive alt text identify the student residential college entrance,
+not the main university entrance or library. Source is labelled user-supplied;
+the old official-page attribution is not attached to this uploaded photo.
+The original uploaded JPEG is preserved byte-for-byte (SHA-256:
+8a8e6f66dfc71abc3050490b8f4bf9f8dee2df4ba64c084bc63c35cabb16c844).
+UTHM-only display framing: object-fit:cover, object-position:50% 100%, ratio 2:1.
+All 22 pre-existing image files retain their prior checksums, including both logos,
+other university assets and the unused fountain files (kept for recovery).
+No MySQL/programme data changed. Build PASS; 148 unit tests PASS; 31 browser checks
+PASS at 360/768/1440 px, including the new photo, framing, caption and alt text.
+Changes: src/universityAssets.js, src/UniversityMedia.jsx,
+scripts/prepare-university-photos.js (optional university-only filter),
+scripts/download-university-images.js (truthful uploaded-image provenance),
+tests/node/universityAssets.test.js, scripts/test-university-images.js,
+three new public/images/universities/uthm/student-residence* assets,
+source manifest, screenshots and test evidence. Existing EduPath branding unchanged.
+
+INITIAL IMPLEMENTATION RECORD (historical; UTHM photo superseded above)
+
+Scope
+Only university-related presentation and assets changed. No MySQL, Prisma, server, Decision Tree, entry requirements or student data changes. Existing EduPath Logo component, branding stylesheet, original logo, main entry and HTML metadata have unchanged SHA-256 hashes. No new EduPath branding folder. Sidebar, login and dashboard branding were not edited.
+
+Assets
+Vite uses the project's public directory (no custom publicDir in vite.config.js).
+Created public/images/universities/{uitm,upsi,uthm,utm}/.
+Each contains an official logo, a real campus/environment JPG, and 640/1280 WebP delivery copies. The originals are preserved; WebP copies are proportional resize/encoding only, without generative edits or colour changes. Logos are rendered with object-fit:contain, without cropping or recolouring.
+UiTM's original 13 MB photograph is delivered as approximately 70 KB or 256 KB WebP according to viewport. Other web photo variants are approximately 47–150 KB.
+
+Sources
+UiTM logo: https://uitm.edu.my/en/discover-uitm/corporate-information/uitm-logo
+UiTM photo: https://uitm.edu.my/en/discover-uitm/about-uitm
+UPSI logo: https://www.upsi.edu.my/legacy/
+UPSI photo: https://www.upsi.edu.my/
+UTHM logo (2026): https://korporat.uthm.edu.my/en/downloads/8-logo/9-logo-rasmi-uthm
+UTHM photo: https://www.uthm.edu.my/en/about/overview/background
+UTM logo: https://brand.utm.my/use-of-logo/
+UTM photo: https://www.utm.my/about/
+Exact public download URLs, source pages and original-file checksums: assets.json.
+No authentication or restricted asset download was bypassed. UTM's public website logo was used, not its restricted Google Drive package.
+These are university-owned logos/photos, not freely licensed original EduPath artwork. Educational identification does not imply university endorsement or a public redistribution licence. Before public deployment, review each institution's terms; UTM's logo guidance explicitly describes a design review process.
+
+UI
+- Official logos replace letter-only university badges in selection cards, detail headers and existing university favorites.
+- Campus photographs replace the generic building illustration. Captions link to their official source page.
+- The existing campus-location disclaimer remains. Photos are illustrative university surroundings, not programme-specific campus assignments.
+- Official Website tab now shows logo, university name, a verified HTTPS main website link and BM/English new-tab guidance.
+- Education Roadmap uses compact logos beside the actual programme provider code. Unknown/national providers are not assigned a university logo.
+- Logo load failure falls back to university code. Photo load failure shows a clear BM/English message.
+- Existing programme/course content, requirements and compact Courses-tab layout retained.
+
+Source files changed
+src/App.jsx (university-specific rendering and media import only)
+src/StudentProgrammeView.jsx (optional provider logo, default off)
+src/EducationRoadmap.jsx (enables that presentation-only option)
+
+Files added
+src/UniversityMedia.jsx
+src/universityAssets.js
+src/university-media.css
+public/images/universities/uitm/logo-official.png
+public/images/universities/upsi/logo.png
+public/images/universities/uthm/logo.png
+public/images/universities/utm/logo.png
+public/images/universities/{uitm,upsi,uthm,utm}/campus.jpg
+public/images/universities/{uitm,upsi,uthm,utm}/campus-640.webp
+public/images/universities/{uitm,upsi,uthm,utm}/campus-1280.webp
+scripts/inspect-university-images.js
+scripts/download-university-images.js
+scripts/prepare-university-photos.js
+scripts/test-university-images.js
+tests/node/universityAssets.test.js
+docs/university-images/ (this report, source manifest, test results and screenshots)
+dist/ regenerated by Vite build.
+
+Verification
+- npm run build: PASS. Existing large-JavaScript-chunk warning remains (~910 KB), not a build failure.
+- npm test: 148 tests PASS.
+- Live browser test: 31 checks PASS; all four university logos/photos loaded.
+- 16 image URLs served HTTP 200 with image content types.
+- All four universities tested at 360, 768 and 1440 px in About and Official Website views; no document overflow.
+- BM/English website text, official links, image-failure fallbacks checked.
+- Live current Education Roadmap displayed four loaded provider logos.
+- No JavaScript page errors; tests blocked non-GET API requests, zero API writes.
+- Existing EduPath branding hashes unchanged.
+- Desktop and mobile screenshots visually inspected.
+- Full CRUD workflows were not re-run for this image-only change.
+
+Commands (PowerShell)
+npm run build
+npm test
+node scripts/download-university-images.js
+$env:EDUPATH_SHARP_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/dist/index.mjs'
+node scripts/prepare-university-photos.js
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-university-images.js
+
+Existing Vite/API/Nginx processes reused. No package installs, service restarts, migrations or database mutations.
+Open http://edupath.test:8080/student/universities (student login required).

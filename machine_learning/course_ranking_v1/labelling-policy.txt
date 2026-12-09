@@ -1,0 +1,78 @@
+PHASE 4C: PROVISIONAL SYNTHETIC COURSE ALIGNMENT POLICY v1
+NOT EXPERT VALIDATED. NOT HUMAN REVIEWS. NOT STUDENT OUTCOMES.
+
+This is a separate experiment. It does not use or bypass Phase 4A's reviewed
+training export, and never promotes Phase 4B UNKNOWN decisions to approved ones.
+Original 100 synthetic profiles, previous labels, models and rubrics are intact.
+
+DATA
+Generate 300 new pseudonymous, entirely artificial student profiles, seed 412.
+Each has random grades from the existing EduPath grade scale for 12 catalogue
+subject codes, with 6% independent missingness. This is NOT a population model.
+Pair every profile with 27 artificial course-concept masks: 12 single subjects
+and 15 pairs among MATH, SCI, BI, BM, HIST, CS. These concepts are not universities
+or real catalogue courses. No programme requirements are invented for them.
+8,100 pairs; 7,425 complete provisional labels; 675 missing-evidence deferrals.
+
+Course-specific features in inference come ONLY from the separately versioned
+curriculum candidate registry, not programme names, prestige or entry grades.
+The registry currently contains four draft source-backed programme/offering
+mappings; CS/ASK ambiguity blocks one. These are tentative topic bridges, not
+validated course-readiness evidence. They do not certify a campus/session.
+
+FEATURES
+Grade points reuse shared/academics.js:
+A+ 10, A 9, A- 8, B+ 7, B 6, C+ 5.5, C 5, D 3, E 1, F 0.
+For the mapped subjects only: arithmetic mean, minimum, count, plus 12 subject
+membership flags. No course-specific academic weights or minimum grades.
+University/programme/offering/student IDs, workflow mode, interest scores,
+assessment outcome, prestige and admissions requirements are NOT predictors.
+The field is an upstream catalogue filter, not a training target/predictor.
+Missing or conflicting mapped grades abstain; missing is never F or zero.
+The current model supports only its documented single/pair mask domain.
+
+PROVISIONAL LABELS (simulation assumptions, not official standards)
+- HIGHER_RECORDED_FOUNDATION: mapped mean >= 7 and mapped minimum >= 5.
+- MIXED_FOUNDATION: otherwise mapped mean >= 5.
+- PREPARATION_FOCUS: otherwise, with complete mapped evidence.
+- Missing mapped grade: null target, excluded from supervised fit/evaluation.
+These numerical boundaries are explicitly experimental design choices. No
+university or educator has approved them. They are not admission cutoffs and
+must not be described as validated thresholds for suitability.
+Equal topic treatment is a simplifying simulation assumption, not evidence
+that all real course topics are equally demanding or equally important.
+
+TRAINING / EVALUATION
+Genuine sklearn DecisionTreeClassifier(max_depth=4,min_samples_leaf=8,seed=412).
+Student-grouped 80/20 split: 240 groups training, 60 holdout, zero overlap.
+5-fold GroupKFold on training groups only, no hyperparameter search or holdout
+tuning. Grade encoding/aggregation are fixed, not fitted to the whole dataset.
+Compare a most-frequent DummyClassifier on the same split.
+
+The model learned a depth-2, three-leaf tree using relevant_mean only.
+100% agreement is expected for a simple deterministic synthetic policy. It is
+NOT a discovery of educational truth. The mask affects which grades enter the
+mean even though its direct impurity importance is zero. No feature importance
+was forced. The minimum adds no useful split for these generated single/pair
+grade combinations. A zero train/holdout gap does not prove real-world validity.
+
+RANKING
+The server actually loads the trained artifact through local Python and calls
+DecisionTreeClassifier.predict. It does NOT run provisional_label at inference.
+Predicted classes order the experiment: higher, mixed, preparation focus.
+No probabilities, admission percentage or academic suitability score are shown.
+Equal predicted classes are ties. Official code/name/ID only provide a stable
+display order inside a tie, never an academic advantage. At most 3 distinct
+programme IDs; campus offerings do not consume extra programme slots.
+The selected predicted offering ID is retained; predictions do not propagate
+to other campuses. A different offering remains available for explicit choice.
+Low grades never delete an option; unranked and non-top-three courses can be
+selected and used to generate a course-anchored roadmap.
+
+WHAT THIS DOES NOT ESTABLISH
+No educational outcome accuracy, expert approval, admission eligibility,
+validated readiness, curriculum currency or comparative university quality.
+Real-catalogue coverage currently supports at most ONE ranked programme in
+each of three field/level combinations. A real within-field Top 3 ordering
+cannot be demonstrated until more distinct, source-backed mappings exist.
+Counterfactual Top 3/order tests use explicitly synthetic course fixtures.

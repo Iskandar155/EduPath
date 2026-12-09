@@ -1,0 +1,427 @@
+{
+  "provenance": "ILLUSTRATIVE_AI_ASSISTED_NOT_INDEPENDENT_HUMAN_REVIEW",
+  "common_uncertainty": "Grade/assessment dates, topic-level performance, explicit student preferences, practical skills, projects, school opportunities and computing/business-specific subjects are not supplied. Interest totals describe expressed interest, not aptitude. Form 3 grades do not establish SPM or university eligibility.",
+  "profiles": [
+    {
+      "profile_id": "DEMO-001",
+      "academic_strengths": "English A+ and History A+ are the highest recorded grades; Science A and Bahasa Melayu A are also above Mathematics B+ on the existing grade scale. These are subject results, not proof of communication or technical aptitude.",
+      "preparation_needs": "Review Mathematics topics before discussing quantitatively demanding routes; B+ is relatively lower within this profile, not a failed prerequisite. Maintain the other subjects and seek field-specific practical evidence.",
+      "interest_interpretation": "Business 13 is the strongest expressed interest, followed by ICT 12 and Accounting 10. Computing is 9 and Engineering 8. There is no highest-score tie; differences do not establish a definite preference or a final field.",
+      "fields_to_explore": [
+        "Business",
+        "ICT",
+        "Accounting",
+        "Computing"
+      ],
+      "rationale": "Discuss Business using interest 13 alongside English A+, Bahasa Melayu A and Mathematics B+. Discuss ICT using interest 12 with the same language/mathematical evidence, while requesting applied technology experience. Accounting 10 and Computing 9 remain exploratory alternatives. Science A also provides a reason to ask about Engineering, but its interest 8 is not the leading result. No unique field is justified from this snapshot alone.",
+      "uncertainty": "Business and ICT interest totals differ by only one point; no validated margin is supplied to treat that as decisive. Computing versus ICT and Business versus Accounting need evidence beyond these general subjects.",
+      "fields": {
+        "Computing": [
+          "Mathematics B+; English A+. No computing-specific subject or project evidence is supplied.",
+          "insufficient",
+          "Computing 9 is below Business 13 and ICT 12. Quantitative/language results allow discussion, but neither proves computing aptitude.",
+          "possible",
+          "Review Mathematics topics and ask for actual computing-subject or project evidence. Do not infer coding skill."
+        ],
+        "ICT": [
+          "Mathematics B+; English A+; Bahasa Melayu A. No applied ICT performance is recorded.",
+          "insufficient",
+          "ICT 12 is second to Business 13. Consider this expressed interest together with the recorded grades, not as a prediction of practical ICT ability.",
+          "possible",
+          "Seek evidence of applied technology tasks and identify any mathematics support needs before making a stronger judgement."
+        ],
+        "Business": [
+          "English A+; Bahasa Melayu A; Mathematics B+. No Business subject grade is supplied.",
+          "insufficient",
+          "Business 13 leads. The language and mathematics grades provide a separate preparation discussion, but a top score is not automatically a Business label.",
+          "possible",
+          "Discuss quantitative business examples and communication tasks; verify actual experience rather than assuming aptitude."
+        ],
+        "Accounting": [
+          "Mathematics B+; English A+. No Accounting subject or assessed accuracy evidence is supplied.",
+          "insufficient",
+          "Accounting 10 is below Business 13 and ICT 12. Consider it as an alternative with the Mathematics result, without inferring attention to detail.",
+          "possible",
+          "Review quantitative foundations and seek an introductory accounting task or student explanation before distinguishing Accounting from Business."
+        ],
+        "Engineering": [
+          "Science A; Mathematics B+. Practical/design evidence is missing.",
+          "mixed",
+          "Engineering 8 is the lowest of the five totals despite Science A. The academic snapshot and expressed direction are not identical; ask rather than impose a pathway.",
+          "possible",
+          "Review Mathematics topic evidence and ask whether engineering activities are genuinely of interest. Lower relative interest is not permanent unsuitability."
+        ]
+      },
+      "provenance": "ILLUSTRATIVE_AI_ASSISTED_NOT_INDEPENDENT_HUMAN_REVIEW",
+      "academic_source": {
+        "mathematics": "B+",
+        "science": "A",
+        "english": "A+",
+        "bahasa_melayu": "A",
+        "history": "A+"
+      },
+      "interest_source": {
+        "Computing": 9,
+        "ICT": 12,
+        "Business": 13,
+        "Accounting": 10,
+        "Engineering": 8
+      },
+      "leading_expressed_interests": [
+        "Business"
+      ],
+      "interest_order_descending": [
+        "Business",
+        "ICT",
+        "Accounting",
+        "Computing",
+        "Engineering"
+      ],
+      "reviewer_id": null,
+      "review_status": null,
+      "approval": null,
+      "proposed_field": null,
+      "final_target_field": null,
+      "training_eligible": false,
+      "independent_review": false
+    },
+    {
+      "profile_id": "DEMO-002",
+      "academic_strengths": "English A+ is the highest recorded grade. Mathematics A- and History A- provide additional academic evidence; Bahasa Melayu B+ and Science B are also recorded.",
+      "preparation_needs": "For a possible engineering discussion, inspect Science B topic-level performance alongside Mathematics A-. This is a preparation question, not a university threshold. Seek practical ICT/design evidence and maintain language learning.",
+      "interest_interpretation": "ICT 15 leads; Engineering 12 and Accounting 11 follow. Computing 6 and Business 4 are lower relative totals. There are no ties. A score of 15 is not an admission or success probability.",
+      "fields_to_explore": [
+        "ICT",
+        "Engineering",
+        "Accounting"
+      ],
+      "rationale": "ICT exploration is supported as a discussion topic by interest 15 plus Mathematics A- and English A+, with practical evidence still missing. Engineering 12 can be explored using Mathematics A- and Science B, with a topic-specific preparation plan. Accounting 11 is another option using the mathematical evidence. Strong English does not automatically justify Business when its expressed interest is 4; ask about the difference. Do not convert ICT 15 into a final label.",
+      "uncertainty": "ICT 15 versus Computing 6 shows different expressed interests, but does not establish applied ICT skill or inability in Computing. The five general subjects cannot demonstrate the practical distinction.",
+      "fields": {
+        "Computing": [
+          "Mathematics A-; English A+. No computing-subject or programming evidence is recorded.",
+          "insufficient",
+          "Computing 6 is lower than ICT 15 despite relevant general academic results. Ask about the different activities represented by the two fields; do not infer dislike or inability.",
+          "possible",
+          "Request a description of actual computing experience. Do not route to Computing simply because it shares broad technology preparation."
+        ],
+        "ICT": [
+          "Mathematics A-; English A+; Bahasa Melayu B+. Applied ICT evidence is absent.",
+          "insufficient",
+          "ICT 15 leads. The mathematical/language results are separate preparation evidence, not verification of practical ICT aptitude.",
+          "possible",
+          "Explore applied technology tasks and collect genuine experience or project evidence before a stronger field judgement."
+        ],
+        "Business": [
+          "English A+; Bahasa Melayu B+; Mathematics A-. No Business-specific performance is supplied.",
+          "insufficient",
+          "Business 4 is the lowest total. Academic preparation may allow exploration, but do not claim assessment alignment or impose Business because of strong grades.",
+          "possible",
+          "Clarify whether any business activity is of interest; retain the distinction between academic opportunity and expressed interest."
+        ],
+        "Accounting": [
+          "Mathematics A-; English A+. Accounting knowledge and assessed accuracy are unknown.",
+          "insufficient",
+          "Accounting 11 is below ICT 15 and Engineering 12. The mathematical result gives a reason to discuss this alternative, not to assume accounting aptitude.",
+          "possible",
+          "Seek introductory accounting evidence and review quantitative application skills without inventing a grade requirement."
+        ],
+        "Engineering": [
+          "Mathematics A-; Science B. No design or practical engineering evidence is supplied.",
+          "mixed",
+          "Engineering 12 is second to ICT 15. Consider it alongside both subject results, noting that Science is lower than Mathematics on the recorded scale.",
+          "possible",
+          "Inspect Science topics and quantitative problem solving; suggest preparation rather than declaring eligibility or unsuitability."
+        ]
+      },
+      "provenance": "ILLUSTRATIVE_AI_ASSISTED_NOT_INDEPENDENT_HUMAN_REVIEW",
+      "academic_source": {
+        "mathematics": "A-",
+        "science": "B",
+        "english": "A+",
+        "bahasa_melayu": "B+",
+        "history": "A-"
+      },
+      "interest_source": {
+        "Computing": 6,
+        "ICT": 15,
+        "Business": 4,
+        "Accounting": 11,
+        "Engineering": 12
+      },
+      "leading_expressed_interests": [
+        "ICT"
+      ],
+      "interest_order_descending": [
+        "ICT",
+        "Engineering",
+        "Accounting",
+        "Computing",
+        "Business"
+      ],
+      "reviewer_id": null,
+      "review_status": null,
+      "approval": null,
+      "proposed_field": null,
+      "final_target_field": null,
+      "training_eligible": false,
+      "independent_review": false
+    },
+    {
+      "profile_id": "DEMO-003",
+      "academic_strengths": "English A and Science A- are the highest recorded grades. Mathematics B+ and History B+ provide further evidence; Bahasa Melayu is B.",
+      "preparation_needs": "Review Mathematics topic foundations for quantitative options and Bahasa Melayu B communication tasks where relevant. These are relative preparation questions, not failed requirements or inferred skill deficits.",
+      "interest_interpretation": "Business 11 is the strongest expressed interest. Computing 8, Engineering 7, ICT 6 and Accounting 4 follow. There are no ties. No validated absolute high-interest threshold is available.",
+      "fields_to_explore": [
+        "Business",
+        "Computing",
+        "Engineering"
+      ],
+      "rationale": "Discuss Business 11 together with English A, Bahasa Melayu B and Mathematics B+. Computing 8 is a secondary option for exploring the mathematical/language preparation, not a claimed leading interest. Engineering 7 can be discussed because Science A- and Mathematics B+ provide academic evidence, but the assessment points relatively more toward Business. This contrast should be explored with the student rather than resolved by forcing the strongest Science grade into an engineering label.",
+      "uncertainty": "General Science strength does not demonstrate Engineering preference or practical aptitude. Business 11 is highest only relative to this profile; the score is not a validated readiness judgement.",
+      "fields": {
+        "Computing": [
+          "Mathematics B+; English A. Computing-specific performance is unknown.",
+          "insufficient",
+          "Computing 8 is second to Business 11. General grades and this expressed interest permit an exploratory conversation, not a firm classification.",
+          "possible",
+          "Seek computing-subject/project evidence and inspect Mathematics topics; do not infer coding skill from grades."
+        ],
+        "ICT": [
+          "Mathematics B+; English A; Bahasa Melayu B. Applied technology evidence is missing.",
+          "insufficient",
+          "ICT 6 is below Business 11 and Computing 8. Do not treat a broad technology category as proof of ICT alignment.",
+          "possible",
+          "Ask about applied ICT activities and actual experience if the student wants to explore this alternative."
+        ],
+        "Business": [
+          "English A; Bahasa Melayu B; Mathematics B+. No Business-specific subject result is supplied.",
+          "insufficient",
+          "Business 11 leads. Link that interest to the recorded language and mathematical preparation, while leaving business aptitude unverified.",
+          "possible",
+          "Discuss quantitative business tasks and communication practice; ask for actual experiences before narrowing the field."
+        ],
+        "Accounting": [
+          "Mathematics B+; English A. Accounting-specific evidence is absent.",
+          "insufficient",
+          "Accounting 4 is the lowest total, unlike Business 11. Do not collapse Business and Accounting into one interest despite shared general academic preparation.",
+          "possible",
+          "Clarify interest before pursuing accounting activities; no permanent exclusion or assumed attention to detail."
+        ],
+        "Engineering": [
+          "Science A-; Mathematics B+. No practical/design evidence is recorded.",
+          "mixed",
+          "Engineering 7 is below Business 11 and Computing 8. Science performance offers an academic reason to ask, but not evidence that Engineering is the student's strongest interest.",
+          "possible",
+          "Explore whether engineering activities appeal to the student; review mathematics preparation and obtain practical evidence if pursued."
+        ]
+      },
+      "provenance": "ILLUSTRATIVE_AI_ASSISTED_NOT_INDEPENDENT_HUMAN_REVIEW",
+      "academic_source": {
+        "mathematics": "B+",
+        "science": "A-",
+        "english": "A",
+        "bahasa_melayu": "B",
+        "history": "B+"
+      },
+      "interest_source": {
+        "Computing": 8,
+        "ICT": 6,
+        "Business": 11,
+        "Accounting": 4,
+        "Engineering": 7
+      },
+      "leading_expressed_interests": [
+        "Business"
+      ],
+      "interest_order_descending": [
+        "Business",
+        "Computing",
+        "Engineering",
+        "ICT",
+        "Accounting"
+      ],
+      "reviewer_id": null,
+      "review_status": null,
+      "approval": null,
+      "proposed_field": null,
+      "final_target_field": null,
+      "training_eligible": false,
+      "independent_review": false
+    },
+    {
+      "profile_id": "DEMO-004",
+      "academic_strengths": "Mathematics A- is the highest recorded grade, followed by History B+ and Science B. English and Bahasa Melayu are both C+.",
+      "preparation_needs": "Discuss English and Bahasa Melayu C+ comprehension/writing preparation using topic evidence. Do not assume a specific language deficit or invent an entry cutoff. Maintain quantitative study and inspect Science topics if considering Engineering.",
+      "interest_interpretation": "Business 12 leads, with Accounting 11 and Computing 10 nearby. ICT is 7 and Engineering 6. There are no ties; one-point differences between the first three scores are not a validated rule for selecting one field.",
+      "fields_to_explore": [
+        "Business",
+        "Accounting",
+        "Computing"
+      ],
+      "rationale": "Business 12 and Accounting 11 can both be discussed alongside Mathematics A-. English/Bahasa Melayu C+ suggest a preparation conversation rather than automatic exclusion. Computing 10 is also worth exploring using Mathematics A-, with language and computing-specific evidence still needed. Engineering 6 is lower despite the mathematical grade; strong Mathematics alone should not impose Engineering. Keep alternatives open until the reviewer can distinguish interests and practical evidence.",
+      "uncertainty": "Business, Accounting and Computing totals are close. No accounting accuracy, business experience or coding evidence is supplied, and no calibrated grade-to-readiness anchors have been approved.",
+      "fields": {
+        "Computing": [
+          "Mathematics A-; English C+. No computing-specific result or project evidence is supplied.",
+          "mixed",
+          "Computing 10 follows Business 12 and Accounting 11. Mathematics supplies academic evidence, while language preparation and specific computing experience still need discussion.",
+          "possible",
+          "Review language comprehension tasks and seek computing experience. Do not equate English C+ with a failed Computing prerequisite."
+        ],
+        "ICT": [
+          "Mathematics A-; English C+; Bahasa Melayu C+. Applied ICT performance is unknown.",
+          "mixed",
+          "ICT 7 is below the three leading totals. Quantitative results alone do not show practical ICT interest or skill.",
+          "possible",
+          "Discuss language preparation and applied technology activities if the student is interested; collect actual experience."
+        ],
+        "Business": [
+          "Mathematics A-; English C+; Bahasa Melayu C+. Business-specific performance is absent.",
+          "mixed",
+          "Business 12 leads. Consider the quantitative grade and expressed interest together, while documenting language preparation needs instead of assuming complete readiness.",
+          "possible",
+          "Review communication and quantitative business tasks. Do not turn a highest-interest score into an automatic label."
+        ],
+        "Accounting": [
+          "Mathematics A-; English C+. Accounting knowledge and assessed precision are unknown.",
+          "mixed",
+          "Accounting 11 is one point below Business 12. Mathematics gives a reason to explore both; it does not establish accounting aptitude or resolve that small score difference.",
+          "possible",
+          "Seek accounting-specific task evidence and review language comprehension. Preserve uncertainty between Business and Accounting."
+        ],
+        "Engineering": [
+          "Mathematics A-; Science B. Practical/design evidence is absent.",
+          "mixed",
+          "Engineering 6 is the lowest total. The academic snapshot offers possible preparation, but no assessment basis for calling Engineering the strongest interest.",
+          "possible",
+          "Ask about engineering activities only as an alternative; inspect Science topics and never force a field because Mathematics is the strongest grade."
+        ]
+      },
+      "provenance": "ILLUSTRATIVE_AI_ASSISTED_NOT_INDEPENDENT_HUMAN_REVIEW",
+      "academic_source": {
+        "mathematics": "A-",
+        "science": "B",
+        "english": "C+",
+        "bahasa_melayu": "C+",
+        "history": "B+"
+      },
+      "interest_source": {
+        "Computing": 10,
+        "ICT": 7,
+        "Business": 12,
+        "Accounting": 11,
+        "Engineering": 6
+      },
+      "leading_expressed_interests": [
+        "Business"
+      ],
+      "interest_order_descending": [
+        "Business",
+        "Accounting",
+        "Computing",
+        "ICT",
+        "Engineering"
+      ],
+      "reviewer_id": null,
+      "review_status": null,
+      "approval": null,
+      "proposed_field": null,
+      "final_target_field": null,
+      "training_eligible": false,
+      "independent_review": false
+    },
+    {
+      "profile_id": "DEMO-005",
+      "academic_strengths": "Science B+ and English B+ are the highest recorded grades; History B is also recorded. Bahasa Melayu is C+ and Mathematics D. These are subject results, not evidence of practical ICT skill.",
+      "preparation_needs": "Prioritise a topic-level review of Mathematics D and a realistic support plan for quantitatively demanding options. Review Bahasa Melayu C+ where communication preparation is relevant. Do not infer inability or treat a Form 3 result as an SPM entry decision.",
+      "interest_interpretation": "ICT 13 leads. Accounting 11 and Engineering 11 are tied for second, followed by Business 8 and Computing 7. Preserve the second-place tie; it is not a tie for the strongest total.",
+      "fields_to_explore": [
+        "ICT",
+        "Accounting",
+        "Engineering"
+      ],
+      "rationale": "ICT 13 can be discussed with English B+ and Science B+, while Mathematics D needs its own preparation plan and practical ICT evidence remains missing. Accounting 11 and Engineering 11 are equal expressed-interest alternatives; both require a careful quantitative-preparation discussion, and Engineering also has Science B+ as recorded evidence. None should be assigned merely from the ranking. Stronger relative subject grades do not remove the Mathematics concern, and that concern does not make the pathways permanently unsuitable.",
+      "uncertainty": "The cause, recency and topic pattern of Mathematics D are unknown. Accounting and Engineering have equal totals but different preparation questions; the available general subjects cannot fully resolve the tie or establish aptitude.",
+      "fields": {
+        "Computing": [
+          "Mathematics D; English B+. No computing-specific evidence is recorded.",
+          "needs_preparation",
+          "Computing 7 is the lowest total. English is relatively stronger, but neither that result nor the interest score answers the quantitative-preparation question.",
+          "possible",
+          "Review Mathematics topics and clarify interest before seeking computing-task evidence. Do not infer inability or an admission outcome."
+        ],
+        "ICT": [
+          "English B+; Mathematics D; Bahasa Melayu C+. Practical ICT performance is unknown.",
+          "needs_preparation",
+          "ICT 13 leads. Treat it as an interest-led exploration topic alongside language evidence, while keeping Mathematics D and missing practical evidence visible.",
+          "possible",
+          "Plan mathematics support, discuss language preparation and seek applied ICT evidence. Do not imply every ICT programme has identical requirements."
+        ],
+        "Business": [
+          "English B+; Bahasa Melayu C+; Mathematics D. No Business-specific performance is supplied.",
+          "needs_preparation",
+          "Business 8 is below ICT 13 and the two scores of 11. Discuss it only as an alternative with both language results and the quantitative concern, not as an automatic easier route.",
+          "possible",
+          "Review quantitative business tasks and language preparation if the student wants to explore Business; do not assume it avoids Mathematics."
+        ],
+        "Accounting": [
+          "Mathematics D; English B+. No Accounting subject or assessed accuracy evidence is supplied.",
+          "needs_preparation",
+          "Accounting 11 ties Engineering for second, below ICT 13. Retain that expressed interest while documenting the Mathematics preparation question; no aptitude or eligibility conclusion follows.",
+          "possible",
+          "Seek topic-level mathematics evidence and introductory accounting experience. Keep the tie unresolved without further evidence."
+        ],
+        "Engineering": [
+          "Science B+; Mathematics D. Practical/design evidence is unknown.",
+          "needs_preparation",
+          "Engineering 11 ties Accounting for second. Science B+ supplies separate academic evidence, but it does not cancel the Mathematics concern or make this the leading interest.",
+          "possible",
+          "Discuss mathematics support and practical/design interests. Preserve the Accounting/Engineering tie rather than inventing a final field."
+        ]
+      },
+      "provenance": "ILLUSTRATIVE_AI_ASSISTED_NOT_INDEPENDENT_HUMAN_REVIEW",
+      "academic_source": {
+        "mathematics": "D",
+        "science": "B+",
+        "english": "B+",
+        "bahasa_melayu": "C+",
+        "history": "B"
+      },
+      "interest_source": {
+        "Computing": 7,
+        "ICT": 13,
+        "Business": 8,
+        "Accounting": 11,
+        "Engineering": 11
+      },
+      "leading_expressed_interests": [
+        "ICT"
+      ],
+      "interest_order_descending": [
+        "ICT",
+        "Accounting",
+        "Engineering",
+        "Business",
+        "Computing"
+      ],
+      "reviewer_id": null,
+      "review_status": null,
+      "approval": null,
+      "proposed_field": null,
+      "final_target_field": null,
+      "training_eligible": false,
+      "independent_review": false
+    }
+  ],
+  "ai_example_exposed_profile_ids": [
+    "DEMO-001",
+    "DEMO-002",
+    "DEMO-003",
+    "DEMO-004",
+    "DEMO-005"
+  ],
+  "labels_generated": 0,
+  "human_reviews_created": 0,
+  "models_retrained": false
+}

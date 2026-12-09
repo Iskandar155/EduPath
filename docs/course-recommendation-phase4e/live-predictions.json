@@ -1,0 +1,249 @@
+{
+  "testedAt": "2026-12-09T04:41:12.881Z",
+  "status": "PASS",
+  "catalogue": "LIVE_PRISMA_MYSQL",
+  "studentEvidence": "SYNTHETIC_FIXTURE_NOT_ACTUAL_STUDENT",
+  "databaseMutations": 0,
+  "actualStudentQueries": 0,
+  "model": "five-field-v1",
+  "generatedWithoutSaving": 5,
+  "readOperations": 20,
+  "observations": [
+    {
+      "field": "COMPUTING",
+      "mode": "CUSTOM",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 14,
+      "predictions": [
+        {
+          "programmeId": 414,
+          "offeringId": 376,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 417,
+          "offeringId": 379,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 413,
+          "offeringId": 375,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "COMPUTING",
+      "mode": "ASSESSMENT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 14,
+      "predictions": [
+        {
+          "programmeId": 414,
+          "offeringId": 376,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 417,
+          "offeringId": 379,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 413,
+          "offeringId": 375,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "ICT",
+      "mode": "CUSTOM",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 2,
+      "predictions": [
+        {
+          "programmeId": 187,
+          "offeringId": 1873,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 363,
+          "offeringId": 325,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "ICT",
+      "mode": "ASSESSMENT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 2,
+      "predictions": [
+        {
+          "programmeId": 187,
+          "offeringId": 1873,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 363,
+          "offeringId": 325,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "mode": "CUSTOM",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 20,
+      "predictions": [
+        {
+          "programmeId": 165,
+          "offeringId": 1812,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 167,
+          "offeringId": 1822,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 169,
+          "offeringId": 1836,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "mode": "ASSESSMENT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 20,
+      "predictions": [
+        {
+          "programmeId": 165,
+          "offeringId": 1812,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 167,
+          "offeringId": 1822,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 169,
+          "offeringId": 1836,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "ACCOUNTING",
+      "mode": "CUSTOM",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 2,
+      "predictions": [
+        {
+          "programmeId": 115,
+          "offeringId": 1729,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 449,
+          "offeringId": 411,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "ACCOUNTING",
+      "mode": "ASSESSMENT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 2,
+      "predictions": [
+        {
+          "programmeId": 115,
+          "offeringId": 1729,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 449,
+          "offeringId": 411,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "ENGINEERING",
+      "mode": "CUSTOM",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 55,
+      "predictions": [
+        {
+          "programmeId": 404,
+          "offeringId": 366,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 400,
+          "offeringId": 362,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 399,
+          "offeringId": 361,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "field": "ENGINEERING",
+      "mode": "ASSESSMENT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "candidates": 55,
+      "predictions": [
+        {
+          "programmeId": 404,
+          "offeringId": 366,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 400,
+          "offeringId": 362,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        },
+        {
+          "programmeId": 399,
+          "offeringId": 361,
+          "label": "STRONG_FOUNDATION",
+          "rank": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+EDUPATH FUTURE LABELLING RUBRIC - DRAFT FOR REVIEW, NOT VALIDATED
+==============================================================
+
+Status and intended decision
+----------------------------
+This proposed rubric has NOT been approved by teachers, counsellors or domain
+experts, and has NOT been applied to any profile. It creates no new target labels.
+It is a structured review procedure, not a new scoring formula or live classifier.
+
+Proposed target: a supported field for a Form 3 student to explore next, considering
+both current academic preparation and expressed career interests. NOT university
+eligibility, admission probability, innate ability, or eventual career success.
+
+Supported candidates: Computing, ICT, Business, Accounting and Engineering.
+Allow several supported candidates, insufficient evidence, and unresolved cases.
+Do not force every student into exactly one field simply to train a classifier.
+Expert-reviewed labels would represent an agreed guidance judgement, not proven
+future outcomes. Outcome claims would require separate longitudinal validation.
+
+1. Evidence packet (same packet for both reviewers)
+-------------------------------------------------
+- Pseudonymous profile ID; synthetic versus real origin clearly identified.
+- Available Form 3 grades, subject names, grading scale, date and missing subjects.
+  Keep the existing grade order; do not treat a missing grade as F or zero.
+- Five completed career-interest totals (3..15), all ties and assessment date.
+  A higher score means stronger reported interest, not higher aptitude or success.
+- Separate recorded student preference/context if legitimately collected. Missing
+  preferences, activities, practical skills or school opportunities remain unknown.
+- Verified programme descriptions where relevant to understand a field. Future
+  SPM requirements may inform preparation, never direct Form 3 eligibility.
+- Do NOT show previous simulated labels, model predictions, feature importances,
+  or desired class quotas to reviewers. Prevent anchoring to the current proxy.
+
+Only use evidence available at the intended prediction time. If reviewers need
+information absent from future model inputs, identify that gap; either collect it
+appropriately or redesign the model task. Do not silently train an impossible target.
+
+2. Academic review, independently from interest review
+------------------------------------------------------
+For EACH candidate field, record:
+  observed_subjects: subject, recorded grade, date, evidence reference
+  academic_evidence: supported / mixed / needs_preparation / insufficient
+  explanation: why the recorded subjects support exploration or need preparation
+  missing_evidence: relevant subjects or contextual information not available
+
+Draft anchors for reviewers to calibrate BEFORE production labelling:
+- supported: documented relevant strengths under an agreed, written school grading
+  interpretation, with no unresolved evidence gap critical to this judgement.
+- mixed: relevant results vary; explicitly name strengths and preparation needs.
+- needs_preparation: observed relevant difficulties warrant a concrete support plan,
+  not an assertion that the student is unsuitable or cannot improve.
+- insufficient: too little reliable, current or relevant evidence to judge.
+
+No numeric grade cutoffs are invented here. Qualified reviewers must agree and
+document consistent grade-to-evidence anchors, with examples and boundary cases,
+before assigning production labels. Save the rubric revision used on every review.
+
+Provisional evidence prompts, requiring subject/counsellor review (NOT admission
+requirements and NOT an automated mapping):
+Computing: discuss mathematics/problem-solving and available language evidence;
+  record computing-related subject/project evidence only if actually available.
+ICT: discuss available mathematical/language preparation and recorded applied
+  technology interests or experience. Do not infer practical ICT skill from a score.
+Business: discuss available quantitative and communication evidence. These five
+  general subjects alone do not prove business aptitude.
+Accounting: discuss recorded quantitative evidence; do not infer accuracy,
+  attention to detail or accounting knowledge from a Mathematics grade alone.
+Engineering: discuss recorded Mathematics and Science preparation; practical or
+  design evidence remains unknown unless documented.
+
+The current five-subject CSV lacks computing, design/technology, business-specific
+subjects and assessed practical skills. Computing versus ICT and Business versus
+Accounting may therefore remain ambiguous. Neither a broad category nor one high
+subject grade is sufficient to force those distinctions. Review and revise these
+prompts using a documented educational rationale before treating them as a rubric.
+
+3. Interest review (keep scores and ties visible)
+----------------------------------------------
+For EACH field, record the actual raw score, relative position and tied peers.
+Use: leading / tied_leading / not_leading / missing, with the original values.
+Do not invent 'high interest' thresholds or reinterpret low relative rank as dislike.
+If all scores tie, record no distinction. Do not hash or randomly choose a winner.
+Record any explicit student preference separately; it must not rewrite assessment
+answers or be invented from school grades. Incomplete assessment -> insufficient
+interest evidence rather than an imputed preference presented as fact.
+
+4. Integrate both evidence streams; no forced weighting
+-----------------------------------------------------
+Academic evidence       Interest evidence       Review action
+Supported               Leading/tied leading     Candidate for exploration; cite both
+                                                  streams and a preparation step.
+Supported               Not leading              Possible alternative; discuss interest
+                                                  mismatch, do not impose a primary.
+Mixed/needs preparation Leading/tied leading     Possible interest-led option with a
+                                                  named preparation/support plan.
+Mixed/needs preparation Not leading              Seek context; no unsupported primary
+                                                  or permanent 'unsuitable' label.
+Insufficient            Any                     Defer academic judgement; record exactly
+                                                  what evidence is missing.
+Any                     Missing                 Defer integrated judgement or provide
+                                                  clearly academic-only guidance.
+
+For each proposed label, reviewers must name at least one actual academic evidence
+item AND one actual interest evidence item (or explicitly defer). Neither stream
+must always dominate. A disagreement is evidence to record, not a reason to force
+an artificial 50/50 numeric score. Preparation opportunities must be recorded or
+phrased as suggested next steps, not claimed as available at the student's school.
+
+5. Review record and resolution
+------------------------------
+Recommended record fields (blank until a human genuinely reviews):
+  profile_id, data_origin, rubric_revision, reviewer_id, review_date
+  academic_evidence_by_field, interest_evidence_by_field
+  supported_fields (zero, one or several), preferred_field (optional)
+  academic_rationale, interest_rationale, preparation_guidance
+  alternative_fields, uncertainty_reason, missing_evidence
+  review_status: pending / independently_reviewed / disagreement / adjudicated
+  adjudicator_id, adjudication_date, decision_reason (only when actually completed)
+
+Two appropriately qualified reviewers independently review the same frozen packet.
+Discuss a separate calibration pilot to clarify anchors, then freeze the rubric
+before evaluating agreement on new cases. Retain both original reviews unchanged.
+Report agreement, disagreement categories, class distributions and, for comparable
+single-label decisions, an appropriate inter-rater statistic with its limitations.
+For differing decisions, an adjudicator records evidence and reasoning; unresolved
+or equally supported fields stay unresolved/multiple. Never fabricate reviewer IDs.
+
+For a future single-label training experiment, use a primary label only after a
+documented consensus/adjudication and a defensible single-target definition.
+Report how many ambiguous/deferred cases were excluded and the selection bias this
+creates. If ambiguity is common, redesign toward multi-label/ranked guidance or
+separate academic-preparation and interest outputs rather than hiding ambiguity.
+Do not relabel cases to balance classes or make academic feature importance rise.
+
+6. Validation before any live integration
+----------------------------------------
+- Keep reviewed synthetic examples marked synthetic even after human review.
+- Obtain institutional approval and appropriate consent/privacy arrangements for
+  any real student data collection; minimise identifiers and restrict access.
+- Collect representative variation, including academic/interest disagreement,
+  ties, missing subjects and weaker results; document the sampling procedure.
+- Keep rubric calibration cases out of independent label-agreement evaluation.
+- Split all attempts for a student together; consider school/time separation when
+  the intended deployment requires it. Fit imputation and tuning on training only.
+- Pre-specify baselines, model search, class-wise metrics, uncertainty reporting,
+  error-review process and acceptance criteria before viewing a final test set.
+- Use independent labels and a genuinely new holdout. This 20-row synthetic test
+  set has already been inspected repeatedly and is for exploration only.
+- Examine whether model errors harm students or suppress options. Communicate
+  preparation opportunities and uncertainty rather than unsupported exclusions.
+- Integration is a separate approved task. Nothing here changes MySQL, live
+  academic classification, assessment scores, saved recommendations or Roadmap.
+
+Immediate next steps
+--------------------
+1. Review and approve the decision target and the draft evidence prompts.
+2. Agree grade/evidence anchors and an explicit policy for ambiguous cases.
+3. Pilot two independent reviews without exposing the old simulated targets.
+4. Revise/freeze the rubric, then collect a separate evaluation dataset.
+5. Repeat the same ablation protocol against independently reviewed labels and
+   compare preparation and interest evidence without forcing feature importance.

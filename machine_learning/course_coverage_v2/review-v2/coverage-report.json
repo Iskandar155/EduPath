@@ -1,0 +1,1324 @@
+{
+  "fields": [
+    {
+      "field": "COMPUTING",
+      "level": "DIPLOMA",
+      "visibleProgrammes": 4,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 385,
+          "officialCode": null,
+          "name": "Diploma in Computer Science",
+          "offeringIds": [
+            679,
+            680
+          ]
+        },
+        {
+          "programmeId": 79,
+          "officialCode": "CS110",
+          "name": "DIPLOMA SAINS KOMPUTER",
+          "offeringIds": [
+            623,
+            1645,
+            1646,
+            1647,
+            1648,
+            1649,
+            1650,
+            1651,
+            1652,
+            1653
+          ]
+        },
+        {
+          "programmeId": 285,
+          "officialCode": "UA4481001",
+          "name": "Diploma Sains Komputer",
+          "offeringIds": [
+            247
+          ]
+        },
+        {
+          "programmeId": 284,
+          "officialCode": "UA4481002",
+          "name": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+          "offeringIds": [
+            246
+          ]
+        }
+      ]
+    },
+    {
+      "field": "COMPUTING",
+      "level": "BACHELOR_DEGREE",
+      "visibleProgrammes": 14,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 190,
+          "officialCode": "CS250",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+          "offeringIds": [
+            1978,
+            1979,
+            1980,
+            1981,
+            1982
+          ]
+        },
+        {
+          "programmeId": 502,
+          "officialCode": "CS251",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+          "offeringIds": [
+            2000
+          ]
+        },
+        {
+          "programmeId": 503,
+          "officialCode": "CS253",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+          "offeringIds": [
+            2001
+          ]
+        },
+        {
+          "programmeId": 191,
+          "officialCode": "CS255",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER",
+          "offeringIds": [
+            1881,
+            1882,
+            1883
+          ]
+        },
+        {
+          "programmeId": 504,
+          "officialCode": "CS270",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+          "offeringIds": [
+            626
+          ]
+        },
+        {
+          "programmeId": 290,
+          "officialCode": "UA6481002",
+          "name": "Ijazah Sarjana Muda Sains Komputer Dan Teknologi Internet Perkara Dengan Kepujian",
+          "offeringIds": [
+            252
+          ]
+        },
+        {
+          "programmeId": 360,
+          "officialCode": "UB6481003",
+          "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+          "offeringIds": [
+            322,
+            574
+          ]
+        },
+        {
+          "programmeId": 359,
+          "officialCode": "UB6481004",
+          "name": "Bachelor of Computer Science (Information Security) with Honours",
+          "offeringIds": [
+            321
+          ]
+        },
+        {
+          "programmeId": 362,
+          "officialCode": "UB6481005",
+          "name": "Bachelor of Computer Science (Web Technology) with Honours",
+          "offeringIds": [
+            324,
+            575
+          ]
+        },
+        {
+          "programmeId": 414,
+          "officialCode": "UT6481002",
+          "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+          "offeringIds": [
+            376
+          ]
+        },
+        {
+          "programmeId": 417,
+          "officialCode": "UT6481003",
+          "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+          "offeringIds": [
+            379
+          ]
+        },
+        {
+          "programmeId": 415,
+          "officialCode": "UT6481004",
+          "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+          "offeringIds": [
+            377
+          ]
+        },
+        {
+          "programmeId": 416,
+          "officialCode": "UT6481005",
+          "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+          "offeringIds": [
+            378
+          ]
+        },
+        {
+          "programmeId": 413,
+          "officialCode": "UT6481006",
+          "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+          "offeringIds": [
+            375
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ICT",
+      "level": "DIPLOMA",
+      "visibleProgrammes": 1,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "CATALOGUE_HAS_FEWER_THAN_THREE",
+      "missingEvidence": [
+        {
+          "programmeId": 322,
+          "officialCode": "UB4481001",
+          "name": "Diploma Teknologi Maklumat",
+          "offeringIds": [
+            284
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ICT",
+      "level": "BACHELOR_DEGREE",
+      "visibleProgrammes": 2,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "CATALOGUE_HAS_FEWER_THAN_THREE",
+      "missingEvidence": [
+        {
+          "programmeId": 187,
+          "officialCode": "CS240",
+          "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+          "offeringIds": [
+            1873,
+            1874,
+            1875
+          ]
+        },
+        {
+          "programmeId": 363,
+          "officialCode": "UB6481001",
+          "name": "Bachelor of Information Technology with Honours",
+          "offeringIds": [
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "level": "DIPLOMA",
+      "visibleProgrammes": 7,
+      "rankableProgrammes": 1,
+      "distinctEvidenceVectors": 1,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 65,
+          "officialCode": "BA114",
+          "name": "DIPLOMA ANALISIS PELABURAN",
+          "offeringIds": [
+            621,
+            1614
+          ]
+        },
+        {
+          "programmeId": 66,
+          "officialCode": "BA117",
+          "name": "DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN)",
+          "offeringIds": [
+            1615,
+            1616
+          ]
+        },
+        {
+          "programmeId": 67,
+          "officialCode": "BA119",
+          "name": "DIPLOMA PENGAJIAN PERBANKAN",
+          "offeringIds": [
+            1617,
+            1618,
+            1619,
+            1620,
+            1621,
+            1622,
+            1623,
+            1624
+          ]
+        },
+        {
+          "programmeId": 68,
+          "officialCode": "BA132",
+          "name": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+          "offeringIds": [
+            622,
+            1625,
+            1626,
+            1627,
+            1628,
+            1629
+          ]
+        },
+        {
+          "programmeId": 69,
+          "officialCode": "BA141",
+          "name": "DIPLOMA PENGAJIAN INSURANS",
+          "offeringIds": [
+            1630
+          ]
+        },
+        {
+          "programmeId": 297,
+          "officialCode": "UA4345001",
+          "name": "Diploma Keusahawanan",
+          "offeringIds": [
+            259
+          ]
+        }
+      ]
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "visibleProgrammes": 20,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 527,
+          "officialCode": null,
+          "name": "Bachelor of Business Administration (International Business) with Honours",
+          "offeringIds": [
+            551
+          ]
+        },
+        {
+          "programmeId": 158,
+          "officialCode": "BA251",
+          "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN",
+          "offeringIds": [
+            1799
+          ]
+        },
+        {
+          "programmeId": 159,
+          "officialCode": "BA252",
+          "name": "SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN)",
+          "offeringIds": [
+            1800
+          ]
+        },
+        {
+          "programmeId": 160,
+          "officialCode": "BA262",
+          "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN)",
+          "offeringIds": [
+            1801,
+            1802,
+            1803,
+            1804,
+            1805,
+            1806
+          ]
+        },
+        {
+          "programmeId": 161,
+          "officialCode": "BA263",
+          "name": "SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN)",
+          "offeringIds": [
+            1807
+          ]
+        },
+        {
+          "programmeId": 162,
+          "officialCode": "BA264",
+          "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN)",
+          "offeringIds": [
+            1808,
+            1809
+          ]
+        },
+        {
+          "programmeId": 163,
+          "officialCode": "BA265",
+          "name": "SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN)",
+          "offeringIds": [
+            1810
+          ]
+        },
+        {
+          "programmeId": 164,
+          "officialCode": "BA266",
+          "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN)",
+          "offeringIds": [
+            1811
+          ]
+        },
+        {
+          "programmeId": 165,
+          "officialCode": "BA270",
+          "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+          "offeringIds": [
+            1812,
+            1813,
+            1814,
+            1815,
+            1816,
+            1817,
+            1818,
+            1819,
+            1820
+          ]
+        },
+        {
+          "programmeId": 166,
+          "officialCode": "BA271",
+          "name": "SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN)",
+          "offeringIds": [
+            1821
+          ]
+        },
+        {
+          "programmeId": 167,
+          "officialCode": "BA272",
+          "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+          "offeringIds": [
+            1822,
+            1823,
+            1824,
+            1825,
+            1826,
+            1827,
+            1828,
+            1829,
+            1830,
+            1831
+          ]
+        },
+        {
+          "programmeId": 168,
+          "officialCode": "BA273",
+          "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN)",
+          "offeringIds": [
+            1832,
+            1833,
+            1834,
+            1835
+          ]
+        },
+        {
+          "programmeId": 169,
+          "officialCode": "BA274",
+          "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+          "offeringIds": [
+            1836,
+            1837,
+            1838
+          ]
+        },
+        {
+          "programmeId": 170,
+          "officialCode": "BA275",
+          "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN)",
+          "offeringIds": [
+            1839
+          ]
+        },
+        {
+          "programmeId": 171,
+          "officialCode": "BA276",
+          "name": "SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN)",
+          "offeringIds": [
+            1840,
+            1841,
+            1842,
+            1843
+          ]
+        },
+        {
+          "programmeId": 172,
+          "officialCode": "BA277",
+          "name": "SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN)",
+          "offeringIds": [
+            1844
+          ]
+        },
+        {
+          "programmeId": 173,
+          "officialCode": "BA279",
+          "name": "SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN)",
+          "offeringIds": [
+            1845,
+            1846,
+            1847,
+            1848,
+            1849
+          ]
+        },
+        {
+          "programmeId": 174,
+          "officialCode": "BA280",
+          "name": "SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN)",
+          "offeringIds": [
+            1850,
+            1851,
+            1852,
+            1853,
+            1854
+          ]
+        },
+        {
+          "programmeId": 448,
+          "officialCode": "UT6342001",
+          "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+          "offeringIds": [
+            410
+          ]
+        },
+        {
+          "programmeId": 447,
+          "officialCode": "UT6345003",
+          "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+          "offeringIds": [
+            409
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ACCOUNTING",
+      "level": "DIPLOMA",
+      "visibleProgrammes": 3,
+      "rankableProgrammes": 1,
+      "distinctEvidenceVectors": 1,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 390,
+          "officialCode": null,
+          "name": "Diploma in Accounting",
+          "offeringIds": [
+            685,
+            686
+          ]
+        },
+        {
+          "programmeId": 41,
+          "officialCode": "AC120",
+          "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+          "offeringIds": [
+            1558,
+            1559
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ACCOUNTING",
+      "level": "BACHELOR_DEGREE",
+      "visibleProgrammes": 2,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "CATALOGUE_HAS_FEWER_THAN_THREE",
+      "missingEvidence": [
+        {
+          "programmeId": 115,
+          "officialCode": "AC240",
+          "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+          "offeringIds": [
+            1729,
+            1730,
+            1731,
+            1732,
+            1733,
+            1734,
+            1735,
+            1736
+          ]
+        },
+        {
+          "programmeId": 449,
+          "officialCode": "UT6344001",
+          "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+          "offeringIds": [
+            411
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ENGINEERING",
+      "level": "DIPLOMA",
+      "visibleProgrammes": 12,
+      "rankableProgrammes": 0,
+      "distinctEvidenceVectors": 0,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 386,
+          "officialCode": null,
+          "name": "Diploma in Civil Engineering",
+          "offeringIds": [
+            673,
+            674
+          ]
+        },
+        {
+          "programmeId": 393,
+          "officialCode": null,
+          "name": "Diploma in Electrical Engineering",
+          "offeringIds": [
+            675,
+            676
+          ]
+        },
+        {
+          "programmeId": 392,
+          "officialCode": null,
+          "name": "Diploma in Mechanical Engineering",
+          "offeringIds": [
+            677,
+            678
+          ]
+        },
+        {
+          "programmeId": 84,
+          "officialCode": "EC110",
+          "name": "DIPLOMA KEJURUTERAAN AWAM",
+          "offeringIds": [
+            1664,
+            1665,
+            1666,
+            1667
+          ]
+        },
+        {
+          "programmeId": 86,
+          "officialCode": "EE111",
+          "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+          "offeringIds": [
+            627,
+            1669,
+            1670,
+            1671
+          ]
+        },
+        {
+          "programmeId": 87,
+          "officialCode": "EE112",
+          "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+          "offeringIds": [
+            628,
+            1672,
+            1673
+          ]
+        },
+        {
+          "programmeId": 88,
+          "officialCode": "EH110",
+          "name": "DIPLOMA KEJURUTERAAN KIMIA",
+          "offeringIds": [
+            1674,
+            1675,
+            1676
+          ]
+        },
+        {
+          "programmeId": 89,
+          "officialCode": "EM110",
+          "name": "DIPLOMA KEJURUTERAAN MEKANIKAL",
+          "offeringIds": [
+            1677,
+            1678,
+            1679
+          ]
+        },
+        {
+          "programmeId": 321,
+          "officialCode": "UB4521002",
+          "name": "Diploma Kejuruteraan Mekanikal",
+          "offeringIds": [
+            283
+          ]
+        },
+        {
+          "programmeId": 320,
+          "officialCode": "UB4522001",
+          "name": "Diploma Kejuruteraan Elektrik",
+          "offeringIds": [
+            282
+          ]
+        },
+        {
+          "programmeId": 324,
+          "officialCode": "UB4524001",
+          "name": "Diploma Teknologi Kejuruteraan Kimia",
+          "offeringIds": [
+            286
+          ]
+        },
+        {
+          "programmeId": 319,
+          "officialCode": "UB4526001",
+          "name": "Diploma Kejuruteraan Awam",
+          "offeringIds": [
+            281
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ENGINEERING",
+      "level": "BACHELOR_DEGREE",
+      "visibleProgrammes": 55,
+      "rankableProgrammes": 1,
+      "distinctEvidenceVectors": 1,
+      "top3Status": "BLOCKED_MISSING_CURRICULUM_FEATURES",
+      "missingEvidence": [
+        {
+          "programmeId": 198,
+          "officialCode": "EC211",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PENGURUSAN ASET) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1896
+          ]
+        },
+        {
+          "programmeId": 199,
+          "officialCode": "EC222",
+          "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+          "offeringIds": [
+            1897
+          ]
+        },
+        {
+          "programmeId": 200,
+          "officialCode": "EC223",
+          "name": "SARJANA MUDA KEJURUTERAAN AWAM (INFRASTRUKTUR) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1898
+          ]
+        },
+        {
+          "programmeId": 201,
+          "officialCode": "EC224",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1899
+          ]
+        },
+        {
+          "programmeId": 202,
+          "officialCode": "EC240",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (INFRASTRUKTUR REL) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1900
+          ]
+        },
+        {
+          "programmeId": 210,
+          "officialCode": "EE211",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (ELEKTRONIK INDUSTRI) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1904
+          ]
+        },
+        {
+          "programmeId": 211,
+          "officialCode": "EE212",
+          "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            1905
+          ]
+        },
+        {
+          "programmeId": 212,
+          "officialCode": "EE222",
+          "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            1906
+          ]
+        },
+        {
+          "programmeId": 213,
+          "officialCode": "EE223",
+          "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            1907
+          ]
+        },
+        {
+          "programmeId": 214,
+          "officialCode": "EE255",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (SISTEM PINTAR ELEKTRONIK) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1908
+          ]
+        },
+        {
+          "programmeId": 215,
+          "officialCode": "EE260",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            1909
+          ]
+        },
+        {
+          "programmeId": 216,
+          "officialCode": "EE270",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PENDIGITALAN DAN AUTOMASI) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1910
+          ]
+        },
+        {
+          "programmeId": 217,
+          "officialCode": "EH225",
+          "name": "SARJANA MUDA KEJURUTERAAN KIMIA (PERSEKITARAN) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1911
+          ]
+        },
+        {
+          "programmeId": 220,
+          "officialCode": "EM222",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+          "offeringIds": [
+            1912
+          ]
+        },
+        {
+          "programmeId": 221,
+          "officialCode": "EM242",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKATRONIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            1913
+          ]
+        },
+        {
+          "programmeId": 222,
+          "officialCode": "EM243",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN PEMBUATAN DENGAN KEPUJIAN",
+          "offeringIds": [
+            1914
+          ]
+        },
+        {
+          "programmeId": 223,
+          "officialCode": "EM245",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+          "offeringIds": [
+            1915
+          ]
+        },
+        {
+          "programmeId": 224,
+          "officialCode": "EM246",
+          "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (KEPUJIAN)",
+          "offeringIds": [
+            1916
+          ]
+        },
+        {
+          "programmeId": 333,
+          "officialCode": "UB6521001",
+          "name": "Bachelor of Mechanical Engineering with Honours",
+          "offeringIds": [
+            563
+          ]
+        },
+        {
+          "programmeId": 379,
+          "officialCode": "UB6521002",
+          "name": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours",
+          "offeringIds": [
+            341
+          ]
+        },
+        {
+          "programmeId": 337,
+          "officialCode": "UB6521003",
+          "name": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+          "offeringIds": [
+            564
+          ]
+        },
+        {
+          "programmeId": 380,
+          "officialCode": "UB6521004",
+          "name": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours",
+          "offeringIds": [
+            342
+          ]
+        },
+        {
+          "programmeId": 328,
+          "officialCode": "UB6522001",
+          "name": "Bachelor of Electrical Engineering with Honours",
+          "offeringIds": [
+            562
+          ]
+        },
+        {
+          "programmeId": 375,
+          "officialCode": "UB6522002",
+          "name": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours",
+          "offeringIds": [
+            337
+          ]
+        },
+        {
+          "programmeId": 331,
+          "officialCode": "UB6523001",
+          "name": "Bachelor of Electronic Engineering with Honours",
+          "offeringIds": [
+            561
+          ]
+        },
+        {
+          "programmeId": 377,
+          "officialCode": "UB6523002",
+          "name": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours",
+          "offeringIds": [
+            339
+          ]
+        },
+        {
+          "programmeId": 376,
+          "officialCode": "UB6523003",
+          "name": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours",
+          "offeringIds": [
+            338
+          ]
+        },
+        {
+          "programmeId": 329,
+          "officialCode": "UB6523005",
+          "name": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+          "offeringIds": [
+            559
+          ]
+        },
+        {
+          "programmeId": 330,
+          "officialCode": "UB6523006",
+          "name": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+          "offeringIds": [
+            560
+          ]
+        },
+        {
+          "programmeId": 371,
+          "officialCode": "UB6524001",
+          "name": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours",
+          "offeringIds": [
+            333
+          ]
+        },
+        {
+          "programmeId": 334,
+          "officialCode": "UB6525001",
+          "name": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+          "offeringIds": [
+            565
+          ]
+        },
+        {
+          "programmeId": 336,
+          "officialCode": "UB6525003",
+          "name": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+          "offeringIds": [
+            566
+          ]
+        },
+        {
+          "programmeId": 378,
+          "officialCode": "UB6525004",
+          "name": "Bachelor of Engineering Technology in Rail Transportation with Honours",
+          "offeringIds": [
+            340
+          ]
+        },
+        {
+          "programmeId": 326,
+          "officialCode": "UB6526001",
+          "name": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+          "offeringIds": [
+            558
+          ]
+        },
+        {
+          "programmeId": 373,
+          "officialCode": "UB6526002",
+          "name": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+          "offeringIds": [
+            335
+          ]
+        },
+        {
+          "programmeId": 374,
+          "officialCode": "UB6526003",
+          "name": "Bachelor of Civil Engineering Technology (Environment) with Honours",
+          "offeringIds": [
+            336
+          ]
+        },
+        {
+          "programmeId": 372,
+          "officialCode": "UB6526004",
+          "name": "Bachelor of Civil Engineering Technology (Building Services) with Honours",
+          "offeringIds": [
+            334
+          ]
+        },
+        {
+          "programmeId": 404,
+          "officialCode": "UT6521001",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+          "offeringIds": [
+            366
+          ]
+        },
+        {
+          "programmeId": 406,
+          "officialCode": "UT6521003",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+          "offeringIds": [
+            368
+          ]
+        },
+        {
+          "programmeId": 452,
+          "officialCode": "UT6521005",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+          "offeringIds": [
+            414
+          ]
+        },
+        {
+          "programmeId": 412,
+          "officialCode": "UT6522001",
+          "name": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+          "offeringIds": [
+            374
+          ]
+        },
+        {
+          "programmeId": 400,
+          "officialCode": "UT6522002",
+          "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            362
+          ]
+        },
+        {
+          "programmeId": 401,
+          "officialCode": "UT6523001",
+          "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            363
+          ]
+        },
+        {
+          "programmeId": 402,
+          "officialCode": "UT6523002",
+          "name": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+          "offeringIds": [
+            364
+          ]
+        },
+        {
+          "programmeId": 403,
+          "officialCode": "UT6523003",
+          "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+          "offeringIds": [
+            365
+          ]
+        },
+        {
+          "programmeId": 451,
+          "officialCode": "UT6523004",
+          "name": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            413
+          ]
+        },
+        {
+          "programmeId": 408,
+          "officialCode": "UT6524001",
+          "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+          "offeringIds": [
+            370
+          ]
+        },
+        {
+          "programmeId": 409,
+          "officialCode": "UT6524002",
+          "name": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+          "offeringIds": [
+            371
+          ]
+        },
+        {
+          "programmeId": 411,
+          "officialCode": "UT6524003",
+          "name": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+          "offeringIds": [
+            373
+          ]
+        },
+        {
+          "programmeId": 450,
+          "officialCode": "UT6524004",
+          "name": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+          "offeringIds": [
+            412
+          ]
+        },
+        {
+          "programmeId": 407,
+          "officialCode": "UT6525001",
+          "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (AERONAUTIK) DENGAN KEPUJIAN",
+          "offeringIds": [
+            369
+          ]
+        },
+        {
+          "programmeId": 405,
+          "officialCode": "UT6525003",
+          "name": "SARJANA MUDA KEJURUTERAAN DALAM SENIBINA KAPAL DAN KEJURUTERAAN LUAR PANTAI DENGAN KEPUJIAN",
+          "offeringIds": [
+            367
+          ]
+        },
+        {
+          "programmeId": 410,
+          "officialCode": "UT6544001",
+          "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+          "offeringIds": [
+            372
+          ]
+        },
+        {
+          "programmeId": 423,
+          "officialCode": "UT6581004",
+          "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+          "offeringIds": [
+            385
+          ]
+        }
+      ]
+    }
+  ],
+  "descriptions": [
+    {
+      "programmeId": 319,
+      "offeringId": 281,
+      "description": {
+        "value": "Training in civil engineering practice, technical problem-solving and further study preparation.",
+        "provenance": {
+          "status": "VERIFIED",
+          "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+          "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=25&catid=9",
+          "sourceHash": "098b2d6faa6bc1ee154f4b923177631680e202792560502b24ba8b25395053c1",
+          "verifiedAt": "2026-10-24T11:56:55.101Z",
+          "sourceTitle": "Diploma Kejuruteraan Awam — UTHM programme information",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "academicSession": null
+        }
+      },
+      "decision": "INSUFFICIENT_FOR_SUBJECT_EXTRACTION",
+      "reason": "General occupational/training summary; no named module outcomes, topic-to-Form-3 bridge, comparative workload or documented subject profile."
+    },
+    {
+      "programmeId": 320,
+      "offeringId": 282,
+      "description": {
+        "value": "Training in electrical engineering for technical work and progression to further study.",
+        "provenance": {
+          "status": "VERIFIED",
+          "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+          "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=132&catid=9",
+          "sourceHash": "7a954b4ae9beda7118864294cdc01647060729b730d69ef6c875bec477ee3d8b",
+          "verifiedAt": "2026-10-24T11:56:55.101Z",
+          "sourceTitle": "Diploma Kejuruteraan Elektrik — UTHM programme information",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "academicSession": null
+        }
+      },
+      "decision": "INSUFFICIENT_FOR_SUBJECT_EXTRACTION",
+      "reason": "General occupational/training summary; no named module outcomes, topic-to-Form-3 bridge, comparative workload or documented subject profile."
+    },
+    {
+      "programmeId": 321,
+      "offeringId": 283,
+      "description": {
+        "value": "Training in mechanical engineering techniques, practical problem-solving and professional practice.",
+        "provenance": {
+          "status": "VERIFIED",
+          "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+          "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=133&catid=9",
+          "sourceHash": "5d1f9be24b1024d2cb92bef4cfe645d71571b1947809f5328229bfcac3afcbba",
+          "verifiedAt": "2026-10-24T11:56:55.101Z",
+          "sourceTitle": "Diploma Kejuruteraan Mekanikal — UTHM programme information",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "academicSession": null
+        }
+      },
+      "decision": "INSUFFICIENT_FOR_SUBJECT_EXTRACTION",
+      "reason": "General occupational/training summary; no named module outcomes, topic-to-Form-3 bridge, comparative workload or documented subject profile."
+    },
+    {
+      "programmeId": 322,
+      "offeringId": 284,
+      "description": {
+        "value": "Information technology training covering technical problem-solving, professional skills and further study preparation.",
+        "provenance": {
+          "status": "VERIFIED",
+          "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+          "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=144&catid=9",
+          "sourceHash": "a864fe079e130622c08ceb255253e7591af46fd0c47e1fd479ee55f87cfba9d6",
+          "verifiedAt": "2026-10-24T11:56:55.101Z",
+          "sourceTitle": "Diploma Teknologi Maklumat — UTHM programme information",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "academicSession": null
+        }
+      },
+      "decision": "INSUFFICIENT_FOR_SUBJECT_EXTRACTION",
+      "reason": "General occupational/training summary; no named module outcomes, topic-to-Form-3 bridge, comparative workload or documented subject profile."
+    },
+    {
+      "programmeId": 324,
+      "offeringId": 286,
+      "description": {
+        "value": "Training in chemical engineering technology combining theoretical and practical skills.",
+        "provenance": {
+          "status": "VERIFIED",
+          "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+          "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=147&catid=9",
+          "sourceHash": "ea3ce2842a10a548b0e518f80b53f80bfecf67d0a620289e6f99bb3aaf4f5104",
+          "verifiedAt": "2026-10-24T11:56:55.101Z",
+          "sourceTitle": "Diploma Teknologi Kejuruteraan Kimia — UTHM programme information",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "academicSession": null
+        }
+      },
+      "decision": "INSUFFICIENT_FOR_SUBJECT_EXTRACTION",
+      "reason": "General occupational/training summary; no named module outcomes, topic-to-Form-3 bridge, comparative workload or documented subject profile."
+    }
+  ],
+  "metadataKeys": {
+    "catalogueMetadata.sourceIdentity": 125,
+    "catalogueMetadata.offeringDetails.*.duration.value": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.status": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.evidence": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.sourceUrl": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.sourceHash": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.verifiedAt": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.sourceTitle": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.sessionBasis": 336,
+    "catalogueMetadata.offeringDetails.*.duration.provenance.academicSession": 336,
+    "catalogueMetadata.categoryEvidence": 125,
+    "catalogueMetadata.offeringApprovals.*.actor": 92,
+    "catalogueMetadata.offeringApprovals.*.status": 92,
+    "catalogueMetadata.offeringApprovals.*.sourceUrl": 92,
+    "catalogueMetadata.offeringApprovals.*.approvedAt": 92,
+    "catalogueMetadata.offeringApprovals.*.fingerprint": 92,
+    "catalogueMetadata.offeringApprovals.*.academicSession": 92,
+    "catalogueMetadata.offeringApprovals.*.missingAtReview[]": 92,
+    "catalogueMetadata.offeringDetails.*.campus.value": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.status": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.evidence": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.sourceUrl": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.sourceHash": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.verifiedAt": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.sourceTitle": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.sessionBasis": 74,
+    "catalogueMetadata.offeringDetails.*.campus.provenance.academicSession": 74,
+    "catalogueMetadata.officialIdentityEvidence.url": 58,
+    "catalogueMetadata.officialIdentityEvidence.basis": 3,
+    "catalogueMetadata.officialIdentityEvidence.pages": 29,
+    "catalogueMetadata.officialIdentityEvidence.localCode": 3,
+    "catalogueMetadata.officialIdentityEvidence.sourceHash": 32,
+    "catalogueMetadata.officialIdentityEvidence.verifiedAt": 58,
+    "catalogueMetadata.officialIdentityEvidence.page": 29,
+    "catalogueMetadata.officialIdentityEvidence.reason": 1,
+    "catalogueMetadata.officialIdentityEvidence.pdfIdentity": 1,
+    "catalogueMetadata.officialIdentityEvidence.existingProgrammeSource": 1,
+    "catalogueMetadata.offeringDetails.*.intake.value": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.status": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.evidence": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.sourceUrl": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.sourceHash": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.verifiedAt": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.sourceTitle": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.sessionBasis": 5,
+    "catalogueMetadata.offeringDetails.*.intake.provenance.academicSession": 5,
+    "catalogueMetadata.offeringDetails.*.studyMode.value": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.status": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.evidence": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.sourceUrl": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.sourceHash": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.verifiedAt": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.sourceTitle": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.sessionBasis": 38,
+    "catalogueMetadata.offeringDetails.*.studyMode.provenance.academicSession": 38,
+    "catalogueMetadata.offeringDetails.*.description.value": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.status": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.evidence": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.sourceUrl": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.sourceHash": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.verifiedAt": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.sourceTitle": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.sessionBasis": 5,
+    "catalogueMetadata.offeringDetails.*.description.provenance.academicSession": 5,
+    "catalogueMetadata.officialIdentityEvidence.internalCode": 28,
+    "catalogueMetadata.roadmapEnrichment.fields[]": 2,
+    "catalogueMetadata.roadmapEnrichment.evidence": 2,
+    "catalogueMetadata.roadmapEnrichment.sourceUrl": 2,
+    "catalogueMetadata.roadmapEnrichment.reviewedAt": 2,
+    "catalogueMetadata.roadmapEnrichment.previewHash": 2,
+    "catalogueMetadata.roadmapEnrichment.sessionBasis": 2,
+    "catalogueMetadata.officialIdentityEvidence.fileHashBase64": 26
+  },
+  "categoryValues": [
+    "[\"BUSINESS\"]",
+    "[\"TECHNOLOGY\"]",
+    "[\"ENGINEERING\"]",
+    "[]"
+  ],
+  "fieldOfStudyValues": [
+    "Business & Management",
+    "Computing & IT",
+    "Engineering",
+    "Pending classification"
+  ],
+  "acceptedNewMappings": 0,
+  "unchangedModel": true,
+  "reasonNoRetraining": "No new defensible academic features found. Same feature schema and inference inputs; training again would not solve missing course differentiation.",
+  "auditScope": "All 125 scoped programmes, 349 offerings; 120 visible programmes, 232 offerings. Existing local metadata and Phase 4B/4C evidence reviewed. No external verification claimed."
+}

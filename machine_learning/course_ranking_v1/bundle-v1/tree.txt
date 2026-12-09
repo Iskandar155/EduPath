@@ -1,0 +1,7 @@
+|--- relevant_mean <= 6.88
+|   |--- relevant_mean <= 4.75
+|   |   |--- class: PREPARATION_FOCUS
+|   |--- relevant_mean >  4.75
+|   |   |--- class: MIXED_FOUNDATION
+|--- relevant_mean >  6.88
+|   |--- class: HIGHER_RECORDED_FOUNDATION

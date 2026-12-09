@@ -1,0 +1,79 @@
+EXPERIMENTAL DECISION TREE EVALUATION
+Provisional synthetic-label agreement only. NOT expert-reviewed, real educational suitability, admission probability or actual student outcomes. No live activation.
+
+Original synthetic rows: 100; provisional targets: 56; retained without targets: 44
+Training: 44; holdout: 12
+Identical split and CV folds for A/B/C. Policy and search fixed before this run.
+All precision/recall/F1 below are macro averages across all five fields.
+
+A_academic_only
+  Train accuracy 0.5227; holdout accuracy 0.3333
+  Holdout precision 0.3167; recall 0.4000; macro F1 0.2727
+  Train-holdout accuracy gap 0.1894; macro-F1 gap 0.1820
+  Selected CV macro F1 0.2493 +/- 0.1317 SD (selection estimate)
+  Depth 4; leaves 7; singleton training leaves 0
+  Selected parameters: {'tree__ccp_alpha': 0.0, 'tree__max_depth': 4, 'tree__min_samples_leaf': 3}
+  MDI group totals: {'academic': 1.0, 'interest': 0}
+  Group permutation (holdout macro-F1 drops): {'academic': {'mean_drop': 0.15909090909090914, 'std_drop': 0.06284135431920748}, 'interest': None}
+  Confusion matrix; rows=true, columns=predicted: Computing, ICT, Business, Accounting, Engineering
+    [1, 0, 2, 0, 0]
+    [0, 0, 3, 0, 0]
+    [0, 0, 2, 0, 1]
+    [0, 0, 1, 0, 1]
+    [0, 0, 0, 0, 1]
+
+B_interest_only
+  Train accuracy 0.9318; holdout accuracy 0.8333
+  Holdout precision 0.7200; recall 0.8000; macro F1 0.7500
+  Train-holdout accuracy gap 0.0985; macro-F1 gap 0.1850
+  Selected CV macro F1 0.8103 +/- 0.1248 SD (selection estimate)
+  Depth 4; leaves 6; singleton training leaves 1
+  Selected parameters: {'tree__ccp_alpha': 0.0, 'tree__max_depth': 4, 'tree__min_samples_leaf': 1}
+  MDI group totals: {'academic': 0, 'interest': 1.0}
+  Group permutation (holdout macro-F1 drops): {'academic': None, 'interest': {'mean_drop': 0.5644444444444444, 'std_drop': 0.09336639626020317}}
+  Confusion matrix; rows=true, columns=predicted: Computing, ICT, Business, Accounting, Engineering
+    [3, 0, 0, 0, 0]
+    [0, 3, 0, 0, 0]
+    [0, 0, 3, 0, 0]
+    [0, 0, 2, 0, 0]
+    [0, 0, 0, 0, 1]
+
+C_combined
+  Train accuracy 0.9545; holdout accuracy 0.7500
+  Holdout precision 0.6700; recall 0.7333; macro F1 0.6814
+  Train-holdout accuracy gap 0.2045; macro-F1 gap 0.2755
+  Selected CV macro F1 0.8107 +/- 0.1243 SD (selection estimate)
+  Depth 5; leaves 7; singleton training leaves 1
+  Selected parameters: {'tree__ccp_alpha': 0.0, 'tree__max_depth': 5, 'tree__min_samples_leaf': 1}
+  MDI group totals: {'academic': 0.055944055944055944, 'interest': 0.9440559440559441}
+  Group permutation (holdout macro-F1 drops): {'academic': {'mean_drop': -0.04800000000000003, 'std_drop': 0.03142337619398293}, 'interest': {'mean_drop': 0.5053809523809524, 'std_drop': 0.0928294749174758}}
+  Confusion matrix; rows=true, columns=predicted: Computing, ICT, Business, Accounting, Engineering
+    [3, 0, 0, 0, 0]
+    [0, 2, 1, 0, 0]
+    [0, 0, 3, 0, 0]
+    [2, 0, 0, 0, 0]
+    [0, 0, 0, 0, 1]
+
+Majority baseline holdout accuracy: 0.25
+
+Interpretation:
+Positive train-holdout gaps and small leaves indicate overfitting risk. A zero/negative gap is not proof of generalisation.
+Read feature_importance.csv for per-feature MDI and permutation mean/SD. Importance is model- and sample-dependent.
+Do not choose or revise labels from these results. Review the counterfactual report for actual responsiveness.
+
+Limitations:
+The target is a constructed policy, not independently established educational truth.
+Both sources influence provisional labels by design; model importance need not be 50/50.
+The deterministic policy itself reproduces its own labels exactly; a tree approximates it, not validates it.
+Ambiguous profiles are retained separately but excluded from fitting/holdout metrics; this selection bias can inflate apparent clarity.
+Small class counts/holdout make accuracy, macro-F1 and importance unstable.
+The same 100 synthetic profiles have been explored previously; this is not a new independent real-student test set.
+One stratified split; CV used for parameter selection only, no claims of nested-CV performance.
+No eligibility, admission probabilities, causal effects or actual student outcomes are evaluated.
+Counterfactuals are diagnostics only, never training augmentation or human reviews.
+Persisted trees are fitted on the training split only; no full-data refit or deployment.
+
+Primary implementation references:
+https://scikit-learn.org/stable/common_pitfalls.html
+https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html
+https://scikit-learn.org/stable/modules/permutation_importance.html

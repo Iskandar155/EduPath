@@ -1,0 +1,139 @@
+{
+  "previewHash": "58085b34f2f429eefbdee2c4401a52baed171bc9b4ec6dbb0e5378cc9eddd374",
+  "counts": {
+    "UPDATE_REQUIRES_APPROVAL": 3,
+    "MATCH": 0,
+    "DUPLICATE_IN_FILE": 0
+  },
+  "rows": [
+    {
+      "offeringId": 66,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA MUAMALAT",
+      "facts": {
+        "description": "Pengajian muamalat yang menyokong persediaan dalam kewangan Islam, perbankan, takaful dan perniagaan.",
+        "department": "Academy of Contemporary Islamic Studies (ACIS)",
+        "duration": "2.5 years / 5 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/11-diploma-in-muamalat?Itemid=101&catid=23",
+        "sourceTitle": "UiTM ACIS IC110 programme profile",
+        "sourceHash": "b50d110095588e993cb1a76ad35c6f5204a09588ec7c9c688c6027f942e7244a",
+        "verifiedAt": "2026-10-25T04:18:22.016Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Programme profile and study duration reviewed on the official ACIS page. This evidence has no explicit current academic session. Existing catalogue session is retained, not newly verified. No campus, intake, credit total or entry requirement is inferred.",
+        "status": "VERIFIED"
+      },
+      "version": "d854bdb720335c12e54554431baac9b2f7070cf6b85bba1d57539f982de1b11d",
+      "offeringUpdatedAt": "2026-10-21T07:42:37.523Z",
+      "action": "UPDATE_REQUIRES_APPROVAL",
+      "changes": [
+        {
+          "field": "description",
+          "before": null,
+          "after": "Pengajian muamalat yang menyokong persediaan dalam kewangan Islam, perbankan, takaful dan perniagaan.",
+          "previousStatus": null
+        },
+        {
+          "field": "department",
+          "before": null,
+          "after": "Academy of Contemporary Islamic Studies (ACIS)",
+          "previousStatus": null
+        },
+        {
+          "field": "duration",
+          "before": null,
+          "after": "2.5 years / 5 semesters",
+          "previousStatus": null
+        }
+      ]
+    },
+    {
+      "offeringId": 67,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN HALAL",
+      "facts": {
+        "description": "Pengajian pengurusan halal untuk meneroka bidang makanan, perkhidmatan, jaminan kualiti dan industri berkaitan.",
+        "department": "Academy of Contemporary Islamic Studies (ACIS)",
+        "duration": "2.5 years / 5 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/10-dimploma-in-halal-management?Itemid=101&catid=23",
+        "sourceTitle": "UiTM ACIS IC120 programme profile",
+        "sourceHash": "ab9eed14994accfb2ffae6cf21151988f0c6b8d615677326791e1a311e395240",
+        "verifiedAt": "2026-10-25T04:18:22.325Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Programme profile and study duration reviewed on the official ACIS page. This evidence has no explicit current academic session. Existing catalogue session is retained, not newly verified. No campus, intake, credit total or entry requirement is inferred.",
+        "status": "VERIFIED"
+      },
+      "version": "74c4a3e6470eaf03b26b90847436635091552093be80b0b69ddaadf42ba92bcf",
+      "offeringUpdatedAt": "2026-10-21T07:42:37.527Z",
+      "action": "UPDATE_REQUIRES_APPROVAL",
+      "changes": [
+        {
+          "field": "description",
+          "before": null,
+          "after": "Pengajian pengurusan halal untuk meneroka bidang makanan, perkhidmatan, jaminan kualiti dan industri berkaitan.",
+          "previousStatus": null
+        },
+        {
+          "field": "department",
+          "before": null,
+          "after": "Academy of Contemporary Islamic Studies (ACIS)",
+          "previousStatus": null
+        },
+        {
+          "field": "duration",
+          "before": null,
+          "after": "2.5 years / 5 semesters",
+          "previousStatus": null
+        }
+      ]
+    },
+    {
+      "offeringId": 68,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENDIDIKAN ISLAM",
+      "facts": {
+        "description": "Persediaan dalam pendidikan Islam melalui ilmu teras Islam, pengetahuan profesional dan pendekatan pengajaran.",
+        "department": "Academy of Contemporary Islamic Studies (ACIS)",
+        "duration": "2.5 years / 5 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://acis.uitm.edu.my/index.php/component/content/article/74-pra-diploma-pengajian-islam-2?Itemid=101&catid=23",
+        "sourceTitle": "UiTM ACIS IC130 programme profile",
+        "sourceHash": "7e54a123539090d607fd7cf8b645755097cec54172b83719b44b9584b861a306",
+        "verifiedAt": "2026-10-25T04:18:22.632Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Programme profile and study duration reviewed on the official ACIS page. This evidence has no explicit current academic session. Existing catalogue session is retained, not newly verified. No campus, intake, credit total or entry requirement is inferred.",
+        "status": "VERIFIED"
+      },
+      "version": "ec38207db86d8018bc3968c15297378bb0ece7261a91087103447926449f4dd6",
+      "offeringUpdatedAt": "2026-10-21T07:42:37.531Z",
+      "action": "UPDATE_REQUIRES_APPROVAL",
+      "changes": [
+        {
+          "field": "description",
+          "before": null,
+          "after": "Persediaan dalam pendidikan Islam melalui ilmu teras Islam, pengetahuan profesional dan pendekatan pengajaran.",
+          "previousStatus": null
+        },
+        {
+          "field": "department",
+          "before": null,
+          "after": "Academy of Contemporary Islamic Studies (ACIS)",
+          "previousStatus": null
+        },
+        {
+          "field": "duration",
+          "before": null,
+          "after": "2.5 years / 5 semesters",
+          "previousStatus": null
+        }
+      ]
+    }
+  ]
+}

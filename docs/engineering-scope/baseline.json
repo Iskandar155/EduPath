@@ -1,0 +1,590 @@
+{
+  "integrity": {
+    "files": {
+      "server/academicTree.js": "56458d6ec6df55a8c6480ad46687c0c5e181d341b3ae3c7b928a6642925a40cb",
+      "server/decisionTree.js": "af44c829c85613ea7eb7b3e4e21ad97577ac66fe73c500af7e01baaaf4cef988",
+      "server/assessmentScoring.js": "1a757f8dc53e7d3eabeea85e44276fbe0e4410e2f821ef98420e73b9fc04c982",
+      "shared/assessment.js": "48c6cb217706a6040e7b43fe1afab25d6beee5fbb185b35fa75958f4c4ceeb8a"
+    },
+    "models": {
+      "user": {
+        "count": 2,
+        "hash": "20f7e676fe79658571eca3870319761d058f8bbfc1e04dfd8af4b59ba5590c5c"
+      },
+      "studentProfile": {
+        "count": 1,
+        "hash": "bfa045de092d65dec60c49e2893c7298e0d73d5d39b3f1af8e698e42eede009c"
+      },
+      "academicResult": {
+        "count": 9,
+        "hash": "bd022955a640fe4557653c477a8cd46adf7f04220e75f5642679762b0593a2fa"
+      },
+      "careerAnswer": {
+        "count": 10,
+        "hash": "1975bd3afa5226e949431424f606ff536b41b0e767a9156f5a5fe9129215ad26"
+      },
+      "assessmentAttempt": {
+        "count": 2,
+        "hash": "eeb856e00da90accd0b64522192e463c74ae4c50ee6c506c89ccebfa5178c0a9"
+      },
+      "university": {
+        "count": 4,
+        "hash": "dee1d17f008b7452ea4d3b354ed4b59378d397b94bac3a8fcb50a86c5bac8360"
+      },
+      "degreeProgramme": {
+        "count": 473,
+        "hash": "bc5478fda01c3757b05116c3da3d5485ce36453ef5670059b1668d05fd1355bb"
+      },
+      "programmeOffering": {
+        "count": 1043,
+        "hash": "385f2d0c0cfdf774413a3259e549e08bb0daf5ba1074282a4656eec161349a37"
+      },
+      "programmeEntryRequirement": {
+        "count": 7118,
+        "hash": "80d0611571128d76fe6249b2f4a842e286959dba5e60c2bbcb1b8abc1a5af970"
+      },
+      "recommendation": {
+        "count": 7,
+        "hash": "261ef70a2b744adc68422961236fcc66c81bcff2fd9bf9f2c7a7987177888820"
+      },
+      "favorite": {
+        "count": 1,
+        "hash": "379a6ce819b6d2314802aa404bbafe7a952067ee0bd66a933b9262ded32f58de"
+      },
+      "subjectPackage": {
+        "count": 5,
+        "hash": "26b48a54b4b520d32250799226f4f8f81e88025deca6ee49c80b1154a6caa2e3"
+      },
+      "educationPathway": {
+        "count": 6,
+        "hash": "6c33729a79402ffb342f982408c11026c3e525c3a43e0f6b69f4e4203147c4dd"
+      },
+      "pathwayProgrammeRelation": {
+        "count": 0,
+        "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "programmeSource": {
+        "count": 46,
+        "hash": "aaec6d6efe29ad2fc43fc9b1ee5dd52714761eb2fea76388f89a02c1d55699b4"
+      },
+      "educationProvider": {
+        "count": 5,
+        "hash": "a75a2fee28e3ec23b038e1b745861b174b86f6d32df88ce0a92d1eb0c1dc3d1e"
+      },
+      "programmeImportLog": {
+        "count": 7048,
+        "hash": "9a37f4fce0a8dbe3bd9b247ec79e0b65524ae099e8a95a1fe1525f3f67b6890a"
+      },
+      "careerQuestion": {
+        "count": 10,
+        "hash": "b7fa9d979a9537a66422736ef1133318d6fece41f0e6d6065b61a7919c2b341a"
+      },
+      "subject": {
+        "count": 12,
+        "hash": "d1159b5c6743b17b1f52127260e921ee22879262d17c31de8ac4ff33528db07a"
+      },
+      "report": {
+        "count": 1,
+        "hash": "3efc52394731717bec6cd2f70438056805e3d46d162a938b89ea906021ef86a0"
+      }
+    }
+  },
+  "previousMappings": [
+    {
+      "field": "COMPUTING",
+      "id": 20,
+      "name": "Bachelor of Computer Science (Hons)",
+      "officialCode": null,
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UPSI"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 21,
+      "name": "Bachelor of Software Engineering (Hons)",
+      "officialCode": null,
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UPSI"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 79,
+      "name": "DIPLOMA SAINS KOMPUTER",
+      "officialCode": "CS110",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UiTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 190,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+      "officialCode": "CS250",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UiTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 191,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER",
+      "officialCode": "CS255",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UiTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 284,
+      "name": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+      "officialCode": "UA4481002",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UPSI"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 285,
+      "name": "Diploma Sains Komputer",
+      "officialCode": "UA4481001",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UPSI"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 290,
+      "name": "Ijazah Sarjana Muda Sains Komputer Dan Teknologi Internet Perkara Dengan Kepujian",
+      "officialCode": "UA6481002",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UPSI"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 359,
+      "name": "Bachelor of Computer Science (Information Security) with Honours",
+      "officialCode": "UB6481004",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTHM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 360,
+      "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "officialCode": "UB6481003",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTHM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 361,
+      "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+      "officialCode": null,
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTHM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 362,
+      "name": "Bachelor of Computer Science (Web Technology) with Honours",
+      "officialCode": "UB6481005",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTHM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 385,
+      "name": "Diploma in Computer Science",
+      "officialCode": null,
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 413,
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "officialCode": "UT6481006",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 414,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "officialCode": "UT6481002",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 415,
+      "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "officialCode": "UT6481004",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 416,
+      "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "officialCode": "UT6481005",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 417,
+      "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "officialCode": "UT6481003",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 456,
+      "name": "Jurusan Sains Komputer",
+      "officialCode": null,
+      "fieldOfStudy": "Computing & IT",
+      "provider": "KPM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 502,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+      "officialCode": "CS251",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UiTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 503,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+      "officialCode": "CS253",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UiTM"
+    },
+    {
+      "field": "COMPUTING",
+      "id": 504,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+      "officialCode": "CS270",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UiTM"
+    },
+    {
+      "field": "ICT",
+      "id": 18,
+      "name": "Diploma in Information Technology",
+      "officialCode": null,
+      "fieldOfStudy": "Information Technology",
+      "provider": "UiTM"
+    },
+    {
+      "field": "ICT",
+      "id": 187,
+      "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+      "officialCode": "CS240",
+      "fieldOfStudy": "Computing & IT",
+      "provider": "UiTM"
+    },
+    {
+      "field": "ICT",
+      "id": 322,
+      "name": "Diploma Teknologi Maklumat",
+      "officialCode": "UB4481001",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTHM"
+    },
+    {
+      "field": "ICT",
+      "id": 363,
+      "name": "Bachelor of Information Technology with Honours",
+      "officialCode": "UB6481001",
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTHM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 19,
+      "name": "Diploma in Business Management",
+      "officialCode": null,
+      "fieldOfStudy": "Business & Management",
+      "provider": "UPSI"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 24,
+      "name": "Bachelor of Business Administration (Hons)",
+      "officialCode": null,
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 64,
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN",
+      "officialCode": "BA111",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 65,
+      "name": "DIPLOMA ANALISIS PELABURAN",
+      "officialCode": "BA114",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 66,
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN)",
+      "officialCode": "BA117",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 67,
+      "name": "DIPLOMA PENGAJIAN PERBANKAN",
+      "officialCode": "BA119",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 68,
+      "name": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+      "officialCode": "BA132",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 69,
+      "name": "DIPLOMA PENGAJIAN INSURANS",
+      "officialCode": "BA141",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 158,
+      "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN",
+      "officialCode": "BA251",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 159,
+      "name": "SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN)",
+      "officialCode": "BA252",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 160,
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN)",
+      "officialCode": "BA262",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 161,
+      "name": "SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN)",
+      "officialCode": "BA263",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 162,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN)",
+      "officialCode": "BA264",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 163,
+      "name": "SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN)",
+      "officialCode": "BA265",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 164,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN)",
+      "officialCode": "BA266",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 165,
+      "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+      "officialCode": "BA270",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 166,
+      "name": "SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN)",
+      "officialCode": "BA271",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 167,
+      "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+      "officialCode": "BA272",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 168,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN)",
+      "officialCode": "BA273",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 169,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+      "officialCode": "BA274",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 170,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN)",
+      "officialCode": "BA275",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 171,
+      "name": "SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN)",
+      "officialCode": "BA276",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 172,
+      "name": "SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN)",
+      "officialCode": "BA277",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 173,
+      "name": "SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN)",
+      "officialCode": "BA279",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 174,
+      "name": "SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN)",
+      "officialCode": "BA280",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 297,
+      "name": "Diploma Keusahawanan",
+      "officialCode": "UA4345001",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UPSI"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 447,
+      "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "officialCode": "UT6345003",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 448,
+      "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "officialCode": "UT6342001",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UTM"
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "id": 527,
+      "name": "Bachelor of Business Administration (International Business) with Honours",
+      "officialCode": null,
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 40,
+      "name": "DIPLOMA PERAKAUNAN",
+      "officialCode": "AC110",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 41,
+      "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+      "officialCode": "AC120",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 115,
+      "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+      "officialCode": "AC240",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UiTM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 390,
+      "name": "Diploma in Accounting",
+      "officialCode": null,
+      "fieldOfStudy": "Pending classification",
+      "provider": "UTM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 449,
+      "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "officialCode": "UT6344001",
+      "fieldOfStudy": "Business & Management",
+      "provider": "UTM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 458,
+      "name": "Jurusan Perakaunan Profesional",
+      "officialCode": null,
+      "fieldOfStudy": "Business & Management",
+      "provider": "KPM"
+    },
+    {
+      "field": "ACCOUNTING",
+      "id": 459,
+      "name": "Jurusan Perakaunan",
+      "officialCode": null,
+      "fieldOfStudy": "Business & Management",
+      "provider": "KPM"
+    }
+  ]
+}

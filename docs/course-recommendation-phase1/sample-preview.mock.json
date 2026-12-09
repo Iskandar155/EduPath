@@ -1,0 +1,340 @@
+{
+  "preview": {
+    "version": "course-reference-preview-v1",
+    "scopeVersion": "five-field-reference-v2",
+    "mode": "CUSTOM",
+    "targetQualificationLevel": "BACHELOR_DEGREE",
+    "selection": {
+      "status": "RESOLVED",
+      "field": "COMPUTING",
+      "source": "MANUAL",
+      "topFields": [],
+      "assessment": null
+    },
+    "method": "TRANSPARENT_REFERENCE",
+    "readinessCategory": null,
+    "eligibilityStatus": "FUTURE_ELIGIBILITY_NOT_YET_DETERMINED",
+    "currentEligible": null,
+    "limitations": [
+      {
+        "code": "REFERENCE_NOT_RANKING",
+        "en": "These are course options in a stable display order, not an academic ranking.",
+        "bm": "Ini ialah pilihan kursus mengikut susunan paparan tetap, bukan ranking akademik."
+      },
+      {
+        "code": "FORM3_NOT_ADMISSION",
+        "en": "Form 3 grades do not establish university admission eligibility.",
+        "bm": "Gred Tingkatan 3 tidak menentukan kelayakan masuk universiti."
+      },
+      {
+        "code": "COURSE_ACADEMIC_MAPPING_UNAVAILABLE",
+        "en": "Course-specific academic preparation evidence has not yet been reviewed. No readiness category or suitability score is calculated.",
+        "bm": "Bukti persediaan akademik khusus kursus belum disemak. Tiada kategori kesediaan atau skor kesesuaian dikira."
+      }
+    ],
+    "displayOrder": {
+      "academicRanking": false,
+      "keys": [
+        "officialCode",
+        "name",
+        "programmeId"
+      ],
+      "maxCourses": 3
+    },
+    "status": "READY",
+    "courses": [
+      {
+        "programmeId": 190,
+        "officialCode": "CS250",
+        "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+        "nameBm": null,
+        "nameEn": null,
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "programmeReference": {
+          "duration": "4 years",
+          "scope": "PROGRAMME_NOT_OFFERING",
+          "verificationStatus": "REFERENCE_NOT_FULLY_VERIFIED"
+        },
+        "university": {
+          "id": 1,
+          "code": "UiTM",
+          "name": "MOCK UiTM"
+        },
+        "method": "TRANSPARENT_REFERENCE",
+        "readinessCategory": null,
+        "eligibilityStatus": "FUTURE_ELIGIBILITY_NOT_YET_DETERMINED",
+        "currentEligible": null,
+        "offerings": [
+          {
+            "offeringId": 1900,
+            "programmeId": 190,
+            "academicSession": null,
+            "verificationStatus": "PENDING_VERIFICATION",
+            "facts": {
+              "description": null,
+              "campus": "SYNTHETIC campus",
+              "campusLocation": null,
+              "campusState": null,
+              "campusUrl": null,
+              "studyMode": "SYNTHETIC mode",
+              "duration": null,
+              "creditUnits": null,
+              "structure": null,
+              "applicationUrl": null,
+              "applicationMethod": null,
+              "applicationPeriod": null,
+              "applicationInstructions": null
+            },
+            "factEvidence": {
+              "description": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "department": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "campus": {
+                "status": "REFERENCE_NOT_FULLY_VERIFIED",
+                "provenance": null
+              },
+              "campusLocation": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "campusState": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "campusUrl": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "studyMode": {
+                "status": "REFERENCE_NOT_FULLY_VERIFIED",
+                "provenance": null
+              },
+              "duration": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "creditUnits": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "intake": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "structure": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "applicationChannel": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "applicationUrl": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "applicationMethod": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "applicationPeriod": {
+                "status": "MISSING",
+                "provenance": null
+              },
+              "applicationInstructions": {
+                "status": "MISSING",
+                "provenance": null
+              }
+            },
+            "source": {
+              "id": 1900,
+              "url": "https://uitm.edu.my/SYNTHETIC-TEST-NOT-OFFICIAL/requirements.pdf",
+              "title": "SYNTHETIC source fixture",
+              "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "retrievedAt": "2026-12-05T00:00:00.000Z"
+            },
+            "identityEvidence": null,
+            "requirements": [
+              {
+                "id": 19000,
+                "offeringId": 1900,
+                "qualificationRoute": "SPM",
+                "scope": "PROGRAMME_SPECIFIC",
+                "verificationStatus": "PENDING_VERIFICATION",
+                "sourceUrl": "https://uitm.edu.my/SYNTHETIC-TEST-NOT-OFFICIAL/requirements.pdf",
+                "academicSession": null,
+                "verifiedAt": null,
+                "conditions": {
+                  "officialText": "SYNTHETIC FIXTURE ONLY: minimum grade C Mathematics. Not official university requirements.",
+                  "programmeCode": "CS250",
+                  "completeness": "PARTIAL",
+                  "rules": {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Mathematics",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Additional Mathematics",
+                            "minimum": "D"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "AT_LEAST",
+                        "count": 1,
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "English",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Science",
+                            "minimum": "C"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Synthetic interview condition; not an official requirement."
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": 19001,
+                "offeringId": 1900,
+                "qualificationRoute": "DIPLOMA",
+                "scope": "PROGRAMME_SPECIFIC",
+                "verificationStatus": "PENDING_VERIFICATION",
+                "sourceUrl": "https://uitm.edu.my/SYNTHETIC-TEST-NOT-OFFICIAL/requirements.pdf",
+                "academicSession": null,
+                "verifiedAt": null,
+                "conditions": {
+                  "officialText": "SYNTHETIC FIXTURE ONLY: minimum grade C Mathematics. Not official university requirements.",
+                  "programmeCode": "CS250",
+                  "completeness": "PARTIAL",
+                  "rules": {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Mathematics",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Additional Mathematics",
+                            "minimum": "D"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "AT_LEAST",
+                        "count": 1,
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "English",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Science",
+                            "minimum": "C"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Synthetic interview condition; not an official requirement."
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "missingEvidence": [
+              "COURSE_ACADEMIC_MAPPING_UNAVAILABLE",
+              "MISSING_FACT:description",
+              "MISSING_FACT:department",
+              "MISSING_FACT:campusLocation",
+              "MISSING_FACT:campusState",
+              "MISSING_FACT:campusUrl",
+              "MISSING_FACT:duration",
+              "MISSING_FACT:creditUnits",
+              "MISSING_FACT:intake",
+              "MISSING_FACT:structure",
+              "MISSING_FACT:applicationChannel",
+              "MISSING_FACT:applicationUrl",
+              "MISSING_FACT:applicationMethod",
+              "MISSING_FACT:applicationPeriod",
+              "MISSING_FACT:applicationInstructions",
+              "UNVERIFIED_FACT:campus",
+              "UNVERIFIED_FACT:studyMode",
+              "REQUIREMENTS_NOT_FULLY_VERIFIED",
+              "REQUIREMENTS_MAY_BE_PARTIAL"
+            ],
+            "eligibilityStatus": "FUTURE_ELIGIBILITY_NOT_YET_DETERMINED",
+            "currentEligible": null
+          }
+        ]
+      }
+    ],
+    "availableCourseCount": 1,
+    "hasMore": false,
+    "unavailable": {
+      "incompleteOfferingCount": 0,
+      "missingIdentityEvidenceCount": 0
+    },
+    "academicEvidence": {
+      "qualification": "FORM3",
+      "status": "RECORDED",
+      "results": [
+        {
+          "resultId": 1010,
+          "subjectId": 1,
+          "subjectCode": "MATH",
+          "subjectName": "Mathematics",
+          "grade": "B",
+          "recordedAt": "2026-12-05T00:00:00.000Z"
+        }
+      ],
+      "issues": [],
+      "interpretation": "RECORDED_VALUES_ONLY",
+      "courseRelevance": "NOT_YET_REVIEWED"
+    },
+    "emptyReason": null,
+    "catalogueQuery": {
+      "field": "COMPUTING",
+      "level": "BACHELOR_DEGREE"
+    },
+    "revision": "9bf7d7c83cf541c3caad63709c4511e9af004675b4286aabd13b22bd89fca19f"
+  }
+}

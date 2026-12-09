@@ -1,0 +1,32 @@
+{
+  "version": "experiment-input-v1",
+  "sourceSha256": "a7f6725212207f06b6f8815cb7592b41353dcc6176c4f6ca5c08e1c76efbef0d",
+  "preservedFiles": {
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0003-488e1c34-01e4-4cda-b735-c22b8fc0ee86\\manifest.json": "44c12e045a6778ed6167dc3f624c34d72903bd96e03f817c855de35999e6e004",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0003-488e1c34-01e4-4cda-b735-c22b8fc0ee86\\course-profiles.json": "7785dba5dbc6c22b12d8e1b06048333cc7d9e16f3f5f9459d02f1db74fd017a3",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0003-488e1c34-01e4-4cda-b735-c22b8fc0ee86\\synthetic-students.json": "30c7a51799a95dcf9828a1b4ed0c8b9ca909f4b1fa5b2b0fdcb8f2bbf38b307f",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0003-488e1c34-01e4-4cda-b735-c22b8fc0ee86\\pair-worksheet.json": "6b909e60ed6c419eb94e7d8ec59d66031f1d7659f274fbfbea5d686e61f8fbac",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0002-7b55614d-9717-4db3-866e-6647ad9df85b\\manifest.json": "44c12e045a6778ed6167dc3f624c34d72903bd96e03f817c855de35999e6e004",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0002-7b55614d-9717-4db3-866e-6647ad9df85b\\course-profiles.json": "84aa4dcc7e1f68398016de63cea1cbf5fe1cc20f9b27176acd43c6e12ab7744b",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0002-7b55614d-9717-4db3-866e-6647ad9df85b\\synthetic-students.json": "30c7a51799a95dcf9828a1b4ed0c8b9ca909f4b1fa5b2b0fdcb8f2bbf38b307f",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0002-7b55614d-9717-4db3-866e-6647ad9df85b\\pair-worksheet.json": "6b909e60ed6c419eb94e7d8ec59d66031f1d7659f274fbfbea5d686e61f8fbac",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0001-b941e3a8-cf1b-4863-85c1-0e635b9d6651\\manifest.json": "44c12e045a6778ed6167dc3f624c34d72903bd96e03f817c855de35999e6e004",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0001-b941e3a8-cf1b-4863-85c1-0e635b9d6651\\course-profiles.json": "f3ea9752b6b9bd6c87ced71f34526641316e14debe1381e32fc155ae8a23c14a",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0001-b941e3a8-cf1b-4863-85c1-0e635b9d6651\\synthetic-students.json": "30c7a51799a95dcf9828a1b4ed0c8b9ca909f4b1fa5b2b0fdcb8f2bbf38b307f",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_review_ui\\local-revisions\\sessions\\session-de585cf6-7767-49f8-a7e9-de6a22518301\\step-0001-b941e3a8-cf1b-4863-85c1-0e635b9d6651\\pair-worksheet.json": "6b909e60ed6c419eb94e7d8ec59d66031f1d7659f274fbfbea5d686e61f8fbac",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_pilot_v1\\business-v1\\manifest.json": "44c12e045a6778ed6167dc3f624c34d72903bd96e03f817c855de35999e6e004",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_pilot_v1\\business-v1\\course-profiles.json": "77b0fc046ff05967099ba07a7d495da0a2f90b8381efb8b79dd81e8927fc1a97",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_pilot_v1\\business-v1\\synthetic-students.json": "30c7a51799a95dcf9828a1b4ed0c8b9ca909f4b1fa5b2b0fdcb8f2bbf38b307f",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_profile_pilot_v1\\business-v1\\pair-worksheet.json": "6b909e60ed6c419eb94e7d8ec59d66031f1d7659f274fbfbea5d686e61f8fbac",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\artifacts\\20261204T124614189900Z\\simulated_prototype.joblib": "651bb0f91bbc3563c7a7725915a9d9db38a9de20e471993a4eb48a7d2c7ff084",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\artifacts\\simulated-prototype-2026-12-04\\simulated_prototype.joblib": "651bb0f91bbc3563c7a7725915a9d9db38a9de20e471993a4eb48a7d2c7ff084",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_ranking_v1\\bundle-v1\\model.joblib": "69d731d9ae19130d2a5aafe12b32153626aa20380ccef6470d28ff95a3df9c81",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\course_ranking_v1\\run-v1\\model.joblib": "69d731d9ae19130d2a5aafe12b32153626aa20380ccef6470d28ff95a3df9c81",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\experimental_academic_interest\\runs\\provisional-v1-2026-12-05\\A_academic_only.joblib": "2b4429e1b9b67c43945755429a69206defe7512ce846ad5ccdf8259453173b94",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\experimental_academic_interest\\runs\\provisional-v1-2026-12-05\\B_interest_only.joblib": "e98ffe79c7287010fa643814746f721a9a423c72f1af3e3353eb20dc3757ccb7",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\experimental_academic_interest\\runs\\provisional-v1-2026-12-05\\C_combined.joblib": "f7b51f018920aaf82610f8a3e0404e01726bce04452103534ac127704b3211c0",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\experimental_academic_interest\\runs\\provisional-v1-2026-12-05-run02\\A_academic_only.joblib": "2b4429e1b9b67c43945755429a69206defe7512ce846ad5ccdf8259453173b94",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\experimental_academic_interest\\runs\\provisional-v1-2026-12-05-run02\\B_interest_only.joblib": "e98ffe79c7287010fa643814746f721a9a423c72f1af3e3353eb20dc3757ccb7",
+    "C:\\laragon\\www\\EduPath\\machine_learning\\experimental_academic_interest\\runs\\provisional-v1-2026-12-05-run02\\C_combined.joblib": "f7b51f018920aaf82610f8a3e0404e01726bce04452103534ac127704b3211c0"
+  }
+}

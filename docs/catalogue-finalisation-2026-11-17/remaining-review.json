@@ -1,0 +1,1434 @@
+{
+  "generatedAt": "2026-11-17T18:34:04.615Z",
+  "note": "Evidence reuse plus targeted follow-up, not a fresh exhaustive internet search. Earlier access failures retain their original timestamps; they do not assert current inaccessibility.",
+  "entries": [
+    {
+      "programmeId": 17,
+      "university": "UiTM",
+      "code": null,
+      "name": "Foundation in Science",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 18,
+      "university": "UiTM",
+      "code": null,
+      "name": "Diploma in Information Technology",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 19,
+      "university": "UPSI",
+      "code": null,
+      "name": "Diploma in Business Management",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 20,
+      "university": "UPSI",
+      "code": null,
+      "name": "Bachelor of Computer Science (Hons)",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 21,
+      "university": "UPSI",
+      "code": null,
+      "name": "Bachelor of Software Engineering (Hons)",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 22,
+      "university": "UTHM",
+      "code": null,
+      "name": "Bachelor of Civil Engineering (Hons)",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "ARCHIVED",
+      "reason": "Archived / confirmed duplicate",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "Previously archived duplicate sample; official retained programme is ID 326. History preserved."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "Previously archived duplicate sample; official retained programme is ID 326. History preserved."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 23,
+      "university": "UTM",
+      "code": null,
+      "name": "Bachelor of Education (Hons) TESL",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 24,
+      "university": "UiTM",
+      "code": null,
+      "name": "Bachelor of Business Administration (Hons)",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "HIDDEN",
+      "reason": "Previously manually hidden",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Legacy record without an unambiguous official award/code match. Do not substitute a similarly named award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 92,
+      "university": "UiTM",
+      "code": "FF125",
+      "name": "DIPLOMA TEKNOLOGI ANIMASI",
+      "missing": [
+        "campus",
+        "duration",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, duration, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/diploma.cfm"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF125.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF125.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF125.pdf"
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "No matching e-Syarat PDF: checked direct filename variants returned 404 in the preserved download log. FF115 is a different programme.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 123,
+      "university": "UiTM",
+      "code": "AD290",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA TEKSTIL (KEPUJIAN)",
+      "missing": [
+        "duration",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing duration, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-SARJANA-MUDA.pdf",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/3ab230f17c49-UITM-AD290.pdf",
+        "sha256": "0197a7448a5babf6fd9cbec4695874ca5433f6eb2741d19098dcf7013838707d",
+        "codeMatch": true,
+        "duration": "4 ½ Tahun / 9 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "OTHER"
+        ]
+      },
+      "sourceAssessment": "The downloaded filenames print AD292/AD293 and different awards. No cross-award substitution.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 124,
+      "university": "UiTM",
+      "code": "AD291",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA FESYEN (KEPUJIAN)",
+      "missing": [
+        "duration",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing duration, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-SARJANA-MUDA.pdf",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/7671b07a5e62-UITM-AD291.pdf",
+        "sha256": "c425563e88882d3d7301dd0cb5aba61e5af1e2afcc85eaa2bcad366fee3416ee",
+        "codeMatch": true,
+        "duration": "4 ½ Tahun / 9 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "OTHER"
+        ]
+      },
+      "sourceAssessment": "The downloaded filenames print AD292/AD293 and different awards. No cross-award substitution.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 206,
+      "university": "UiTM",
+      "code": "ED267",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM BIOLOGI (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED267.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED267.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED267.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED267.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/242cb278cad2-UITM-ED267.pdf",
+        "sha256": "b33a1072e24f5e755c7387864004bbb0a9e95b32098bd1973169f260870f5f76",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 207,
+      "university": "UiTM",
+      "code": "ED268",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM FIZIK (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED268.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED268.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED268.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED268.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/81dba89392c8-UITM-ED268.pdf",
+        "sha256": "575040feea903b6ebf66743a3c999b2f1121149f18ab5aca7de7876c5cab1c9b",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 208,
+      "university": "UiTM",
+      "code": "ED269",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM MATEMATIK (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED269.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED269.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED269.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED269.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/86d4a911f018-UITM-ED269.pdf",
+        "sha256": "88925019313ef701f856b2a2c09b0df017ecf932d2b6d080ef015d6cdb21cebd",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 209,
+      "university": "UiTM",
+      "code": "ED270",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM KIMIA (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED270.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED270.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED270.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED270.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/612ce2902af7-UITM-ED270.pdf",
+        "sha256": "23638841eae57a5ed892d88a07aaf224e6d2114f6717153ab5540c263674ec9c",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 218,
+      "university": "UiTM",
+      "code": "EH230",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH230.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH230.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH230.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH230.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/7ae56e799000-UITM-EH230.pdf",
+        "sha256": "71abf5c3a754f67dc7dab5081cb93180df5a7d8e2c59e9bef3bb2d35dfdcabab",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 219,
+      "university": "UiTM",
+      "code": "EH253",
+      "name": "SARJANA MUDA KEJURUTERAAN MINYAK DAN GAS DENGAN KEPUJIAN",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH253.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH253.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH253.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH253.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/2bcd21026a7e-UITM-EH253.pdf",
+        "sha256": "65038191f808585270e0c9e24ffa4c78b73fd5836d531ee18848e4eba3b837cf",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 228,
+      "university": "UiTM",
+      "code": "FF248",
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 2D (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF248.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF248.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF248.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF248.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/94878080b5c1-UITM-FF248.pdf",
+        "sha256": "b4151db71b19223f197ffa1d3904f220f6678d1dac26a9280da44700789399f9",
+        "codeMatch": true,
+        "duration": "3 Tahun/6 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "OTHER",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "STAM",
+          "SPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 229,
+      "university": "UiTM",
+      "code": "FF249",
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 3D (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF249.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF249.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF249.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF249.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/4abc8fa6c168-UITM-FF249.pdf",
+        "sha256": "afafffea8936f0b5e75921e3e783742a42d7ec2ddc4499aea8f66d949972d6a7",
+        "codeMatch": true,
+        "duration": "3 Tahun/6 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "OTHER",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "STAM",
+          "SPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 247,
+      "university": "UiTM",
+      "code": "MC269",
+      "name": "SARJANA MUDA PRODUKSI MEDIA DIGITAL (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://online.uitm.edu.my/degree.cfm",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC269.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC269.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC269.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC269.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/c81811b28a29-UITM-MC269.pdf",
+        "sha256": "818dd1adc72294bc8283511a452f9f86180196e9469ea60edaf399cbf4e42d34",
+        "codeMatch": true,
+        "duration": "3 Tahun/6 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "OTHER",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "STAM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 288,
+      "university": "UPSI",
+      "code": null,
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Reka Bentuk Berbantukan Komputer) Dengan Kepujian",
+      "missing": [
+        "duration",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing duration, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://www.upsi.edu.my/fakulti/?lang=ms"
+      ],
+      "existingResearch": [
+        {
+          "field": "duration",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        },
+        {
+          "field": "requirements",
+          "code": "C",
+          "reason": "No unambiguous current official award/code match; not replaced with a similarly named programme."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Previously reviewed official programme documents do not establish the remaining fields for this exact award. Conflicting or mismatched award links are not copied.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 332,
+      "university": "UTHM",
+      "code": null,
+      "name": "Bachelor of Technology Internet of Things (IoT) With Honours",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        },
+        {
+          "field": "requirements",
+          "code": "F",
+          "reason": "IoT brochure has duration but no entry criteria; study page links to Electronic Engineering criteria, which must not be copied."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Previously reviewed official programme documents do not establish the remaining fields for this exact award. Conflicting or mismatched award links are not copied.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 341,
+      "university": "UTHM",
+      "code": null,
+      "name": "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+      "missing": [
+        "campus",
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus, requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        },
+        {
+          "field": "requirements",
+          "code": "F",
+          "reason": "Furniture Design and Manufacturing management award is distinct from the Technology in Furniture award; no matching specific entry criteria were found."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Previously reviewed official programme documents do not establish the remaining fields for this exact award. Conflicting or mismatched award links are not copied.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 361,
+      "university": "UTHM",
+      "code": null,
+      "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+      "missing": [
+        "requirements"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing requirements",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree"
+      ],
+      "existingResearch": [
+        {
+          "field": "requirements",
+          "code": "F",
+          "reason": "Software Engineering faculty page confirms duration but provides no specific criteria; study page contains erroneous Civil Engineering links."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Previously reviewed official programme documents do not establish the remaining fields for this exact award. Conflicting or mismatched award links are not copied.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 387,
+      "university": "UTM",
+      "code": null,
+      "name": "Diploma in Architecture",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://space.utm.my/diploma/",
+        "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Official programme documents and the newly extracted 333-page 2025/2026 diploma guidebook were checked. No unambiguous programme-specific campus allocation found for this award; office addresses are not teaching-campus evidence.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 388,
+      "university": "UTM",
+      "code": null,
+      "name": "Diploma in Quantity Surveying",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://space.utm.my/diploma/",
+        "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Official programme documents and the newly extracted 333-page 2025/2026 diploma guidebook were checked. No unambiguous programme-specific campus allocation found for this award; office addresses are not teaching-campus evidence.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 394,
+      "university": "UTM",
+      "code": null,
+      "name": "Diploma in Electronic Engineering",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://space.utm.my/diploma/",
+        "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Official programme documents and the newly extracted 333-page 2025/2026 diploma guidebook were checked. No unambiguous programme-specific campus allocation found for this award; office addresses are not teaching-campus evidence.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 395,
+      "university": "UTM",
+      "code": null,
+      "name": "Diploma in Chemical Engineering",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://space.utm.my/diploma/",
+        "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Official programme documents and the newly extracted 333-page 2025/2026 diploma guidebook were checked. No unambiguous programme-specific campus allocation found for this award; office addresses are not teaching-campus evidence.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 397,
+      "university": "UTM",
+      "code": null,
+      "name": "Diploma in Urban and Regional Planning",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://space.utm.my/diploma/",
+        "https://space.utm.my/wp-content/uploads/2026/03/16.3.26-SYARAT-KEMASUKAN-PROGRAM-DIPLOMA-2025-DSPx-.pptx-1.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "D",
+          "reason": "Available programme source does not establish the teaching campus for this programme/mode; university contact address is insufficient."
+        }
+      ],
+      "reviewedPdf": null,
+      "sourceAssessment": "Official programme documents and the newly extracted 333-page 2025/2026 diploma guidebook were checked. No unambiguous programme-specific campus allocation found for this award; office addresses are not teaching-campus evidence.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 508,
+      "university": "UiTM",
+      "code": "FF244",
+      "name": "SARJANA MUDA PERSEMBAHAN TEATER (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF244.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF244.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF244.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF244.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/07d5cc062a00-UITM-FF244.pdf",
+        "sha256": "08aa790dc837735031a04ee38c04841288799b5701e1cbb51445c7938e59c25c",
+        "codeMatch": true,
+        "duration": "3 Tahun/6 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "OTHER",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "STAM",
+          "SPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 509,
+      "university": "UiTM",
+      "code": "FF245",
+      "name": "SARJANA MUDA REKAAN TEATERIKAL (KEPUJIAN)",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF245.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF245.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF245.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF245.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/388524ab985d-UITM-FF245.pdf",
+        "sha256": "1c2f68dbc0f327b5406ec47087b8aa36c4d82710a13ef6ed8e32c5f04241a3a0",
+        "codeMatch": true,
+        "duration": "3 Tahun/6 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "OTHER",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "STAM",
+          "SPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 521,
+      "university": "UiTM",
+      "code": "PH260",
+      "name": "SARJANA MUDA FARMASI DENGAN KEPUJIAN",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH260.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH260.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH260.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH260.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/e010d1c872a9-UITM-PH260.pdf",
+        "sha256": "cb651d7c7b7bc6a4d20aad5737d16f5fcd709f51a4f09fe394a724a5d6559bb6",
+        "codeMatch": true,
+        "duration": "4 Tahun/8 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 522,
+      "university": "UiTM",
+      "code": "AD292",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD292.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD292.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD292.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/3ab230f17c49-UITM-AD290.pdf",
+        "sha256": "0197a7448a5babf6fd9cbec4695874ca5433f6eb2741d19098dcf7013838707d",
+        "codeMatch": true,
+        "duration": "4 ½ Tahun / 9 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "OTHER"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 523,
+      "university": "UiTM",
+      "code": "AD293",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD293.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD293.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD293.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/7671b07a5e62-UITM-AD291.pdf",
+        "sha256": "c425563e88882d3d7301dd0cb5aba61e5af1e2afcc85eaa2bcad366fee3416ee",
+        "codeMatch": true,
+        "duration": "4 ½ Tahun / 9 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "OTHER"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    },
+    {
+      "programmeId": 524,
+      "university": "UiTM",
+      "code": "CS291",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIAN",
+      "missing": [
+        "campus"
+      ],
+      "visibility": "INCOMPLETE",
+      "reason": "Missing campus",
+      "databaseRelationshipChecked": true,
+      "sharedBackendMappingChecked": true,
+      "sourceUrls": [
+        "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf"
+      ],
+      "existingResearch": [
+        {
+          "field": "campus",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf"
+        },
+        {
+          "field": "duration",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf"
+        },
+        {
+          "field": "requirements",
+          "code": "B",
+          "reason": "Official programme PDF could not be retrieved: direct UiTM origins timed out and legacy Drive links require access. See uitm-source-checks.json; no missing value invented.",
+          "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf"
+        }
+      ],
+      "reviewedPdf": {
+        "file": "tmp/uitm-esyarat-2026-11-08/7a16dd1d83e4-UITM-CS291.pdf",
+        "sha256": "e54ff438c2d95b1e1d44d0e35eabde9e597cdf4f8abfe1f71277cbca116e1ac9",
+        "codeMatch": true,
+        "duration": "4 ½ Tahun/9 Semester",
+        "qualificationRoutes": [
+          "DIPLOMA",
+          "MATRICULATION",
+          "FOUNDATION",
+          "STPM",
+          "OTHER"
+        ]
+      },
+      "sourceAssessment": "Official programme PDF data retained where matched; reviewed distribution/faculty documents do not establish a campus for this exact award.",
+      "action": "Retain in Admin and preserve all historical relationships. Re-evaluate automatically after supported missing facts are added."
+    }
+  ]
+}

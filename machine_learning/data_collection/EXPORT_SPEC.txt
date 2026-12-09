@@ -1,0 +1,52 @@
+RESEARCH EXPORT CONTRACT v1
+===========================
+Default: disabled. No reviewed training dataset is created by installation/init.
+Case selection is explicit and all-or-nothing. Any invalid selected case rejects
+the ENTIRE export; never silently drop a row or assign a missing label.
+
+UTF-8 CSV, header in exact order, no row index:
+mathematics,science,english,bahasa_melayu,history,interest_computing,interest_ict,interest_business,interest_accounting,interest_engineering,target_field
+
+Five grade strings use the existing ten-grade scale. Five integer totals are raw
+3..15, not probabilities. target_field is copied from documented human resolution,
+one of Computing/ICT/Business/Accounting/Engineering. No formula generates it.
+This first export is complete-case only. Missing data stay null in collection,
+not F/zero; incomplete cases cannot export. Report this selection bias.
+
+No profile_id, name, IC, contact info, origin, date, experience, rationale,
+reviewer/status/approval information, hash or classifier prediction is a feature.
+Manifest rows map one-based CSV DATA rows to pseudonymous profile IDs, origin,
+snapshot hashes, reviewers, rubric and example/calibration exposure. Unselected
+IDs are listed separately. Custodian documents why they were not selected.
+The restricted manifest also retains the authorization policy snapshot and consent
+evidence references/hashes (not raw consent documents) for auditability after policy
+changes. Do not pass this manifest to a model or publish it with a public dataset.
+Keep provenance access restricted and separate from model input; retain it for
+grouped splits and audits. Synthetic origin remains synthetic after human review.
+
+Gates rechecked at export:
+1. Valid/unique IDs and features, no duplicate feature fingerprints.
+2. Complete original evidence; frozen profile digest unchanged.
+3. Real collection enabled only with current approval and covered collection
+   date, current individual consent and no withdrawal; never infer from origin.
+4. Approved frozen rubric with matching revision/hash and valid local evidence.
+5. Two distinct registered genuine-human attestations, complete five-field
+   reviews, correct actual scores and subject references, no AI/simulated labels.
+6. Separate coordinator; dated resolution after both reviews; justified single
+   field with both academic and interest rationales and resolved uncertainty.
+7. No deferred/incomplete reviews; no unresolved/deferred final labels.
+8. No decision reliance on evidence excluded from the proposed predictors.
+9. Explicit enabled export and approval matching exact dataset revision AND
+   selection/review/resolution/rubric bundle hash shown by export-check.
+10. New output folder, no overwrite; COMPLETE.json hashes required by consumers.
+
+Approval evidence: local redacted attestation path inside workspace + SHA256,
+reference, validity dates and actual checker. The responsible institution must
+verify scope and authenticity, not merely create arbitrary files that pass checks.
+Changing source/review/rubric/selection requires new approval. Withdrawal or
+expired approval blocks export even when a former bundle was approved.
+
+Failure: CLI exits 2, prints reason(s), produces no training CSV if preflight
+fails. Interrupted disk writes can leave a partial folder; never use without
+matching COMPLETE hashes. Preserve it for investigation; choose a fresh revision.
+Success: local CSV/provenance/COMPLETE only, no network, training or deployment.

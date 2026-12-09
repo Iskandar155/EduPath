@@ -1,0 +1,69 @@
+PROVISIONAL ACADEMIC-AND-INTEREST POLICY v1
+========================================
+PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED. Research-only rule-distillation study.
+This explicit synthetic policy is NOT the human labelling rubric, an expert
+judgement, an eligibility rule, a genuine human review or a real student outcome.
+It is isolated from data_collection and never enables its approval/export gates.
+
+Freeze policy-v1.json before running any model or inspecting evaluation metrics.
+Do not tune this policy, ambiguity margin, split or seed to improve performance,
+class balance or academic feature importance. Any future change is a new version
+with a documented reason, never an overwrite of this run.
+
+Use exactly the recorded five Form 3 grades and five raw interest totals.
+Retain the existing grade encoding:
+A+=10, A=9, A-=8, B+=7, B=6, C+=5.5, C=5, D=3, E=1, F=0.
+This inherited numerical scale is an experimental ordinal encoding, not evidence
+of equal educational distances between grades. Divide by 10 for [0,1].
+Interest component = (total - 3)/12, also [0,1]. This is rescaling for the experiment,
+NOT the application's displayed interest percentage, aptitude or success chance.
+
+Field academic components (weights sum to one per field):
+Computing: 60% Mathematics, 30% English, 10% Science.
+  Hypothesis: quantitative and language preparation for computing concepts.
+ICT: 35% Mathematics, 35% English, 20% Science, 10% Bahasa Melayu.
+  Hypothesis: broader quantitative, language and applied-science preparation.
+Business: 30% Mathematics, 25% English, 25% Bahasa Melayu, 20% History.
+  Hypothesis: numerical/language preparation; History is a provisional proxy for
+  reading/contextual study, NOT proof of commercial aptitude.
+Accounting: 65% Mathematics, 20% English, 15% Bahasa Melayu.
+  Hypothesis: greater quantitative emphasis. Does NOT imply accuracy, financial
+  knowledge or attention to detail from a Mathematics grade.
+Engineering: 50% Mathematics, 50% Science.
+  Hypothesis: mathematical/scientific preparation, NOT design or practical aptitude.
+
+These are analyst-authored hypotheses extending the draft rubric's discussion
+prompts. The exact numbers and distinctions are not validated by that rubric.
+The five general subjects do not establish Computing vs ICT or Business vs
+Accounting suitability. The experimental policy imposes these distinctions to
+study algorithm behaviour, not to claim the missing evidence has been obtained.
+
+For each field f:
+  A_f = sum(subject_weight * recorded_grade_encoding / 10)
+  I_f = (recorded_interest_total_f - 3) / 12
+  S_f = 0.5 * A_f + 0.5 * I_f
+The equal blend is a transparent arbitrary experimental assumption, not a claim
+that real decisions should use 50/50 or that learned importance should be 50/50.
+Every field remains a candidate even with weak grades. No grade threshold removes
+a field. Strong interests can coexist with preparation needs, not automatic denial.
+
+Sort S_f descending for inspection. If the top-two gap is <=0.05 (tolerance 1e-12
+for floating arithmetic), retain ALL fields within 0.05 of the maximum as
+ambiguous candidates; target_field stays blank. No hash/random tie-break.
+0.05 is a declared sensitivity band on the constructed score, not a calibrated
+measurement-error bound. Excluding these cases biases the training/evaluation
+population toward the policy's clearer distinctions. Report excluded counts.
+Any missing feature => incomplete record with blank target and explicit reason.
+Otherwise, only a gap >0.05 produces a provisional target. Record every field's
+components, subject contributions, original values, margin, candidate set and
+human-readable rationale. No reviewer identities, approval or consent is created.
+
+Limitations of the experiment
+-----------------------------
+The deterministic policy directly computes its own targets. A learned tree can
+only approximate that known rule; high agreement does not establish a need for
+ML or better educational guidance. The source profiles have already been seen in
+earlier prototypes. The new holdout is disjoint within this experiment but NOT a
+new independent student validation set. Academic and interest label dependence is
+introduced by construction, not discovered or expert-validated. No programme
+entry requirements, actual future outcomes or causal effects are tested.

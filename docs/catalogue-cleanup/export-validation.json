@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-11-04T16:41:48.952Z",
+  "exports": [
+    {
+      "name": "final-programme-catalogue",
+      "rows": 562,
+      "columns": 20
+    },
+    {
+      "name": "requirements-completeness",
+      "rows": 466,
+      "columns": 10
+    },
+    {
+      "name": "duplicate-cleanup-mapping",
+      "rows": 1,
+      "columns": 8
+    },
+    {
+      "name": "archived-unsupported-programmes",
+      "rows": 2,
+      "columns": 7
+    },
+    {
+      "name": "unresolved-official-data",
+      "rows": 466,
+      "columns": 7
+    },
+    {
+      "name": "source-verification-references",
+      "rows": 1607,
+      "columns": 8
+    }
+  ],
+  "workbookReadback": "exact",
+  "csvEncoding": "UTF-8 BOM; quoted RFC4180; formula injection escaped",
+  "catalogueProgrammes": 466,
+  "sourceRows": 1607,
+  "allStatusesIncluded": true,
+  "confirmedDuplicatesArchived": 1,
+  "notFullyComplete": true,
+  "programmesWithEvidenceGaps": 466
+}

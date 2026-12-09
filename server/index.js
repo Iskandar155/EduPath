@@ -1,0 +1,336 @@
+import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import express from 'express';
+import cors from 'cors';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import multer from 'multer';
+import PDFDocument from 'pdfkit';
+import { writeCourseRoadmapReport } from './roadmapReport.js';
+import { PrismaClient } from '@prisma/client';
+import { z } from 'zod';
+import { classifyEducationPath, programmeEligibility, allowedUniversities } from './decisionTree.js';
+import { emailSchema, passwordSchema, idSchema, adminSchemas } from './validation.js';
+import { randomUUID } from 'node:crypto';
+import { registerAcademicRoutes, academicFreshness } from './academicResults.js';
+import { registerAssessmentRoutes, latestAssessment, latestAssessmentProgress, assessmentRecommendation } from './assessmentRoutes.js';
+import { registerCatalogueRoutes } from './catalogueRoutes.js';
+import { verifiedOptions } from './catalogue.js';
+import {STUDENT_SCOPE_VERSION,supportedSubfields} from '../shared/studentScope.js';
+import { publishedUniversities } from './universityCatalogue.js';
+import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
+import { registerRoadmapRoutes } from './roadmapRoutes.js';
+import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
+import { writeRoadmapReport } from './roadmapReport.js';
+import {adminProgrammeRows} from './adminProgrammeCodes.js';
+import {registerReportRoutes} from './reportRoutes.js';
+import {studentDashboard} from './studentDashboard.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+export function createApp(prisma, { jwtSecret = process.env.JWT_SECRET, uploadsDir = path.join(__dirname, 'uploads'), courseRecommendationPreviewEnabled = coursePreviewEnabled() } = {}) {
+if (!jwtSecret) throw new Error('JWT_SECRET must be configured.');
+const app = express();
+
+fs.mkdirSync(uploadsDir, { recursive: true });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 3 * 1024 * 1024 }, fileFilter: (_req, file, cb) => cb(null, /^image\/(jpeg|png|webp)$/.test(file.mimetype)) });
+
+app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') || true, credentials: true }));
+app.use(express.json({ limit: '1mb' }));
+app.use('/uploads', express.static(uploadsDir));
+
+const safeUser = (user) => ({ id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role, status: user.status, avatar: user.avatar, createdAt: user.createdAt, studentProfile: user.studentProfile });
+const signToken = (user) => jwt.sign({ sub: user.id, role: user.role, email: user.email }, jwtSecret, { expiresIn: '8h' });
+const authenticate = async (req, res, next) => {
+  try {
+    const token = req.headers.authorization?.replace(/^Bearer\s+/i, '');
+    if (!token) return res.status(401).json({ message: 'Authentication required.' });
+    const payload = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] });
+    if (!Number.isSafeInteger(Number(payload.sub)) || Number(payload.sub) <= 0) return res.status(401).json({ message: 'Invalid session.' });
+    const user = await prisma.user.findUnique({ where: { id: Number(payload.sub) }, include: { studentProfile: true } });
+    if (!user || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Your account is unavailable.' });
+    req.user = user;
+    next();
+  } catch (error) {
+    if (['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(error.name)) return res.status(401).json({ message: 'Your session is invalid or has expired.' });
+    next(error);
+  }
+};
+const allow = (...roles) => (req, res, next) => roles.includes(req.user.role) ? next() : res.status(403).json({ message: 'You do not have permission to perform this action.' });
+const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+const page = (value, fallback = 1) => z.coerce.number().int().min(1).max(100000).parse(value ?? fallback);
+const take = (value, fallback = 10) => z.coerce.number().int().min(1).max(100).parse(value ?? fallback);
+
+app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json({ status: 'ok', service: 'EduPath API', database: 'connected' }); }));
+
+app.post('/api/auth/register', asyncRoute(async (req, res) => {
+  const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: z.string(), phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true) }).refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
+  const data = schema.parse(req.body);
+  if (data.role === 'ADMIN') return res.status(403).json({ message: 'Administrator accounts can only be created by an administrator.' });
+  const exists = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() } });
+  if (exists) return res.status(409).json({ message: 'An account already exists for this email address.' });
+  const user = await prisma.user.create({ data: { name: data.name, email: data.email.toLowerCase(), password: await bcrypt.hash(data.password, 12), phone: data.phone, role: 'STUDENT', studentProfile: { create: { studentId: `STU${randomUUID().replaceAll('-', '').slice(0, 24)}` } } }, include: { studentProfile: true } });
+  res.status(201).json({ token: signToken(user), user: safeUser(user) });
+}));
+
+app.post('/api/auth/login', asyncRoute(async (req, res) => {
+  const data = z.object({ email: emailSchema, password: z.string().min(1) }).parse(req.body);
+  const user = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() }, include: { studentProfile: true } });
+  if (!user || !(await bcrypt.compare(data.password, user.password))) return res.status(401).json({ message: 'Invalid email address or password.' });
+  if (user.status !== 'ACTIVE') return res.status(403).json({ message: 'This account is inactive. Please contact an administrator.' });
+  res.json({ token: signToken(user), user: safeUser(user) });
+}));
+app.get('/api/auth/me', authenticate, (req, res) => res.json({ user: safeUser(req.user) }));
+app.put('/api/auth/password', authenticate, asyncRoute(async (req, res) => {
+  const data = z.object({ currentPassword: z.string().min(1), password: passwordSchema, confirmPassword: z.string() }).refine((d) => d.password === d.confirmPassword, { message: 'Passwords do not match.', path: ['confirmPassword'] }).parse(req.body);
+  if (!await bcrypt.compare(data.currentPassword, req.user.password)) return res.status(401).json({ message: 'Current password is incorrect.' });
+  await prisma.user.update({ where: { id: req.user.id }, data: { password: await bcrypt.hash(data.password, 12) } });
+  res.json({ message: 'Password changed successfully.' });
+}));
+
+app.get('/api/student/profile', authenticate, allow('STUDENT'), (req, res) => res.json({ user: safeUser(req.user) }));
+app.put('/api/student/profile', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  const data = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, phone: z.string().trim().min(7).max(30), icNumber: z.string().max(30).nullable().optional(), dateOfBirth: z.string().refine((v) => !v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v && new Date(v) <= new Date()), 'Enter a valid date of birth in the past.').nullable().optional(), gender: z.string().max(20).nullable().optional(), race: z.string().max(50).nullable().optional(), nationality: z.string().max(50).nullable().optional(), bio: z.string().max(1000).nullable().optional() }).parse(req.body);
+  const emailOwner = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() } });
+  if (emailOwner && emailOwner.id !== req.user.id) return res.status(409).json({ message: 'Another account is already using this email address.' });
+  const user = await prisma.user.update({ where: { id: req.user.id }, data: { name: data.name, email: data.email.toLowerCase(), phone: data.phone, studentProfile: { upsert: { create: { studentId: `STU${Date.now()}`, icNumber: data.icNumber || null, gender: data.gender || null, race: data.race || null, nationality: data.nationality || null, bio: data.bio || null, dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null }, update: { icNumber: data.icNumber || null, gender: data.gender || null, race: data.race || null, nationality: data.nationality || null, bio: data.bio || null, dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null } } } }, include: { studentProfile: true } });
+  res.json({ user: safeUser(user), message: 'Profile updated successfully.' });
+}));
+app.post('/api/student/profile/photo', authenticate, allow('STUDENT'), upload.single('photo'), asyncRoute(async (req, res) => {
+  if (!req.file) return res.status(400).json({ message: 'Upload a JPG, PNG, or WebP image under 3 MB.' });
+  const bytes = req.file.buffer;
+  const extension = bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? 'png' : bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'jpg' : bytes.subarray(0,4).toString() === 'RIFF' && bytes.subarray(8,12).toString() === 'WEBP' ? 'webp' : null;
+  if (!extension) return res.status(400).json({ message: 'The uploaded file is not a supported image.' });
+  const filename = `${randomUUID()}.${extension}`;
+  await fs.promises.writeFile(path.join(uploadsDir, filename), bytes);
+  const avatar = `/uploads/${filename}`;
+  const user = await prisma.user.update({ where: { id: req.user.id }, data: { avatar }, include: { studentProfile: true } });
+  res.json({ user: safeUser(user), message: 'Profile picture updated.' });
+}));
+
+registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute);
+registerAssessmentRoutes(app, prisma, authenticate, allow, asyncRoute);
+registerCatalogueRoutes(app, prisma, authenticate, allow, asyncRoute);
+registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute);
+registerCourseRecommendationRoutes(app, prisma, authenticate, allow, asyncRoute, { enabled: courseRecommendationPreviewEnabled });
+
+// Retired question bank is retained in MySQL for historical compatibility only.
+const retiredAssessment=(_req,res)=>res.status(410).json({code:'ASSESSMENT_RETIRED',message:'Open Career Assessment to use the current questions.'});
+app.get('/api/student/career-assessment',authenticate,allow('STUDENT'),retiredAssessment);
+app.put('/api/student/career-assessment/:questionId',authenticate,allow('STUDENT'),retiredAssessment);
+
+const recommendationInclude = { subjectPackage: true, pathway: true, programme: { include: { university: true, pathway: true } } };
+async function generateRecommendation(userId) {
+  const attempt = await latestAssessment(prisma, userId);
+  if (attempt) return assessmentRecommendation(prisma, userId, attempt);
+  const [results, answers, questions, profile] = await Promise.all([
+    prisma.academicResult.findMany({ where: { userId }, include: { subject: true } }),
+    prisma.careerAnswer.findMany({ where: { userId }, include: { question: true } }),
+    prisma.careerQuestion.findMany(), prisma.studentProfile.findUnique({ where: { userId } })
+  ]);
+  if (results.length < 3) throw Object.assign(new Error('Enter at least three academic results before generating recommendations.'), { status: 422 });
+  const complete = questions.length && questions.every((q) => {
+    const selected = answers.find((a) => a.questionId === q.id)?.selections;
+    const choices = Array.isArray(q.choices) ? q.choices.map((c) => c.label || c) : [];
+    return Array.isArray(selected) && selected.length && selected.every((label) => choices.includes(label));
+  });
+  if (!complete) throw Object.assign(new Error('Complete all career assessment questions before generating recommendations.'), { status: 422 });
+  const outcome = classifyEducationPath(results, answers, profile || {});
+  const legacyParent={Technology:'TECHNOLOGY',Business:'BUSINESS',Engineering:'ENGINEERING'}[outcome.interestAreas[0]];
+  if(!supportedSubfields(legacyParent).length)throw Object.assign(new Error('This result is outside the current supported-field scope. Your answers are preserved; explore a supported field in Education Roadmap.'),{status:422});
+  if (outcome.decisionTrace.missingAcademicData.length) throw Object.assign(new Error(outcome.decisionTrace.missingAcademicData.join(' ')), { status: 422 });
+  const [subjectPackage, treePathway, candidates] = await Promise.all([
+    outcome.subjectPackageCode ? prisma.subjectPackage.findFirst({ where: { packageId: outcome.subjectPackageCode, status: 'ACTIVE' } }) : null,
+    outcome.pathwayCode ? prisma.educationPathway.findFirst({ where: { pathwayId: outcome.pathwayCode, status: 'ACTIVE' } }) : null,
+    prisma.degreeProgramme.findMany({ where: { fieldOfStudy: { in: outcome.programmeFields }, status: 'ACTIVE', level: { in: ['Degree', 'Diploma', 'Bachelor', 'Bachelor Degree'] }, university: { status: 'ACTIVE', universityCode: { in: allowedUniversities } }, pathway: { status: 'ACTIVE' } }, include: { university: true, pathway: true }, orderBy: { programmeCode: 'asc' } })
+  ]);
+  // Use the tree's pathway when a corresponding programme exists, then field preference.
+  candidates.sort((a, b) => Number(b.pathwayId === treePathway?.id) - Number(a.pathwayId === treePathway?.id) || outcome.programmeFields.indexOf(a.fieldOfStudy) - outcome.programmeFields.indexOf(b.fieldOfStudy) || a.programmeCode.localeCompare(b.programmeCode));
+  const verifiedOfferings = await verifiedOptions(prisma, outcome, {primary:legacyParent}, results);
+  const programme = verifiedOfferings[0]?.programme || null;
+  const pathway = programme?.pathway || treePathway;
+  const warnings = ['Catalogue records are supplied by this project; programme/university mappings and prerequisites require administrator verification.'];
+  if (!subjectPackage) warnings.push('No active subject package matches this classification. Ask your school counsellor or administrator to review it.');
+  if (!programme) warnings.push('No matching active diploma or degree programme is available in the project catalogue.');
+  if (programme && treePathway?.id !== pathway?.id) warnings.push('The pathway shown uses the selected programme’s stored pathway link; the tree’s preferred route is not linked to a matching programme.');
+  const eligibility = programme ? programmeEligibility(programme, results) : null;
+  const careers = Array.isArray(programme?.careers) ? programme.careers : [];
+  const decisionTrace = { ...outcome.decisionTrace, scopeVersion:STUDENT_SCOPE_VERSION, subfieldNotPredicted:true, warnings, eligibility, preferredPathway: outcome.pathwayCode,
+    inputSnapshot: { profile: { bio: profile?.bio || '' }, academicResults: results.map((r) => ({ subject: r.subject.name, code: r.subject.code, grade: r.grade })), assessment: answers.map((a) => ({ question: a.question.question, selections: a.selections })) },
+    catalogueSnapshot: { subjectPackage, pathway, programme }, verifiedOfferings, catalogueVersion: 1 };
+  return prisma.recommendation.create({ data: { userId, subjectPackageId: subjectPackage?.id ?? null, pathwayId: pathway?.id ?? null, programmeId: programme?.id ?? null, matchPercentage: outcome.matchPercentage, academicPerformance: outcome.academicPerformance, interestAreas: outcome.interestAreas, careers, decisionTrace }, include: recommendationInclude });
+}
+app.post('/api/student/recommendations/generate', authenticate, allow('STUDENT'), (_req,res)=>res.status(409).json({code:'ROADMAP_REQUIRED',message:'Open Education Roadmap to explore and save a pathway using your current academic results.'}));
+app.get('/api/student/recommendations/latest', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  const recommendation = await latestRecommendation(prisma,{where:{userId:req.user.id},include:recommendationInclude});
+  const currentResults = await prisma.academicResult.findMany({ where: { userId: req.user.id }, include: { subject: true } });
+  res.json({ ...academicFreshness(recommendation, currentResults), recommendation, universities: recommendation?.programme?.university ? [recommendation.programme.university] : [] });
+}));
+app.get('/api/student/recommendations', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  res.json({recommendations:await orderedRecommendations(prisma,{where:{userId:req.user.id},include:recommendationInclude})});
+}));
+app.get('/api/student/recommendations/:id', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  const recommendation = await prisma.recommendation.findFirst({ where: { id: idSchema.parse(req.params.id), userId: req.user.id }, include: recommendationInclude });
+  if (!recommendation) return res.status(404).json({ message: 'Recommendation not found.' });
+  const currentResults = await prisma.academicResult.findMany({ where: { userId: req.user.id }, include: { subject: true } });
+  res.json({ ...academicFreshness(recommendation, currentResults), recommendation });
+}));
+app.get('/api/student/recommendations/:id/download', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  const recommendation = await prisma.recommendation.findFirst({ where: { id: idSchema.parse(req.params.id), userId: req.user.id }, include: recommendationInclude });
+  if (!recommendation) return res.status(404).json({ message: 'Recommendation not found.' });
+  res.type('pdf').attachment('edupath-recommendation-' + recommendation.id + '.pdf');
+  const doc = new PDFDocument({ margin: 50 }); doc.pipe(res);
+  doc.fontSize(22).text('EduPath Recommendation'); doc.moveDown();
+  doc.fontSize(11).text('Student: ' + req.user.name).text('Student ID: ' + (req.user.studentProfile?.studentId || 'Not recorded')).text('Generated: ' + recommendation.createdAt.toISOString());
+  if (recommendation.decisionTrace?.courseRoadmap) {
+    writeCourseRoadmapReport(doc, recommendation.decisionTrace.courseRoadmap); doc.end(); return;
+  }
+  if (recommendation.decisionTrace?.roadmapSnapshot) {
+    writeRoadmapReport(doc,recommendation.decisionTrace.roadmapSnapshot);doc.end();return;
+  }
+  doc.text('Recorded interests/aspirations: ' + (recommendation.decisionTrace?.inputSnapshot?.profile?.bio || 'No profile snapshot recorded.'));
+  const snapshot = recommendation.decisionTrace?.catalogueSnapshot || recommendation;
+  for (const [label, value] of [['Subject package', snapshot.subjectPackage?.name], ['Post-SPM pathway', snapshot.pathway?.name], ['Programme', snapshot.programme?.name], ['University', snapshot.programme?.university?.name], ['Careers', Array.isArray(recommendation.careers) ? recommendation.careers.join(', ') : '']]) doc.moveDown().text(label + ': ' + (value || 'No matching catalogue record'));
+  doc.moveDown().text(recommendation.decisionTrace?.reason || 'Historical recommendation; no detailed trace recorded.');
+  doc.text('Future planning guidance only; current university eligibility is not established from Form 3 grades.');
+  doc.text(recommendation.decisionTrace?.eligibility?.projected || 'Verified programme-specific prerequisites are unavailable.');
+  for (const row of recommendation.decisionTrace?.inputSnapshot?.academicResults || []) doc.text(row.subject + ': ' + row.grade);
+  for (const row of recommendation.decisionTrace?.inputSnapshot?.assessment || []) doc.moveDown().text(row.question + ': ' + row.selections.join(', '));
+  doc.end();
+}));
+
+app.get('/api/student/dashboard', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  res.json(await studentDashboard(prisma,req.user,recommendationInclude));
+}));
+
+app.get('/api/universities', authenticate, asyncRoute(async (req, res) => {
+  const where = { universityCode: { in: allowedUniversities }, ...(req.user.role === 'STUDENT' ? { status: 'ACTIVE' } : {}), ...(req.query.search ? { OR: [{ name: { contains: String(req.query.search) } }, { universityCode: { contains: String(req.query.search) } }] } : {}), ...(req.query.state ? { state: String(req.query.state) } : {}), ...(req.user.role === 'ADMIN' && req.query.status ? { status: String(req.query.status).toUpperCase() } : {}) };
+  const universities = await prisma.university.findMany({ where, include: { programmes: { where: { status: 'ACTIVE' } } }, orderBy: { universityCode: 'asc' } });
+  res.json({ universities: req.user.role === 'STUDENT' ? await publishedUniversities(prisma, universities) : universities });
+}));
+app.get('/api/universities/:code', authenticate, asyncRoute(async (req, res) => {
+  const university = await prisma.university.findUnique({ where: { universityCode: req.params.code.toUpperCase() }, include: { programmes: { where: { status: 'ACTIVE' }, include: { pathway: true } } } });
+  if (!university || !allowedUniversities.map((c) => c.toUpperCase()).includes(university.universityCode.toUpperCase()) || (req.user.role === 'STUDENT' && university.status !== 'ACTIVE')) return res.status(404).json({ message: 'University not found.' });
+  const favorite = req.user.role === 'STUDENT' ? await prisma.favorite.findUnique({ where: { userId_universityId: { userId: req.user.id, universityId: university.id } } }) : null;
+  res.json({ university: req.user.role === 'STUDENT' ? (await publishedUniversities(prisma, [university]))[0] : university, favorite: Boolean(favorite) });
+}));
+app.post('/api/student/favorites/:universityId', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  const universityId = idSchema.parse(req.params.universityId);
+  const existing = await prisma.favorite.findUnique({ where: { userId_universityId: { userId: req.user.id, universityId } } });
+  if (existing) { await prisma.favorite.delete({ where: { id: existing.id } }); return res.json({ favorite: false, message: 'Removed from favorites.' }); }
+  const university = await prisma.university.findFirst({ where: { id: universityId, status: 'ACTIVE', universityCode: { in: allowedUniversities } } });
+  if (!university) return res.status(404).json({ message: 'University not found.' });
+  if (!(await publishedUniversities(prisma,[university]))[0].programmeCount) return res.status(409).json({message:'This university has no complete programme information available for new favorites yet. Existing favorites are preserved.'});
+  await prisma.favorite.create({ data: { userId: req.user.id, universityId } });
+  res.status(201).json({ favorite: true, message: 'Added to favorites.' });
+}));
+app.get('/api/student/favorites', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  const favorites = await prisma.favorite.findMany({ where: { userId: req.user.id }, include: { university: true }, orderBy: { createdAt: 'desc' } });
+  const universities = await publishedUniversities(prisma, favorites.map(f=>f.university));
+  res.json({ favorites: favorites.map(f=>({...f,university:universities.find(u=>u.id===f.universityId)})) });
+}));
+
+const adminModels = {
+  students: { model: 'user', where: { role: 'STUDENT' }, include: { studentProfile: true }, fields: ['name', 'email', 'phone', 'status'] },
+  'subject-packages': { model: 'subjectPackage', fields: ['packageId', 'name', 'description', 'formLevel', 'subjects', 'status'] },
+  pathways: { model: 'educationPathway', fields: ['pathwayId', 'name', 'type', 'description', 'status'] },
+  programmes: { model: 'degreeProgramme', include: { university: true, pathway: true }, fields: ['programmeCode', 'name', 'fieldOfStudy', 'level', 'duration', 'careers', 'status', 'universityId', 'pathwayId'] },
+  universities: { model: 'university', include: { programmes: true }, fields: ['universityCode', 'name', 'state', 'location', 'type', 'website', 'established', 'about', 'entryRequirements', 'careerOpportunities', 'image', 'status'] }
+};
+function adminRepo(resource) { const config = adminModels[resource]; if (!config) throw Object.assign(new Error('Unknown administration resource.'), { status: 404 }); return { config, db: prisma[config.model] }; }
+app.get('/api/admin/dashboard', authenticate, allow('ADMIN'), asyncRoute(async (_req, res) => {
+  const [totalStudents, activeStudents, inactiveStudents, newRegistrations, academicRecords, assessments, recommendationCount, universityCount, latest] = await Promise.all([prisma.user.count({ where: { role: 'STUDENT' } }), prisma.user.count({ where: { role: 'STUDENT', status: 'ACTIVE' } }), prisma.user.count({ where: { role: 'STUDENT', status: 'INACTIVE' } }), prisma.user.count({ where: { role: 'STUDENT', createdAt: { gte: new Date(Date.now() - 30 * 86400000) } } }), prisma.academicResult.count(), prisma.careerAnswer.count(), prisma.recommendation.count(), prisma.university.count(), prisma.user.findMany({ where: { role: 'STUDENT' }, take: 5, orderBy: { createdAt: 'desc' }, include: { studentProfile: true } })]);
+  const registrations = await prisma.user.findMany({ where: { role: 'STUDENT', createdAt: { gte: new Date(Date.now() - 7 * 86400000) } }, select: { createdAt: true, status: true } });
+  const dayKey = (date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(date);
+  const trends = Array.from({ length: 7 }, (_, i) => { const date = dayKey(new Date(Date.now() - (6 - i) * 86400000)); const rows = registrations.filter((r) => dayKey(r.createdAt) === date); return { date, students: rows.length, active: rows.filter((r) => r.status === 'ACTIVE').length }; });
+  const referenceCounts = {};
+  for (const resource of ['subject-packages', 'pathways', 'programmes', 'universities']) { const { db } = adminRepo(resource); referenceCounts[resource] = { total: await db.count(), active: await db.count({ where: { status: 'ACTIVE' } }) }; }
+  res.json({ referenceCounts, metrics: { totalStudents, activeStudents, inactiveStudents, newRegistrations, academicRecords, assessments, recommendationCount, universityCount }, trends, activities: latest.map((item) => ({ activity: 'New student registered', user: item.name, time: item.createdAt, details: item.studentProfile?.formClass || 'Form 3 Student' })) });
+}));
+app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
+  if (!adminModels[req.params.resource]) return next();
+  const { config, db } = adminRepo(req.params.resource); const currentPage = page(req.query.page); const size = take(req.query.limit); const search = String(req.query.search || '').trim();
+  if(req.params.resource==='programmes'){
+    const all=await db.findMany({include:config.include,orderBy:[{updatedAt:'desc'},{id:'desc'}]});
+    const result=adminProgrammeRows(all,{search,status:req.query.status?String(req.query.status).toUpperCase():'',page:currentPage,limit:size});
+    return res.json({...result,statistics:[all.length,all.filter(p=>p.status==='ACTIVE').length,all.filter(p=>p.status==='INACTIVE').length,new Set(all.map(p=>p.universityId).filter(Boolean)).size],pagination:{page:currentPage,limit:size,total:result.total,pages:Math.max(1,Math.ceil(result.total/size))}});
+  }
+  const where = { ...(config.where || {}), ...(req.query.status ? { status: String(req.query.status).toUpperCase() } : {}), ...(search ? { OR: config.fields.slice(0, 4).filter((field) => !['subjects', 'careers'].includes(field)).map((field) => ({ [field]: { contains: search } })) } : {}) };
+  const [total, data] = await Promise.all([db.count({ where }), db.findMany({ where, include: config.include, orderBy: { updatedAt: 'desc' }, skip: (currentPage - 1) * size, take: size })]);
+  const all = await db.findMany({ where: config.where || {}, include: config.include });
+  const extra = req.params.resource === 'students' ? all.filter((r) => r.createdAt >= new Date(Date.now() - 30 * 86400000)).length
+    : req.params.resource === 'subject-packages' ? new Set(all.flatMap((r) => Array.isArray(r.subjects) ? r.subjects : [])).size
+    : req.params.resource === 'programmes' ? new Set(all.map((r) => r.universityId).filter(Boolean)).size
+    : req.params.resource === 'pathways' ? await prisma.degreeProgramme.count({ where: { pathwayId: { not: null } } }) : await prisma.degreeProgramme.count();
+  res.json({ data: config.model === 'user' ? data.map(safeUser) : data, statistics: [all.length, all.filter((r) => r.status === 'ACTIVE').length, all.filter((r) => r.status === 'INACTIVE').length, extra], pagination: { page: currentPage, limit: size, total, pages: Math.max(1, Math.ceil(total / size)) } });
+}));
+app.post('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
+  if (!adminModels[req.params.resource]) return next();
+  const { config, db } = adminRepo(req.params.resource);
+  const data = adminSchemas[req.params.resource].parse(req.body);
+  if (config.model === 'user') {
+    if (!data.password) return res.status(422).json({ message: 'A password of at least eight characters is required for the new student.' });
+    data.password = await bcrypt.hash(data.password, 12);
+    const record = await db.create({ data: { ...data, role: 'STUDENT', studentProfile: { create: { studentId: 'STU' + randomUUID().replaceAll('-', '').slice(0,24) } } }, include: config.include });
+    return res.status(201).json({ data: safeUser(record) });
+  }
+  const record = await db.create({ data, include: config.include }); res.status(201).json({ data: record });
+}));
+app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
+  if (!adminModels[req.params.resource]) return next();
+  const { config, db } = adminRepo(req.params.resource);
+  const id = idSchema.parse(req.params.id);
+  const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
+  if (!existing) return res.status(404).json({ message: 'Record not found.' });
+  if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
+  const data = adminSchemas[req.params.resource].partial().parse(req.body);
+  if(config.model==='degreeProgramme'&&data.programmeCode&&data.programmeCode!==existing.programmeCode)return res.status(409).json({message:'The internal catalogue identifier cannot be changed.'});
+  if (data.password) data.password = await bcrypt.hash(data.password, 12);
+  const record = await db.update({ where: { id }, data, include: config.include });
+  res.json({ data: config.model === 'user' ? safeUser(record) : record });
+}));
+app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
+  if (!adminModels[req.params.resource]) return next();
+  const { config, db } = adminRepo(req.params.resource);
+  const id = idSchema.parse(req.params.id);
+  const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
+  if (!existing) return res.status(404).json({ message: 'Record not found.' });
+  if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
+  if (config.model === 'user') {
+    const records = await Promise.all([prisma.academicResult.count({ where: { userId: id } }), prisma.careerAnswer.count({ where: { userId: id } }), prisma.recommendation.count({ where: { userId: id } }), prisma.favorite.count({ where: { userId: id } })]);
+    if (records.some(Boolean) || await latestAssessmentProgress(prisma, id)) return res.status(409).json({ message: 'This student has saved records. Set the account to INACTIVE to preserve their data.' });
+  } else {
+    const fk = { subjectPackage: 'subjectPackageId', educationPathway: 'pathwayId', degreeProgramme: 'programmeId' }[config.model];
+    const linkedRecommendations = fk ? await prisma.recommendation.count({ where: { [fk]: id } }) : 0;
+    const linkedProgrammes = ['university', 'educationPathway'].includes(config.model) ? await prisma.degreeProgramme.count({ where: { [config.model === 'university' ? 'universityId' : 'pathwayId']: id } }) : 0;
+    const favorites = config.model === 'university' ? await prisma.favorite.count({ where: { universityId: id } }) : 0;
+    if (linkedRecommendations || linkedProgrammes || favorites) return res.status(409).json({ message: 'This record is in use. Set it to INACTIVE to preserve existing relationships.' });
+  }
+  await db.delete({ where: { id } }); res.status(204).end();
+}));
+
+registerReportRoutes(app,prisma,authenticate,allow,asyncRoute);
+
+app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
+app.use((err, _req, res, _next) => {
+  if (res.headersSent) return res.end();
+  if (err instanceof z.ZodError) return res.status(422).json({ message: err.issues.map((issue) => (issue.path.join('.') || 'Input') + ': ' + issue.message).join(' '), errors: err.flatten() });
+  if (err instanceof multer.MulterError) return res.status(400).json({ message: err.code === 'LIMIT_FILE_SIZE' ? 'Image must be under 3 MB.' : 'Invalid upload.' });
+  const codes = { P2002: [409, 'This email or reference code is already in use.'], P2003: [422, 'The linked record does not exist or is still in use.'], P2025: [404, 'Record not found.'], P1001: [503, 'Database unavailable. Check that MySQL is running.'], P1002: [503, 'Database connection timed out.'] };
+  if (codes[err.code]) return res.status(codes[err.code][0]).json({ message: codes[err.code][1] });
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Request body must contain valid JSON.' });
+  const status = err.status || 500;
+  // Never log request bodies, Prisma queries, credentials, or tokens.
+  if (status >= 500) console.error('API error:', err.code || err.name || 'Error');
+  res.status(status).json({ message: status >= 500 ? 'An unexpected server error occurred. Please try again.' : err.message });
+});
+return app;
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const prisma = new PrismaClient();
+  const app = createApp(prisma);
+  const server = app.listen(Number(process.env.PORT || 4000), () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
+  const close = () => server.close(() => prisma.$disconnect().finally(() => process.exit(0)));
+  process.once('SIGTERM', close); process.once('SIGINT', close);
+}

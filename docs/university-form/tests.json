@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "editRealApi": true,
+      "tagEnterAddRemoveDuplicate": true,
+      "commaInTagPreserved": true,
+      "requirementsOmitted": true,
+      "requirementsAndProgrammeRelationshipsPreserved": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "noOverflow": true,
+      "fixedControls": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "noOverflow": true,
+      "fixedControls": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "noOverflow": true,
+      "fixedControls": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "noOverflow": true,
+      "fixedControls": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "noOverflow": true,
+      "fixedControls": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "noOverflow": true,
+      "fixedControls": true
+    },
+    {
+      "viewReadable": true,
+      "requirementsNavigation": true,
+      "reloadTags": true
+    },
+    {
+      "createRealApi": true,
+      "pendingCareerSaved": true,
+      "studentWriteDenied": true,
+      "invalidWebsiteRejected": true,
+      "studentUniversitiesAndRoadmapLoaded": true,
+      "noBrowserErrors": true
+    }
+  ],
+  "databaseUnchanged": true,
+  "allWritesRolledBack": true
+}

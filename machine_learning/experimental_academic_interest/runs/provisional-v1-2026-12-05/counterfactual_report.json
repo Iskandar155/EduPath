@@ -1,0 +1,1525 @@
+{
+  "warning": "Provisional synthetic-label agreement only. NOT expert-reviewed, real educational suitability, admission probability or actual student outcomes. No live activation.",
+  "method": "All 100 original synthetic profiles; change ONE observed feature at a time to EVERY other allowed value. Post-fit diagnostics only; no retuning.",
+  "limitations": [
+    "Interventions may be implausible profiles and outside observed joint support.",
+    "A change in model output is sensitivity, not correctness or causal educational effect.",
+    "No response to a particular intervention is reported honestly, never repaired by forcing splits.",
+    "Tree hard predictions can mask changes in leaf composition; class ties are exposed in named scenarios.",
+    "No intervention is added to training/CV/holdout data."
+  ],
+  "prediction_ties": "sklearn predict chooses first maximum class; tied_maximum_classes exposes ties, not resolved guidance.",
+  "summaries": {
+    "academic": {
+      "interventions": 4500,
+      "policy_candidate_set_changes": 1065,
+      "single_target_to_different_single_target": 10,
+      "prediction_changes": {
+        "A_academic_only": 1071,
+        "B_interest_only": 0,
+        "C_combined": 39
+      }
+    },
+    "interest": {
+      "interventions": 6000,
+      "policy_candidate_set_changes": 2717,
+      "single_target_to_different_single_target": 445,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 1307,
+        "C_combined": 1369
+      }
+    },
+    "mathematics": {
+      "interventions": 900,
+      "policy_candidate_set_changes": 250,
+      "single_target_to_different_single_target": 1,
+      "prediction_changes": {
+        "A_academic_only": 306,
+        "B_interest_only": 0,
+        "C_combined": 0
+      }
+    },
+    "science": {
+      "interventions": 900,
+      "policy_candidate_set_changes": 269,
+      "single_target_to_different_single_target": 6,
+      "prediction_changes": {
+        "A_academic_only": 314,
+        "B_interest_only": 0,
+        "C_combined": 0
+      }
+    },
+    "english": {
+      "interventions": 900,
+      "policy_candidate_set_changes": 202,
+      "single_target_to_different_single_target": 3,
+      "prediction_changes": {
+        "A_academic_only": 451,
+        "B_interest_only": 0,
+        "C_combined": 0
+      }
+    },
+    "bahasa_melayu": {
+      "interventions": 900,
+      "policy_candidate_set_changes": 213,
+      "single_target_to_different_single_target": 0,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 0,
+        "C_combined": 0
+      }
+    },
+    "history": {
+      "interventions": 900,
+      "policy_candidate_set_changes": 131,
+      "single_target_to_different_single_target": 0,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 0,
+        "C_combined": 39
+      }
+    },
+    "interest_computing": {
+      "interventions": 1200,
+      "policy_candidate_set_changes": 572,
+      "single_target_to_different_single_target": 128,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 362,
+        "C_combined": 213
+      }
+    },
+    "interest_ict": {
+      "interventions": 1200,
+      "policy_candidate_set_changes": 499,
+      "single_target_to_different_single_target": 86,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 351,
+        "C_combined": 430
+      }
+    },
+    "interest_business": {
+      "interventions": 1200,
+      "policy_candidate_set_changes": 573,
+      "single_target_to_different_single_target": 94,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 122,
+        "C_combined": 254
+      }
+    },
+    "interest_accounting": {
+      "interventions": 1200,
+      "policy_candidate_set_changes": 549,
+      "single_target_to_different_single_target": 65,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 261,
+        "C_combined": 261
+      }
+    },
+    "interest_engineering": {
+      "interventions": 1200,
+      "policy_candidate_set_changes": 524,
+      "single_target_to_different_single_target": 72,
+      "prediction_changes": {
+        "A_academic_only": 0,
+        "B_interest_only": 211,
+        "C_combined": 211
+      }
+    }
+  },
+  "examples": [
+    {
+      "scenario": "strong_academics_low_interest",
+      "description": "All A+ grades; Computing interest 3, other totals 9. Academic strength is not an automatic Computing choice.",
+      "constructed_not_observed": true,
+      "cases": [
+        {
+          "features": {
+            "mathematics": "A+",
+            "science": "A+",
+            "english": "A+",
+            "bahasa_melayu": "A+",
+            "history": "A+",
+            "interest_computing": 3,
+            "interest_ict": 9,
+            "interest_business": 9,
+            "interest_accounting": 9,
+            "interest_engineering": 9
+          },
+          "policy": {
+            "status": "ambiguous",
+            "target_field": null,
+            "candidates": [
+              "ICT",
+              "Business",
+              "Accounting",
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 1.0,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.5,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.6,
+                    "contribution": 0.6
+                  },
+                  "english": {
+                    "grade": "A+",
+                    "weight": 0.3,
+                    "contribution": 0.3
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.1,
+                    "contribution": 0.1
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 1.0,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.75,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.35,
+                    "contribution": 0.35
+                  },
+                  "english": {
+                    "grade": "A+",
+                    "weight": 0.35,
+                    "contribution": 0.35
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.2,
+                    "contribution": 0.2
+                  },
+                  "bahasa_melayu": {
+                    "grade": "A+",
+                    "weight": 0.1,
+                    "contribution": 0.1
+                  }
+                }
+              },
+              "Business": {
+                "academic": 1.0,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.75,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.3,
+                    "contribution": 0.3
+                  },
+                  "english": {
+                    "grade": "A+",
+                    "weight": 0.25,
+                    "contribution": 0.25
+                  },
+                  "bahasa_melayu": {
+                    "grade": "A+",
+                    "weight": 0.25,
+                    "contribution": 0.25
+                  },
+                  "history": {
+                    "grade": "A+",
+                    "weight": 0.2,
+                    "contribution": 0.2
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 1.0,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.75,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.65,
+                    "contribution": 0.65
+                  },
+                  "english": {
+                    "grade": "A+",
+                    "weight": 0.2,
+                    "contribution": 0.2
+                  },
+                  "bahasa_melayu": {
+                    "grade": "A+",
+                    "weight": 0.15,
+                    "contribution": 0.15
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 1.0,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.75,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.5,
+                    "contribution": 0.5
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.5,
+                    "contribution": 0.5
+                  }
+                }
+              }
+            },
+            "margin": 0.0,
+            "rationale": "Computing: academic=1.0000, interest=3/15 (rescaled=0.0000), combined=0.5000; ICT: academic=1.0000, interest=9/15 (rescaled=0.5000), combined=0.7500; Business: academic=1.0000, interest=9/15 (rescaled=0.5000), combined=0.7500; Accounting: academic=1.0000, interest=9/15 (rescaled=0.5000), combined=0.7500; Engineering: academic=1.0000, interest=9/15 (rescaled=0.5000), combined=0.7500; top-two gap=0.0000. No single target; retain candidate set.",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing",
+                "Engineering",
+                "ICT"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "strong_interest_weak_academics",
+      "description": "Engineering interest 15 with Mathematics/Science D; no policy field exclusion.",
+      "constructed_not_observed": true,
+      "cases": [
+        {
+          "features": {
+            "mathematics": "D",
+            "science": "D",
+            "english": "C",
+            "bahasa_melayu": "C",
+            "history": "C",
+            "interest_computing": 6,
+            "interest_ict": 6,
+            "interest_business": 6,
+            "interest_accounting": 6,
+            "interest_engineering": 15
+          },
+          "policy": {
+            "status": "provisional",
+            "target_field": "Engineering",
+            "candidates": [
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.36,
+                "raw_interest": 6,
+                "interest": 0.25,
+                "combined": 0.305,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "D",
+                    "weight": 0.6,
+                    "contribution": 0.18
+                  },
+                  "english": {
+                    "grade": "C",
+                    "weight": 0.3,
+                    "contribution": 0.15
+                  },
+                  "science": {
+                    "grade": "D",
+                    "weight": 0.1,
+                    "contribution": 0.030000000000000006
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.39,
+                "raw_interest": 6,
+                "interest": 0.25,
+                "combined": 0.32,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "D",
+                    "weight": 0.35,
+                    "contribution": 0.10499999999999998
+                  },
+                  "english": {
+                    "grade": "C",
+                    "weight": 0.35,
+                    "contribution": 0.175
+                  },
+                  "science": {
+                    "grade": "D",
+                    "weight": 0.2,
+                    "contribution": 0.06000000000000001
+                  },
+                  "bahasa_melayu": {
+                    "grade": "C",
+                    "weight": 0.1,
+                    "contribution": 0.05
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.44,
+                "raw_interest": 6,
+                "interest": 0.25,
+                "combined": 0.345,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "D",
+                    "weight": 0.3,
+                    "contribution": 0.09
+                  },
+                  "english": {
+                    "grade": "C",
+                    "weight": 0.25,
+                    "contribution": 0.125
+                  },
+                  "bahasa_melayu": {
+                    "grade": "C",
+                    "weight": 0.25,
+                    "contribution": 0.125
+                  },
+                  "history": {
+                    "grade": "C",
+                    "weight": 0.2,
+                    "contribution": 0.1
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.37,
+                "raw_interest": 6,
+                "interest": 0.25,
+                "combined": 0.31,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "D",
+                    "weight": 0.65,
+                    "contribution": 0.195
+                  },
+                  "english": {
+                    "grade": "C",
+                    "weight": 0.2,
+                    "contribution": 0.1
+                  },
+                  "bahasa_melayu": {
+                    "grade": "C",
+                    "weight": 0.15,
+                    "contribution": 0.075
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 0.3,
+                "raw_interest": 15,
+                "interest": 1.0,
+                "combined": 0.65,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "D",
+                    "weight": 0.5,
+                    "contribution": 0.15
+                  },
+                  "science": {
+                    "grade": "D",
+                    "weight": 0.5,
+                    "contribution": 0.15
+                  }
+                }
+              }
+            },
+            "margin": 0.30500000000000005,
+            "rationale": "Computing: academic=0.3600, interest=6/15 (rescaled=0.2500), combined=0.3050; ICT: academic=0.3900, interest=6/15 (rescaled=0.2500), combined=0.3200; Business: academic=0.4400, interest=6/15 (rescaled=0.2500), combined=0.3450; Accounting: academic=0.3700, interest=6/15 (rescaled=0.2500), combined=0.3100; Engineering: academic=0.3000, interest=15/15 (rescaled=1.0000), combined=0.6500; top-two gap=0.3050. Provisional rule target: Engineering",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "ICT",
+              "tied_maximum_classes": [
+                "ICT"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Engineering",
+              "tied_maximum_classes": [
+                "Engineering"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Engineering",
+              "tied_maximum_classes": [
+                "Engineering"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "both_sources_agree",
+      "description": "Mathematics/Science A+ and Engineering 15; other interests 4.",
+      "constructed_not_observed": true,
+      "cases": [
+        {
+          "features": {
+            "mathematics": "A+",
+            "science": "A+",
+            "english": "B",
+            "bahasa_melayu": "B",
+            "history": "C",
+            "interest_computing": 4,
+            "interest_ict": 4,
+            "interest_business": 4,
+            "interest_accounting": 4,
+            "interest_engineering": 15
+          },
+          "policy": {
+            "status": "provisional",
+            "target_field": "Engineering",
+            "candidates": [
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.88,
+                "raw_interest": 4,
+                "interest": 0.08333333333333333,
+                "combined": 0.4816666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.6,
+                    "contribution": 0.6
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.1,
+                    "contribution": 0.1
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.82,
+                "raw_interest": 4,
+                "interest": 0.08333333333333333,
+                "combined": 0.45166666666666666,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.35,
+                    "contribution": 0.35
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.2,
+                    "contribution": 0.2
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.7,
+                "raw_interest": 4,
+                "interest": 0.08333333333333333,
+                "combined": 0.39166666666666666,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.3,
+                    "contribution": 0.3
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "history": {
+                    "grade": "C",
+                    "weight": 0.2,
+                    "contribution": 0.1
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.8600000000000001,
+                "raw_interest": 4,
+                "interest": 0.08333333333333333,
+                "combined": 0.47166666666666673,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.65,
+                    "contribution": 0.65
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.15,
+                    "contribution": 0.09
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 1.0,
+                "raw_interest": 15,
+                "interest": 1.0,
+                "combined": 1.0,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.5,
+                    "contribution": 0.5
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.5,
+                    "contribution": 0.5
+                  }
+                }
+              }
+            },
+            "margin": 0.5183333333333333,
+            "rationale": "Computing: academic=0.8800, interest=4/15 (rescaled=0.0833), combined=0.4817; ICT: academic=0.8200, interest=4/15 (rescaled=0.0833), combined=0.4517; Business: academic=0.7000, interest=4/15 (rescaled=0.0833), combined=0.3917; Accounting: academic=0.8600, interest=4/15 (rescaled=0.0833), combined=0.4717; Engineering: academic=1.0000, interest=15/15 (rescaled=1.0000), combined=1.0000; top-two gap=0.5183. Provisional rule target: Engineering",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Engineering",
+              "tied_maximum_classes": [
+                "Engineering"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Engineering",
+              "tied_maximum_classes": [
+                "Engineering"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "similar_evidence",
+      "description": "All B grades and all interests 9: exact equal policy scores. Model still emits a class; do not interpret that as resolved uncertainty.",
+      "constructed_not_observed": true,
+      "cases": [
+        {
+          "features": {
+            "mathematics": "B",
+            "science": "B",
+            "english": "B",
+            "bahasa_melayu": "B",
+            "history": "B",
+            "interest_computing": 9,
+            "interest_ict": 9,
+            "interest_business": 9,
+            "interest_accounting": 9,
+            "interest_engineering": 9
+          },
+          "policy": {
+            "status": "ambiguous",
+            "target_field": null,
+            "candidates": [
+              "Computing",
+              "ICT",
+              "Business",
+              "Accounting",
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.6,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.55,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.6,
+                    "contribution": 0.36
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.6,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.55,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.6,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.55,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "history": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.6000000000000001,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.55,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.65,
+                    "contribution": 0.39
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.15,
+                    "contribution": 0.09
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 0.6,
+                "raw_interest": 9,
+                "interest": 0.5,
+                "combined": 0.55,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  }
+                }
+              }
+            },
+            "margin": 0.0,
+            "rationale": "Computing: academic=0.6000, interest=9/15 (rescaled=0.5000), combined=0.5500; ICT: academic=0.6000, interest=9/15 (rescaled=0.5000), combined=0.5500; Business: academic=0.6000, interest=9/15 (rescaled=0.5000), combined=0.5500; Accounting: academic=0.6000, interest=9/15 (rescaled=0.5000), combined=0.5500; Engineering: academic=0.6000, interest=9/15 (rescaled=0.5000), combined=0.5500; top-two gap=0.0000. No single target; retain candidate set.",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing",
+                "Engineering",
+                "ICT"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "grades_change_interests_fixed",
+      "description": "Same five totals 10. Change only the five grades from uniform B to Mathematics/Science A+ and languages/History D.",
+      "constructed_not_observed": true,
+      "cases": [
+        {
+          "features": {
+            "mathematics": "B",
+            "science": "B",
+            "english": "B",
+            "bahasa_melayu": "B",
+            "history": "B",
+            "interest_computing": 10,
+            "interest_ict": 10,
+            "interest_business": 10,
+            "interest_accounting": 10,
+            "interest_engineering": 10
+          },
+          "policy": {
+            "status": "ambiguous",
+            "target_field": null,
+            "candidates": [
+              "Computing",
+              "ICT",
+              "Business",
+              "Accounting",
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.6,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.5916666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.6,
+                    "contribution": 0.36
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.6,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.5916666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.6,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.5916666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "history": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.6000000000000001,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.5916666666666668,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.65,
+                    "contribution": 0.39
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.15,
+                    "contribution": 0.09
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 0.6,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.5916666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  }
+                }
+              }
+            },
+            "margin": 1.1102230246251565e-16,
+            "rationale": "Computing: academic=0.6000, interest=10/15 (rescaled=0.5833), combined=0.5917; ICT: academic=0.6000, interest=10/15 (rescaled=0.5833), combined=0.5917; Business: academic=0.6000, interest=10/15 (rescaled=0.5833), combined=0.5917; Accounting: academic=0.6000, interest=10/15 (rescaled=0.5833), combined=0.5917; Engineering: academic=0.6000, interest=10/15 (rescaled=0.5833), combined=0.5917; top-two gap=0.0000. No single target; retain candidate set.",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing",
+                "Engineering",
+                "ICT"
+              ]
+            }
+          }
+        },
+        {
+          "features": {
+            "mathematics": "A+",
+            "science": "A+",
+            "english": "D",
+            "bahasa_melayu": "D",
+            "history": "D",
+            "interest_computing": 10,
+            "interest_ict": 10,
+            "interest_business": 10,
+            "interest_accounting": 10,
+            "interest_engineering": 10
+          },
+          "policy": {
+            "status": "provisional",
+            "target_field": "Engineering",
+            "candidates": [
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.79,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.6866666666666668,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.6,
+                    "contribution": 0.6
+                  },
+                  "english": {
+                    "grade": "D",
+                    "weight": 0.3,
+                    "contribution": 0.09
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.1,
+                    "contribution": 0.1
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.6849999999999999,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.6341666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.35,
+                    "contribution": 0.35
+                  },
+                  "english": {
+                    "grade": "D",
+                    "weight": 0.35,
+                    "contribution": 0.10499999999999998
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.2,
+                    "contribution": 0.2
+                  },
+                  "bahasa_melayu": {
+                    "grade": "D",
+                    "weight": 0.1,
+                    "contribution": 0.030000000000000006
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.51,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.5466666666666666,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.3,
+                    "contribution": 0.3
+                  },
+                  "english": {
+                    "grade": "D",
+                    "weight": 0.25,
+                    "contribution": 0.075
+                  },
+                  "bahasa_melayu": {
+                    "grade": "D",
+                    "weight": 0.25,
+                    "contribution": 0.075
+                  },
+                  "history": {
+                    "grade": "D",
+                    "weight": 0.2,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.755,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.6691666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.65,
+                    "contribution": 0.65
+                  },
+                  "english": {
+                    "grade": "D",
+                    "weight": 0.2,
+                    "contribution": 0.06000000000000001
+                  },
+                  "bahasa_melayu": {
+                    "grade": "D",
+                    "weight": 0.15,
+                    "contribution": 0.045
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 1.0,
+                "raw_interest": 10,
+                "interest": 0.5833333333333334,
+                "combined": 0.7916666666666667,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "A+",
+                    "weight": 0.5,
+                    "contribution": 0.5
+                  },
+                  "science": {
+                    "grade": "A+",
+                    "weight": 0.5,
+                    "contribution": 0.5
+                  }
+                }
+              }
+            },
+            "margin": 0.10499999999999998,
+            "rationale": "Computing: academic=0.7900, interest=10/15 (rescaled=0.5833), combined=0.6867; ICT: academic=0.6850, interest=10/15 (rescaled=0.5833), combined=0.6342; Business: academic=0.5100, interest=10/15 (rescaled=0.5833), combined=0.5467; Accounting: academic=0.7550, interest=10/15 (rescaled=0.5833), combined=0.6692; Engineering: academic=1.0000, interest=10/15 (rescaled=0.5833), combined=0.7917; top-two gap=0.1050. Provisional rule target: Engineering",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing",
+                "Engineering",
+                "ICT"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "interests_change_grades_fixed",
+      "description": "Same B grades. Move the leading interest from Computing to Engineering, keeping all other totals 3.",
+      "constructed_not_observed": true,
+      "cases": [
+        {
+          "features": {
+            "mathematics": "B",
+            "science": "B",
+            "english": "B",
+            "bahasa_melayu": "B",
+            "history": "B",
+            "interest_computing": 15,
+            "interest_ict": 3,
+            "interest_business": 3,
+            "interest_accounting": 3,
+            "interest_engineering": 3
+          },
+          "policy": {
+            "status": "provisional",
+            "target_field": "Computing",
+            "candidates": [
+              "Computing"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.6,
+                "raw_interest": 15,
+                "interest": 1.0,
+                "combined": 0.8,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.6,
+                    "contribution": 0.36
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.6,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.3,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.6,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.3,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "history": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.6000000000000001,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.30000000000000004,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.65,
+                    "contribution": 0.39
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.15,
+                    "contribution": 0.09
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 0.6,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.3,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  }
+                }
+              }
+            },
+            "margin": 0.5,
+            "rationale": "Computing: academic=0.6000, interest=15/15 (rescaled=1.0000), combined=0.8000; ICT: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; Business: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; Accounting: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; Engineering: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; top-two gap=0.5000. Provisional rule target: Computing",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Computing",
+              "tied_maximum_classes": [
+                "Computing"
+              ]
+            }
+          }
+        },
+        {
+          "features": {
+            "mathematics": "B",
+            "science": "B",
+            "english": "B",
+            "bahasa_melayu": "B",
+            "history": "B",
+            "interest_computing": 3,
+            "interest_ict": 3,
+            "interest_business": 3,
+            "interest_accounting": 3,
+            "interest_engineering": 15
+          },
+          "policy": {
+            "status": "provisional",
+            "target_field": "Engineering",
+            "candidates": [
+              "Engineering"
+            ],
+            "scores": {
+              "Computing": {
+                "academic": 0.6,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.3,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.6,
+                    "contribution": 0.36
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "ICT": {
+                "academic": 0.6,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.3,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.35,
+                    "contribution": 0.20999999999999996
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.1,
+                    "contribution": 0.06000000000000001
+                  }
+                }
+              },
+              "Business": {
+                "academic": 0.6,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.3,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.3,
+                    "contribution": 0.18
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.25,
+                    "contribution": 0.15
+                  },
+                  "history": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  }
+                }
+              },
+              "Accounting": {
+                "academic": 0.6000000000000001,
+                "raw_interest": 3,
+                "interest": 0.0,
+                "combined": 0.30000000000000004,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.65,
+                    "contribution": 0.39
+                  },
+                  "english": {
+                    "grade": "B",
+                    "weight": 0.2,
+                    "contribution": 0.12000000000000002
+                  },
+                  "bahasa_melayu": {
+                    "grade": "B",
+                    "weight": 0.15,
+                    "contribution": 0.09
+                  }
+                }
+              },
+              "Engineering": {
+                "academic": 0.6,
+                "raw_interest": 15,
+                "interest": 1.0,
+                "combined": 0.8,
+                "academic_contributions": {
+                  "mathematics": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  },
+                  "science": {
+                    "grade": "B",
+                    "weight": 0.5,
+                    "contribution": 0.3
+                  }
+                }
+              }
+            },
+            "margin": 0.5,
+            "rationale": "Computing: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; ICT: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; Business: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; Accounting: academic=0.6000, interest=3/15 (rescaled=0.0000), combined=0.3000; Engineering: academic=0.6000, interest=15/15 (rescaled=1.0000), combined=0.8000; top-two gap=0.5000. Provisional rule target: Engineering",
+            "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED"
+          },
+          "models": {
+            "A_academic_only": {
+              "prediction": "Business",
+              "tied_maximum_classes": [
+                "Business"
+              ]
+            },
+            "B_interest_only": {
+              "prediction": "Engineering",
+              "tied_maximum_classes": [
+                "Engineering"
+              ]
+            },
+            "C_combined": {
+              "prediction": "Engineering",
+              "tied_maximum_classes": [
+                "Engineering"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

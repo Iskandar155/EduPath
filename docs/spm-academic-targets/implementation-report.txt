@@ -1,0 +1,100 @@
+EduPath - SPM Academic Targets
+1 December 2026 (Asia/Kuala_Lumpur)
+
+Implemented
+- SPM remains stage 3, renamed SPM Academic Targets / Sasaran Akademik SPM.
+- Course selector uses the first three actual Post-SPM recommendations, preserving
+  the ranking order; the first option is selected by default.
+- Course changes immediately replace subject/grade cards. Recommended and Interest
+  roadmaps have independent selections, synchronized with Compare Roadmaps.
+- Diploma, Foundation, Certificate, Pre-Diploma, Matriculation and STPM options
+  are supported when returned by the existing roadmap engine.
+- Only the selected offering's SPM qualification-route records are summarized.
+  Degree destinations, different routes, related offerings and unrelated catalogue
+  records are not merged into the SPM target cards.
+- Literal minimum grades, Credit and Pass are retained. Missing grades remain
+  Not stated; no admission probability or eligibility result is calculated.
+- Form 3 grades are separately labelled, matched using existing subject aliases.
+  Missing or ambiguous Form 3 matches are not treated as failures.
+- Independent AND conditions produce subject cards; simple OR and AT_LEAST rules
+  remain grouped with their original counts. Credit counts and exclusions remain.
+- Labelled/nested/complex conditions stay intact. No branch is discarded merely
+  because it also contains non-SPM or manual conditions.
+- Default view shows up to five target cards. Show All Subjects expands the rest;
+  large alternative groups also show five subjects initially and can be expanded.
+- View Full Requirements reuses the existing RequirementRecord component and
+  shows every selected SPM record, official excerpt, notes and source reference.
+- Compare Roadmaps has an SPM Subject and Grade Comparison with both course names,
+  shared/one-sided recorded subjects, exact grades, alternative contexts and counts.
+  The table states that missing recorded targets are not official exemptions.
+- BM/English labels, soft blue cards, mobile stacking and accessible controls.
+
+Root cause / previous behaviour
+The old presentation collected subjects across several Post-SPM and degree
+options. It withheld specific grades until a general roadmap selection and did
+not have a dedicated SPM course selector. Comparison used a flattened collection
+of extra interest targets. It could therefore be lengthy and unsuitable for
+understanding one course's actual SPM preparation targets.
+
+Database and backend
+Prisma ProgrammeEntryRequirement stores offeringId, qualificationRoute, scope and
+the original conditions JSON. Existing generateRoadmaps/publicCourse responses
+already include those MySQL conditions for each recommended offering, so no new
+endpoint, migration or schema change was necessary. Course switching uses those
+records already fetched for this roadmap, without inventing or rewriting rules.
+Current roadmap previews read current catalogue records; saved roadmap views keep
+the original snapshot requirements and display an explicit snapshot notice.
+Decision Tree logic, ranking, programme data, student grades and history writes
+were not changed. No database mutations were performed in this task.
+
+Modified files
+src/EducationRoadmap.jsx
+src/SpmPreparation.jsx
+src/spmPreparation.js
+src/spm-preparation.css
+tests/node/spmPreparation.test.js
+scripts/test-spm-preparation.js
+
+Tests executed
+PASS npm test: 182 tests, no failures. Includes 16 SPM-specific model/render cases:
+  defaults/scope, switching, aliases, exact grades, Credit/Pass/missing thresholds,
+  AND/OR/AT_LEAST, counts/exclusions, legacy groups, mixed routes, Form 3 separation,
+  comparison, labels, empty data and a 35-subject group with a compact summary.
+PASS npm run build. The existing large main-bundle warning remains (~948 kB).
+PASS live read-only API/MySQL/browser tests:
+  18 offering checks across six interest fields, covering 14 distinct offerings.
+  API conditions matched actual MySQL records by requirement ID/offering/SPM route.
+  Interest exploration left Decision Tree prediction and recommended plan intact.
+  Actual course selectors and full requirements were exercised in the browser.
+  BM/English at 360, 768 and 1440 pixels, including comparison and expanded details.
+  Course selections synchronized between comparison and each roadmap.
+  UI-only synthetic fixtures exercised rare large groups, Show All, and counts.
+  No browser runtime errors, no database writes, fingerprints unchanged.
+Mobile/desktop screenshots were visually inspected.
+
+Data limitations (not hidden)
+- Some stored requirements are manual official text or partial structured records.
+  Their exact wording remains accessible in additional/full conditions. The UI does
+  not attempt to infer a new rule tree or grade cards from ambiguous prose.
+- Comparison covers structured SPM subjects only and explicitly asks students to
+  read text conditions as well. It is not an official eligibility checker.
+- The live test student's current-version saved roadmap list was empty. Saved-view
+  UI was tested with an API-response fixture using actual fetched roadmap content;
+  no new snapshot was inserted merely for testing. Existing history fingerprints
+  remain unchanged. Real saved-snapshot loading is exercised automatically by the
+  same script when such a record is available.
+
+Evidence
+docs/spm-academic-targets/tests.json
+docs/spm-academic-targets/spm-en-1440.png
+docs/spm-academic-targets/spm-bm-360.png
+docs/spm-academic-targets/comparison-en-1440.png
+docs/spm-academic-targets/comparison-bm-360.png
+
+Run / repeat tests
+Reuse existing Laragon/Vite/API services. If not already running: npm run dev
+Open http://edupath.test:8080/student/roadmap
+npm test
+npm run build
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-spm-preparation.js

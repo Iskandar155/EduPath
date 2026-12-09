@@ -1,0 +1,61 @@
+.career-module { max-width: 1120px; margin-inline: auto; min-width: 0; }
+.career-module h1 { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 750; margin: 0 0 8px; }
+.career-module h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 16px; line-height: 1.55; }
+.career-module h3 { font-size: 1.05rem; font-weight: 650; margin: 16px 0 10px; }
+.career-module h4 { font-weight: 700; }
+.career-module p { color: var(--muted); line-height: 1.7; margin: 10px 0; }
+.career-module ul { list-style: disc; padding-left: 22px; line-height: 1.9; }
+/* Plain links only: .button and .btn own their foreground/variant colours.
+   Applying link blue to a filled .button made its label blue-on-blue. */
+.career-module a:not(.btn):not(.button), .career-module .form-error button:not(.btn):not(.button) { color: var(--blue); text-decoration: underline; }
+.career-header { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.career-language { display: flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; flex-shrink: 0; }
+.career-language button { border: 0; background: transparent; padding: 9px; border-radius: 8px; cursor: pointer; font-size: .85rem; }
+.career-language button[aria-pressed=true] { background: var(--blue); color: white; }
+.career-panel { padding: clamp(18px, 3vw, 30px); margin-bottom: 22px; min-width: 0; overflow-wrap: anywhere; }
+.career-module .career-panel > h2 { padding: 0; }
+.career-intro { background: linear-gradient(120deg, #f0fbff, #fff); }
+.career-intro > .round-icon { margin-bottom: 15px; }
+.career-save-state { min-height: 30px; font-size: .85rem; color: var(--green); margin: 4px 0; }
+.career-progress > div, .career-bar-row > div { display: flex; gap: 12px; justify-content: space-between; margin-bottom: 8px; }
+.career-module progress { display: block; width: 100%; height: 12px; accent-color: var(--teal); border: 0; border-radius: 9px; overflow: hidden; background: #e6eef9; }
+.career-module progress::-webkit-progress-bar { background: #e6eef9; border-radius: 9px; }
+.career-module progress::-webkit-progress-value { background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 9px; }
+.career-question-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: .85rem; margin-bottom: 16px; }
+.career-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.career-option { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-height: 100px; cursor: pointer; line-height: 1.6; }
+.career-option input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--blue); }
+.career-option .career-letter { font-weight: 700; color: var(--blue); }
+.career-option > svg { flex-shrink: 0; color: var(--teal); }
+.career-option.is-selected { background: #eff8ff; border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.career-option:focus-within { outline: 3px solid #8bbcfb; outline-offset: 3px; }
+.career-actions { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 25px; }
+.career-module .btn { white-space: normal; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.career-module button:disabled { opacity: .55; cursor: not-allowed; }
+.career-review { padding: 10px 0 22px; border-bottom: 1px solid var(--line); }
+.career-history-row { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); }
+.career-history-row small { display: block; margin-top: 5px; color: var(--muted); }
+.history-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.history-overview dt { color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
+.history-overview dd { margin: 0; font-weight: 700; }
+.assessment-history-result .career-chart small { display: block; margin-top: 5px; color: var(--muted); }
+.career-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 18px 0; }
+.career-result-highlight { border: 1px solid #d8e7fb; border-radius: 14px; padding: 20px; background: #f3f9ff; }
+.career-result-highlight > strong { font-size: 1.7rem; color: var(--blue); }
+.career-notice { background: #fff9e9; border: 1px solid #f1d89c; border-radius: 10px; padding: 15px; margin: 16px 0; line-height: 1.7; }
+.career-bar-row { margin-bottom: 17px; }
+.career-skills { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 !important; list-style: none !important; }
+.career-skills li { border-radius: 9px; background: #e9f8f5; color: #176655; padding: 7px 12px; }
+.career-programme { border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 15px 0; }
+.career-module details { margin-top: 18px; padding: 15px; background: #f7faff; border-radius: 10px; }
+.career-module summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.career-module :focus-visible { outline: 3px solid #79a9f9; outline-offset: 3px; }
+@media (max-width: 850px) { .career-header { flex-direction: column; } .career-language { align-self: flex-end; } }
+@media (max-width: 600px) {
+  .history-overview { grid-template-columns: minmax(0, 1fr); }
+  .career-options, .career-result-grid { grid-template-columns: minmax(0, 1fr); }
+  .career-option { padding: 15px; min-height: 85px; }
+  .career-actions .btn { flex: 1 1 130px; }
+  .career-history-row { flex-wrap: wrap; }
+  .career-language { align-self: stretch; justify-content: flex-end; }
+}

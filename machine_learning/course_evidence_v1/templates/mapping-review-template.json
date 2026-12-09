@@ -1,0 +1,27 @@
+{
+  "purpose": "Blank human-review worksheet, not approved evidence. Preserve the original mapping and create a separately reviewed revision.",
+  "mappingKey": null,
+  "evidenceHash": null,
+  "subjectCode": null,
+  "relevance": "UNKNOWN",
+  "humanReviewStatus": "PENDING",
+  "reviewRef": null,
+  "sourceRefs": [],
+  "sourceReferenceFieldsToCompleteOnlyWhenVerified": {
+    "kind": "CURRICULUM_TO_FORM3_BRIDGE",
+    "verificationStatus": "NOT_REVIEWED",
+    "url": null,
+    "locator": null,
+    "contentHash": null,
+    "bridgeRationale": null,
+    "reviewRef": null,
+    "evidenceFile": {"path": null, "sha256": null}
+  },
+  "questions": [
+    "Which actual learning demand is described in the official course curriculum?",
+    "Which Form 3 curriculum content supports this foundation, and where is it documented?",
+    "Is this merely an SPM admission rule rather than a reviewed foundational link?",
+    "Are there missing skills, alternative routes or ambiguities that require UNKNOWN?",
+    "Which genuine reviewer examined both source contexts and recorded the rationale?"
+  ]
+}

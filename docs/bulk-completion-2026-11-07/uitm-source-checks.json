@@ -1,0 +1,2099 @@
+[
+  {
+    "title": "PI020 / UE0222001 ASASI TESL # Muat Turun",
+    "indexLink": "https://afb.my/UITM-PI020",
+    "key": "UITM-PI020",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI020.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:30.911Z"
+  },
+  {
+    "title": "PI005 / UE0380002 ASASI UNDANG-UNDANG (UiTM) Muat Turun",
+    "indexLink": "https://afb.my/UITM-PI005.pdf",
+    "key": "UITM-PI005",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI005.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:30.912Z"
+  },
+  {
+    "title": "PI009 / UE0520001 ASASI KEJURUTERAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-PI009",
+    "key": "UITM-PI009",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI009.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:30.913Z"
+  },
+  {
+    "title": "PI007 / UE0380001 ASASI UNDANG-UNDANG (KPM) Muat Turun",
+    "indexLink": "https://afb.my/UITM-PI007",
+    "key": "UITM-PI007",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI007.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:30.913Z"
+  },
+  {
+    "title": "PI080 / UE0545001 ASASI SAINS Muat Turun",
+    "indexLink": "https://afb.my/UITM-PI080",
+    "key": "UITM-PI080",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI080.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:41.674Z"
+  },
+  {
+    "title": "AD112 / UE4215001 DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA TEKSTIL) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD112",
+    "key": "UITM-AD112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:41.674Z"
+  },
+  {
+    "title": "AC120 / UE4343001 DIPLOMA SISTEM MAKLUMAT PERAKAUNAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AC120",
+    "key": "UITM-AC120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:41.674Z"
+  },
+  {
+    "title": "AC110 / UE4344001 DIPLOMA PERAKAUNAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AC110",
+    "key": "UITM-AC110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:41.675Z"
+  },
+  {
+    "title": "AD113 / UE4215002 DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA LOGAM HALUS) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD113",
+    "key": "UITM-AD113",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD113.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:52.400Z"
+  },
+  {
+    "title": "AD121 / UE4213005 DIPLOMA SENI REKA GRAFIK # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD121",
+    "key": "UITM-AD121",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD121.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:52.400Z"
+  },
+  {
+    "title": "AD120 / UE4213006 DIPLOMA TEKNOLOGI PERCETAKAN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD120",
+    "key": "UITM-AD120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:52.401Z"
+  },
+  {
+    "title": "AD118 / UE4211002 DIPLOMA SENI HALUS # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD118",
+    "key": "UITM-AD118",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD118.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:56:52.401Z"
+  },
+  {
+    "title": "AD125 / UE4214003 DIPLOMA REKA BENTUK SERAMIK INDUSTRI KREATIF # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD125",
+    "key": "UITM-AD125",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD125.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:03.040Z"
+  },
+  {
+    "title": "AD134 / UE4214004 DIPLOMA TEKNOLOGI SENI REKA PERINDUSTRIAN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD134",
+    "key": "UITM-AD134",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD134.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:03.040Z"
+  },
+  {
+    "title": "AD127 / UE4213004 DIPLOMA FOTOMEDIA KREATIF # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD127",
+    "key": "UITM-AD127",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD127.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:03.041Z"
+  },
+  {
+    "title": "AD126 / UE4214002 DIPLOMA TEKNOLOGI SENI REKA FESYEN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD126",
+    "key": "UITM-AD126",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD126.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:03.041Z"
+  },
+  {
+    "title": "AM110 / UE4345001 DIPLOMA PENTADBIRAN AWAM Muat Turun",
+    "indexLink": "https://afb.my/UITM-AM110",
+    "key": "UITM-AM110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:13.744Z"
+  },
+  {
+    "title": "AS114 / UE4421001 DIPLOMA MIKROBIOLOGI Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS114",
+    "key": "UITM-AS114",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS114.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:13.744Z"
+  },
+  {
+    "title": "AS113 / UE4545003 DIPLOMA TEKNOLOGI POLIMER Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS113",
+    "key": "UITM-AS113",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS113.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:13.744Z"
+  },
+  {
+    "title": "AM120 / UE4345002 DIPLOMA PENTADBIRAN KORPORAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-AM120",
+    "key": "UITM-AM120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:13.744Z"
+  },
+  {
+    "title": "AS116 / UE4541001 DIPLOMA TEKNOLOGI MAKANAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS116",
+    "key": "UITM-AS116",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS116.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:24.468Z"
+  },
+  {
+    "title": "AS124 / UE4545001 DIPLOMA TEKNOLOGI HIGIEN INDUSTRI Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS124",
+    "key": "UITM-AS124",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS124.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:24.468Z"
+  },
+  {
+    "title": "AS122 / UE4542001 DIPLOMA TEKNOLOGI TEKSTIL DAN PAKAIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS122",
+    "key": "UITM-AS122",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS122.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:24.469Z"
+  },
+  {
+    "title": "AS120 / UE4545004 DIPLOMA SAINS Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS120",
+    "key": "UITM-AS120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:24.469Z"
+  },
+  {
+    "title": "AS125 / UE4524002 DIPLOMA TEKNOLOGI KIMIA PERINDUSTRIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS125",
+    "key": "UITM-AS125",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS125.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:35.195Z"
+  },
+  {
+    "title": "AT120 / UE4620002 DIPLOMA PENGURUSAN INDUSTRI PERLADANGAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT120",
+    "key": "UITM-AT120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:35.195Z"
+  },
+  {
+    "title": "AT113 / UE4621001 DIPLOMA KEUSAHAWANAN TANI Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT113",
+    "key": "UITM-AT113",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT113.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:35.195Z"
+  },
+  {
+    "title": "AS127 / UE4543001 DIPLOMA TEKNOLOGI INDUSTRI PERKAYUAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS127",
+    "key": "UITM-AS127",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS127.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:35.195Z"
+  },
+  {
+    "title": "AT122 / UE4620003 DIPLOMA TEKNOLOGI PENGELUARAN HERBA Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT122",
+    "key": "UITM-AT122",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT122.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:45.886Z"
+  },
+  {
+    "title": "BA114 / UE4343004 DIPLOMA ANALISIS PELABURAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA114",
+    "key": "UITM-BA114",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA114.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:45.886Z"
+  },
+  {
+    "title": "BA111 / UE4340001 DIPLOMA PENGAJIAN PERNIAGAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA111",
+    "key": "UITM-BA111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:45.887Z"
+  },
+  {
+    "title": "AT127 / UE4620001 DIPLOMA TEKNOLOGI AKUAKULTUR Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT127",
+    "key": "UITM-AT127",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT127.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:45.887Z"
+  },
+  {
+    "title": "BA117 / UE4340002 DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA117",
+    "key": "UITM-BA117",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA117.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:56.558Z"
+  },
+  {
+    "title": "BA141 / UE4343003 DIPLOMA PENGAJIAN INSURANS Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA141",
+    "key": "UITM-BA141",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA141.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:56.558Z"
+  },
+  {
+    "title": "BA132 / UE4346001 DIPLOMA PENGURUSAN DAN TEKNOLOGI PEJABAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA132",
+    "key": "UITM-BA132",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA132.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:56.558Z"
+  },
+  {
+    "title": "BA119 / UE4343002 DIPLOMA PENGAJIAN PERBANKAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA119",
+    "key": "UITM-BA119",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA119.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:57:56.559Z"
+  },
+  {
+    "title": "BE111 / UE4581003 DIPLOMA PERANCANGAN BANDAR DAN WILAYAH # Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE111",
+    "key": "UITM-BE111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:07.274Z"
+  },
+  {
+    "title": "BE120 / UE4581004 DIPLOMA SAINS GEOMATIK Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE120",
+    "key": "UITM-BE120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:07.275Z"
+  },
+  {
+    "title": "BE119 / UE4526001 DIPLOMA UKUR BANGUNAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE119",
+    "key": "UITM-BE119",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE119.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:07.275Z"
+  },
+  {
+    "title": "BE114 / UE4526002 DIPLOMA UKUR BAHAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE114",
+    "key": "UITM-BE114",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE114.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:07.275Z"
+  },
+  {
+    "title": "BE123 / UE4581005 DIPLOMA TEKNOLOGI GEOSPATIAL Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE123",
+    "key": "UITM-BE123",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE123.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:17.980Z"
+  },
+  {
+    "title": "BE127 / UE4241127 DIPLOMA REKABENTUK DALAMAN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE127",
+    "key": "UITM-BE127",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE127.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:17.980Z"
+  },
+  {
+    "title": "BE126 / UE4582001 DIPLOMA TEKNOLOGI BINAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE126",
+    "key": "UITM-BE126",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE126.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:17.980Z"
+  },
+  {
+    "title": "BE125 / UE4581002 DIPLOMA PENGURUSAN HARTANAH Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE125",
+    "key": "UITM-BE125",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE125.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:17.980Z"
+  },
+  {
+    "title": "BE148 / UE4581001 DIPLOMA SENIBINA LANDSKAP # Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE148",
+    "key": "UITM-BE148",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE148.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:28.690Z"
+  },
+  {
+    "title": "CS112 / UE4462002 DIPLOMA SAINS AKTUARI Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS112",
+    "key": "UITM-CS112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:28.690Z"
+  },
+  {
+    "title": "CS111 / UE4462001 DIPLOMA STATISTIK Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS111",
+    "key": "UITM-CS111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:28.690Z"
+  },
+  {
+    "title": "CS110 / UE4481001 DIPLOMA SAINS KOMPUTER Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS110",
+    "key": "UITM-CS110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:28.690Z"
+  },
+  {
+    "title": "CS143 / UE4461001 DIPLOMA SAINS MATEMATIK Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS143",
+    "key": "UITM-CS143",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS143.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:39.434Z"
+  },
+  {
+    "title": "ED110 / UE4143001 DIPLOMA PENDIDIKAN AWAL KANAK-KANAK # Muat Turun",
+    "indexLink": "https://afb.my/UITM-ED110",
+    "key": "UITM-ED110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:39.434Z"
+  },
+  {
+    "title": "EC110 / UE4526003 DIPLOMA KEJURUTERAAN AWAM Muat Turun",
+    "indexLink": "https://afb.my/UITM-EC110",
+    "key": "UITM-EC110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:39.434Z"
+  },
+  {
+    "title": "DS110 / UE4724001 DIPLOMA PEMBANTU PEMBEDAHAN PERGIGIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-DS110",
+    "key": "UITM-DS110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-DS110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:39.435Z"
+  },
+  {
+    "title": "EE111 / UE4523001 DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK) Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE111",
+    "key": "UITM-EE111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:50.174Z"
+  },
+  {
+    "title": "EM110 / UE4521001 DIPLOMA KEJURUTERAAN MEKANIKAL Muat Turun",
+    "indexLink": "https://afb.my/UITM-EM110",
+    "key": "UITM-EM110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:50.175Z"
+  },
+  {
+    "title": "EH110 / UE4524001 DIPLOMA KEJURUTERAAN KIMIA Muat Turun",
+    "indexLink": "https://afb.my/UITM-EH110",
+    "key": "UITM-EH110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:50.175Z"
+  },
+  {
+    "title": "EE112 / UE4522002 DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA) Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE112",
+    "key": "UITM-EE112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:58:50.175Z"
+  },
+  {
+    "title": "FF112 / UE4222001 DIPLOMA PENULISAN SKRIP Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF112",
+    "key": "UITM-FF112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:00.911Z"
+  },
+  {
+    "title": "FF115 / UE4213001 DIPLOMA ANIMASI # Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF115",
+    "key": "UITM-FF115",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF115.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:00.911Z"
+  },
+  {
+    "title": "FF114 / UE4212003 DIPLOMA PENGURUSAN SENI Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF114",
+    "key": "UITM-FF114",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF114.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:00.911Z"
+  },
+  {
+    "title": "FF113 / UE4212002 DIPLOMA TEATER Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF113",
+    "key": "UITM-FF113",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF113.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:00.911Z"
+  },
+  {
+    "title": "FF116 / UE4212004 DIPLOMA TARI PERSEMBAHAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF116",
+    "key": "UITM-FF116",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF116.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:11.634Z"
+  },
+  {
+    "title": "HM111 / UE4812001 DIPLOMA PENGURUSAN PELANCONGAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM111",
+    "key": "UITM-HM111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:11.634Z"
+  },
+  {
+    "title": "HM110 / UE4811002 DIPLOMA PENGURUSAN HOTEL Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM110",
+    "key": "UITM-HM110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:11.635Z"
+  },
+  {
+    "title": "FF121 / UE4213002 DIPLOMA TEKNOLOGI FILEM # Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF121",
+    "key": "UITM-FF121",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF121.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:11.635Z"
+  },
+  {
+    "title": "HM112 / UE4811004 DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM112",
+    "key": "UITM-HM112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:22.328Z"
+  },
+  {
+    "title": "HS110 / UE4723001 DIPLOMA KEJURURAWATAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS110",
+    "key": "UITM-HS110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:22.328Z"
+  },
+  {
+    "title": "HM116 / UE4811001 DIPLOMA SENI PASTRI Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM116",
+    "key": "UITM-HM116",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM116.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:22.329Z"
+  },
+  {
+    "title": "HM115 / UE4811004 DIPLOMA SENI KULINARI Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM115",
+    "key": "UITM-HM115",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM115.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:22.329Z"
+  },
+  {
+    "title": "HS111 / UE4725001 DIPLOMA TEKNOLOGI MAKMAL PERUBATAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS111",
+    "key": "UITM-HS111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:33.046Z"
+  },
+  {
+    "title": "HS114 / UE4726002 DIPLOMA FISIOTERAPI Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS114",
+    "key": "UITM-HS114",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS114.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:33.047Z"
+  },
+  {
+    "title": "HS113 / UE4422001 DIPLOMA KESIHATAN PERSEKITARAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS113",
+    "key": "UITM-HS113",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS113.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:33.047Z"
+  },
+  {
+    "title": "HS112 / UE4725002 DIPLOMA PENGIMEJAN PERUBATAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS112",
+    "key": "UITM-HS112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:33.047Z"
+  },
+  {
+    "title": "HS115 / UE4726001 DIPLOMA PEMULIHAN CARA KERJA Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS115",
+    "key": "UITM-HS115",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS115.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:43.730Z"
+  },
+  {
+    "title": "IC130 / UE4146001 DIPLOMA PENDIDIKAN ISLAM # Muat Turun",
+    "indexLink": "https://afb.my/UITM-IC130",
+    "key": "UITM-IC130",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC130.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:43.731Z"
+  },
+  {
+    "title": "IC120 / UE4221001 DIPLOMA PENGURUSAN HALAL Muat Turun",
+    "indexLink": "https://afb.my/UITM-IC120",
+    "key": "UITM-IC120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:43.731Z"
+  },
+  {
+    "title": "IC110 / UE4343005 DIPLOMA MUAMALAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-IC110",
+    "key": "UITM-IC110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:43.731Z"
+  },
+  {
+    "title": "LG120 / UE4321001 DIPLOMA BAHASA INGGERIS KOMUNIKASI PROFESIONAL # Muat Turun",
+    "indexLink": "https://afb.my/UITM-LG120",
+    "key": "UITM-LG120",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG120.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:54.479Z"
+  },
+  {
+    "title": "MU110 / UE4212001 DIPLOMA SENI MUZIK # Muat Turun",
+    "indexLink": "https://afb.my/UITM-MU110",
+    "key": "UITM-MU110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:54.479Z"
+  },
+  {
+    "title": "MC112 / UE4213003 DIPLOMA TEKNOLOGI KOMUNIKASI MEDIA DIGITAL Muat Turun",
+    "indexLink": "https://afb.my/UITM-MC112",
+    "key": "UITM-MC112",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC112.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:54.480Z"
+  },
+  {
+    "title": "MC110 / UE4321001 DIPLOMA KOMUNIKASI DAN MEDIA Muat Turun",
+    "indexLink": "https://afb.my/UITM-MC110",
+    "key": "UITM-MC110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T19:59:54.480Z"
+  },
+  {
+    "title": "MU111 / UE4212005 DIPLOMA PRODUKSI AUDIO DIGITAL # Muat Turun",
+    "indexLink": "https://afb.my/UITM-MU111",
+    "key": "UITM-MU111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:05.171Z"
+  },
+  {
+    "title": "SI144 / UE4322003 DIPLOMA INFORMATIK PERPUSTAKAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-SI144",
+    "key": "UITM-SI144",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI144.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:05.171Z"
+  },
+  {
+    "title": "SI110 / UE4322001 DIPLOMA PENGURUSAN MAKLUMAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-SI110",
+    "key": "UITM-SI110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:05.171Z"
+  },
+  {
+    "title": "PH110 / UE4727001 DIPLOMA FARMASI Muat Turun",
+    "indexLink": "https://afb.my/UITM-PH110",
+    "key": "UITM-PH110",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH110.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:05.172Z"
+  },
+  {
+    "title": "SR111 / UE4813002 DIPLOMA PENGURUSAN SUKAN DAN REKREASI Muat Turun",
+    "indexLink": "https://afb.my/UITM-SR111",
+    "key": "UITM-SR111",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR111.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:15.871Z"
+  },
+  {
+    "title": "AD233 / UE6214005 SARJANA MUDA SENI REKA PERMAINAN KREATIF (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD233",
+    "key": "UITM-AD233",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD233.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:15.871Z"
+  },
+  {
+    "title": "AC240 / UE6314001 SARJANA MUDA PERAKAUNAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AC240",
+    "key": "UITM-AC240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:15.872Z"
+  },
+  {
+    "title": "SR113 / UE4813001 DIPLOMA PENGAJIAN SUKAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-SR113",
+    "key": "UITM-SR113",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR113.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:15.872Z"
+  },
+  {
+    "title": "AD234 / UE6214007 SARJANA MUDA SENI REKA GERAK KREATIF (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD234",
+    "key": "UITM-AD234",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD234.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:26.610Z"
+  },
+  {
+    "title": "AD252 / UE6213005 SARJANA MUDA PENGAJIAN BUDAYA VISUAL (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD252",
+    "key": "UITM-AD252",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD252.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:26.610Z"
+  },
+  {
+    "title": "AD250 / UE6213003 SARJANA MUDA TEKNOLOGI PERCETAKAN (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD250",
+    "key": "UITM-AD250",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD250.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:26.610Z"
+  },
+  {
+    "title": "AD248 / UE6211001 SARJANA MUDA SENI HALUS (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD248",
+    "key": "UITM-AD248",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD248.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:26.611Z"
+  },
+  {
+    "title": "AD261 / UE6213002 SARJANA MUDA SENI REKA GRAFIK (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD261",
+    "key": "UITM-AD261",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD261.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:37.322Z"
+  },
+  {
+    "title": "AD264 / UE6214001 SARJANA MUDA TEKNOLOGI SENI REKA PERINDUSTRIAN (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD264",
+    "key": "UITM-AD264",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD264.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:37.323Z"
+  },
+  {
+    "title": "AD263 / UE6215002 SARJANA MUDA SENI REKA TEKNOLOGI BARANG KEMAS (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD263",
+    "key": "UITM-AD263",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD263.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:37.323Z"
+  },
+  {
+    "title": "AD262 / UE6215001 SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD262",
+    "key": "UITM-AD262",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD262.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:37.323Z"
+  },
+  {
+    "title": "AD265 / UE6215003 SARJANA MUDA SERAMIK PERINDUSTRIAN (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD265",
+    "key": "UITM-AD265",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD265.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:48.030Z"
+  },
+  {
+    "title": "AM235 / UE6345005 SARJANA MUDA PENTADBIRAN KORPORAT (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AM235",
+    "key": "UITM-AM235",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM235.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:48.030Z"
+  },
+  {
+    "title": "AD267 / UE6213001 SARJANA MUDA FOTOMEDIA KREATIF (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD267",
+    "key": "UITM-AD267",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD267.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:48.031Z"
+  },
+  {
+    "title": "AD266 / UE6214002 SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD266",
+    "key": "UITM-AD266",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD266.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:48.031Z"
+  },
+  {
+    "title": "AM236 / UE6345011 SARJANA MUDA PENTADBIRAN ALAM SEKITAR (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AM236",
+    "key": "UITM-AM236",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM236.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:58.748Z"
+  },
+  {
+    "title": "AS213 / UE6441001 SARJANA MUDA SAINS FIZIK (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS213",
+    "key": "UITM-AS213",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS213.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:58.748Z"
+  },
+  {
+    "title": "AS211 / UE6421001 SARJANA MUDA SAINS BIOLOGI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS211",
+    "key": "UITM-AS211",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS211.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:58.749Z"
+  },
+  {
+    "title": "AM238 / UE6345006 SARJANA MUDA SAINS PENTADBIRAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AM238",
+    "key": "UITM-AM238",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM238.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:00:58.749Z"
+  },
+  {
+    "title": "AS239 / UE6862002 SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI HIGIENE INDUSTRI DAN KESELAMATAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS239",
+    "key": "UITM-AS239",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS239.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:09.477Z"
+  },
+  {
+    "title": "AS249 / UE6422001 SARJANA MUDA SAINS TEKNOLOGI PERSEKITARAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS249",
+    "key": "UITM-AS249",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS249.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:09.477Z"
+  },
+  {
+    "title": "AS255 / UE6421002 SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN BIODIVERSITI Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS255",
+    "key": "UITM-AS255",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS255.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:09.477Z"
+  },
+  {
+    "title": "AS242 / UE6422001 SARJANA MUDA SAINS KIMIA (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS242",
+    "key": "UITM-AS242",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS242.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:09.478Z"
+  },
+  {
+    "title": "AS256 / UE6525001 SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI MARIN LESTARI Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS256",
+    "key": "UITM-AS256",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS256.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:20.174Z"
+  },
+  {
+    "title": "AS260 / UE6542001 SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS260",
+    "key": "UITM-AS260",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS260.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:20.174Z"
+  },
+  {
+    "title": "AS258 / UE6851001 SARJANA MUDA SAINS (KEPUJIAN) EKO-TEKNOLOGI Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS258",
+    "key": "UITM-AS258",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS258.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:20.174Z"
+  },
+  {
+    "title": "AS257 / UE6421003 SARJANA MUDA SAINS (KEPUJIAN) MIKROBIOLOGI GUNAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS257",
+    "key": "UITM-AS257",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS257.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:20.175Z"
+  },
+  {
+    "title": "AS263 / UE6545003 SARJANA MUDA TEKNOLOGI POLIMER KEJURUTERAAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS263",
+    "key": "UITM-AS263",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS263.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:30.886Z"
+  },
+  {
+    "title": "AS266 / UE6541001 SARJANA MUDA SAINS DAN TEKNOLOGI MAKANAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS266",
+    "key": "UITM-AS266",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS266.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:30.887Z"
+  },
+  {
+    "title": "AS265 / UE6545004 SARJANA MUDA SAINS KIMIA GUNAAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS265",
+    "key": "UITM-AS265",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS265.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:30.887Z"
+  },
+  {
+    "title": "AS264 / UE6421004 SARJANA MUDA SAINS BIOMOLEKUL (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS264",
+    "key": "UITM-AS264",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS264.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:30.887Z"
+  },
+  {
+    "title": "AS271 / UE6545001 SARJANA MUDA SAINS FIZIK INDUSTRI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS271",
+    "key": "UITM-AS271",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS271.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:41.599Z"
+  },
+  {
+    "title": "AS277 / UE6543001 SARJANA MUDA TEKNOLOGI PERABOT (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS277",
+    "key": "UITM-AS277",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS277.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:41.600Z"
+  },
+  {
+    "title": "AS273 / UE6442002 SARJANA MUDA SAINS KIMIA (ANALISIS FORENSIK) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS273",
+    "key": "UITM-AS273",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS273.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:41.600Z"
+  },
+  {
+    "title": "AS270 / UE6527001 SARJANA MUDA TEKNOLOGI SAINS BAHAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS270",
+    "key": "UITM-AS270",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS270.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:41.601Z"
+  },
+  {
+    "title": "AT228 / UE6621001 SARJANA MUDA TEKNOLOGI PINTAR PENGELUARAN TANAMAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT228",
+    "key": "UITM-AT228",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT228.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:52.311Z"
+  },
+  {
+    "title": "AT242 / UE6620003 SARJANA MUDA SAINS AGRONOMI DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT242",
+    "key": "UITM-AT242",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT242.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:52.311Z"
+  },
+  {
+    "title": "AT240 / UE6545002 SARJANA MUDA TEKNOLOGI PENGURUSAN PERLADANGAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT240",
+    "key": "UITM-AT240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:52.312Z"
+  },
+  {
+    "title": "AT234 / UE6622001 SARJANA MUDA SAINS TEKNOLOGI HORTIKULTUR (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT234",
+    "key": "UITM-AT234",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT234.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:01:52.312Z"
+  },
+  {
+    "title": "AT243 / UE6620001 SARJANA MUDA SAINS PERNIAGAANTANI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT243",
+    "key": "UITM-AT243",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT243.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:03.020Z"
+  },
+  {
+    "title": "BA252 / UE6342002 SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA252",
+    "key": "UITM-BA252",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA252.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:03.021Z"
+  },
+  {
+    "title": "BA251 / UE6343005 SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA251",
+    "key": "UITM-BA251",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA251.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:03.021Z"
+  },
+  {
+    "title": "AT246 / UE6620002 SARJANA MUDA SAINS BIOTEKNOLOGI TUMBUHAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-AT246",
+    "key": "UITM-AT246",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT246.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:03.022Z"
+  },
+  {
+    "title": "BA262 / UE6345007 SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA262",
+    "key": "UITM-BA262",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA262.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:13.731Z"
+  },
+  {
+    "title": "BA265 / UE6345010 SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA265",
+    "key": "UITM-BA265",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA265.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:13.732Z"
+  },
+  {
+    "title": "BA264 / UE6345009 SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA264",
+    "key": "UITM-BA264",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA264.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:13.732Z"
+  },
+  {
+    "title": "BA263 / UE6340003 SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA263",
+    "key": "UITM-BA263",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA263.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:13.732Z"
+  },
+  {
+    "title": "BA266 / UE6345008 SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA266",
+    "key": "UITM-BA266",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA266.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:24.409Z"
+  },
+  {
+    "title": "BA272 / UE6343001 SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA272",
+    "key": "UITM-BA272",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA272.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:24.410Z"
+  },
+  {
+    "title": "BA271 / UE6343002 SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA271",
+    "key": "UITM-BA271",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA271.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:24.410Z"
+  },
+  {
+    "title": "BA270 / UE6342001 SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA270",
+    "key": "UITM-BA270",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA270.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:24.411Z"
+  },
+  {
+    "title": "BA274 / UE6345003 SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA274",
+    "key": "UITM-BA274",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA274.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:35.112Z"
+  },
+  {
+    "title": "BA276 / UE6345001 SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA276",
+    "key": "UITM-BA276",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA276.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:35.113Z"
+  },
+  {
+    "title": "BA275 / UE6341001 SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA275",
+    "key": "UITM-BA275",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA275.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:35.113Z"
+  },
+  {
+    "title": "BA273 / UE6345002 SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA273",
+    "key": "UITM-BA273",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA273.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:35.113Z"
+  },
+  {
+    "title": "BA277 / UE6840001 SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA277",
+    "key": "UITM-BA277",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA277.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:45.820Z"
+  },
+  {
+    "title": "BE220 / UE6581004 SARJANA MUDA SAINS UKUR DAN GEOMATIK (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE220",
+    "key": "UITM-BE220",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE220.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:45.821Z"
+  },
+  {
+    "title": "BA280 / UE6340002 SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA280",
+    "key": "UITM-BA280",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA280.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:45.821Z"
+  },
+  {
+    "title": "BA279 / UE6343003 SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BA279",
+    "key": "UITM-BA279",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA279.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:45.822Z"
+  },
+  {
+    "title": "BE221 / UE6581003 SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE221",
+    "key": "UITM-BE221",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE221.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:56.545Z"
+  },
+  {
+    "title": "BE248 / UE6581002 SARJANA MUDA SENIBINA LANDSKAP (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE248",
+    "key": "UITM-BE248",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE248.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:56.545Z"
+  },
+  {
+    "title": "BE247 / UE6214006 SARJANA MUDA SENIBINA DALAMAN (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE247",
+    "key": "UITM-BE247",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE247.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:56.546Z"
+  },
+  {
+    "title": "BE243* / UE6581005 SARJANA MUDA SAINS (KEPUJIAN) SENIBINA # Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE243",
+    "key": "UITM-BE243",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE243.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:02:56.546Z"
+  },
+  {
+    "title": "BE249 / UE6526001 SARJANA MUDA UKUR BANGUNAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE249",
+    "key": "UITM-BE249",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE249.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:07.245Z"
+  },
+  {
+    "title": "BE254 / UE6526002 SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE254",
+    "key": "UITM-BE254",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE254.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:07.245Z"
+  },
+  {
+    "title": "BE255 / UE6341002 SARJANA MUDA PENGURUSAN HARTA TANAH DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE255",
+    "key": "UITM-BE255",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE255.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:07.246Z"
+  },
+  {
+    "title": "BE252 / UE6341002 SARJANA MUDA PENGURUSAN TAMAN DAN AMENITI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE252",
+    "key": "UITM-BE252",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE252.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:07.246Z"
+  },
+  {
+    "title": "BE266 / UE6582001 SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI PEMBINAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-BE266",
+    "key": "UITM-BE266",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE266.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:17.981Z"
+  },
+  {
+    "title": "CS249 / UE6461001 SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS249",
+    "key": "UITM-CS249",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS249.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:17.982Z"
+  },
+  {
+    "title": "CS248 / UE6461002 SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS248",
+    "key": "UITM-CS248",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS248.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:17.982Z"
+  },
+  {
+    "title": "CS240 / UE6481002 SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS240",
+    "key": "UITM-CS240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:17.982Z"
+  },
+  {
+    "title": "CS251 / UE6481007 SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS251",
+    "key": "UITM-CS251",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:28.710Z"
+  },
+  {
+    "title": "CS259 / UE6481006 SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM PINTAR Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS259",
+    "key": "UITM-CS259",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS259.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:28.710Z"
+  },
+  {
+    "title": "CS255 / UE6481004 SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS255",
+    "key": "UITM-CS255",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS255.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:28.711Z"
+  },
+  {
+    "title": "CS253 / UE6481003 SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS253",
+    "key": "UITM-CS253",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:28.711Z"
+  },
+  {
+    "title": "CS261 / UE6462001 SARJANA MUDA STATISTIK DATA ANALITIK (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS261",
+    "key": "UITM-CS261",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS261.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:39.414Z"
+  },
+  {
+    "title": "CS266 / UE6481005 SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM MAKLUMAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS266",
+    "key": "UITM-CS266",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS266.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:39.415Z"
+  },
+  {
+    "title": "CS264 / UE6482001 SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS264",
+    "key": "UITM-CS264",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS264.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:39.415Z"
+  },
+  {
+    "title": "CS262 / UE6462002 SARJANA MUDA SAINS AKTUARI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS262",
+    "key": "UITM-CS262",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS262.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:39.416Z"
+  },
+  {
+    "title": "CS267 / UE6461005 SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS267",
+    "key": "UITM-CS267",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS267.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:50.118Z"
+  },
+  {
+    "title": "EC211 / UE6526006 SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PENGURUSAN ASET) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EC211",
+    "key": "UITM-EC211",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC211.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:50.119Z"
+  },
+  {
+    "title": "DS240 / UE6724001 SARJANA MUDA PEMBEDAHAN PERGIGIAN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-DS240",
+    "key": "UITM-DS240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-DS240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:50.119Z"
+  },
+  {
+    "title": "CS270 / UE6481008 SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH Muat Turun",
+    "indexLink": "https://afb.my/UITM-CS270",
+    "key": "UITM-CS270",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS270.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:03:50.119Z"
+  },
+  {
+    "title": "EC222 / UE6526004 SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EC222",
+    "key": "UITM-EC222",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC222.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:00.878Z"
+  },
+  {
+    "title": "EC224 / UE6526008 SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EC224",
+    "key": "UITM-EC224",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC224.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:00.879Z"
+  },
+  {
+    "title": "EC240 / UE6526007 SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (INFRASTRUKTUR REL) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EC240",
+    "key": "UITM-EC240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:00.879Z"
+  },
+  {
+    "title": "EC223 / UE6526005 SARJANA MUDA KEJURUTERAAN AWAM (INFRASTRUKTUR) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EC223",
+    "key": "UITM-EC223",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC223.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:00.880Z"
+  },
+  {
+    "title": "ED241 / UE6145003 SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA # Muat Turun",
+    "indexLink": "https://afb.my/UITM-ED241",
+    "key": "UITM-ED241",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED241.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:11.564Z"
+  },
+  {
+    "title": "EE211 / UE6523003 SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (ELEKTRONIK INDUSTRI) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE211",
+    "key": "UITM-EE211",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE211.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:11.565Z"
+  },
+  {
+    "title": "ED246 / UE6145002 SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN JASMANI DAN KESIHATAN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-ED246",
+    "key": "UITM-ED246",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED246.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:11.565Z"
+  },
+  {
+    "title": "ED242 / UE6145001 SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN SENI DAN SENIREKA # Muat Turun",
+    "indexLink": "https://afb.my/UITM-ED242",
+    "key": "UITM-ED242",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED242.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:11.566Z"
+  },
+  {
+    "title": "EE212 / UE6522002 SARJANA MUDA KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE212",
+    "key": "UITM-EE212",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE212.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:22.289Z"
+  },
+  {
+    "title": "EE255 / UE6523005 SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (SISTEM PINTAR ELEKTRONIK) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE255",
+    "key": "UITM-EE255",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE255.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:22.290Z"
+  },
+  {
+    "title": "EE223 / UE6522001 SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE223",
+    "key": "UITM-EE223",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE223.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:22.291Z"
+  },
+  {
+    "title": "EE222 / UE6523001 SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE222",
+    "key": "UITM-EE222",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE222.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:22.291Z"
+  },
+  {
+    "title": "EE260 / UE6523002 SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE260",
+    "key": "UITM-EE260",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE260.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:33.026Z"
+  },
+  {
+    "title": "EM222 / UE6521001 SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EM222",
+    "key": "UITM-EM222",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM222.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:33.026Z"
+  },
+  {
+    "title": "EH225 / UE6524002 SARJANA MUDA KEJURUTERAAN KIMIA (PERSEKITARAN) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EH225",
+    "key": "UITM-EH225",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH225.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:33.027Z"
+  },
+  {
+    "title": "EE270 / UE6523004 SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PENDIGITALAN DAN AUTOMASI) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EE270",
+    "key": "UITM-EE270",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE270.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:33.027Z"
+  },
+  {
+    "title": "EM242 / UE6521004 SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKATRONIK DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EM242",
+    "key": "UITM-EM242",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM242.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:43.758Z"
+  },
+  {
+    "title": "EM246 / UE6521005 SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-EM246",
+    "key": "UITM-EM246",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM246.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:43.758Z"
+  },
+  {
+    "title": "EM245 / UE6521002 SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EM245",
+    "key": "UITM-EM245",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM245.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:43.759Z"
+  },
+  {
+    "title": "EM243 / UE6521003 SARJANA MUDA TEKNOLOGI KEJURUTERAAN PEMBUATAN DENGAN KEPUJIAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-EM243",
+    "key": "UITM-EM243",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM243.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:43.759Z"
+  },
+  {
+    "title": "FF237 / UE6310003 SARJANA MUDA PENGURUSAN INDUSTRI KREATIF (KEPUJIAN) PRODUKSI FILEM Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF237",
+    "key": "UITM-FF237",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF237.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:54.481Z"
+  },
+  {
+    "title": "FF242 / UE6222002 SARJANA MUDA PENULISAN SKRIN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF242",
+    "key": "UITM-FF242",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF242.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:54.481Z"
+  },
+  {
+    "title": "FF241 / UE6213004 SARJANA MUDA SINEMATOGRAFI (KEPUJIAN)# Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF241",
+    "key": "UITM-FF241",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF241.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:54.482Z"
+  },
+  {
+    "title": "FF240 / UE6212003 SARJANA MUDA PENGARAHAN FILEM (KEPUJIAN)# Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF240",
+    "key": "UITM-FF240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:04:54.482Z"
+  },
+  {
+    "title": "FF246 / UE6310004 SARJANA MUDA PENGURUSAN SENI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF246",
+    "key": "UITM-FF246",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF246.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:05.163Z"
+  },
+  {
+    "title": "HM260 / UE6811001 SARJANA MUDA SAINS PENGURUSAN HOSPITALITI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM260",
+    "key": "UITM-HM260",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM260.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:05.164Z"
+  },
+  {
+    "title": "HM252 / UE6811004 SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN PERKHIDMATAN MAKANAN DENGAN KEUSAHAWANAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM252",
+    "key": "UITM-HM252",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM252.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:05.165Z"
+  },
+  {
+    "title": "FF252 / UE6222001 SARJANA MUDA PENULISAN KREATIF (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-FF252",
+    "key": "UITM-FF252",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF252.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:05.165Z"
+  },
+  {
+    "title": "HM262 / UE6811002 SARJANA MUDA SAINS PENGURUSAN PERKHIDMATAN MAKANAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM262",
+    "key": "UITM-HM262",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM262.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:15.885Z"
+  },
+  {
+    "title": "HS241 / UE6725002 SARJANA MUDA TEKNOLOGI MAKMAL PERUBATAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS241",
+    "key": "UITM-HS241",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS241.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:15.885Z"
+  },
+  {
+    "title": "HM265 / UE6811003 SARJANA MUDA SAINS PENGURUSAN SENI KULINARI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM265",
+    "key": "UITM-HM265",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM265.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:15.886Z"
+  },
+  {
+    "title": "HM261 / UE6812001 SARJANA MUDA SAINS PENGURUSAN PELANCONGAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HM261",
+    "key": "UITM-HM261",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM261.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:15.886Z"
+  },
+  {
+    "title": "HS243 / UE6862001 SARJANA MUDA KESIHATAN DAN KESELAMATAN PERSEKITARAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS243",
+    "key": "UITM-HS243",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS243.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:26.634Z"
+  },
+  {
+    "title": "HS262 / UE6725001 SARJANA MUDA PENGIMEJAN PERUBATAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS262",
+    "key": "UITM-HS262",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS262.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:26.635Z"
+  },
+  {
+    "title": "HS260 / UE6723001 SARJANA MUDA KEJURURAWATAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS260",
+    "key": "UITM-HS260",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS260.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:26.635Z"
+  },
+  {
+    "title": "HS257 / UE6726001 SARJANA MUDA DIETETIK (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS257",
+    "key": "UITM-HS257",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS257.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:26.635Z"
+  },
+  {
+    "title": "HS264 / UE6726002 SARJANA MUDA FISIOTERAPI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS264",
+    "key": "UITM-HS264",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS264.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:37.367Z"
+  },
+  {
+    "title": "IC210 / UE6343004 SARJANA MUDA MUAMALAT (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-IC210",
+    "key": "UITM-IC210",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC210.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:37.367Z"
+  },
+  {
+    "title": "HS266 / UE6726004 SARJANA MUDA OPTOMETRI (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS266",
+    "key": "UITM-HS266",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS266.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:37.368Z"
+  },
+  {
+    "title": "HS265 / UE6726003 SARJANA MUDA PEMULIHAN CARA KERJA(KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-HS265",
+    "key": "UITM-HS265",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS265.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:37.368Z"
+  },
+  {
+    "title": "IC220 / UE6345012 SARJANA MUDA PENGURUSAN INDUSTRI HALAL (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-IC220",
+    "key": "UITM-IC220",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC220.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:48.093Z"
+  },
+  {
+    "title": "LG242 / UE6224004 SARJANA MUDA BAHASA GUNAAN (KEPUJIAN) BAHASA ARAB KOMUNIKASI PROFESIONAL Muat Turun",
+    "indexLink": "https://afb.my/UITM-LG242",
+    "key": "UITM-LG242",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG242.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:48.094Z"
+  },
+  {
+    "title": "LG241 / UE6224003 SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA MELAYU UNTUK KOMUNIKASI PROFESIONAL # Muat Turun",
+    "indexLink": "https://afb.my/UITM-LG241",
+    "key": "UITM-LG241",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG241.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:48.094Z"
+  },
+  {
+    "title": "LG240 / UE6224001 SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS UNTUK KOMUNIKASI PROFESIONAL Muat Turun",
+    "indexLink": "https://afb.my/UITM-LG240",
+    "key": "UITM-LG240",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG240.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:48.094Z"
+  },
+  {
+    "title": "LW224 / UE6380001 SARJANA MUDA UNDANG-UNDANG (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-LW224",
+    "key": "UITM-LW224",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LW224.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:58.795Z"
+  },
+  {
+    "title": "MU223 / UE6340001 SARJANA MUDA PERNIAGAAN MUZIK (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-MU223",
+    "key": "UITM-MU223",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU223.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:58.795Z"
+  },
+  {
+    "title": "MU222 / UE6212002 SARJANA MUDA SENI MUZIK (KEPUJIAN) PERSEMBAHAN # Muat Turun",
+    "indexLink": "https://afb.my/UITM-MU222",
+    "key": "UITM-MU222",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU222.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:58.796Z"
+  },
+  {
+    "title": "MU221 / UE6212001 SARJANA MUDA SENI MUZIK KOMPOSISI (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-MU221",
+    "key": "UITM-MU221",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU221.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:05:58.796Z"
+  },
+  {
+    "title": "MU230 / UE6146001 SARJANA MUDA PENDIDIKAN SENI MUZIK (KEPUJIAN) # Muat Turun",
+    "indexLink": "https://afb.my/UITM-MU230",
+    "key": "UITM-MU230",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU230.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:09.508Z"
+  },
+  {
+    "title": "SI262 / UE6322002 SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN SISTEM MAKLUMAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-SI262",
+    "key": "UITM-SI262",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI262.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:09.509Z"
+  },
+  {
+    "title": "SI261 / UE6322001 SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN REKOD Muat Turun",
+    "indexLink": "https://afb.my/UITM-SI261",
+    "key": "UITM-SI261",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI261.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:09.510Z"
+  },
+  {
+    "title": "SI260 / UE6322003 SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN PERPUSTAKAAN Muat Turun",
+    "indexLink": "https://afb.my/UITM-SI260",
+    "key": "UITM-SI260",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI260.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:09.510Z"
+  },
+  {
+    "title": "SI263 / UE6322004 SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN KANDUNGAN MAKLUMAT Muat Turun",
+    "indexLink": "https://afb.my/UITM-SI263",
+    "key": "UITM-SI263",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI263.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:20.208Z"
+  },
+  {
+    "title": "SR245 / UE6813003 SARJANA MUDA KESIHATAN DAN KECERGASAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-SR245",
+    "key": "UITM-SR245",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR245.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:20.209Z"
+  },
+  {
+    "title": "SR241 / UE6813002 SARJANA MUDA PENGURUSAN SUKAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-SR241",
+    "key": "UITM-SR241",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR241.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:20.209Z"
+  },
+  {
+    "title": "SR243 / UE6813001 SARJANA MUDA SAINS SUKAN (KEPUJIAN) Muat Turun",
+    "indexLink": "https://afb.my/UITM-SR243",
+    "key": "UITM-SR243",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR243.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:20.210Z"
+  },
+  {
+    "title": "AS292 / UE6545006SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS292",
+    "key": "UITM-AS292",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS292.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:30.935Z"
+  },
+  {
+    "title": "AD292 / UE6214003SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN #Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD290",
+    "key": "UITM-AD290",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:30.935Z"
+  },
+  {
+    "title": "BA290 / UE6340004SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN DAN SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSANMuat Turun",
+    "indexLink": "https://afb.my/UITM-BA290",
+    "key": "UITM-BA290",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA290.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:30.936Z"
+  },
+  {
+    "title": "AS293 / UE6545007SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)Muat Turun",
+    "indexLink": "https://afb.my/UITM-AS293",
+    "key": "UITM-AS293",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS293.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:30.937Z"
+  },
+  {
+    "title": "AD293 / UE6214004SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN #Muat Turun",
+    "indexLink": "https://afb.my/UITM-AD291",
+    "key": "UITM-AD291",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:41.689Z"
+  },
+  {
+    "title": "2Taburan Kampus Mengikut Program DiplomaMuat Turun",
+    "indexLink": "https://afb.my/UITM-TABURAN-DIPLOMA",
+    "key": "UITM-TABURAN-DIPLOMA",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-DIPLOMA.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:41.690Z"
+  },
+  {
+    "title": "1Taburan Kampus Mengikut Program Pra DiplomaMuat Turun",
+    "indexLink": "https://afb.my/UITM-TABURAN-PRA-DIPLOMA",
+    "key": "UITM-TABURAN-PRA-DIPLOMA",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-PRA-DIPLOMA.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:41.691Z"
+  },
+  {
+    "title": "CS291 / UE6462003SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIANMuat Turun",
+    "indexLink": "https://afb.my/UITM-CS291",
+    "key": "UITM-CS291",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:41.691Z"
+  },
+  {
+    "title": "3Taburan Kampus Mengikut Program Sarjana Muda Muat Turun",
+    "indexLink": "https://afb.my/UITM-TABURAN-SARJANA-MUDA",
+    "key": "UITM-TABURAN-SARJANA-MUDA",
+    "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-SARJANA-MUDA.pdf",
+    "status": "INACCESSIBLE",
+    "error": "Connect Timeout Error (attempted address: mediaserveroa.uitm.edu.my:443, timeout: 10000ms)",
+    "checkedAt": "2026-11-06T20:06:52.315Z"
+  }
+]

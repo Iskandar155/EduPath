@@ -1,0 +1,53 @@
+{
+  "manifestHash": "5551f7f00fe94930523a5db4a3bc9036fc6619e7ca706853f0ee49e14ca67f31",
+  "backupHash": "2b2b4f65e7bbf3880e9402f60cfa133cda7d6e093220f0265f9e1f6896245cb2",
+  "startedAt": "2026-10-25T10:37:22.590Z",
+  "batches": [
+    {
+      "offset": 0,
+      "status": "COMMITTED",
+      "NEW": 25,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0,
+      "inserted": 25,
+      "pendingVerification": 25,
+      "possibleDuplicates": 0
+    },
+    {
+      "offset": 25,
+      "status": "COMMITTED",
+      "NEW": 25,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0,
+      "inserted": 25,
+      "pendingVerification": 25,
+      "possibleDuplicates": 0
+    },
+    {
+      "offset": 50,
+      "status": "COMMITTED",
+      "NEW": 25,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0,
+      "inserted": 25,
+      "pendingVerification": 25,
+      "possibleDuplicates": 0
+    },
+    {
+      "offset": 75,
+      "status": "COMMITTED",
+      "NEW": 1,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0,
+      "inserted": 1,
+      "pendingVerification": 1,
+      "possibleDuplicates": 0
+    }
+  ],
+  "skipped": [],
+  "completedAt": "2026-10-25T10:37:23.500Z"
+}

@@ -1,0 +1,71 @@
+{
+  "version": "course-curriculum-pilot-v1",
+  "evidenceDate": "2026-12-08",
+  "status": "DRAFT_PENDING_HUMAN_REVIEW",
+  "sourceNotes": {
+    "utm-computing": {"authority": "OFFICIAL_UNIVERSITY", "documentPeriod": "2026/2027", "locator": "Physical PDF pages 40-41; printed pages 36-37; Software Engineering SCSEH structure and prerequisite flow", "finding": "Current software-engineering module structure is available. It does not supply detailed module learning outcomes in the inspected sections.", "verification": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED", "limitation": "Scanned PDF inspected visually. Do not transfer the older Computer Science (Software Engineering) award's module descriptions to this award without confirmation."},
+    "uthm-ict": {"authority": "OFFICIAL_UNIVERSITY", "documentPeriod": "2023/2024; July 2023", "locator": "Physical PDF pages 22, 29, 31; printed pages 21, 28, 30; curriculum and DAT10603/DAT20103 synopses", "finding": "Programming covers procedural functions; database teaching includes relational models and SQL.", "verification": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED", "limitation": "Historical curriculum reference, not confirmation of the current offering or intake."},
+    "uitm-business": {"authority": "OFFICIAL_UNIVERSITY", "documentPeriod": "Not stated", "locator": "Physical PDF page 1; BA111 part 1 MAT112 row", "finding": "The Segamat study plan associates MAT112 with BA111.", "verification": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED", "limitation": "Undated plan; exact current offering applicability requires confirmation."},
+    "uitm-accounting": {"authority": "OFFICIAL_UNIVERSITY", "documentPeriod": "Not stated", "locator": "Course Structure > Semester 1 > MAT112", "finding": "The faculty's AC110 course structure includes MAT112 in semester one.", "verification": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED", "limitation": "Faculty-wide page; exact Alor Gajah offering/session applicability is not established."},
+    "uitm-mat112": {"authority": "OFFICIAL_UNIVERSITY", "documentPeriod": "Not stated", "locator": "Physical PDF page 1; Course Description and CLO1", "finding": "MAT112 develops business mathematics and includes simple versus compound interest calculations.", "verification": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED", "limitation": "The document's APPROVED heading refers to the module, not approval of this research mapping."},
+    "utm-civil": {"authority": "OFFICIAL_UNIVERSITY", "documentPeriod": "Not stated; URL upload directory 2024/02 is not a curriculum effective date", "locator": "Physical PDF page 2; SEAA1213 Engineering Mechanics and SEAA1422 Engineering Drawing", "finding": "Mechanics covers work and energy; drawing teaches orthographic projection and CAD applications.", "verification": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED", "limitation": "Linked from the faculty's programme page, but applicability to the recorded 2026/2027 offering requires confirmation."},
+    "form3-math": {"authority": "KPM_AUTHORED_SCHOOL_HOSTED_COPY", "documentPeriod": "April 2017", "locator": "Physical PDF page 3 title; page 52/printed 40 standard 3.1.2; page 70/printed 58 standards 7.1.1-7.2.1", "finding": "Form 3 covers savings-interest calculations and orthographic projections, plans and elevations.", "verification": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED", "limitation": "School-hosted KPM/BPK document; current applicability and agreement with the Ministry master need human confirmation."},
+    "form3-science": {"authority": "KPM_AUTHORED_SCHOOL_HOSTED_COPY", "documentPeriod": "April 2017", "locator": "Physical PDF page 3 title; page 89/printed 77 standard 7.1.1; pages 91-92/printed 79-80 section 7.2", "finding": "Form 3 examines work, energy and kinetic/potential energy through numerical everyday problems.", "verification": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED", "limitation": "School-hosted copy, not independently authenticated against the current Ministry master."},
+    "form3-cs": {"authority": "KPM_AUTHORED_SCHOOL_HOSTED_COPY", "documentPeriod": "April 2017", "locator": "Physical PDF page 3 title; page 40/printed 28 section 4.1; page 41/printed 29 section 4.2", "finding": "ASK covers relational databases/SQL and constructing, testing and debugging functions/procedures.", "verification": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED", "limitation": "Optional recorded subject; catalogue CS is a broad label. A reviewer must confirm that an actual student's CS result denotes ASK, not a different curriculum."}
+  },
+  "courses": [
+    {
+      "programmeId": 413, "offeringId": 375, "field": "COMPUTING",
+      "sources": ["utm-computing"],
+      "selectionReason": "Current 2026/2027 official handbook identifies the software-engineering curriculum; selected as an explicit evidence-gap case rather than reusing a differently titled legacy award.",
+      "gaps": ["Detailed current module synopses are missing from the inspected sections.", "Campus is not recorded in the source inventory.", "A broad module title alone cannot establish a Form 3 subject bridge."],
+      "proposals": [
+        {"subject": "CS", "evidenceStatus": "INSUFFICIENT_EVIDENCE", "references": ["utm-computing", "form3-cs"], "rationale": "Programming and database module titles suggest a review question, but specific overlap with ASK outcomes has not been established from the current module descriptions.", "missing": ["Current module outcomes/synopses and ASK-to-catalogue-CS equivalence confirmation."]},
+        {"subject": "MATH", "evidenceStatus": "INSUFFICIENT_EVIDENCE", "references": ["utm-computing", "form3-math"], "rationale": "A mathematics module appears in the structure; its title does not establish which Form 3 topics support its actual content.", "missing": ["Current mathematics module syllabus."]}
+      ]
+    },
+    {
+      "programmeId": 322, "offeringId": 284, "field": "ICT",
+      "sources": ["uthm-ict"],
+      "selectionReason": "Official diploma proforma contains actual programming and database synopses, stronger than a generic programme overview or admissions-only document.",
+      "gaps": ["The 2023/2024 proforma does not confirm today's offering/session.", "Campus is not recorded in the inventory.", "ASK is not taken by every Form 3 student."],
+      "proposals": [
+        {"subject": "CS", "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE", "references": ["uthm-ict", "form3-cs"], "rationale": "Prior ASK practice with functions and SQL is a plausible foundation for DAT10603 and DAT20103 content; it is not equivalent to tertiary mastery or a required admission subject.", "missing": ["Human pedagogical review and confirmation that the recorded CS subject represents ASK."]}
+      ]
+    },
+    {
+      "programmeId": 64, "offeringId": 1608, "field": "BUSINESS_STUDIES",
+      "sources": ["uitm-business", "uitm-mat112"],
+      "selectionReason": "Segamat study plan links the existing BA111 offering to MAT112, whose official module learning outcome provides a concrete curricular bridge.",
+      "gaps": ["Study plan and module document do not state a current effective session."],
+      "proposals": [
+        {"subject": "MATH", "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE", "references": ["uitm-business", "uitm-mat112", "form3-math"], "rationale": "The Form 3 savings-interest topic offers prior practice for MAT112 financial calculations. This limited topic overlap does not rate business suitability.", "missing": ["Human review of depth, transfer and current Segamat curriculum applicability."]}
+      ]
+    },
+    {
+      "programmeId": 40, "offeringId": 639, "field": "ACCOUNTING",
+      "sources": ["uitm-accounting", "uitm-mat112"],
+      "selectionReason": "AC110 faculty structure and the MAT112 module document together support a specific preparatory topic, not an inference from the accounting programme name.",
+      "gaps": ["Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.", "No direct Form 3 bridge to all professional accounting modules has been established."],
+      "proposals": [
+        {"subject": "MATH", "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE", "references": ["uitm-accounting", "uitm-mat112", "form3-math"], "rationale": "Form 3 interest calculations may prepare a student for the shared MAT112 component; this does not establish readiness for the entire accounting diploma.", "missing": ["Human confirmation of offering applicability and pedagogical transfer."]}
+      ]
+    },
+    {
+      "programmeId": 399, "offeringId": 361, "field": "ENGINEERING",
+      "sources": ["utm-civil"],
+      "selectionReason": "Official civil-engineering core synopses describe concrete drawing and mechanics content, permitting topic-level comparison with Form 3 DSKP.",
+      "gaps": ["Document effective session and applicability to the 2026/2027 offering are unconfirmed.", "Campus is not recorded in the inventory."],
+      "proposals": [
+        {"subject": "MATH", "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE", "references": ["utm-civil", "form3-math"], "rationale": "Form 3 projections and scaled plans may support introductory engineering-drawing learning; CAD competence and degree readiness do not follow from a Form 3 grade.", "missing": ["Educator review of the progression from school drawing to the university module."]},
+        {"subject": "SCI", "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE", "references": ["utm-civil", "form3-science"], "rationale": "School work/energy concepts overlap with later mechanics content. This is a foundational bridge, not equivalence to university physics or an admission cutoff.", "missing": ["Human review of topic depth and curriculum applicability."]}
+      ]
+    }
+  ],
+  "notSelected": [
+    {"programmeId": 285, "university": "UPSI", "officialCode": "UA4481001", "reason": "Existing Computing diploma considered. Official material found in this search was primarily admission/brochure evidence; a suitable module-content bridge was not established. This is a limited search result, not proof that curriculum evidence does not exist.", "url": "https://www.upsi.edu.my/wp-content/uploads/2025/07/FKMT-META.pdf"}
+  ],
+  "conflictRegister": [
+    {"programmeId": 413, "status": "IDENTITY_VERSION_AMBIGUITY_UNRESOLVED", "url": "https://comp.utm.my/secjh/", "detail": "Older page names Bachelor of Computer Science (Software Engineering), whereas the catalogue/current handbook uses Software Engineering. Older module descriptions were not transferred to programme 413. Obtain official equivalence/change-of-award evidence before reuse."}
+  ]
+}

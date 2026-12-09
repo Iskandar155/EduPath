@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "language": "en",
+      "width": 360,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "bm",
+      "width": 360,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "bm",
+      "width": 768,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "bm",
+      "width": 1024,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "language": "bm",
+      "width": 1440,
+      "noTabs": true,
+      "fieldsPreserved": true,
+      "responsive": true
+    },
+    {
+      "realProfileSave": true,
+      "refreshPersistence": true,
+      "classAndIdAndBioPreserved": true,
+      "passwordUnchangedByProfile": true,
+      "cancelAndValidation": true,
+      "photoUploadAndValidation": true
+    },
+    {
+      "settingsSecurityBilingual": true,
+      "wrongPasswordRejected": true,
+      "passwordChangeRealApi": true,
+      "reloginSavedData": true,
+      "academicResultsRouteUnchanged": true,
+      "noBrowserErrors": true
+    }
+  ],
+  "allTestWritesRolledBack": true,
+  "databaseUnchanged": true
+}

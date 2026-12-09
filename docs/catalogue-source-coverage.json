@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://online.uitm.edu.my/diploma.cfm",
+    "extracted": 76,
+    "published": 76,
+    "reconciled": true,
+    "scope": "Sesi 2 only, not every intake/campus"
+  },
+  {
+    "url": "https://online.uitm.edu.my/degree.cfm",
+    "extracted": 141,
+    "published": 141,
+    "reconciled": true,
+    "scope": "Sesi 2 only, not every intake/campus"
+  },
+  {
+    "url": "https://www.upsi.edu.my/fakulti/?lang=ms",
+    "extracted": 63,
+    "reconciled": false,
+    "scope": "Faculty directory; session/code verification pending"
+  },
+  {
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma",
+    "extracted": 7,
+    "published": 7,
+    "reconciled": true,
+    "scope": "Directory; Malaysian intake/session verification pending"
+  },
+  {
+    "url": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree",
+    "extracted": 57,
+    "published": null,
+    "reconciled": false,
+    "scope": "Directory; Malaysian intake/session verification pending"
+  },
+  {
+    "url": "https://space.utm.my/diploma/",
+    "extracted": 15,
+    "reconciled": false,
+    "scope": "UTMSPACE programme specifications; intake pending"
+  },
+  {
+    "url": "https://space.utm.my/foundation/",
+    "extracted": 1,
+    "reconciled": false,
+    "scope": "Foundation programme; session pending"
+  },
+  {
+    "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/03/10032026-PANDUAN-KEMASUKAN-KE-PROGRAM-SARJANA-MUDA-PERDANA-UTM-SEMESTER-I-SESI-20262027-1.pdf",
+    "extracted": 56,
+    "offerings": 57,
+    "published": 56,
+    "reconciled": true,
+    "scope": "Numbered bachelor programme list only, Semester I 2026/2027. Additional AI Johor Bahru row yields 57 offerings. Not all UTM levels/units/intakes."
+  },
+  {
+    "url": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+    "matched": 56,
+    "updatedWithApproval": 56,
+    "reconciled": true,
+    "scope": "Official codes and Malay names matched to the existing 56 programme IDs. No prerequisite transcription or offering/campus updates. AI JB appears in the March guide but not this programme table; needs further reconciliation, not automatic deactivation."
+  },
+  {
+    "url": "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/Program%20Matrikulasi%2013022025.pdf",
+    "extracted": 5,
+    "published": 5,
+    "reconciled": true,
+    "scope": "Five streams in the 2025 brochure; no 2026/2027 stream-session verification. All imported offerings remain pending."
+  }
+]

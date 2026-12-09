@@ -1,0 +1,81 @@
+COUNTERFACTUAL REPORT — PROVISIONAL SYNTHETIC EXPERIMENT
+Provisional synthetic-label agreement only. NOT expert-reviewed, real educational suitability, admission probability or actual student outcomes. No live activation.
+
+All 100 original synthetic profiles; change ONE observed feature at a time to EVERY other allowed value. Post-fit diagnostics only; no retuning.
+
+academic: 4500 single-feature interventions; policy candidate set changed 1065 times.
+  A_academic_only: 1071/4500 hard predictions changed (23.8%).
+  B_interest_only: 0/4500 hard predictions changed (0.0%).
+  C_combined: 39/4500 hard predictions changed (0.9%).
+interest: 6000 single-feature interventions; policy candidate set changed 2717 times.
+  A_academic_only: 0/6000 hard predictions changed (0.0%).
+  B_interest_only: 1307/6000 hard predictions changed (21.8%).
+  C_combined: 1369/6000 hard predictions changed (22.8%).
+
+Named examples (predefined, not selected for successful changes):
+
+strong_academics_low_interest
+All A+ grades; Computing interest 3, other totals 9. Academic strength is not an automatic Computing choice.
+  Case 1: {'mathematics': 'A+', 'science': 'A+', 'english': 'A+', 'bahasa_melayu': 'A+', 'history': 'A+', 'interest_computing': 3, 'interest_ict': 9, 'interest_business': 9, 'interest_accounting': 9, 'interest_engineering': 9}
+  Policy target: None; candidates: ICT, Business, Accounting, Engineering
+  A_academic_only: Computing; maximum-class ties: ['Computing']
+  B_interest_only: Business; maximum-class ties: ['Business']
+  C_combined: Computing; maximum-class ties: ['Computing', 'Engineering', 'ICT']
+
+strong_interest_weak_academics
+Engineering interest 15 with Mathematics/Science D; no policy field exclusion.
+  Case 1: {'mathematics': 'D', 'science': 'D', 'english': 'C', 'bahasa_melayu': 'C', 'history': 'C', 'interest_computing': 6, 'interest_ict': 6, 'interest_business': 6, 'interest_accounting': 6, 'interest_engineering': 15}
+  Policy target: Engineering; candidates: Engineering
+  A_academic_only: ICT; maximum-class ties: ['ICT']
+  B_interest_only: Engineering; maximum-class ties: ['Engineering']
+  C_combined: Engineering; maximum-class ties: ['Engineering']
+
+both_sources_agree
+Mathematics/Science A+ and Engineering 15; other interests 4.
+  Case 1: {'mathematics': 'A+', 'science': 'A+', 'english': 'B', 'bahasa_melayu': 'B', 'history': 'C', 'interest_computing': 4, 'interest_ict': 4, 'interest_business': 4, 'interest_accounting': 4, 'interest_engineering': 15}
+  Policy target: Engineering; candidates: Engineering
+  A_academic_only: Computing; maximum-class ties: ['Computing']
+  B_interest_only: Engineering; maximum-class ties: ['Engineering']
+  C_combined: Engineering; maximum-class ties: ['Engineering']
+
+similar_evidence
+All B grades and all interests 9: exact equal policy scores. Model still emits a class; do not interpret that as resolved uncertainty.
+  Case 1: {'mathematics': 'B', 'science': 'B', 'english': 'B', 'bahasa_melayu': 'B', 'history': 'B', 'interest_computing': 9, 'interest_ict': 9, 'interest_business': 9, 'interest_accounting': 9, 'interest_engineering': 9}
+  Policy target: None; candidates: Computing, ICT, Business, Accounting, Engineering
+  A_academic_only: Business; maximum-class ties: ['Business']
+  B_interest_only: Business; maximum-class ties: ['Business']
+  C_combined: Computing; maximum-class ties: ['Computing', 'Engineering', 'ICT']
+
+grades_change_interests_fixed
+Same five totals 10. Change only the five grades from uniform B to Mathematics/Science A+ and languages/History D.
+  Case 1: {'mathematics': 'B', 'science': 'B', 'english': 'B', 'bahasa_melayu': 'B', 'history': 'B', 'interest_computing': 10, 'interest_ict': 10, 'interest_business': 10, 'interest_accounting': 10, 'interest_engineering': 10}
+  Policy target: None; candidates: Computing, ICT, Business, Accounting, Engineering
+  A_academic_only: Business; maximum-class ties: ['Business']
+  B_interest_only: Business; maximum-class ties: ['Business']
+  C_combined: Computing; maximum-class ties: ['Computing', 'Engineering', 'ICT']
+  Case 2: {'mathematics': 'A+', 'science': 'A+', 'english': 'D', 'bahasa_melayu': 'D', 'history': 'D', 'interest_computing': 10, 'interest_ict': 10, 'interest_business': 10, 'interest_accounting': 10, 'interest_engineering': 10}
+  Policy target: Engineering; candidates: Engineering
+  A_academic_only: Computing; maximum-class ties: ['Computing']
+  B_interest_only: Business; maximum-class ties: ['Business']
+  C_combined: Computing; maximum-class ties: ['Computing', 'Engineering', 'ICT']
+
+interests_change_grades_fixed
+Same B grades. Move the leading interest from Computing to Engineering, keeping all other totals 3.
+  Case 1: {'mathematics': 'B', 'science': 'B', 'english': 'B', 'bahasa_melayu': 'B', 'history': 'B', 'interest_computing': 15, 'interest_ict': 3, 'interest_business': 3, 'interest_accounting': 3, 'interest_engineering': 3}
+  Policy target: Computing; candidates: Computing
+  A_academic_only: Business; maximum-class ties: ['Business']
+  B_interest_only: Computing; maximum-class ties: ['Computing']
+  C_combined: Computing; maximum-class ties: ['Computing']
+  Case 2: {'mathematics': 'B', 'science': 'B', 'english': 'B', 'bahasa_melayu': 'B', 'history': 'B', 'interest_computing': 3, 'interest_ict': 3, 'interest_business': 3, 'interest_accounting': 3, 'interest_engineering': 15}
+  Policy target: Engineering; candidates: Engineering
+  A_academic_only: Business; maximum-class ties: ['Business']
+  B_interest_only: Engineering; maximum-class ties: ['Engineering']
+  C_combined: Engineering; maximum-class ties: ['Engineering']
+
+Limitations:
+Interventions may be implausible profiles and outside observed joint support.
+A change in model output is sensitivity, not correctness or causal educational effect.
+No response to a particular intervention is reported honestly, never repaired by forcing splits.
+Tree hard predictions can mask changes in leaf composition; class ties are exposed in named scenarios.
+No intervention is added to training/CV/holdout data.
+sklearn predict chooses first maximum class; tied_maximum_classes exposes ties, not resolved guidance.

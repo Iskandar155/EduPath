@@ -1,0 +1,31 @@
+{
+  "manifestHash": "fe337afe8bd098e3818dc7c64d14414805130f34cd8a596059a3447d51023861",
+  "backupHash": "d1a0455716851c83cad72a066671a2bfb654764b78a5b97b40bd08ace146e9b2",
+  "startedAt": "2026-10-25T10:31:15.944Z",
+  "batches": [
+    {
+      "offset": 0,
+      "status": "COMMITTED",
+      "NEW": 25,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0,
+      "inserted": 25,
+      "pendingVerification": 25,
+      "possibleDuplicates": 0
+    },
+    {
+      "offset": 25,
+      "status": "COMMITTED",
+      "NEW": 14,
+      "MATCH": 0,
+      "UPDATE_REQUIRES_APPROVAL": 0,
+      "DUPLICATE_IN_FILE": 0,
+      "inserted": 14,
+      "pendingVerification": 14,
+      "possibleDuplicates": 0
+    }
+  ],
+  "skipped": [],
+  "completedAt": "2026-10-25T10:31:16.516Z"
+}

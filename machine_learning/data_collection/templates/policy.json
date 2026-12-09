@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "real_collection_enabled": false,
+  "export_enabled": false,
+  "institutional_approval": null,
+  "rubric": null,
+  "export_approval": null,
+  "reviewers": {},
+  "coordinators": {},
+  "withdrawn_profile_ids": []
+}

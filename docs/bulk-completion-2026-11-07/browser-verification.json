@@ -1,0 +1,283 @@
+{
+  "passed": true,
+  "databaseWrites": 0,
+  "checks": [
+    {
+      "provider": "UiTM",
+      "search": "AS124",
+      "width": 360,
+      "offeringId": 19,
+      "passed": true
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC120",
+      "width": 360,
+      "offeringId": 3,
+      "passed": true
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145025",
+      "width": 360,
+      "offeringId": 245,
+      "passed": true
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145007",
+      "width": 360,
+      "offeringId": 279,
+      "passed": true
+    },
+    {
+      "provider": "UTHM",
+      "search": "Internet of Things",
+      "width": 360,
+      "offeringId": 294,
+      "passed": true
+    },
+    {
+      "provider": "UTHM",
+      "search": "Software Engineering",
+      "width": 360,
+      "offeringId": 323,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6481007",
+      "width": 360,
+      "offeringId": 416,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6214001",
+      "width": 360,
+      "offeringId": 415,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "Bachelor of Business Administration",
+      "width": 360,
+      "offeringId": 507,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 360,
+      "offeringId": 348,
+      "passed": true
+    },
+    {
+      "provider": "UiTM",
+      "search": "AS124",
+      "width": 768,
+      "offeringId": 19,
+      "passed": true
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC120",
+      "width": 768,
+      "offeringId": 3,
+      "passed": true
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145025",
+      "width": 768,
+      "offeringId": 245,
+      "passed": true
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145007",
+      "width": 768,
+      "offeringId": 279,
+      "passed": true
+    },
+    {
+      "provider": "UTHM",
+      "search": "Internet of Things",
+      "width": 768,
+      "offeringId": 294,
+      "passed": true
+    },
+    {
+      "provider": "UTHM",
+      "search": "Software Engineering",
+      "width": 768,
+      "offeringId": 323,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6481007",
+      "width": 768,
+      "offeringId": 416,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6214001",
+      "width": 768,
+      "offeringId": 415,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "Bachelor of Business Administration",
+      "width": 768,
+      "offeringId": 507,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 768,
+      "offeringId": 348,
+      "passed": true
+    },
+    {
+      "provider": "UiTM",
+      "search": "AS124",
+      "width": 1440,
+      "offeringId": 19,
+      "passed": true
+    },
+    {
+      "provider": "UiTM",
+      "search": "AC120",
+      "width": 1440,
+      "offeringId": 3,
+      "passed": true
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145025",
+      "width": 1440,
+      "offeringId": 245,
+      "passed": true
+    },
+    {
+      "provider": "UPSI",
+      "search": "UA6145007",
+      "width": 1440,
+      "offeringId": 279,
+      "passed": true
+    },
+    {
+      "provider": "UTHM",
+      "search": "Internet of Things",
+      "width": 1440,
+      "offeringId": 294,
+      "passed": true
+    },
+    {
+      "provider": "UTHM",
+      "search": "Software Engineering",
+      "width": 1440,
+      "offeringId": 323,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6481007",
+      "width": 1440,
+      "offeringId": 416,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "UT6214001",
+      "width": 1440,
+      "offeringId": 415,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "Bachelor of Business Administration",
+      "width": 1440,
+      "offeringId": 507,
+      "passed": true
+    },
+    {
+      "provider": "UTM",
+      "search": "Diploma in Civil Engineering",
+      "width": 1440,
+      "offeringId": 348,
+      "passed": true
+    }
+  ],
+  "existingRoadmapCards": [
+    "46",
+    "48",
+    "49",
+    "50",
+    "51",
+    "160",
+    "161",
+    "162",
+    "163",
+    "164",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182",
+    "183",
+    "184",
+    "185",
+    "186",
+    "361",
+    "362",
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372",
+    "373",
+    "374",
+    "412",
+    "413",
+    "414",
+    "420",
+    "485",
+    "486",
+    "487",
+    "488",
+    "489",
+    "490",
+    "491",
+    "514",
+    "515",
+    "516",
+    "517",
+    "518",
+    "519",
+    "520",
+    "521",
+    "522",
+    "523",
+    "524",
+    "525",
+    "526",
+    "527"
+  ],
+  "errors": []
+}

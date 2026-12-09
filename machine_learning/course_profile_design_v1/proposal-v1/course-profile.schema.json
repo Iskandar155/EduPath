@@ -1,0 +1,3042 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:edupath:research:course-profile-design:1",
+  "title": "Proposed research course profile; NOT a production inference contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "status",
+    "identity",
+    "candidateTopics",
+    "topicProfile",
+    "subjectPreparation",
+    "sources",
+    "researchAssumptions",
+    "curation",
+    "targetLabel"
+  ],
+  "properties": {
+    "version": {
+      "const": "course-profile-design-v1"
+    },
+    "status": {
+      "enum": [
+        "UNREVIEWED",
+        "DRAFT_RESEARCH",
+        "RESEARCH_FROZEN"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "programmeId",
+        "officialCode",
+        "name",
+        "university",
+        "field",
+        "level",
+        "snapshotSha256",
+        "offerings"
+      ],
+      "properties": {
+        "programmeId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "officialCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "university": {
+          "enum": [
+            "UiTM",
+            "UTM",
+            "UTHM",
+            "UPSI"
+          ]
+        },
+        "field": {
+          "enum": [
+            "COMPUTING",
+            "ICT",
+            "BUSINESS_STUDIES",
+            "ACCOUNTING",
+            "ENGINEERING"
+          ]
+        },
+        "level": {
+          "enum": [
+            "DIPLOMA",
+            "BACHELOR_DEGREE"
+          ]
+        },
+        "snapshotSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "offerings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "offeringId",
+              "campus",
+              "academicSession",
+              "applicability",
+              "evidenceRefs"
+            ],
+            "properties": {
+              "offeringId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "campus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "academicSession": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "applicability": {
+                "enum": [
+                  "UNKNOWN",
+                  "RESEARCH_ASSUMED",
+                  "DOCUMENTED"
+                ]
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "candidateTopics": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "SOFTWARE_SYSTEMS",
+          "DATA_ANALYTICS",
+          "NETWORKS_SECURITY",
+          "DIGITAL_MEDIA",
+          "INFORMATION_SYSTEMS",
+          "IT_OPERATIONS",
+          "MARKETS_COMMUNICATION",
+          "ORGANISATIONS_OPERATIONS",
+          "FINANCE_INVESTMENT",
+          "ACCOUNTING_REPORTING",
+          "ACCOUNTING_SYSTEMS",
+          "MECHANICS_STRUCTURES",
+          "ELECTRICAL_AUTOMATION",
+          "CHEMICAL_PROCESSES",
+          "BIOLOGICAL_APPLICATIONS",
+          "SPATIAL_DESIGN"
+        ]
+      },
+      "description": "Name-derived leads only; NEVER directly exported as predictors."
+    },
+    "topicProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SOFTWARE_SYSTEMS",
+        "DATA_ANALYTICS",
+        "NETWORKS_SECURITY",
+        "DIGITAL_MEDIA",
+        "INFORMATION_SYSTEMS",
+        "IT_OPERATIONS",
+        "MARKETS_COMMUNICATION",
+        "ORGANISATIONS_OPERATIONS",
+        "FINANCE_INVESTMENT",
+        "ACCOUNTING_REPORTING",
+        "ACCOUNTING_SYSTEMS",
+        "MECHANICS_STRUCTURES",
+        "ELECTRICAL_AUTOMATION",
+        "CHEMICAL_PROCESSES",
+        "BIOLOGICAL_APPLICATIONS",
+        "SPATIAL_DESIGN"
+      ],
+      "properties": {
+        "SOFTWARE_SYSTEMS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "DATA_ANALYTICS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "NETWORKS_SECURITY": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "DIGITAL_MEDIA": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "INFORMATION_SYSTEMS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "IT_OPERATIONS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "MARKETS_COMMUNICATION": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ORGANISATIONS_OPERATIONS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "FINANCE_INVESTMENT": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ACCOUNTING_REPORTING": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ACCOUNTING_SYSTEMS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "MECHANICS_STRUCTURES": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ELECTRICAL_AUTOMATION": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "CHEMICAL_PROCESSES": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "BIOLOGICAL_APPLICATIONS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "SPATIAL_DESIGN": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "subjectPreparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "MATH",
+        "SCI",
+        "BI",
+        "BM",
+        "HIST"
+      ],
+      "properties": {
+        "MATH": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "SCI": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "BI": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "BM": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "HIST": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "basis",
+            "sourceRefs",
+            "assumptionRef",
+            "rationale"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "NOT_EMPHASISED",
+                "SUPPORTING",
+                "CENTRAL",
+                null
+              ]
+            },
+            "basis": {
+              "enum": [
+                "SUPPORTED_ATTRIBUTE",
+                "RESEARCH_ASSUMPTION",
+                "UNKNOWN"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptionRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "sourceRefs": {
+                    "maxItems": 0
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "SUPPORTED_ATTRIBUTE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "sourceRefs": {
+                    "minItems": 1
+                  },
+                  "assumptionRef": {
+                    "const": null
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "RESEARCH_ASSUMPTION"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "NOT_EMPHASISED",
+                      "SUPPORTING",
+                      "CENTRAL"
+                    ]
+                  },
+                  "assumptionRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "reference",
+          "locator",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "CATALOGUE_ATTRIBUTE",
+              "CURRICULUM",
+              "FORM3_CURRICULUM"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "CATALOGUE_RECORDED",
+              "CONTENT_INSPECTED",
+              "NOT_INSPECTED"
+            ]
+          }
+        }
+      }
+    },
+    "researchAssumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claim",
+          "basis",
+          "limitations",
+          "authorRef"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authorRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "curation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorRef",
+        "reviewStatus",
+        "revisionNote"
+      ],
+      "properties": {
+        "authorRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewStatus": {
+          "enum": [
+            "NOT_REVIEWED",
+            "RESEARCHER_CURATED"
+          ]
+        },
+        "revisionNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "targetLabel": {
+      "const": null,
+      "description": "A course profile is not a student-course training label. Labels belong in a separate pair-review file."
+    }
+  }
+}

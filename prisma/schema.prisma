@@ -1,0 +1,301 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int              @id @default(autoincrement())
+  name           String           @db.VarChar(120)
+  email          String           @unique @db.VarChar(191)
+  password       String
+  phone          String?          @db.VarChar(30)
+  role           String           @default("STUDENT") @db.VarChar(20)
+  status         String           @default("ACTIVE") @db.VarChar(20)
+  avatar         String?          @db.VarChar(255)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  studentProfile StudentProfile?
+  academicResults AcademicResult[]
+  careerAnswers   CareerAnswer[]
+  assessmentAttempts AssessmentAttempt[]
+  recommendations Recommendation[]
+  favorites       Favorite[]
+  reports         Report[]        @relation("GeneratedReports")
+}
+
+model StudentProfile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  studentId   String   @unique @db.VarChar(30)
+  icNumber    String?  @db.VarChar(30)
+  dateOfBirth DateTime?
+  gender      String?  @db.VarChar(20)
+  race        String?  @db.VarChar(50)
+  nationality String?  @db.VarChar(50)
+  formClass   String?  @default("Form 3 Science") @db.VarChar(50)
+  bio         String?  @db.Text
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Subject {
+  id          Int              @id @default(autoincrement())
+  name        String           @unique @db.VarChar(100)
+  code        String           @unique @db.VarChar(30)
+  category    String?          @db.VarChar(60)
+  createdAt   DateTime         @default(now())
+  results     AcademicResult[]
+}
+
+model AcademicResult {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  subjectId Int
+  grade     String   @db.VarChar(5)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  @@unique([userId, subjectId])
+}
+
+model CareerQuestion {
+  id          Int            @id @default(autoincrement())
+  section     String         @db.VarChar(80)
+  sectionOrder Int           @default(1)
+  question    String         @db.Text
+  choices     Json
+  createdAt   DateTime       @default(now())
+  answers     CareerAnswer[]
+}
+
+model CareerAnswer {
+  id         Int            @id @default(autoincrement())
+  userId     Int
+  questionId Int
+  selections Json
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   CareerQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  @@unique([userId, questionId])
+}
+
+// Additive storage; legacy questions/answers/recommendations remain untouched.
+model AssessmentAttempt {
+  id                   String   @id @default(uuid()) @db.VarChar(36)
+  userId               Int
+  activeUserId         Int?     @unique
+  questionnaireVersion String   @db.VarChar(80)
+  answers              Json
+  analysis             Json?
+  position             Int      @default(0)
+  revision             Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  completedAt          DateTime?
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
+}
+
+model SubjectPackage {
+  id          Int      @id @default(autoincrement())
+  packageId   String   @unique @db.VarChar(30)
+  name        String   @db.VarChar(120)
+  description String?  @db.Text
+  formLevel   String   @default("Form 4 – Form 5") @db.VarChar(50)
+  subjects    Json
+  status      String   @default("ACTIVE") @db.VarChar(20)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  recommendations Recommendation[]
+}
+
+model EducationPathway {
+  id          Int      @id @default(autoincrement())
+  pathwayId   String   @unique @db.VarChar(30)
+  name        String   @db.VarChar(120)
+  type        String   @db.VarChar(80)
+  description String?  @db.Text
+  status      String   @default("ACTIVE") @db.VarChar(20)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  programmes  DegreeProgramme[]
+  recommendations Recommendation[]
+}
+
+model DegreeProgramme {
+  id          Int      @id @default(autoincrement())
+  programmeCode String @unique @db.VarChar(30)
+  name        String   @db.VarChar(300)
+  fieldOfStudy String   @db.VarChar(100)
+  level       String   @db.VarChar(50)
+  duration    String?  @db.VarChar(100)
+  careers     Json
+  status      String   @default("ACTIVE") @db.VarChar(20)
+  universityId Int?
+  pathwayId   Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  university  University? @relation(fields: [universityId], references: [id], onDelete: SetNull)
+  pathway     EducationPathway? @relation(fields: [pathwayId], references: [id], onDelete: SetNull)
+  recommendations Recommendation[]
+  // Internal programmeCode remains unchanged for legacy references.
+  catalogueKey String? @unique @db.VarChar(64)
+  officialCode String? @db.VarChar(80)
+  nameBm String? @db.VarChar(300)
+  nameEn String? @db.VarChar(300)
+  providerId Int?
+  faculty String? @db.VarChar(200)
+  categories Json?
+  catalogueMetadata Json?
+  verificationStatus String @default("UNKNOWN") @db.VarChar(30)
+  provider EducationProvider? @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  offerings ProgrammeOffering[]
+}
+
+// Additive catalogue extension: old programmes and recommendation IDs survive.
+model EducationProvider {
+  id Int @id @default(autoincrement())
+  code String @unique @db.VarChar(30)
+  name String @db.VarChar(200)
+  type String @db.VarChar(40)
+  programmes DegreeProgramme[]
+}
+
+model ProgrammeOffering {
+  id Int @id @default(autoincrement())
+  identityKey String @unique @db.VarChar(64)
+  programmeId Int
+  academicSession String? @db.VarChar(80)
+  intake String? @db.VarChar(100)
+  campus String? @db.VarChar(200)
+  studyMode String? @db.VarChar(50)
+  managingUnit String? @db.VarChar(100)
+  applicationRoute String? @db.VarChar(150)
+  applicationStatus String @default("UNKNOWN") @db.VarChar(30)
+  verificationStatus String @default("PENDING_VERIFICATION") @db.VarChar(30)
+  verifiedAt DateTime?
+  sourceId Int
+  contentHash String @db.VarChar(64)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  programme DegreeProgramme @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  source ProgrammeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  requirements ProgrammeEntryRequirement[]
+  nextSteps PathwayProgrammeRelation[] @relation("ProgressionFrom")
+  previousSteps PathwayProgrammeRelation[] @relation("ProgressionTo")
+  @@index([academicSession, verificationStatus])
+}
+
+model ProgrammeSource {
+  id Int @id @default(autoincrement())
+  identityKey String @unique @db.VarChar(64)
+  url String @db.Text
+  title String @db.VarChar(300)
+  retrievedAt DateTime
+  contentHash String? @db.VarChar(64)
+  scope String @db.VarChar(100)
+  offerings ProgrammeOffering[]
+}
+
+model ProgrammeEntryRequirement {
+  id Int @id @default(autoincrement())
+  offeringId Int
+  qualificationRoute String @db.VarChar(40)
+  scope String @default("PROGRAMME_SPECIFIC") @db.VarChar(40)
+  verificationStatus String @default("PENDING_VERIFICATION") @db.VarChar(30)
+  sourceUrl String @db.Text
+  academicSession String? @db.VarChar(80)
+  verifiedAt DateTime?
+  // Subject groups retain AND/OR structure; CGPA/MUET/interviews and additional
+  // conditions are not collapsed into a single generic grade threshold.
+  conditions Json
+  offering ProgrammeOffering @relation(fields: [offeringId], references: [id], onDelete: Restrict)
+  @@unique([offeringId, qualificationRoute, scope])
+}
+
+model PathwayProgrammeRelation {
+  id Int @id @default(autoincrement())
+  fromOfferingId Int
+  toOfferingId Int
+  sourceUrl String @db.Text
+  academicSession String @db.VarChar(80)
+  verifiedAt DateTime
+  conditions Json
+  verificationStatus String @default("PENDING_VERIFICATION") @db.VarChar(30)
+  fromOffering ProgrammeOffering @relation("ProgressionFrom", fields: [fromOfferingId], references: [id], onDelete: Restrict)
+  toOffering ProgrammeOffering @relation("ProgressionTo", fields: [toOfferingId], references: [id], onDelete: Restrict)
+  @@unique([fromOfferingId, toOfferingId, academicSession])
+}
+
+model ProgrammeImportLog {
+  id Int @id @default(autoincrement())
+  manifestHash String @db.VarChar(64)
+  actor String @db.VarChar(100)
+  mode String @db.VarChar(30)
+  summary Json
+  createdAt DateTime @default(now())
+}
+
+model University {
+  id          Int      @id @default(autoincrement())
+  universityCode String @unique @db.VarChar(20)
+  name        String   @db.VarChar(150)
+  state       String   @db.VarChar(80)
+  location    String?  @db.VarChar(100)
+  type        String   @default("Public University") @db.VarChar(50)
+  website     String   @db.VarChar(255)
+  established String?  @db.VarChar(10)
+  about       String?  @db.Text
+  entryRequirements Json?
+  careerOpportunities Json?
+  image       String?  @db.VarChar(255)
+  status      String   @default("ACTIVE") @db.VarChar(20)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  programmes  DegreeProgramme[]
+  favorites   Favorite[]
+}
+
+model Recommendation {
+  id               Int               @id @default(autoincrement())
+  userId           Int
+  subjectPackageId Int?
+  pathwayId        Int?
+  programmeId      Int?
+  matchPercentage  Int
+  academicPerformance String          @db.VarChar(100)
+  interestAreas    Json
+  careers          Json
+  decisionTrace    Json
+  createdAt        DateTime          @default(now())
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectPackage   SubjectPackage?   @relation(fields: [subjectPackageId], references: [id], onDelete: SetNull)
+  pathway          EducationPathway? @relation(fields: [pathwayId], references: [id], onDelete: SetNull)
+  programme        DegreeProgramme?  @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+}
+
+model Favorite {
+  id           Int        @id @default(autoincrement())
+  userId       Int
+  universityId Int
+  createdAt    DateTime   @default(now())
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  @@unique([userId, universityId])
+}
+
+model Report {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(160)
+  category    String   @db.VarChar(80)
+  description String?  @db.Text
+  status      String   @default("COMPLETED") @db.VarChar(20)
+  generatedBy Int
+  createdAt   DateTime @default(now())
+  user        User     @relation("GeneratedReports", fields: [generatedBy], references: [id], onDelete: Cascade)
+}

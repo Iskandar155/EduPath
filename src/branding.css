@@ -1,0 +1,17 @@
+/* Keep the supplied artwork intact, on a light surface, including its tagline. */
+:root { --brand-navy:#005181; --brand-turquoise:#00a3a0; --brand-teal:#168a7a; }
+.brand-logo { width:100%; max-width:340px; flex-shrink:0; background:#fff; border-radius:12px; }
+.brand-logo img { display:block; width:100%; height:auto; aspect-ratio:1024 / 559; object-fit:contain; border-radius:inherit; }
+.brand-logo--compact { max-width:160px; }
+.sidebar>.brand-logo { max-width:244px; margin:0 auto 16px; }
+.auth-aside>.brand-logo { margin:0 auto 24px; }
+.app-loading>.brand-logo { width:min(340px,calc(100vw - 48px)); }
+.topbar>.brand-logo { display:none; }
+@media(max-width:960px) {
+  .topbar>.brand-logo { display:block; width:130px; margin-right:auto; }
+  .topbar .topbar-spacer { display:none; }
+}
+@media(max-width:600px) {
+  .auth-aside>.brand-logo { max-width:280px; margin-bottom:16px; }
+  .topbar>.brand-logo { width:110px; }
+}

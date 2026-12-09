@@ -1,0 +1,2337 @@
+{
+  "warning": "Provisional synthetic-label agreement only. NOT expert-reviewed, real educational suitability, admission probability or actual student outcomes. No live activation.",
+  "policy_version": "provisional-academic-interest-v1",
+  "label_source": "PROVISIONAL_SYNTHETIC_NOT_EXPERT_VALIDATED",
+  "expert_validated": false,
+  "human_reviewed": false,
+  "live_activation": false,
+  "source_count": 100,
+  "labelled_count": 56,
+  "retained_without_target": 44,
+  "label_status_counts": {
+    "provisional": 56,
+    "ambiguous": 44,
+    "incomplete": 0
+  },
+  "class_distribution": {
+    "all_labelled": {
+      "Computing": 15,
+      "ICT": 14,
+      "Business": 12,
+      "Accounting": 8,
+      "Engineering": 7
+    },
+    "train": {
+      "Computing": 12,
+      "ICT": 11,
+      "Business": 9,
+      "Accounting": 6,
+      "Engineering": 6
+    },
+    "holdout": {
+      "Computing": 3,
+      "ICT": 3,
+      "Business": 3,
+      "Accounting": 2,
+      "Engineering": 1
+    }
+  },
+  "seed": 42,
+  "test_fraction": 0.2,
+  "parameter_grid": {
+    "tree__max_depth": [
+      2,
+      3,
+      4,
+      5,
+      null
+    ],
+    "tree__min_samples_leaf": [
+      1,
+      3,
+      5
+    ],
+    "tree__ccp_alpha": [
+      0.0,
+      0.01
+    ]
+  },
+  "split_ids": {
+    "train": [
+      "DEMO-014",
+      "DEMO-024",
+      "DEMO-069",
+      "DEMO-006",
+      "DEMO-048",
+      "DEMO-065",
+      "DEMO-010",
+      "DEMO-036",
+      "DEMO-034",
+      "DEMO-095",
+      "DEMO-085",
+      "DEMO-056",
+      "DEMO-027",
+      "DEMO-090",
+      "DEMO-066",
+      "DEMO-088",
+      "DEMO-062",
+      "DEMO-100",
+      "DEMO-022",
+      "DEMO-002",
+      "DEMO-013",
+      "DEMO-060",
+      "DEMO-025",
+      "DEMO-082",
+      "DEMO-018",
+      "DEMO-016",
+      "DEMO-059",
+      "DEMO-045",
+      "DEMO-033",
+      "DEMO-005",
+      "DEMO-076",
+      "DEMO-042",
+      "DEMO-011",
+      "DEMO-047",
+      "DEMO-003",
+      "DEMO-001",
+      "DEMO-020",
+      "DEMO-041",
+      "DEMO-074",
+      "DEMO-029",
+      "DEMO-058",
+      "DEMO-073",
+      "DEMO-089",
+      "DEMO-094"
+    ],
+    "holdout": [
+      "DEMO-079",
+      "DEMO-037",
+      "DEMO-008",
+      "DEMO-023",
+      "DEMO-063",
+      "DEMO-021",
+      "DEMO-072",
+      "DEMO-009",
+      "DEMO-012",
+      "DEMO-054",
+      "DEMO-050",
+      "DEMO-087"
+    ]
+  },
+  "cv_fold_ids": [
+    {
+      "train": [
+        "DEMO-048",
+        "DEMO-065",
+        "DEMO-010",
+        "DEMO-036",
+        "DEMO-034",
+        "DEMO-085",
+        "DEMO-056",
+        "DEMO-027",
+        "DEMO-090",
+        "DEMO-066",
+        "DEMO-062",
+        "DEMO-100",
+        "DEMO-002",
+        "DEMO-013",
+        "DEMO-060",
+        "DEMO-025",
+        "DEMO-082",
+        "DEMO-018",
+        "DEMO-016",
+        "DEMO-059",
+        "DEMO-033",
+        "DEMO-005",
+        "DEMO-076",
+        "DEMO-042",
+        "DEMO-011",
+        "DEMO-047",
+        "DEMO-003",
+        "DEMO-001",
+        "DEMO-020",
+        "DEMO-041",
+        "DEMO-074",
+        "DEMO-029",
+        "DEMO-073",
+        "DEMO-089",
+        "DEMO-094"
+      ],
+      "validation": [
+        "DEMO-014",
+        "DEMO-024",
+        "DEMO-069",
+        "DEMO-006",
+        "DEMO-095",
+        "DEMO-088",
+        "DEMO-022",
+        "DEMO-045",
+        "DEMO-058"
+      ]
+    },
+    {
+      "train": [
+        "DEMO-014",
+        "DEMO-024",
+        "DEMO-069",
+        "DEMO-006",
+        "DEMO-048",
+        "DEMO-065",
+        "DEMO-036",
+        "DEMO-034",
+        "DEMO-095",
+        "DEMO-085",
+        "DEMO-027",
+        "DEMO-066",
+        "DEMO-088",
+        "DEMO-100",
+        "DEMO-022",
+        "DEMO-002",
+        "DEMO-013",
+        "DEMO-060",
+        "DEMO-082",
+        "DEMO-018",
+        "DEMO-016",
+        "DEMO-045",
+        "DEMO-033",
+        "DEMO-005",
+        "DEMO-076",
+        "DEMO-042",
+        "DEMO-047",
+        "DEMO-003",
+        "DEMO-020",
+        "DEMO-041",
+        "DEMO-074",
+        "DEMO-029",
+        "DEMO-058",
+        "DEMO-073",
+        "DEMO-094"
+      ],
+      "validation": [
+        "DEMO-010",
+        "DEMO-056",
+        "DEMO-090",
+        "DEMO-062",
+        "DEMO-025",
+        "DEMO-059",
+        "DEMO-011",
+        "DEMO-001",
+        "DEMO-089"
+      ]
+    },
+    {
+      "train": [
+        "DEMO-014",
+        "DEMO-024",
+        "DEMO-069",
+        "DEMO-006",
+        "DEMO-048",
+        "DEMO-065",
+        "DEMO-010",
+        "DEMO-034",
+        "DEMO-095",
+        "DEMO-056",
+        "DEMO-027",
+        "DEMO-090",
+        "DEMO-066",
+        "DEMO-088",
+        "DEMO-062",
+        "DEMO-022",
+        "DEMO-013",
+        "DEMO-060",
+        "DEMO-025",
+        "DEMO-082",
+        "DEMO-018",
+        "DEMO-016",
+        "DEMO-059",
+        "DEMO-045",
+        "DEMO-005",
+        "DEMO-076",
+        "DEMO-011",
+        "DEMO-047",
+        "DEMO-003",
+        "DEMO-001",
+        "DEMO-020",
+        "DEMO-041",
+        "DEMO-074",
+        "DEMO-058",
+        "DEMO-089"
+      ],
+      "validation": [
+        "DEMO-036",
+        "DEMO-085",
+        "DEMO-100",
+        "DEMO-002",
+        "DEMO-033",
+        "DEMO-042",
+        "DEMO-029",
+        "DEMO-073",
+        "DEMO-094"
+      ]
+    },
+    {
+      "train": [
+        "DEMO-014",
+        "DEMO-024",
+        "DEMO-069",
+        "DEMO-006",
+        "DEMO-048",
+        "DEMO-010",
+        "DEMO-036",
+        "DEMO-034",
+        "DEMO-095",
+        "DEMO-085",
+        "DEMO-056",
+        "DEMO-027",
+        "DEMO-090",
+        "DEMO-066",
+        "DEMO-088",
+        "DEMO-062",
+        "DEMO-100",
+        "DEMO-022",
+        "DEMO-002",
+        "DEMO-025",
+        "DEMO-018",
+        "DEMO-059",
+        "DEMO-045",
+        "DEMO-033",
+        "DEMO-076",
+        "DEMO-042",
+        "DEMO-011",
+        "DEMO-047",
+        "DEMO-001",
+        "DEMO-020",
+        "DEMO-029",
+        "DEMO-058",
+        "DEMO-073",
+        "DEMO-089",
+        "DEMO-094"
+      ],
+      "validation": [
+        "DEMO-065",
+        "DEMO-013",
+        "DEMO-060",
+        "DEMO-082",
+        "DEMO-016",
+        "DEMO-005",
+        "DEMO-003",
+        "DEMO-041",
+        "DEMO-074"
+      ]
+    },
+    {
+      "train": [
+        "DEMO-014",
+        "DEMO-024",
+        "DEMO-069",
+        "DEMO-006",
+        "DEMO-065",
+        "DEMO-010",
+        "DEMO-036",
+        "DEMO-095",
+        "DEMO-085",
+        "DEMO-056",
+        "DEMO-090",
+        "DEMO-088",
+        "DEMO-062",
+        "DEMO-100",
+        "DEMO-022",
+        "DEMO-002",
+        "DEMO-013",
+        "DEMO-060",
+        "DEMO-025",
+        "DEMO-082",
+        "DEMO-016",
+        "DEMO-059",
+        "DEMO-045",
+        "DEMO-033",
+        "DEMO-005",
+        "DEMO-042",
+        "DEMO-011",
+        "DEMO-003",
+        "DEMO-001",
+        "DEMO-041",
+        "DEMO-074",
+        "DEMO-029",
+        "DEMO-058",
+        "DEMO-073",
+        "DEMO-089",
+        "DEMO-094"
+      ],
+      "validation": [
+        "DEMO-048",
+        "DEMO-034",
+        "DEMO-027",
+        "DEMO-066",
+        "DEMO-018",
+        "DEMO-076",
+        "DEMO-047",
+        "DEMO-020"
+      ]
+    }
+  ],
+  "preprocessing": "Fixed existing grade encoding; median imputation inside Pipeline/CV training folds only. All source cases complete; no policy-label imputation.",
+  "permutation_note": "Post-fit holdout macro-F1 drop; negatives retained. SD is shuffle variation, not confidence interval or causal importance. No model retuning.",
+  "permutation_repeats": 30,
+  "majority_baseline_holdout": {
+    "accuracy": 0.25,
+    "precision_macro": 0.05,
+    "recall_macro": 0.2,
+    "macro_f1": 0.08,
+    "classification_report": {
+      "Computing": {
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1-score": 0.4,
+        "support": 3.0
+      },
+      "ICT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "Business": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "Accounting": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "Engineering": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "accuracy": 0.25,
+      "macro avg": {
+        "precision": 0.05,
+        "recall": 0.2,
+        "f1-score": 0.08,
+        "support": 12.0
+      },
+      "weighted avg": {
+        "precision": 0.0625,
+        "recall": 0.25,
+        "f1-score": 0.10000000000000002,
+        "support": 12.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "experiments": {
+    "A_academic_only": {
+      "features": [
+        "mathematics",
+        "science",
+        "english",
+        "bahasa_melayu",
+        "history"
+      ],
+      "train": {
+        "accuracy": 0.5227272727272727,
+        "precision_macro": 0.46309523809523806,
+        "recall_macro": 0.509090909090909,
+        "macro_f1": 0.45473015873015876,
+        "classification_report": {
+          "Computing": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 12.0
+          },
+          "ICT": {
+            "precision": 0.8571428571428571,
+            "recall": 0.5454545454545454,
+            "f1-score": 0.6666666666666666,
+            "support": 11.0
+          },
+          "Business": {
+            "precision": 0.375,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.48,
+            "support": 9.0
+          },
+          "Accounting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6.0
+          },
+          "Engineering": {
+            "precision": 0.4166666666666667,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.5555555555555556,
+            "support": 6.0
+          },
+          "accuracy": 0.5227272727272727,
+          "macro avg": {
+            "precision": 0.46309523809523806,
+            "recall": 0.509090909090909,
+            "f1-score": 0.45473015873015876,
+            "support": 44.0
+          },
+          "weighted avg": {
+            "precision": 0.5296266233766235,
+            "recall": 0.5227272727272727,
+            "f1-score": 0.4964502164502164,
+            "support": 44.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            4,
+            0,
+            2
+          ],
+          [
+            1,
+            6,
+            2,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            6,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "holdout": {
+        "accuracy": 0.3333333333333333,
+        "precision_macro": 0.31666666666666665,
+        "recall_macro": 0.4,
+        "macro_f1": 0.27272727272727276,
+        "classification_report": {
+          "Computing": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 3.0
+          },
+          "ICT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "Business": {
+            "precision": 0.25,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.36363636363636365,
+            "support": 3.0
+          },
+          "Accounting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "Engineering": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.5,
+            "support": 1.0
+          },
+          "accuracy": 0.3333333333333333,
+          "macro avg": {
+            "precision": 0.31666666666666665,
+            "recall": 0.4,
+            "f1-score": 0.27272727272727276,
+            "support": 12.0
+          },
+          "weighted avg": {
+            "precision": 0.34027777777777773,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.25757575757575757,
+            "support": 12.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "accuracy_gap": 0.1893939393939394,
+      "macro_f1_gap": 0.182002886002886,
+      "cv": {
+        "folds": 5,
+        "best_parameters": {
+          "tree__ccp_alpha": 0.0,
+          "tree__max_depth": 4,
+          "tree__min_samples_leaf": 3
+        },
+        "best_macro_f1": 0.24933333333333332,
+        "std_macro_f1": 0.13169662106523464,
+        "note": "Training-only model-selection CV, not an independent estimate; holdout never used to choose parameters."
+      },
+      "cv_trials": [
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.1542222222222222,
+          "std_validation_macro_f1": 0.04245782220824175,
+          "mean_training_macro_f1": 0.3129501021853963
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.1542222222222222,
+          "std_validation_macro_f1": 0.04245782220824175,
+          "mean_training_macro_f1": 0.29207254893942197
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.1622222222222222,
+          "std_validation_macro_f1": 0.046465173470880465,
+          "mean_training_macro_f1": 0.30947038145598293
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.13066666666666665,
+          "std_validation_macro_f1": 0.0344093010681705,
+          "mean_training_macro_f1": 0.46772360878502894
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.18577777777777776,
+          "std_validation_macro_f1": 0.022775338622789264,
+          "mean_training_macro_f1": 0.40516436261744265
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.23600000000000004,
+          "std_validation_macro_f1": 0.0897997772825746,
+          "mean_training_macro_f1": 0.4510542725248607
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.12742857142857142,
+          "std_validation_macro_f1": 0.04478985955854713,
+          "mean_training_macro_f1": 0.6019745989342167
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.24933333333333332,
+          "std_validation_macro_f1": 0.13169662106523464,
+          "mean_training_macro_f1": 0.5383042362582006
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.24000000000000005,
+          "std_validation_macro_f1": 0.0867179335547152,
+          "mean_training_macro_f1": 0.5142769975122916
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.23333333333333334,
+          "std_validation_macro_f1": 0.13057139383834765,
+          "mean_training_macro_f1": 0.7324292728255577
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.2293333333333334,
+          "std_validation_macro_f1": 0.17098927841631867,
+          "mean_training_macro_f1": 0.6641145019411274
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.24000000000000005,
+          "std_validation_macro_f1": 0.0867179335547152,
+          "mean_training_macro_f1": 0.5142769975122916
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.2121904761904762,
+          "std_validation_macro_f1": 0.14288685405321405,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.2293333333333334,
+          "std_validation_macro_f1": 0.17098927841631867,
+          "mean_training_macro_f1": 0.6948351538382498
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.24000000000000005,
+          "std_validation_macro_f1": 0.0867179335547152,
+          "mean_training_macro_f1": 0.5142769975122916
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.1542222222222222,
+          "std_validation_macro_f1": 0.04245782220824175,
+          "mean_training_macro_f1": 0.3129501021853963
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.1542222222222222,
+          "std_validation_macro_f1": 0.04245782220824175,
+          "mean_training_macro_f1": 0.29207254893942197
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.1622222222222222,
+          "std_validation_macro_f1": 0.046465173470880465,
+          "mean_training_macro_f1": 0.30947038145598293
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.13066666666666665,
+          "std_validation_macro_f1": 0.0344093010681705,
+          "mean_training_macro_f1": 0.46772360878502894
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.18577777777777776,
+          "std_validation_macro_f1": 0.022775338622789264,
+          "mean_training_macro_f1": 0.39209418717884614
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.23600000000000004,
+          "std_validation_macro_f1": 0.0897997772825746,
+          "mean_training_macro_f1": 0.4510542725248607
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.12742857142857142,
+          "std_validation_macro_f1": 0.04478985955854713,
+          "mean_training_macro_f1": 0.6019745989342167
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.24933333333333332,
+          "std_validation_macro_f1": 0.13169662106523464,
+          "mean_training_macro_f1": 0.5347413071964157
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.24000000000000005,
+          "std_validation_macro_f1": 0.0867179335547152,
+          "mean_training_macro_f1": 0.5142769975122916
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.23333333333333334,
+          "std_validation_macro_f1": 0.13057139383834765,
+          "mean_training_macro_f1": 0.7324292728255577
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.24533333333333335,
+          "std_validation_macro_f1": 0.15140233375568116,
+          "mean_training_macro_f1": 0.6594669046871229
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.24000000000000005,
+          "std_validation_macro_f1": 0.0867179335547152,
+          "mean_training_macro_f1": 0.5142769975122916
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.2121904761904762,
+          "std_validation_macro_f1": 0.14288685405321405,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.24533333333333335,
+          "std_validation_macro_f1": 0.15140233375568116,
+          "mean_training_macro_f1": 0.6901875565842452
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.24000000000000005,
+          "std_validation_macro_f1": 0.0867179335547152,
+          "mean_training_macro_f1": 0.5142769975122916
+        }
+      ],
+      "depth": 4,
+      "leaves": 7,
+      "singleton_training_leaves": 0,
+      "mdi_feature_importance": {
+        "mathematics": 0.19993622448979614,
+        "science": 0.3168367346938774,
+        "english": 0.4832270408163265,
+        "bahasa_melayu": 0.0,
+        "history": 0.0
+      },
+      "mdi_group_totals": {
+        "academic": 1.0,
+        "interest": 0
+      },
+      "holdout_permutation_macro_f1": {
+        "mathematics": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "science": {
+          "mean_drop": 0.06181818181818185,
+          "std_drop": 0.05219163670693574
+        },
+        "english": {
+          "mean_drop": 0.06191919191919196,
+          "std_drop": 0.055273941891078746
+        },
+        "bahasa_melayu": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "history": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        }
+      },
+      "group_permutation_macro_f1": {
+        "academic": {
+          "mean_drop": 0.15909090909090914,
+          "std_drop": 0.06284135431920748
+        },
+        "interest": null
+      },
+      "holdout_predictions": [
+        {
+          "profile_id": "DEMO-079",
+          "target": "Accounting",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-037",
+          "target": "Computing",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-008",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-023",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-063",
+          "target": "Business",
+          "prediction": "Engineering"
+        },
+        {
+          "profile_id": "DEMO-021",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-072",
+          "target": "ICT",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-009",
+          "target": "Computing",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-012",
+          "target": "ICT",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-054",
+          "target": "Accounting",
+          "prediction": "Engineering"
+        },
+        {
+          "profile_id": "DEMO-050",
+          "target": "Engineering",
+          "prediction": "Engineering"
+        },
+        {
+          "profile_id": "DEMO-087",
+          "target": "ICT",
+          "prediction": "Business"
+        }
+      ]
+    },
+    "B_interest_only": {
+      "features": [
+        "interest_computing",
+        "interest_ict",
+        "interest_business",
+        "interest_accounting",
+        "interest_engineering"
+      ],
+      "train": {
+        "accuracy": 0.9318181818181818,
+        "precision_macro": 0.95,
+        "recall_macro": 0.9318181818181819,
+        "macro_f1": 0.9350272915490306,
+        "classification_report": {
+          "Computing": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 12.0
+          },
+          "ICT": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9523809523809523,
+            "support": 11.0
+          },
+          "Business": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 9.0
+          },
+          "Accounting": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "Engineering": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "accuracy": 0.9318181818181818,
+          "macro avg": {
+            "precision": 0.95,
+            "recall": 0.9318181818181819,
+            "f1-score": 0.9350272915490306,
+            "support": 44.0
+          },
+          "weighted avg": {
+            "precision": 0.9488636363636364,
+            "recall": 0.9318181818181818,
+            "f1-score": 0.9346200571497014,
+            "support": 44.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            5
+          ]
+        ]
+      },
+      "holdout": {
+        "accuracy": 0.8333333333333334,
+        "precision_macro": 0.72,
+        "recall_macro": 0.8,
+        "macro_f1": 0.75,
+        "classification_report": {
+          "Computing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "ICT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "Business": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 3.0
+          },
+          "Accounting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "Engineering": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 0.8333333333333334,
+          "macro avg": {
+            "precision": 0.72,
+            "recall": 0.8,
+            "f1-score": 0.75,
+            "support": 12.0
+          },
+          "weighted avg": {
+            "precision": 0.7333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7708333333333334,
+            "support": 12.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "accuracy_gap": 0.0984848484848484,
+      "macro_f1_gap": 0.18502729154903064,
+      "cv": {
+        "folds": 5,
+        "best_parameters": {
+          "tree__ccp_alpha": 0.0,
+          "tree__max_depth": 4,
+          "tree__min_samples_leaf": 1
+        },
+        "best_macro_f1": 0.8102857142857143,
+        "std_macro_f1": 0.12477920636122053,
+        "note": "Training-only model-selection CV, not an independent estimate; holdout never used to choose parameters."
+      },
+      "cv_trials": [
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.4158095238095238,
+          "std_validation_macro_f1": 0.07334100145437793,
+          "mean_training_macro_f1": 0.49594956740063756
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.7215238095238095,
+          "std_validation_macro_f1": 0.20510721713665261,
+          "mean_training_macro_f1": 0.8632473340213277
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.6944761904761905,
+          "std_validation_macro_f1": 0.24398981429243732,
+          "mean_training_macro_f1": 0.8440259472209934
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.661142857142857,
+          "std_validation_macro_f1": 0.2530843029488257,
+          "mean_training_macro_f1": 0.788540360911878
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8102857142857143,
+          "std_validation_macro_f1": 0.12477920636122053,
+          "mean_training_macro_f1": 0.9732766882240567
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6982857142857142,
+          "std_validation_macro_f1": 0.20654453270645948,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8026666666666668,
+          "std_validation_macro_f1": 0.1260405578463624,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6982857142857142,
+          "std_validation_macro_f1": 0.20654453270645948,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8026666666666668,
+          "std_validation_macro_f1": 0.1260405578463624,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6982857142857142,
+          "std_validation_macro_f1": 0.20654453270645948,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.4158095238095238,
+          "std_validation_macro_f1": 0.07334100145437793,
+          "mean_training_macro_f1": 0.49594956740063756
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.7215238095238095,
+          "std_validation_macro_f1": 0.20510721713665261,
+          "mean_training_macro_f1": 0.8632473340213277
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.6944761904761905,
+          "std_validation_macro_f1": 0.24398981429243732,
+          "mean_training_macro_f1": 0.8440259472209934
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.661142857142857,
+          "std_validation_macro_f1": 0.2530843029488257,
+          "mean_training_macro_f1": 0.788540360911878
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8102857142857143,
+          "std_validation_macro_f1": 0.12477920636122053,
+          "mean_training_macro_f1": 0.9732766882240567
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6982857142857142,
+          "std_validation_macro_f1": 0.20654453270645948,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8026666666666668,
+          "std_validation_macro_f1": 0.1260405578463624,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6982857142857142,
+          "std_validation_macro_f1": 0.20654453270645948,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8026666666666668,
+          "std_validation_macro_f1": 0.1260405578463624,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6982857142857142,
+          "std_validation_macro_f1": 0.20654453270645948,
+          "mean_training_macro_f1": 0.8676732280447451
+        }
+      ],
+      "depth": 4,
+      "leaves": 6,
+      "singleton_training_leaves": 1,
+      "mdi_feature_importance": {
+        "interest_computing": 0.33230926779313885,
+        "interest_ict": 0.2406554019457245,
+        "interest_business": 0.06144393241167435,
+        "interest_accounting": 0.206221198156682,
+        "interest_engineering": 0.15937019969278038
+      },
+      "mdi_group_totals": {
+        "academic": 0,
+        "interest": 1.0
+      },
+      "holdout_permutation_macro_f1": {
+        "interest_computing": {
+          "mean_drop": 0.27757912457912454,
+          "std_drop": 0.12061203162534888
+        },
+        "interest_ict": {
+          "mean_drop": 0.2050909090909091,
+          "std_drop": 0.11241393402058068
+        },
+        "interest_business": {
+          "mean_drop": 0.0748080808080808,
+          "std_drop": 0.05161996072124397
+        },
+        "interest_accounting": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "interest_engineering": {
+          "mean_drop": 0.21,
+          "std_drop": 0.05925462944877059
+        }
+      },
+      "group_permutation_macro_f1": {
+        "academic": null,
+        "interest": {
+          "mean_drop": 0.5644444444444444,
+          "std_drop": 0.09336639626020317
+        }
+      },
+      "holdout_predictions": [
+        {
+          "profile_id": "DEMO-079",
+          "target": "Accounting",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-037",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-008",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-023",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-063",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-021",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-072",
+          "target": "ICT",
+          "prediction": "ICT"
+        },
+        {
+          "profile_id": "DEMO-009",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-012",
+          "target": "ICT",
+          "prediction": "ICT"
+        },
+        {
+          "profile_id": "DEMO-054",
+          "target": "Accounting",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-050",
+          "target": "Engineering",
+          "prediction": "Engineering"
+        },
+        {
+          "profile_id": "DEMO-087",
+          "target": "ICT",
+          "prediction": "ICT"
+        }
+      ]
+    },
+    "C_combined": {
+      "features": [
+        "mathematics",
+        "science",
+        "english",
+        "bahasa_melayu",
+        "history",
+        "interest_computing",
+        "interest_ict",
+        "interest_business",
+        "interest_accounting",
+        "interest_engineering"
+      ],
+      "train": {
+        "accuracy": 0.9545454545454546,
+        "precision_macro": 0.9714285714285715,
+        "recall_macro": 0.9484848484848485,
+        "macro_f1": 0.9569097569097569,
+        "classification_report": {
+          "Computing": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 12.0
+          },
+          "ICT": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9523809523809523,
+            "support": 11.0
+          },
+          "Business": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "Accounting": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "Engineering": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "accuracy": 0.9545454545454546,
+          "macro avg": {
+            "precision": 0.9714285714285715,
+            "recall": 0.9484848484848485,
+            "f1-score": 0.9569097569097569,
+            "support": 44.0
+          },
+          "weighted avg": {
+            "precision": 0.961038961038961,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9547195229013411,
+            "support": 44.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "holdout": {
+        "accuracy": 0.75,
+        "precision_macro": 0.67,
+        "recall_macro": 0.7333333333333333,
+        "macro_f1": 0.6814285714285714,
+        "classification_report": {
+          "Computing": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 3.0
+          },
+          "ICT": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "Business": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "Accounting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "Engineering": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 0.75,
+          "macro avg": {
+            "precision": 0.67,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.6814285714285714,
+            "support": 12.0
+          },
+          "weighted avg": {
+            "precision": 0.6708333333333334,
+            "recall": 0.75,
+            "f1-score": 0.6851190476190476,
+            "support": 12.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "accuracy_gap": 0.20454545454545459,
+      "macro_f1_gap": 0.2754811854811855,
+      "cv": {
+        "folds": 5,
+        "best_parameters": {
+          "tree__ccp_alpha": 0.0,
+          "tree__max_depth": 5,
+          "tree__min_samples_leaf": 1
+        },
+        "best_macro_f1": 0.8106666666666668,
+        "std_macro_f1": 0.12433646108666419,
+        "note": "Training-only model-selection CV, not an independent estimate; holdout never used to choose parameters."
+      },
+      "cv_trials": [
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.4158095238095238,
+          "std_validation_macro_f1": 0.07334100145437793,
+          "mean_training_macro_f1": 0.49594956740063756
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.6902857142857142,
+          "std_validation_macro_f1": 0.23246165655588774,
+          "mean_training_macro_f1": 0.8632473340213277
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.6944761904761905,
+          "std_validation_macro_f1": 0.24398981429243732,
+          "mean_training_macro_f1": 0.8440259472209934
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.5744761904761905,
+          "std_validation_macro_f1": 0.23247648309612692,
+          "mean_training_macro_f1": 0.788540360911878
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8102857142857143,
+          "std_validation_macro_f1": 0.12477920636122053,
+          "mean_training_macro_f1": 0.9732766882240567
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6116190476190475,
+          "std_validation_macro_f1": 0.19771795574169723,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8106666666666668,
+          "std_validation_macro_f1": 0.12433646108666419,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6116190476190475,
+          "std_validation_macro_f1": 0.19771795574169723,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8106666666666668,
+          "std_validation_macro_f1": 0.12433646108666419,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.0,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6116190476190475,
+          "std_validation_macro_f1": 0.19771795574169723,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.4158095238095238,
+          "std_validation_macro_f1": 0.07334100145437793,
+          "mean_training_macro_f1": 0.49594956740063756
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 2,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.4139047619047619,
+          "std_validation_macro_f1": 0.07602744462101109,
+          "mean_training_macro_f1": 0.4867933435075715
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.6902857142857142,
+          "std_validation_macro_f1": 0.23246165655588774,
+          "mean_training_macro_f1": 0.8632473340213277
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.6944761904761905,
+          "std_validation_macro_f1": 0.24398981429243732,
+          "mean_training_macro_f1": 0.8440259472209934
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 3,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.5744761904761905,
+          "std_validation_macro_f1": 0.23247648309612692,
+          "mean_training_macro_f1": 0.788540360911878
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8102857142857143,
+          "std_validation_macro_f1": 0.12477920636122053,
+          "mean_training_macro_f1": 0.9732766882240567
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 4,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6116190476190475,
+          "std_validation_macro_f1": 0.19771795574169723,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8106666666666668,
+          "std_validation_macro_f1": 0.12433646108666419,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": 5,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6116190476190475,
+          "std_validation_macro_f1": 0.19771795574169723,
+          "mean_training_macro_f1": 0.8676732280447451
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 1
+          },
+          "mean_validation_macro_f1": 0.8106666666666668,
+          "std_validation_macro_f1": 0.12433646108666419,
+          "mean_training_macro_f1": 1.0
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 3
+          },
+          "mean_validation_macro_f1": 0.7782857142857142,
+          "std_validation_macro_f1": 0.17023329330556894,
+          "mean_training_macro_f1": 0.9304775307252087
+        },
+        {
+          "params": {
+            "tree__ccp_alpha": 0.01,
+            "tree__max_depth": null,
+            "tree__min_samples_leaf": 5
+          },
+          "mean_validation_macro_f1": 0.6116190476190475,
+          "std_validation_macro_f1": 0.19771795574169723,
+          "mean_training_macro_f1": 0.8676732280447451
+        }
+      ],
+      "depth": 5,
+      "leaves": 7,
+      "singleton_training_leaves": 1,
+      "mdi_feature_importance": {
+        "mathematics": 0.0,
+        "science": 0.0,
+        "english": 0.0,
+        "bahasa_melayu": 0.0,
+        "history": 0.055944055944055944,
+        "interest_computing": 0.30256410256410265,
+        "interest_ict": 0.21911421911421908,
+        "interest_business": 0.0895104895104895,
+        "interest_accounting": 0.18776223776223772,
+        "interest_engineering": 0.14510489510489513
+      },
+      "mdi_group_totals": {
+        "academic": 0.055944055944055944,
+        "interest": 0.9440559440559441
+      },
+      "holdout_permutation_macro_f1": {
+        "mathematics": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "science": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "english": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "bahasa_melayu": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "history": {
+          "mean_drop": -0.05028571428571431,
+          "std_drop": 0.030323426654677958
+        },
+        "interest_computing": {
+          "mean_drop": 0.16583597883597875,
+          "std_drop": 0.09612276663612024
+        },
+        "interest_ict": {
+          "mean_drop": 0.20048773448773446,
+          "std_drop": 0.10581777067256022
+        },
+        "interest_business": {
+          "mean_drop": 0.11888311688311684,
+          "std_drop": 0.05822558285799778
+        },
+        "interest_accounting": {
+          "mean_drop": 0.0,
+          "std_drop": 0.0
+        },
+        "interest_engineering": {
+          "mean_drop": 0.21428571428571427,
+          "std_drop": 0.061112141817735534
+        }
+      },
+      "group_permutation_macro_f1": {
+        "academic": {
+          "mean_drop": -0.04800000000000003,
+          "std_drop": 0.03142337619398293
+        },
+        "interest": {
+          "mean_drop": 0.5053809523809524,
+          "std_drop": 0.0928294749174758
+        }
+      },
+      "holdout_predictions": [
+        {
+          "profile_id": "DEMO-079",
+          "target": "Accounting",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-037",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-008",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-023",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-063",
+          "target": "Business",
+          "prediction": "Business"
+        },
+        {
+          "profile_id": "DEMO-021",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-072",
+          "target": "ICT",
+          "prediction": "ICT"
+        },
+        {
+          "profile_id": "DEMO-009",
+          "target": "Computing",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-012",
+          "target": "ICT",
+          "prediction": "ICT"
+        },
+        {
+          "profile_id": "DEMO-054",
+          "target": "Accounting",
+          "prediction": "Computing"
+        },
+        {
+          "profile_id": "DEMO-050",
+          "target": "Engineering",
+          "prediction": "Engineering"
+        },
+        {
+          "profile_id": "DEMO-087",
+          "target": "ICT",
+          "prediction": "Business"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "The target is a constructed policy, not independently established educational truth.",
+    "Both sources influence provisional labels by design; model importance need not be 50/50.",
+    "The deterministic policy itself reproduces its own labels exactly; a tree approximates it, not validates it.",
+    "Ambiguous profiles are retained separately but excluded from fitting/holdout metrics; this selection bias can inflate apparent clarity.",
+    "Small class counts/holdout make accuracy, macro-F1 and importance unstable.",
+    "The same 100 synthetic profiles have been explored previously; this is not a new independent real-student test set.",
+    "One stratified split; CV used for parameter selection only, no claims of nested-CV performance.",
+    "No eligibility, admission probabilities, causal effects or actual student outcomes are evaluated.",
+    "Counterfactuals are diagnostics only, never training augmentation or human reviews.",
+    "Persisted trees are fitted on the training split only; no full-data refit or deployment."
+  ],
+  "source_sha256": "579e64d86515b30d91596fd56ee17f7b5e0c862aa5963e7b3ebe447d7277cda5",
+  "policy_sha256": "3efffd1530ada31c2150c4cdb3999cc089ff4f4aa3646817f9f4da91386d9143",
+  "python": "3.12.14",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "model_persistence_roundtrip": true
+}

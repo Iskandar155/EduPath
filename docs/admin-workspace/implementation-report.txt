@@ -1,0 +1,63 @@
+EDUPATH ADMIN UI RESTRUCTURE
+Completed: 24 November 2026 (Asia/Kuala_Lumpur)
+
+CHANGES
+1. Sidebar grouped into Main, Academic Management and System. Nine unique primary destinations, plus the academic section heading linking to its landing page. No separate catalogue sidebar item. Logout remains in System.
+2. Academic Management uses four compact, clickable cards with live total/active counts from GET /admin/dashboard. Entry Requirements is linked separately without duplicate metrics.
+3. Manage Programmes is consistently labelled. Certificate, Pre-Diploma, Foundation, Diploma and Bachelor's Degree are available in programme forms. Existing legacy values are retained on edit; new STPM/Matriculation choices belong to Education Pathways.
+4. Catalogue tools remain available inside a collapsed Programmes panel. Catalogue pages have a Back to Programmes link and retain active Programmes navigation. Source-backed programme rows link to their existing source-aware editor instead of attempting the generic API edit that the backend blocks.
+5. Admin tables use compact spacing, official display codes, translated labels, consistent actions, explicit loading/error/empty states and pagination that includes the current page. Debounced searches ignore stale responses. Internal identifiers remain unchanged and secondary.
+6. Settings is a protected Admin route reusing the existing password API. Existing Student Settings behaviour is retained.
+7. Added shared BM/English control, localized navigation, management forms, dashboard and report labels. Database content and official programme names are not translated or rewritten.
+8. Styling is scoped to .admin-shell. Original EduPath assets and branding are unchanged. Mobile/tablet use the existing off-canvas drawer with active links, Escape dismissal, scroll locking and focus wrapping.
+
+SOURCE FILES MODIFIED / ADDED
+src/App.jsx
+src/main.jsx
+src/AdminWorkspace.jsx (new)
+src/adminPresentation.js (new)
+src/admin-workspace.css (new)
+src/AdminRequirementManager.jsx (header description only)
+src/ProgrammeCatalogue.jsx (parent navigation and programme search deep link)
+src/ReferenceProgrammeEditor.jsx (programme level choices)
+tests/node/adminPresentation.test.js (new)
+scripts/test-admin-workspace.js (new)
+
+VERIFICATION
+PASS: npm run build. Existing non-fatal large-bundle warning remains (approximately 926 kB minified main JS).
+PASS: npm test — 162 tests, zero failed; includes four new Admin presentation tests.
+PASS: Real Admin login using the existing account, real authenticated GET requests, logout, token removal and protected-route redirect.
+PASS: All nine primary sidebar destinations plus academic landing/catalogue navigation. Active highlighting and API-supplied counts checked.
+PASS: BM and English at 360, 768 and 1440 pixels. No page horizontal overflow on the tested Admin routes. Drawer focus wrapping and accessible logout additionally tested at 360 x 640.
+PASS: Students, subject packages, education pathways, programmes and universities: View/Add form access, required-field validation, search, reset and empty states.
+PASS (SIMULATED RESPONSES): Add/Edit/Delete frontend requests for students, packages, pathways and universities; Add for programmes; source-aware programme Edit/Archive. Delete cancellation was tested before simulated confirmation. No management mutation was sent to the real API.
+PASS: Entry Requirement Add/View/Edit form access and Delete confirmation/cancellation. Stored requirements were not changed.
+PASS: Real report preview and PDF download of an existing report.
+PASS: Existing Student Profile and SPM Roadmap browser regression scripts, including BM/English at three widths. Profile save responses were simulated, as in the existing test.
+PASS: No JavaScript page errors. Before/after fingerprints for 13 data models matched, including accounts, academic records, assessments, programmes, requirements, recommendations and reports.
+
+LIMITATIONS / NOT EXECUTED
+No real management CRUD writes, password change, new report generation, migrations or seeds were executed. This was a UI/navigation task with a no-database-content-change restriction. Simulated form responses test frontend wiring, not backend persistence. Unrelated modules were not all manually retested.
+No backend, Prisma schema, database content, Decision Tree, recommendation-ranking or student-roadmap logic changes.
+
+EVIDENCE
+docs/admin-workspace/tests.json
+docs/admin-workspace/academic-en-1440.png
+docs/admin-workspace/navigation-bm-360.png
+Other locale/viewport screenshots in the same folder.
+Existing profile/SPM browser reports were refreshed by their regression scripts.
+
+REPEAT CHECKS (PowerShell, project directory)
+npm run build
+npm test
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-admin-workspace.js
+node scripts/test-profile-navigation.js
+node scripts/test-spm-preparation.js
+
+Browser checks require the existing frontend, backend, proxy and MySQL services. They do not start duplicate Vite servers. If the existing Admin test password differs from the development account, provide EDUPATH_TEST_ADMIN_PASSWORD; otherwise the test reports that real password login was not tested and uses a signed test session for read-only UI checks.
+
+OPEN
+http://edupath.test:8080/admin/academic-information
+http://edupath.test:8080/admin/programmes
+http://edupath.test:8080/admin/settings

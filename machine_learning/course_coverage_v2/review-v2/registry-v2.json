@@ -1,0 +1,2511 @@
+{
+  "version": "draft-experimental-registry-v2",
+  "modelFeatureVersion": "synthetic-course-alignment-v1",
+  "mappings": [
+    {
+      "key": "322:284",
+      "fingerprint": "b5115165c59ce696602e1222cc52eae93bcc55968bde38242616b21dbf504588",
+      "subjects": [
+        "CS"
+      ],
+      "blocker": "SUBJECT_IDENTITY_UNCONFIRMED",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "mappingStatus": "DRAFT_PENDING_HUMAN_REVIEW",
+      "sources": [
+        {
+          "id": "uthm-ict",
+          "url": "https://ceds.uthm.edu.my/images/akademik/proforma/20232024/DAT.pdf",
+          "sha256": "2df9e13393f93d0b286017d9286cdfc6dc1f7350e1504b09391f822dcf61c29f",
+          "locator": "Physical PDF pages 22, 29, 31; printed pages 21, 28, 30; curriculum and DAT10603/DAT20103 synopses",
+          "status": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "id": "form3-cs",
+          "url": "https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/42-010-dskp-kssm-asas-sains-komputer-tingkatan-3",
+          "sha256": "967cf1b24fb4a009885a0c5038c754bc31cda47304318fc7c1a0c2b33d3c0c26",
+          "locator": "Physical PDF page 3 title; page 40/printed 28 section 4.1; page 41/printed 29 section 4.2",
+          "status": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED"
+        }
+      ],
+      "limitations": [
+        "The 2023/2024 proforma does not confirm today's offering/session.",
+        "Campus is not recorded in the inventory.",
+        "ASK is not taken by every Form 3 student.",
+        "Human pedagogical review and confirmation that the recorded CS subject represents ASK."
+      ]
+    },
+    {
+      "key": "64:1608",
+      "fingerprint": "f2368478caf950ea06a0532bc5ccdb44af95ea6671fe93013303738ad5fc6ae6",
+      "subjects": [
+        "MATH"
+      ],
+      "blocker": null,
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "mappingStatus": "DRAFT_PENDING_HUMAN_REVIEW",
+      "sources": [
+        {
+          "id": "uitm-business",
+          "url": "https://johor.uitm.edu.my/images/segamat/FAKULTI/FPDP/pdp/pelanpengajian/BA111.pdf",
+          "sha256": "735907c962050a83def4261bffbc3a57dd87a41eef2b614e4e0b54a69112c116",
+          "locator": "Physical PDF page 1; BA111 part 1 MAT112 row",
+          "status": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "id": "uitm-mat112",
+          "url": "https://aims.uitm.edu.my/index.cfm?action=downloadModule&moduleId=183755",
+          "sha256": "26164f68e7bb2add9f3295c6bcc2cc6d18c64f2bb36de8d1236add6942a69d00",
+          "locator": "Physical PDF page 1; Course Description and CLO1",
+          "status": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "id": "form3-math",
+          "url": "https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/34-002-dskp-kssm-matematik-tingkatan-3",
+          "sha256": "bb7bba9c409fd3f45c87df8b0d72197f7b7efd6bfd3f160ed40f8b6b180c7100",
+          "locator": "Physical PDF page 3 title; page 52/printed 40 standard 3.1.2; page 70/printed 58 standards 7.1.1-7.2.1",
+          "status": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED"
+        }
+      ],
+      "limitations": [
+        "Study plan and module document do not state a current effective session.",
+        "Human review of depth, transfer and current Segamat curriculum applicability."
+      ]
+    },
+    {
+      "key": "40:639",
+      "fingerprint": "58093fe09f48ed3503e8db69871d28c8acb256e06da56cd6eee239ca512073b4",
+      "subjects": [
+        "MATH"
+      ],
+      "blocker": null,
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "mappingStatus": "DRAFT_PENDING_HUMAN_REVIEW",
+      "sources": [
+        {
+          "id": "uitm-accounting",
+          "url": "https://accountancy.uitm.edu.my/index.php/en/programme/diploma/33-ac110-diploma-in-accountancy",
+          "sha256": "66977458241ff52f7017ef28843965046664e9ff3e0f345b83ad1b983dc5cd51",
+          "locator": "Course Structure > Semester 1 > MAT112",
+          "status": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "id": "uitm-mat112",
+          "url": "https://aims.uitm.edu.my/index.cfm?action=downloadModule&moduleId=183755",
+          "sha256": "26164f68e7bb2add9f3295c6bcc2cc6d18c64f2bb36de8d1236add6942a69d00",
+          "locator": "Physical PDF page 1; Course Description and CLO1",
+          "status": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "id": "form3-math",
+          "url": "https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/34-002-dskp-kssm-matematik-tingkatan-3",
+          "sha256": "bb7bba9c409fd3f45c87df8b0d72197f7b7efd6bfd3f160ed40f8b6b180c7100",
+          "locator": "Physical PDF page 3 title; page 52/printed 40 standard 3.1.2; page 70/printed 58 standards 7.1.1-7.2.1",
+          "status": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED"
+        }
+      ],
+      "limitations": [
+        "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+        "No direct Form 3 bridge to all professional accounting modules has been established.",
+        "Human confirmation of offering applicability and pedagogical transfer."
+      ]
+    },
+    {
+      "key": "399:361",
+      "fingerprint": "eb4e4533ba61d6efad9141d144bee172cfcb0fe3d44b1612f489ca84752e97c4",
+      "subjects": [
+        "MATH",
+        "SCI"
+      ],
+      "blocker": null,
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "mappingStatus": "DRAFT_PENDING_HUMAN_REVIEW",
+      "sources": [
+        {
+          "id": "utm-civil",
+          "url": "https://civil.utm.my/undergraduate/wp-content/uploads/sites/2484/2024/02/Course-Synopsis_Core-Elective-PRISM-1.pdf",
+          "sha256": "d2b5bc1d2dc693b696036a5898188faf2e1f534c729d724e3098241b0bf21e85",
+          "locator": "Physical PDF page 2; SEAA1213 Engineering Mechanics and SEAA1422 Engineering Drawing",
+          "status": "CONTENT_INSPECTED_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "id": "form3-math",
+          "url": "https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/34-002-dskp-kssm-matematik-tingkatan-3",
+          "sha256": "bb7bba9c409fd3f45c87df8b0d72197f7b7efd6bfd3f160ed40f8b6b180c7100",
+          "locator": "Physical PDF page 3 title; page 52/printed 40 standard 3.1.2; page 70/printed 58 standards 7.1.1-7.2.1",
+          "status": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED"
+        },
+        {
+          "id": "form3-science",
+          "url": "https://www.smksyp1.edu.my/v4/index.php/muat-turun-dokumen/file/35-003-dskp-kssm-sains-tingkatan-3",
+          "sha256": "3900c1cf37ac28e953c01a8a12e0ca6bf48412b706281ac478c06065ed134194",
+          "locator": "Physical PDF page 3 title; page 89/printed 77 standard 7.1.1; pages 91-92/printed 79-80 section 7.2",
+          "status": "CONTENT_INSPECTED_MASTER_COPY_NOT_AUTHENTICATED"
+        }
+      ],
+      "limitations": [
+        "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+        "Campus is not recorded in the inventory.",
+        "Educator review of the progression from school drawing to the university module.",
+        "Human review of topic depth and curriculum applicability."
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "190:1978",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "190:1979",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "190:1980",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "190:1981",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "190:1982",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "502:2000",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "503:2001",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "191:1881",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "191:1882",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "191:1883",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "504:626",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "290:252",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "360:322",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "360:574",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "359:321",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "362:324",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "362:575",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "414:376",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "417:379",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "415:377",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "416:378",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "413:375",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "385:679",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "385:680",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:623",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1645",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1646",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1647",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1648",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1649",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1650",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1651",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1652",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "79:1653",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "285:247",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "284:246",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "187:1873",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "187:1874",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "187:1875",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "363:325",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "322:284",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "527:551",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "158:1799",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "159:1800",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "160:1801",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "160:1802",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "160:1803",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "160:1804",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "160:1805",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "160:1806",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "161:1807",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "162:1808",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "162:1809",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "163:1810",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "164:1811",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1812",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1813",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1814",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1815",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1816",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1817",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1818",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1819",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "165:1820",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "166:1821",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1822",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1823",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1824",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1825",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1826",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1827",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1828",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1829",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1830",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "167:1831",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "168:1832",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "168:1833",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "168:1834",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "168:1835",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "169:1836",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "169:1837",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "169:1838",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "170:1839",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "171:1840",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "171:1841",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "171:1842",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "171:1843",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "172:1844",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "173:1845",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "173:1846",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "173:1847",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "173:1848",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "173:1849",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "174:1850",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "174:1851",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "174:1852",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "174:1853",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "174:1854",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "448:410",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "447:409",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1606",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1607",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1608",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1609",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1610",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1611",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1612",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "64:1613",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "65:621",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "65:1614",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "66:1615",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "66:1616",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1617",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1618",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1619",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1620",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1621",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1622",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1623",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "67:1624",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "68:622",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "68:1625",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "68:1626",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "68:1627",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "68:1628",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "68:1629",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "69:1630",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "297:259",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1729",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1730",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1731",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1732",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1733",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1734",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1735",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "115:1736",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "449:411",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "390:685",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "390:686",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:619",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:633",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:634",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:635",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:636",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:637",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:638",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:639",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "40:640",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "41:1558",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "41:1559",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "198:1896",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "199:1897",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "200:1898",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "201:1899",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "202:1900",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "210:1904",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "211:1905",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "212:1906",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "213:1907",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "214:1908",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "215:1909",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "216:1910",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "217:1911",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "220:1912",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "221:1913",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "222:1914",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "223:1915",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "224:1916",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "333:563",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "379:341",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "337:564",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "380:342",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "328:562",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "375:337",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "331:561",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "377:339",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "376:338",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "329:559",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "330:560",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "371:333",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "334:565",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "336:566",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "378:340",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "326:558",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "373:335",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "374:336",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "372:334",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "404:366",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "406:368",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "452:414",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "412:374",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "400:362",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "401:363",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "402:364",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "403:365",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "451:413",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "408:370",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "409:371",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "411:373",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "450:412",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "407:369",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "405:367",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "399:361",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "410:372",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "423:385",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "386:673",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "386:674",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "393:675",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "393:676",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "392:677",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "392:678",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "84:1664",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "84:1665",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "84:1666",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "84:1667",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "86:627",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "86:1669",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "86:1670",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "86:1671",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "87:628",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "87:1672",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "87:1673",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "88:1674",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "88:1675",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "88:1676",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "89:1677",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "89:1678",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "89:1679",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "321:283",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "320:282",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "324:286",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    },
+    {
+      "key": "319:281",
+      "status": "UNKNOWN",
+      "subjects": [],
+      "missing": [
+        "COURSE_LEARNING_CONTENT",
+        "FORM3_TOPIC_BRIDGE",
+        "EXACT_OFFERING_APPLICABILITY"
+      ]
+    }
+  ]
+}

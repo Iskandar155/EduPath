@@ -1,0 +1,93 @@
+EduPath Student Dashboard update
+
+Scope
+- Student dashboard presentation and its read-only API only.
+- Logo, sidebar, assessment/Decision Tree algorithms, academic editing,
+  roadmap, universities, favorites and recommendation history remain intact.
+- No schema changes, migrations, seeds or permanent student-data writes.
+
+Root causes and calculation rules
+- The old completed metric was a Boolean (0 or 1), not the number of submitted
+  AssessmentAttempt records. Progress independently inspected the newest attempt,
+  including a new empty draft. That produced 0% alongside a completed assessment.
+- Completed count now uses completedAt; attempt count includes saved attempts.
+  Once a submitted assessment exists, the overall assessment milestone is 100%.
+  The active draft has its own explicitly labelled progress. All answers filled
+  without submission remain a draft, never a completed attempt.
+- Draft progress uses valid canonical question/option IDs and the questionnaire
+  question count, not an unconditional answer-count times ten. Unknown versions
+  are labelled earlier versions rather than assigned guessed progress.
+- If no submitted AssessmentAttempt exists, a complete, nonempty legacy answer set
+  covering all legacy questions is shown as one legacy assessment. Legacy answer
+  storage does not contain a reliable attempt history; no history is invented.
+  Starting a new draft does not erase this legacy completion. Once submitted
+  attempts exist, those are authoritative; the legacy answer set is not counted
+  again as a possibly duplicate completion.
+- Academic Results shows the actual saved subject count. One result is not
+  labelled 100% completion. Next Steps mentions three Form 3 grades as the existing
+  planning minimum, explicitly noting some pathways need specific subjects.
+- Profile progress uses seven core saved fields: name, email, phone, IC/passport,
+  DOB, gender and nationality. Race and biography remain optional.
+- The former matchPercentage formula in server/decisionTree.js is a heuristic:
+  60% dominant-interest share + 40% academic grade index. It is not admission
+  probability. New academic roadmaps store zero because they do not compute a
+  match percentage. The dashboard now omits match percentages for ALL records;
+  it does not alter any saved scores or classification logic.
+
+Presentation
+- Compact welcome banner with Education Roadmap as primary CTA.
+- Three metrics: completed assessments (with saved attempt count), saved
+  recommendations, and saved favorites. No university-count metric.
+- At most three saved recommendations, ordered newest first with stable ID ties.
+  Snapshot programme names take precedence over edited live catalogue rows.
+- All-uppercase programme names receive display-only title casing; common
+  acronyms and mixed-case official names are preserved. No database renaming.
+- Saved academic roadmaps link directly to ?plan=id; historical recommendations
+  retain their historical route. Every recommendation row is a real link.
+- Next Steps depends on assessment/draft state, saved subjects, profile details
+  and favorites. Favorites currently stores universities, so prompts accurately
+  say preferred universities rather than pretending programme favorites exist.
+- No fictional due dates. Recorded recommendation save dates remain visible.
+- English/Bahasa Melayu, loading/empty/error/retry states, scoped responsive CSS.
+
+Source files changed/added
+src/App.jsx
+src/StudentDashboard.jsx
+src/student-dashboard.css
+src/dashboardPresentation.js
+server/index.js
+server/studentDashboard.js
+tests/node/studentDashboard.test.js
+scripts/test-student-dashboard.js
+scripts/test-integration.js (update obsolete academicProgress assertion)
+
+Verification
+- npm test: 198 passed, 0 failed on final full run.
+  An initial concurrent run reported a navigation test-process failure; that
+  file passed in isolation and the complete suite passed when rerun.
+- npm run build: passed; existing >500 kB bundle-size warning remains.
+- Dashboard API/MySQL/browser test: passed. See tests.json in this directory.
+- Two submitted attempts plus active draft: 2 completed, 3 attempts,
+  assessment milestone 100%, draft 20%.
+- Five stored recommendations: total 5, exactly latest 3 rendered in order.
+- JWT/role guards and isolation between two students checked.
+- Ten unique dashboard navigation destinations clicked in the browser.
+- Empty database state, loading, API failure/retry, and no browser runtime errors.
+- EN/BM at 360, 768, 1024 and 1440 px; no horizontal overflow.
+- Test records exist only inside a rolled-back transaction. Existing student
+  record and logo fingerprints matched before/after the dedicated test.
+- Live edupath.test:8080 dashboard API returned HTTP 200 with the new contract,
+  maximum-three result limit and no task deadlines (read-only check).
+- npm run test:integration: passed 1,536 HTTP assertions, plus classifier,
+  bcrypt, ownership, PDF, upload and database checks. All fixtures rolled back;
+  all-model existing-record fingerprint unchanged after reconnect.
+
+Commands
+npm test
+npm run build
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-student-dashboard.js
+npm run test:integration
+
+Local dashboard: http://edupath.test:8080/student/dashboard
+Existing Vite, Node watch server and Nginx were reused; no duplicate dev server.

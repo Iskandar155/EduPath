@@ -1,0 +1,21 @@
+{
+  "checkedOn": "2026-12-09",
+  "timezone": "Asia/Kuala_Lumpur",
+  "successfulRun": "run-v2",
+  "pythonArtifactTests": {"passed": 20, "failed": 0},
+  "existingResearchRegressionTests": {"passed": 55, "failed": 0},
+  "preservedOriginalFiles": 26,
+  "originalWorksheetUnreviewedPairs": 36,
+  "originalAdoptedProfilesUnchanged": 3,
+  "model": "sklearn Pipeline(SimpleImputer, DecisionTreeClassifier)",
+  "labelOrigin": "SYNTHETIC_POLICY_GENERATED",
+  "holdoutAccuracy": 1.0,
+  "holdoutMacroF1": 1.0,
+  "dummyHoldoutAccuracy": 0.36217948717948717,
+  "counterfactuals": {"total": 270, "predictionChanges": 86, "rankingChanges": 79},
+  "visualInspection": ["run-v2/tree.png", "run-v2/confusion-matrix.png"],
+  "initialFailure": "run-v1 evaluation serialization rejected numpy.int64. Corrected and rerun into new run-v2 without overwriting partial artifacts.",
+  "productionBuildAndBrowser": "Not run: no production UI or backend code changed.",
+  "productionEnabled": false,
+  "warning": "Results measure synthetic policy agreement, not educational suitability, independent expert labels, admission eligibility or actual student outcomes."
+}

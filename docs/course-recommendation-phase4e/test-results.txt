@@ -1,0 +1,150 @@
+PHASE 4E TEST RECORD — 9 DECEMBER 2026 (ASIA/KUALA_LUMPUR)
+
+Executed checks
+---------------
+1. Full suite before the live-Date follow-up: 322 tests, 318 PASS, 4 FAIL.
+   Full output: node-tests.log. Following the Date fix, targeted ranking/integration
+   regression passed 15/15 (including the new native-Date test; 59.13 seconds).
+   All six new integration/freshness groups PASS; five invoke the genuine model.
+   The expanded frontend preview suite has 14 passing tests, including all three
+   new class labels and honest coverage/research-assumption copy in BM/English.
+2. Python Phase 4D.4 regression: 18/18 PASS, including checksums for 319 previous
+   research files, genuine models, grouped holdout, missing grades and ties.
+3. npm run build: PASS. Existing >500KB bundle-size warning remains (main JS ~1MB).
+4. Five-field browser integration: PASS; protected PDF/history requests still work
+   after flag rollback. Actual captured observations: website-predictions.json.
+   Existing reference-preview browser regression: PASS when run in isolation.
+   Final five-field browser run: 63.49 seconds, including the unchanged-grade
+   freshness assertion. No browser page errors at 390/768/1440px.
+   Additional academic/legacy roadmap targeted regression: 15/15 PASS.
+5. Frozen catalogue audit: 120 visible programmes, exact profile hashes match all
+   13 pilot programme/offering pairs. See frozen-coverage.json.
+6. Follow-up after MySQL startup: VERIFIED live catalogue on Laragon MySQL 8.4.3,
+   localhost:3306. 120 visible programmes; all 13 pilot programme/offering evidence
+   hashes match after fixing native Prisma Date serialization (see below).
+   Earlier unavailable attempts are superseded by live-coverage.json and the latest
+   live-audit-status.json. No student queries or MySQL writes in this audit.
+7. Opt-in live-catalogue HTTP/model integration: PASS (51.06 seconds), all five
+   fields in ASSESSMENT and CUSTOM, plus five generated roadmaps without saving.
+   Actual Prisma native Date values are preserved through the tested backend.
+   20 read-only catalogue calls, zero actual-student queries, zero DB mutations.
+   Synthetic grades/account/assessment only; observations: live-predictions.json.
+
+Coverage in the frozen real catalogue
+------------------------------------
+Field             Pilot degrees / visible degrees    Pilot / visible diplomas
+Computing                    3 / 14                             0 / 4
+ICT                          2 / 2                              0 / 1
+Business Studies             3 / 20                             0 / 7
+Accounting                   2 / 2                              0 / 3
+Engineering                  3 / 55                             0 / 12
+Total: 13 pilot degrees, 107 other visible programmes across degree/diploma levels.
+The follow-up live catalogue audit independently confirms these same counts.
+
+Live-only compatibility defect discovered and corrected
+------------------------------------------------------
+The frozen catalogue tests contain ISO date strings, while Prisma returns native
+Date objects. The first adapter canonicalizer sorted Date objects as empty objects,
+so all 13 unchanged live offerings falsely reported COURSE_EVIDENCE_CHANGED.
+Serializing the exact evidence to JSON before sorting keys preserves date values
+and matches all 13 original profile hashes. No stored hash/profile/model/database
+record was edited, and the fingerprint check was not weakened or bypassed.
+Added regression restores native dates in the recorded 13-course fixtures and
+also confirms genuinely changed dates produce different hashes.
+
+Observed website predictions (synthetic grade rows, genuine model)
+----------------------------------------------------------------
+MATH A / SCI E / BI C / BM C / HIST B:
+  Computing: UT6481002 and UT6481006 STRONG_FOUNDATION (tied tier 1);
+             UT6481003 DEVELOPING_FOUNDATION (tier 2).
+MATH C / SCI A / BI C / BM C / HIST B:
+  Computing: UT6481003 STRONG_FOUNDATION (tier 1);
+             UT6481002 and UT6481006 DEVELOPING_FOUNDATION (tied tier 2).
+MATH A / SCI E / BI C / BM C / HIST B:
+  Business: BA272 and BA274 STRONG_FOUNDATION (tied tier 1);
+            BA270 DEVELOPING_FOUNDATION (tier 2).
+MATH C / SCI C / BI A / BM A / HIST B:
+  Business: BA270 and BA274 STRONG_FOUNDATION (tied tier 1);
+            BA272 DEVELOPING_FOUNDATION (tier 2).
+These are observed trained-model outputs, NOT real student outcomes or validated
+educational judgments. Names/IDs only identify the courses after prediction.
+
+New integration checks (actual fitted model)
+--------------------------------------------
+- Real createApp Express routes, JWT verification, role and ownership guards.
+- Both ASSESSMENT and CUSTOM across all five fields; exact IDs, field and level.
+- Current assessment ties require explicit choice; CUSTOM needs no assessment.
+- Forged studentId/grades, unauthenticated and administrator requests rejected.
+- Maximum three distinct programmes; ICT/Accounting two; other courses browseable.
+- Changed grades alter Computing and Business class tiers/rankings.
+- Identical ICT/Accounting/Engineering profiles remain tied, not forced ranks.
+- F grades still produce predictions; missing/duplicate relevant grades abstain.
+- Sorted-key hash compatibility; changed campus facts abstain; mismatched Python
+  input rejected; another offering cannot inherit the exact pilot prediction.
+- Original requirement arrays/rules remain deep-equal, not rewritten or flattened.
+- Generate, in-memory serialized concurrent Save, repeated-save idempotency,
+  stale-grade rejection, exact selected offering in snapshot and PDF writer.
+- Flag-off historical snapshots remain intact; no real student saves tested.
+- Browser: actual React/Vite -> Express/JWT -> Python/sklearn, not mocked preview
+  responses. Normal /student/roadmap link reaches preview; synthetic account with
+  actual frozen catalogue. Five fields, grade changes, explicit offerings, six
+  roadmap stages, in-memory Save, unranked exploration, assessment tie, BM/English,
+  390/768/1440px overflow checks, no JavaScript page errors and ML flag rollback.
+
+Four pre-existing studentScope failures (not hidden or changed)
+-------------------------------------------------------------
+See prior investigation: ../course-recommendation-phase2/studentScope-regressions.txt.
+Rechecked current source; the causes remain:
+1. tests/node/studentScope.test.js:24 expects two academic parent subfield options.
+   server/roadmapEngine.js:113-115 uses hybrid.primaryField and academicOptions=[].
+2. :32 expects deprecated academicField override to reject. That parameter is
+   deliberately ignored; the actual manual interest field is still validated.
+3. :57 expects grades alone to select Engineering. The fixture lacks the completed
+   current assessment required by rankHybridFields; primary field is null while
+   the original academic classifier still reports Engineering correctly.
+4. :87 expects academic-only legacy save to succeed. roadmapRoutes.js:32 requires
+   hybrid READY; the assessment-less fixture receives 422 as currently designed.
+These are conflicting legacy contracts, not failures of the new five-field model
+adapter. No failing tests or old hybrid/assessment logic were altered to hide them.
+
+Test-development failures, distinguished from application defects
+----------------------------------------------------------------
+- First five-field browser run completed model/selection/mobile/BM checks but its
+  reload assertion failed: the test's own init script reset language to English
+  on every reload while expecting Malay. Fixed fixture to initialise only when
+  unset; subsequent browser run passed without application changes for this issue.
+- An existing browser regression run alongside the full Node/Vite suite timed out
+  on initial page.goto and reported HMR port 24678 contention. It is rerun alone;
+  do not interpret that first attempted run as a pass.
+  The isolated rerun passed (1/1, 29.97 seconds), without changing that test.
+
+Changed / added files
+---------------------
+server/courseRanking.js — backward-compatible model dispatch and batch adapter.
+server/fiveFieldCourseModel.js — frozen profile/source validation and mappings.
+server/academicResults.js — read subjectCode in course-snapshot freshness checks,
+  alongside legacy code/subject.code; no snapshot or grade mutation.
+machine_learning/five_field_experiment_v1/predict_web.py — genuine stdin inference.
+src/CoursePreview.jsx — bilingual model classes, pilot scope and assumption text.
+.env.example — explicit server model selector (legacy default, both flags OFF).
+scripts/audit-five-field-integration.mjs — read-only live/frozen coverage audit.
+tests/fixtures/fiveFieldIntegration.js — frozen catalogue, synthetic evidence.
+tests/node/fiveFieldIntegration.test.js — HTTP/model/save/PDF/security regression.
+tests/node/coursePreviewFrontend.test.js — extra bilingual rendering coverage.
+tests/browser/fiveFieldIntegration.test.js — real HTTP browser integration.
+tests/integration/fiveFieldLive.test.js — opt-in actual Prisma catalogue plus real
+  Express/model preview and Generate, with synthetic student evidence; never Save.
+docs/course-recommendation-phase4e/ — commands, audit, screenshots, logs/results.
+dist/ — generated by the frontend build, not manually edited.
+
+Preserved and limitations
+------------------------
+No retraining, model replacement, Prisma migration, MySQL write, assessment scoring
+change, roadmap redesign or historical snapshot rewrite. No new dependencies.
+The local .env feature settings were UNSET on inspection and were not edited.
+All enabling happened only inside isolated test processes. Main site remains OFF.
+Real-student login/Save remains untested in the live database to avoid changing
+student records. Follow-up live catalogue checks use synthetic student evidence;
+see live-predictions.json for the actual model/HTTP integration outcome. Main site
+flags remain unchanged; use the documented explicit local flags for testing.
+Model output reflects synthetic-policy assumptions, not validated course suitability.

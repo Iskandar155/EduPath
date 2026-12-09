@@ -1,0 +1,1155 @@
+[
+  {
+    "field": "COMPUTING",
+    "id": 20,
+    "name": "Bachelor of Computer Science (Hons)",
+    "officialCode": null,
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UPSI"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 21,
+    "name": "Bachelor of Software Engineering (Hons)",
+    "officialCode": null,
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UPSI"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 79,
+    "name": "DIPLOMA SAINS KOMPUTER",
+    "officialCode": "CS110",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UiTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 190,
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+    "officialCode": "CS250",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UiTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 191,
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER",
+    "officialCode": "CS255",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UiTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 284,
+    "name": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+    "officialCode": "UA4481002",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UPSI"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 285,
+    "name": "Diploma Sains Komputer",
+    "officialCode": "UA4481001",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UPSI"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 290,
+    "name": "Ijazah Sarjana Muda Sains Komputer Dan Teknologi Internet Perkara Dengan Kepujian",
+    "officialCode": "UA6481002",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UPSI"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 359,
+    "name": "Bachelor of Computer Science (Information Security) with Honours",
+    "officialCode": "UB6481004",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTHM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 360,
+    "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+    "officialCode": "UB6481003",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTHM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 361,
+    "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTHM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 362,
+    "name": "Bachelor of Computer Science (Web Technology) with Honours",
+    "officialCode": "UB6481005",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTHM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 385,
+    "name": "Diploma in Computer Science",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 413,
+    "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+    "officialCode": "UT6481006",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 414,
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+    "officialCode": "UT6481002",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 415,
+    "name": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+    "officialCode": "UT6481004",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 416,
+    "name": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+    "officialCode": "UT6481005",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 417,
+    "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+    "officialCode": "UT6481003",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 456,
+    "name": "Jurusan Sains Komputer",
+    "officialCode": null,
+    "fieldOfStudy": "Computing & IT",
+    "provider": "KPM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 502,
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+    "officialCode": "CS251",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UiTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 503,
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+    "officialCode": "CS253",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UiTM"
+  },
+  {
+    "field": "COMPUTING",
+    "id": 504,
+    "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+    "officialCode": "CS270",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ICT",
+    "id": 18,
+    "name": "Diploma in Information Technology",
+    "officialCode": null,
+    "fieldOfStudy": "Information Technology",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ICT",
+    "id": 187,
+    "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+    "officialCode": "CS240",
+    "fieldOfStudy": "Computing & IT",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ICT",
+    "id": 322,
+    "name": "Diploma Teknologi Maklumat",
+    "officialCode": "UB4481001",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ICT",
+    "id": 363,
+    "name": "Bachelor of Information Technology with Honours",
+    "officialCode": "UB6481001",
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTHM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 19,
+    "name": "Diploma in Business Management",
+    "officialCode": null,
+    "fieldOfStudy": "Business & Management",
+    "provider": "UPSI"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 24,
+    "name": "Bachelor of Business Administration (Hons)",
+    "officialCode": null,
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 64,
+    "name": "DIPLOMA PENGAJIAN PERNIAGAAN",
+    "officialCode": "BA111",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 65,
+    "name": "DIPLOMA ANALISIS PELABURAN",
+    "officialCode": "BA114",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 66,
+    "name": "DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN)",
+    "officialCode": "BA117",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 67,
+    "name": "DIPLOMA PENGAJIAN PERBANKAN",
+    "officialCode": "BA119",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 68,
+    "name": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+    "officialCode": "BA132",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 69,
+    "name": "DIPLOMA PENGAJIAN INSURANS",
+    "officialCode": "BA141",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 158,
+    "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN",
+    "officialCode": "BA251",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 159,
+    "name": "SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN)",
+    "officialCode": "BA252",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 160,
+    "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN)",
+    "officialCode": "BA262",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 161,
+    "name": "SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN)",
+    "officialCode": "BA263",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 162,
+    "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN)",
+    "officialCode": "BA264",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 163,
+    "name": "SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN)",
+    "officialCode": "BA265",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 164,
+    "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN)",
+    "officialCode": "BA266",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 165,
+    "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+    "officialCode": "BA270",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 166,
+    "name": "SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN)",
+    "officialCode": "BA271",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 167,
+    "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+    "officialCode": "BA272",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 168,
+    "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN)",
+    "officialCode": "BA273",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 169,
+    "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+    "officialCode": "BA274",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 170,
+    "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN)",
+    "officialCode": "BA275",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 171,
+    "name": "SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN)",
+    "officialCode": "BA276",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 172,
+    "name": "SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN)",
+    "officialCode": "BA277",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 173,
+    "name": "SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN)",
+    "officialCode": "BA279",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 174,
+    "name": "SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN)",
+    "officialCode": "BA280",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 297,
+    "name": "Diploma Keusahawanan",
+    "officialCode": "UA4345001",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UPSI"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 447,
+    "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+    "officialCode": "UT6345003",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 448,
+    "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+    "officialCode": "UT6342001",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UTM"
+  },
+  {
+    "field": "BUSINESS_STUDIES",
+    "id": 527,
+    "name": "Bachelor of Business Administration (International Business) with Honours",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 40,
+    "name": "DIPLOMA PERAKAUNAN",
+    "officialCode": "AC110",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 41,
+    "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+    "officialCode": "AC120",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 115,
+    "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+    "officialCode": "AC240",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 390,
+    "name": "Diploma in Accounting",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "provider": "UTM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 449,
+    "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+    "officialCode": "UT6344001",
+    "fieldOfStudy": "Business & Management",
+    "provider": "UTM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 458,
+    "name": "Jurusan Perakaunan Profesional",
+    "officialCode": null,
+    "fieldOfStudy": "Business & Management",
+    "provider": "KPM"
+  },
+  {
+    "field": "ACCOUNTING",
+    "id": 459,
+    "name": "Jurusan Perakaunan",
+    "officialCode": null,
+    "fieldOfStudy": "Business & Management",
+    "provider": "KPM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 84,
+    "name": "DIPLOMA KEJURUTERAAN AWAM",
+    "officialCode": "EC110",
+    "fieldOfStudy": "Engineering",
+    "level": "DIPLOMA",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 86,
+    "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+    "officialCode": "EE111",
+    "fieldOfStudy": "Engineering",
+    "level": "DIPLOMA",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 87,
+    "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+    "officialCode": "EE112",
+    "fieldOfStudy": "Engineering",
+    "level": "DIPLOMA",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 88,
+    "name": "DIPLOMA KEJURUTERAAN KIMIA",
+    "officialCode": "EH110",
+    "fieldOfStudy": "Engineering",
+    "level": "DIPLOMA",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 89,
+    "name": "DIPLOMA KEJURUTERAAN MEKANIKAL",
+    "officialCode": "EM110",
+    "fieldOfStudy": "Engineering",
+    "level": "DIPLOMA",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 198,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PENGURUSAN ASET) DENGAN KEPUJIAN",
+    "officialCode": "EC211",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 199,
+    "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+    "officialCode": "EC222",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 200,
+    "name": "SARJANA MUDA KEJURUTERAAN AWAM (INFRASTRUKTUR) DENGAN KEPUJIAN",
+    "officialCode": "EC223",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 201,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+    "officialCode": "EC224",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 202,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (INFRASTRUKTUR REL) DENGAN KEPUJIAN",
+    "officialCode": "EC240",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 210,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (ELEKTRONIK INDUSTRI) DENGAN KEPUJIAN",
+    "officialCode": "EE211",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 211,
+    "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+    "officialCode": "EE212",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 212,
+    "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+    "officialCode": "EE222",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 213,
+    "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+    "officialCode": "EE223",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 214,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (SISTEM PINTAR ELEKTRONIK) DENGAN KEPUJIAN",
+    "officialCode": "EE255",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 215,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+    "officialCode": "EE260",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 216,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PENDIGITALAN DAN AUTOMASI) DENGAN KEPUJIAN",
+    "officialCode": "EE270",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 217,
+    "name": "SARJANA MUDA KEJURUTERAAN KIMIA (PERSEKITARAN) DENGAN KEPUJIAN",
+    "officialCode": "EH225",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 218,
+    "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+    "officialCode": "EH230",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 219,
+    "name": "SARJANA MUDA KEJURUTERAAN MINYAK DAN GAS DENGAN KEPUJIAN",
+    "officialCode": "EH253",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 220,
+    "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+    "officialCode": "EM222",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 221,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKATRONIK DENGAN KEPUJIAN",
+    "officialCode": "EM242",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 222,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN PEMBUATAN DENGAN KEPUJIAN",
+    "officialCode": "EM243",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 223,
+    "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+    "officialCode": "EM245",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 224,
+    "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (KEPUJIAN)",
+    "officialCode": "EM246",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UiTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 319,
+    "name": "Diploma Kejuruteraan Awam",
+    "officialCode": "UB4526001",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 320,
+    "name": "Diploma Kejuruteraan Elektrik",
+    "officialCode": "UB4522001",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 321,
+    "name": "Diploma Kejuruteraan Mekanikal",
+    "officialCode": "UB4521002",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 324,
+    "name": "Diploma Teknologi Kejuruteraan Kimia",
+    "officialCode": "UB4524001",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 326,
+    "name": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+    "officialCode": "UB6526001",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 328,
+    "name": "Bachelor of Electrical Engineering with Honours",
+    "officialCode": "UB6522001",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 329,
+    "name": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+    "officialCode": "UB6523005",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 330,
+    "name": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+    "officialCode": "UB6523006",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 331,
+    "name": "Bachelor of Electronic Engineering with Honours",
+    "officialCode": "UB6523001",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 333,
+    "name": "Bachelor of Mechanical Engineering with Honours",
+    "officialCode": "UB6521001",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 334,
+    "name": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+    "officialCode": "UB6525001",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 336,
+    "name": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+    "officialCode": "UB6525003",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 337,
+    "name": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+    "officialCode": "UB6521003",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 371,
+    "name": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours",
+    "officialCode": "UB6524001",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 372,
+    "name": "Bachelor of Civil Engineering Technology (Building Services) with Honours",
+    "officialCode": "UB6526004",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 373,
+    "name": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+    "officialCode": "UB6526002",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 374,
+    "name": "Bachelor of Civil Engineering Technology (Environment) with Honours",
+    "officialCode": "UB6526003",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 375,
+    "name": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours",
+    "officialCode": "UB6522002",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 376,
+    "name": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours",
+    "officialCode": "UB6523003",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 377,
+    "name": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours",
+    "officialCode": "UB6523002",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 378,
+    "name": "Bachelor of Engineering Technology in Rail Transportation with Honours",
+    "officialCode": "UB6525004",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 379,
+    "name": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours",
+    "officialCode": "UB6521002",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 380,
+    "name": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours",
+    "officialCode": "UB6521004",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTHM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 386,
+    "name": "Diploma in Civil Engineering",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 392,
+    "name": "Diploma in Mechanical Engineering",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 393,
+    "name": "Diploma in Electrical Engineering",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 394,
+    "name": "Diploma in Electronic Engineering",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 395,
+    "name": "Diploma in Chemical Engineering",
+    "officialCode": null,
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 399,
+    "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+    "officialCode": "UT6526003",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 400,
+    "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+    "officialCode": "UT6522002",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 401,
+    "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+    "officialCode": "UT6523001",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 402,
+    "name": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+    "officialCode": "UT6523002",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 403,
+    "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+    "officialCode": "UT6523003",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 404,
+    "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+    "officialCode": "UT6521001",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 405,
+    "name": "SARJANA MUDA KEJURUTERAAN DALAM SENIBINA KAPAL DAN KEJURUTERAAN LUAR PANTAI DENGAN KEPUJIAN",
+    "officialCode": "UT6525003",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 406,
+    "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+    "officialCode": "UT6521003",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 407,
+    "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (AERONAUTIK) DENGAN KEPUJIAN",
+    "officialCode": "UT6525001",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 408,
+    "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+    "officialCode": "UT6524001",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 409,
+    "name": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+    "officialCode": "UT6524002",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 410,
+    "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+    "officialCode": "UT6544001",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 411,
+    "name": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+    "officialCode": "UT6524003",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 412,
+    "name": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+    "officialCode": "UT6522001",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 423,
+    "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+    "officialCode": "UT6581004",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 450,
+    "name": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+    "officialCode": "UT6524004",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 451,
+    "name": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+    "officialCode": "UT6523004",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 452,
+    "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+    "officialCode": "UT6521005",
+    "fieldOfStudy": "Engineering",
+    "level": "BACHELOR_DEGREE",
+    "provider": "UTM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 457,
+    "name": "Jurusan Kejuruteraan",
+    "officialCode": null,
+    "fieldOfStudy": "Engineering",
+    "level": "MATRICULATION",
+    "provider": "KPM"
+  },
+  {
+    "field": "ENGINEERING",
+    "id": 487,
+    "name": "ASASI KEJURUTERAAN",
+    "officialCode": "PI009",
+    "fieldOfStudy": "Pending classification",
+    "level": "FOUNDATION",
+    "provider": "UiTM"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "studentInputs": "SYNTHETIC_MOCK_ONLY",
+  "catalogue": "LIVE_MYSQL_READ_ONLY",
+  "studentQueries": 0,
+  "databaseWrites": 0,
+  "inMemorySaveCount": 3,
+  "checks": "Both modes, exact offerings, model invocation, changed grades, stale rejection, exploration, save reuse and PDF writer",
+  "report": [
+    {
+      "field": "COMPUTING",
+      "level": "DIPLOMA",
+      "available": 4,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 4
+    },
+    {
+      "field": "COMPUTING",
+      "level": "BACHELOR_DEGREE",
+      "available": 14,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 14
+    },
+    {
+      "field": "ICT",
+      "level": "DIPLOMA",
+      "available": 1,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 1
+    },
+    {
+      "field": "ICT",
+      "level": "BACHELOR_DEGREE",
+      "available": 2,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 2
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "level": "DIPLOMA",
+      "available": 7,
+      "modelInvoked": true,
+      "recommended": [
+        {
+          "programmeId": 64,
+          "offeringId": 1608,
+          "label": "HIGHER_RECORDED_FOUNDATION"
+        }
+      ],
+      "browseable": 6
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "available": 20,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 20
+    },
+    {
+      "field": "ACCOUNTING",
+      "level": "DIPLOMA",
+      "available": 3,
+      "modelInvoked": true,
+      "recommended": [
+        {
+          "programmeId": 40,
+          "offeringId": 639,
+          "label": "HIGHER_RECORDED_FOUNDATION"
+        }
+      ],
+      "browseable": 2
+    },
+    {
+      "field": "ACCOUNTING",
+      "level": "BACHELOR_DEGREE",
+      "available": 2,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 2
+    },
+    {
+      "field": "ENGINEERING",
+      "level": "DIPLOMA",
+      "available": 12,
+      "modelInvoked": false,
+      "recommended": [],
+      "browseable": 12
+    },
+    {
+      "field": "ENGINEERING",
+      "level": "BACHELOR_DEGREE",
+      "available": 55,
+      "modelInvoked": true,
+      "recommended": [
+        {
+          "programmeId": 399,
+          "offeringId": 361,
+          "label": "HIGHER_RECORDED_FOUNDATION"
+        }
+      ],
+      "browseable": 54
+    }
+  ]
+}

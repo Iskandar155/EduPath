@@ -1,0 +1,346 @@
+{
+  "testedAt": "2026-12-08T22:34:08.711Z",
+  "dataOrigin": "FROZEN_REAL_CATALOGUE_SYNTHETIC_STUDENT_NO_MYSQL_WRITES",
+  "path": "React/Vite -> authenticated Express HTTP -> stdin Python -> fitted sklearn Pipeline.predict",
+  "screenshots": [
+    "browser-1440.png",
+    "browser-390.png"
+  ],
+  "viewportWidthsPassed": [
+    1440,
+    768,
+    390
+  ],
+  "historyAndPdfWithFlagOff": true,
+  "predictions": [
+    {
+      "mode": "CUSTOM",
+      "field": "COMPUTING",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "A",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "A"
+      },
+      "courses": [
+        {
+          "programmeId": 414,
+          "offeringId": 376,
+          "officialCode": "UT6481002",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 417,
+          "offeringId": 379,
+          "officialCode": "UT6481003",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 413,
+          "offeringId": 375,
+          "officialCode": "UT6481006",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "ICT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "A",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "A"
+      },
+      "courses": [
+        {
+          "programmeId": 187,
+          "offeringId": 1873,
+          "officialCode": "CS240",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 363,
+          "offeringId": 325,
+          "officialCode": "UB6481001",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "BUSINESS_STUDIES",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "A",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "A"
+      },
+      "courses": [
+        {
+          "programmeId": 165,
+          "offeringId": 1812,
+          "officialCode": "BA270",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 167,
+          "offeringId": 1822,
+          "officialCode": "BA272",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 169,
+          "offeringId": 1836,
+          "officialCode": "BA274",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "ACCOUNTING",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "A",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "A"
+      },
+      "courses": [
+        {
+          "programmeId": 115,
+          "offeringId": 1729,
+          "officialCode": "AC240",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 449,
+          "offeringId": 411,
+          "officialCode": "UT6344001",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "ENGINEERING",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "A",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "A"
+      },
+      "courses": [
+        {
+          "programmeId": 404,
+          "offeringId": 366,
+          "officialCode": "UT6521001",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 400,
+          "offeringId": 362,
+          "officialCode": "UT6522002",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 399,
+          "offeringId": 361,
+          "officialCode": "UT6526003",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "COMPUTING",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "E",
+        "BI": "C",
+        "BM": "C",
+        "HIST": "B"
+      },
+      "courses": [
+        {
+          "programmeId": 414,
+          "offeringId": 376,
+          "officialCode": "UT6481002",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 413,
+          "offeringId": 375,
+          "officialCode": "UT6481006",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 417,
+          "offeringId": 379,
+          "officialCode": "UT6481003",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 2
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "COMPUTING",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "C",
+        "SCI": "A",
+        "BI": "C",
+        "BM": "C",
+        "HIST": "B"
+      },
+      "courses": [
+        {
+          "programmeId": 417,
+          "offeringId": 379,
+          "officialCode": "UT6481003",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 414,
+          "offeringId": 376,
+          "officialCode": "UT6481002",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 2
+        },
+        {
+          "programmeId": 413,
+          "offeringId": 375,
+          "officialCode": "UT6481006",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 2
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "BUSINESS_STUDIES",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "A",
+        "SCI": "E",
+        "BI": "C",
+        "BM": "C",
+        "HIST": "B"
+      },
+      "courses": [
+        {
+          "programmeId": 167,
+          "offeringId": 1822,
+          "officialCode": "BA272",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 169,
+          "offeringId": 1836,
+          "officialCode": "BA274",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 165,
+          "offeringId": 1812,
+          "officialCode": "BA270",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 2
+        }
+      ]
+    },
+    {
+      "mode": "CUSTOM",
+      "field": "BUSINESS_STUDIES",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "C",
+        "SCI": "C",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "B"
+      },
+      "courses": [
+        {
+          "programmeId": 165,
+          "offeringId": 1812,
+          "officialCode": "BA270",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 169,
+          "offeringId": 1836,
+          "officialCode": "BA274",
+          "label": "STRONG_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 167,
+          "offeringId": 1822,
+          "officialCode": "BA272",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 2
+        }
+      ]
+    },
+    {
+      "mode": "ASSESSMENT",
+      "field": "ICT",
+      "modelSha256": "32924c7981de726e5a73d6aa75ac3d9fc5e6ab823eee0598b62da9b2e52cf3a3",
+      "grades": {
+        "MATH": "C",
+        "SCI": "C",
+        "BI": "A",
+        "BM": "A",
+        "HIST": "B"
+      },
+      "courses": [
+        {
+          "programmeId": 187,
+          "offeringId": 1873,
+          "officialCode": "CS240",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 1
+        },
+        {
+          "programmeId": 363,
+          "offeringId": 325,
+          "officialCode": "UB6481001",
+          "label": "DEVELOPING_FOUNDATION",
+          "tiedClassRank": 1
+        }
+      ]
+    }
+  ]
+}

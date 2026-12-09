@@ -1,0 +1,11 @@
+{
+  "checkedOnLocalDate": "2026-12-09",
+  "timezone": "Asia/Kuala_Lumpur",
+  "unitAndRegression": {"passed": 55, "failed": 0, "skipped": 0},
+  "browser": {"passed": 2, "failed": 0, "skipped": 0, "engine": "Microsoft Edge / Playwright", "viewportWidths": [390, 768, 1440], "pageOverflow": false, "runtimeErrors": []},
+  "initialBrowserRun": "AI browser test stalled during cleanup; fixed test teardown to close the browser before awaiting HTTP server shutdown. The complete two-browser-test command then passed.",
+  "preservation": {"sourceCheckpointCanonicalHashUnchanged": true, "adoptedProfilesUnchanged": 3, "actualPairDecisionsStillNotReviewed": 36, "suggestionsRemainUnadopted": 36, "testWrites": "OS temporary TEST folders only", "productionAndDatabaseChanges": false, "modelTraining": false},
+  "draftLabelCounts": {"STRONG_FOUNDATION": 7, "DEVELOPING_FOUNDATION": 17, "PREPARATION_PRIORITY": 6, "DEFERRED": 6},
+  "frontendBuild": "Not applicable: independent static Node research UI; production React files were not changed.",
+  "limitations": ["No human adoption of AI suggestions performed by the assistant.", "Tests validate workflow integrity, not educational validity of suggested labels.", "Local identity declarations are not authentication or independent verification."]
+}

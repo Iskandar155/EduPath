@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "status": "offline_prototype_tested_not_live",
+  "scope": "Only machine_learning changed by this task. MySQL and live Education Roadmap not accessed or modified.",
+  "source_csv": "dataset/EduPath_100_Profiles_Unlabelled.csv",
+  "source_sha256_before": "579e64d86515b30d91596fd56ee17f7b5e0c862aa5963e7b3ebe447d7277cda5",
+  "source_sha256_after": "579e64d86515b30d91596fd56ee17f7b5e0c862aa5963e7b3ebe447d7277cda5",
+  "source_unchanged": true,
+  "source_rows": 100,
+  "source_targets_empty": 100,
+  "label_source": "SIMULATED_NOT_EXPERT_VALIDATED",
+  "label_rule": "Highest raw interest total; deterministic SHA256 selection among tied fields. Not an academic suitability rule.",
+  "artifacts": "artifacts/simulated-prototype-2026-12-04",
+  "train_profiles": 80,
+  "holdout_profiles": 20,
+  "cv_folds": 5,
+  "parameter_combinations": 36,
+  "train_accuracy": 1.0,
+  "holdout_agreement_with_simulated_labels": 0.75,
+  "holdout_macro_f1": 0.7405128205128205,
+  "majority_baseline_holdout_accuracy": 0.25,
+  "tests": {
+    "unittest": "17 passed after fixing NumPy integer JSON serialization",
+    "pip_check": "No broken requirements found",
+    "persistence": "Reload predictions identical, including separate-process CLI test",
+    "reproducibility": "Two independent fits produced identical reports and predictions",
+    "charts": "Actual tree and confusion matrix rendered and visually inspected",
+    "safety": "Source/copy equality, overwrite protection, tamper detection and feature/partition separation tested",
+    "live_application": "Not changed, integrated or tested for this offline-only task"
+  },
+  "cleanup": "The single incomplete model file from the failed first export was removed and regenerated successfully. No user data was removed.",
+  "activation_allowed": false,
+  "limitations": [
+    "No real or expert-validated labels. Metrics only measure proxy-rule agreement on synthetic profiles.",
+    "Targets reflect interest totals, not academic suitability; grade importance is not validation.",
+    "Training accuracy of 100% versus holdout accuracy of 75% indicates overfitting risk.",
+    "The teacher rule reproduces its own targets perfectly; this exercise does not demonstrate ML superiority.",
+    "Only 20 holdout profiles, with 3 to 5 examples per class.",
+    "Missing-value handling is unit-tested but absent from the supplied complete dataset."
+  ]
+}

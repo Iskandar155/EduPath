@@ -1,0 +1,77 @@
+COURSE PREPARATION - FUTURE ACCEPTANCE PLAN
+=========================================
+DESIGN ONLY: cases below are specifications, NOT executed passes.
+Use synthetic fixtures/mocked repositories first. Obtain separate approval for
+any future integration tests that insert data. Never use a reset/seed as setup.
+
+Existing test references to extend, not overwrite:
+tests/node/assessmentV2.test.js         current scores, ties and historical safety
+tests/node/academicRoadmap.test.js      academic tree, catalogue/graph constraints
+tests/node/studentScope.test.js        five-field identity and guarded scope
+tests/node/catalogueCompleteness.test.js  valid references and missing facts
+tests/node/catalogueVisibility.test.js    active/archived reference boundaries
+tests/node/requirementSummary.test.js  conditional requirement presentation
+tests/node/roadmapComparison.test.js    personalised comparison explanations
+tests/node/assessmentHistory.test.js   historical attempt preservation
+The proposed new engine additionally needs its own coursePreparation tests.
+
+FIELD RESOLUTION
+01. Unique top score in each of five fields -> A retains that field regardless
+    of the previous hybrid/academic preferred field.
+02. Tied top scores -> explicit choice, all ties retained; no arbitrary winner.
+03. Old/incomplete assessment -> A asks for current completion; B still works.
+04. Forged out-of-tie selection in A -> rejected or explicit switch to B.
+05. Same saved grades/course/field in A and B -> same preparation and ordering.
+06. Interest total changes but selected field unchanged -> preparation unchanged.
+
+COURSE CANDIDATES
+07. Exact scope identity match required; broad category alone never matches.
+08. Different programme campus offerings -> one course card with distinct facts;
+    changing campus/route revalidates the chosen offering and its requirements.
+09. Only 0/1/2 valid programmes -> exactly 0/1/2, not padded with unrelated courses.
+10. More than three -> at most three initial cards, other valid options accessible.
+11. Weak grades never remove a programme. Missing grades never become F or zero.
+12. Missing mapping -> abstention/reference display, not invented readiness.
+13. Missing source/requirements -> correct missing-evidence state; reference
+    visibility must not be misrepresented as current intake/admission approval.
+14. Target level explicit; no accidental degree/diploma mixing or KPM university.
+
+EVIDENCE AND REQUIREMENTS
+15. All actual grade values accepted; invalid values/conflicting canonical subjects
+    rejected. Unmapped custom subjects preserved, not silently mapped or discarded.
+16. Full ALL/ANY/AT_LEAST trees and alternative qualification routes remain intact.
+17. Form 3 Science is not Physics/Chemistry SPM; no pass/fail eligibility shortcut.
+18. Interview/MUET/CGPA/manual conditions remain visible and correctly qualified.
+19. School subjects/opportunities or practical skills absent from data -> unknown.
+20. Generic diploma acceptance cannot create a specific verified progression edge.
+21. No model/artifact/rubric -> fallback with null preparation category, no scores.
+22. Future model unknown domain/evidence coverage -> abstain, never force a class.
+
+SELECTION, SAVES, SECURITY AND HISTORY
+23. Explicit course selection anchors preview, save, history and PDF consistently;
+    never replaced by the first degree in a different recommended plan.
+24. Cross-user grade/attempt/history access forbidden; no userId accepted in body.
+25. Changed grade/assessment/catalogue/rule/mapping after preview -> stale 409.
+26. Repeated concurrent save -> tested idempotency, no duplicate history entries.
+27. Old and new snapshot versions accessible without reinterpreting old results.
+28. Current catalogue archive or source changes do not erase historical facts.
+29. Reference previews produce zero writes; approved saves only append owned rows.
+30. Feature flag disabled/rolled back -> existing flow intact and both history
+    versions readable. Original academic tree and assessment scoring unchanged.
+
+FRONTEND AND LANGUAGE
+31. Mobile/tablet/desktop course cards, offering selectors and roadmap stages.
+32. Keyboard/focus/error/loading/empty states and explicit selected-course state.
+33. BM and English clearly separate expressed interest, academic preparation and
+    undetermined future eligibility. No probability or unsupported 'best' claims.
+34. Compare two actual chosen-course snapshots; update preview after evidence
+    changes without altering a saved historical comparison.
+
+RESEARCH (ONLY AFTER AUTHORISATION TO TRAIN)
+35. Distinct genuine reviewers; unapproved/unresolved/synthetic-origin restrictions.
+36. Same student's pairs/attempts never cross CV or holdout boundaries.
+37. Course families/campus variants grouped for separate course-holdout evaluation.
+38. Preprocessing fitted on training only; target/IDs/interest/mode excluded.
+39. Report overfit, abstention, uncertainty and errors; do not manufacture accuracy.
+40. Counterfactual relevant-grade/course-demand changes examined; unchanged mode
+    or interest with fixed field cannot affect academic preparation predictions.

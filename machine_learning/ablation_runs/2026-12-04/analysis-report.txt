@@ -1,0 +1,196 @@
+EDUPATH SYNTHETIC PROTOTYPE ABLATION
+======================================
+Synthetic profiles and simulated targets only. Metrics measure agreement with a proxy labelling rule, not real educational suitability, admission probability, expert validation or performance on real students. Not for live use.
+
+1. Label-generation finding
+The targets depend entirely on five interest scores, not mainly on them.
+Even tie resolution uses only interest totals. No academic performance enters the rule.
+Counterfactual checks: 1000 grade replacements; 0 labels changed. Tied profiles: 19.
+Original impurity importance: academic 3.7870%; interest 96.2130%.
+A tree optimises prediction of the supplied target. It cannot recover an academic
+suitability concept that was never labelled. Small academic splits can fit chance
+associations or residual cases; they do not validate academic suitability.
+This is target-definition circularity, not evidence that academics are unimportant.
+Correct split/preprocessing isolation prevents train-test leakage but cannot fix
+a target constructed from the same interest inputs. The teacher rule gets 100%
+agreement by construction; a classifier is unnecessary for reproducing that rule.
+
+2. Experimental protocol
+Fixed original hyperparameters isolate feature removal. Separate equal-budget train-only CV searches assess each feature set with the same 36 settings and folds.
+Fixed grade encoding, then included-column selection; median/indicators fit inside each pipeline training fold. No labels, IDs or reviewer data in X.
+Original 80/20 profile IDs and five training CV folds reused for ALL experiments.
+Previously inspected holdout reused for a paired exploratory diagnostic. NOT a new independent confirmation set; do not choose a deployable winner from it.
+Best CV scores are model-selection estimates, not nested/independent validation.
+Each holdout error changes accuracy by 5 percentage points; only 3-5 cases per class.
+No labels, weights, feature scaling or tree splitting rules changed to raise academic importance.
+
+3. Actual results (agreement with SIMULATED targets)
+Variant / protocol              Train acc  Test acc  Macro F1  Acc gap  Depth / leaves
+A_academic_only / fixed              88.8%     30.0%     0.304    58.7%    8 / 33
+A_academic_only / CV-tuned           51.2%     35.0%     0.375    16.2%    3 / 8
+B_interest_only / fixed             100.0%     70.0%     0.658    30.0%    8 / 20
+B_interest_only / CV-tuned          100.0%     70.0%     0.658    30.0%    8 / 20
+C_combined / fixed                  100.0%     75.0%     0.741    25.0%    8 / 20
+C_combined / CV-tuned               100.0%     75.0%     0.741    25.0%    8 / 20
+Majority baseline: accuracy 25.0%, macro F1 0.080.
+Acc gap = training accuracy minus holdout accuracy; not a probability.
+
+4. Confusion matrices, feature importance and overfitting details
+Matrix rows = simulated targets; columns = predictions.
+Class order: Computing, ICT, Business, Accounting, Engineering
+MDI = normalised training impurity reduction. Not causal importance or an enforced weighting.
+Within-group-only models can allocate 100% to their inputs even if prediction is poor.
+Permutation scores are held-out macro-F1 drops, not normalised percentages.
+Negative drops retained. SD is shuffle variability, not statistical confidence.
+Correlated predictors can share/mask importance. These are small-sample diagnostics only.
+
+A_academic_only / fixed_original_parameters
+Confusion matrix:
+    0   0   1   2   2
+    0   2   2   0   0
+    1   0   1   2   0
+    1   1   0   1   1
+    0   0   0   1   2
+Training macro F1 0.888; train-holdout F1 gap 0.584; singleton leaves 13.
+Feature                          MDI      Permutation F1 drop (mean +/- SD)
+mathematics                       29.53%  +0.0078 +/- 0.0800
+science                           19.68%  +0.0329 +/- 0.0631
+english                           16.77%  +0.0569 +/- 0.0562
+bahasa_melayu                     21.30%  +0.1000 +/- 0.0790
+history                           12.72%  -0.0103 +/- 0.0448
+academic jointly shuffled: F1 drop +0.1314 +/- 0.0645
+interest jointly shuffled: not included
+
+A_academic_only / train_cv_tuned
+Confusion matrix:
+    1   0   4   0   0
+    1   1   2   0   0
+    1   0   3   0   0
+    1   0   2   1   0
+    0   0   2   0   1
+Training macro F1 0.482; train-holdout F1 gap 0.107; singleton leaves 1.
+Selected parameters: {"tree__ccp_alpha": 0.0, "tree__max_depth": 3, "tree__min_samples_leaf": 1}
+CV macro F1 0.260 (fold SD 0.047); CV train-validation gap 0.211.
+Feature                          MDI      Permutation F1 drop (mean +/- SD)
+mathematics                       10.04%  +0.0000 +/- 0.0000
+science                           24.71%  +0.1560 +/- 0.0785
+english                           20.53%  +0.0075 +/- 0.0348
+bahasa_melayu                     44.71%  +0.2316 +/- 0.0776
+history                            0.00%  +0.0000 +/- 0.0000
+academic jointly shuffled: F1 drop +0.2287 +/- 0.0643
+interest jointly shuffled: not included
+
+B_interest_only / fixed_original_parameters
+Confusion matrix:
+    5   0   0   0   0
+    0   2   1   0   1
+    0   0   4   0   0
+    2   0   0   2   0
+    0   0   0   2   1
+Training macro F1 1.000; train-holdout F1 gap 0.342; singleton leaves 7.
+Feature                          MDI      Permutation F1 drop (mean +/- SD)
+interest_computing                24.29%  +0.2002 +/- 0.0777
+interest_ict                      19.74%  +0.0790 +/- 0.0705
+interest_business                 19.97%  +0.0382 +/- 0.0694
+interest_accounting               15.73%  +0.1285 +/- 0.0827
+interest_engineering              20.27%  +0.1030 +/- 0.0569
+academic jointly shuffled: not included
+interest jointly shuffled: F1 drop +0.4705 +/- 0.0725
+
+B_interest_only / train_cv_tuned
+Confusion matrix:
+    5   0   0   0   0
+    0   2   1   0   1
+    0   0   4   0   0
+    2   0   0   2   0
+    0   0   0   2   1
+Training macro F1 1.000; train-holdout F1 gap 0.342; singleton leaves 7.
+Selected parameters: {"tree__ccp_alpha": 0.0, "tree__max_depth": 8, "tree__min_samples_leaf": 1}
+CV macro F1 0.684 (fold SD 0.077); CV train-validation gap 0.303.
+Feature                          MDI      Permutation F1 drop (mean +/- SD)
+interest_computing                24.29%  +0.2002 +/- 0.0777
+interest_ict                      19.74%  +0.0790 +/- 0.0705
+interest_business                 19.97%  +0.0382 +/- 0.0694
+interest_accounting               15.73%  +0.1285 +/- 0.0827
+interest_engineering              20.27%  +0.1030 +/- 0.0569
+academic jointly shuffled: not included
+interest jointly shuffled: F1 drop +0.4705 +/- 0.0725
+
+C_combined / fixed_original_parameters
+Confusion matrix:
+    5   0   0   0   0
+    0   2   2   0   0
+    0   0   4   0   0
+    2   0   0   2   0
+    1   0   0   0   2
+Training macro F1 1.000; train-holdout F1 gap 0.259; singleton leaves 8.
+Feature                          MDI      Permutation F1 drop (mean +/- SD)
+mathematics                        2.56%  +0.0000 +/- 0.0000
+science                            0.00%  +0.0000 +/- 0.0000
+english                            0.00%  +0.0000 +/- 0.0000
+bahasa_melayu                      0.00%  +0.0000 +/- 0.0000
+history                            1.23%  +0.0164 +/- 0.0237
+interest_computing                25.86%  +0.2357 +/- 0.0872
+interest_ict                      15.80%  +0.0717 +/- 0.0519
+interest_business                 15.50%  +0.1510 +/- 0.0619
+interest_accounting               18.62%  +0.2299 +/- 0.0844
+interest_engineering              20.43%  +0.1405 +/- 0.0820
+academic jointly shuffled: F1 drop +0.0249 +/- 0.0311
+interest jointly shuffled: F1 drop +0.5561 +/- 0.0823
+
+C_combined / train_cv_tuned
+Confusion matrix:
+    5   0   0   0   0
+    0   2   2   0   0
+    0   0   4   0   0
+    2   0   0   2   0
+    1   0   0   0   2
+Training macro F1 1.000; train-holdout F1 gap 0.259; singleton leaves 8.
+Selected parameters: {"tree__ccp_alpha": 0.0, "tree__max_depth": 8, "tree__min_samples_leaf": 1}
+CV macro F1 0.653 (fold SD 0.069); CV train-validation gap 0.333.
+Feature                          MDI      Permutation F1 drop (mean +/- SD)
+mathematics                        2.56%  +0.0000 +/- 0.0000
+science                            0.00%  +0.0000 +/- 0.0000
+english                            0.00%  +0.0000 +/- 0.0000
+bahasa_melayu                      0.00%  +0.0000 +/- 0.0000
+history                            1.23%  +0.0164 +/- 0.0237
+interest_computing                25.86%  +0.2357 +/- 0.0872
+interest_ict                      15.80%  +0.0717 +/- 0.0519
+interest_business                 15.50%  +0.1510 +/- 0.0619
+interest_accounting               18.62%  +0.2299 +/- 0.0844
+interest_engineering              20.43%  +0.1405 +/- 0.0820
+academic jointly shuffled: F1 drop +0.0249 +/- 0.0311
+interest jointly shuffled: F1 drop +0.5561 +/- 0.0823
+
+5. Interpretation and next iteration
+Combined versus interest-only: +1 net correct case(s) out of 20.
+CV selection macro F1: interest-only 0.684, combined 0.653. The holdout and CV rankings differ.
+This does not establish that adding academic features improves generalisation.
+The 3.787% academic MDI share is not a 3.787% contribution to accuracy or student success.
+The causal design issue is the label definition. Low academic-only performance measures
+difficulty predicting this interest-only proxy, not the value of academic preparation.
+Any combined-versus-interest-only difference is exploratory and sample-specific; extra
+features alter candidate splits and may add noise. No significance or superiority claim.
+Large train-test gaps and singleton leaves are overfitting warnings. CV tuning does not
+guarantee generalisation, particularly with 80 synthetic training rows.
+Do not force 50/50 feature importance or relabel to manufacture desired importance.
+Use the proposed future_labelling_rubric.txt for independent review, not automatic labels.
+Define the decision target, record academic and interest evidence separately, retain ties
+and uncertainty, use two blinded reviewers and adjudicate disagreements with reasons.
+Freeze a reviewed rubric before collecting/evaluating an independent dataset. Separate
+synthetic trials from consented real data and split by student (and school/time if relevant).
+Keep this old holdout for exploration only. Use training-only nested/repeated validation
+for future development and reserve a genuinely unseen final set. Report per-class errors,
+uncertainty, subgroup coverage and baseline comparisons before any approved integration.
+
+6. Reproducibility and preservation
+Original combined experiment reproduced. Source, labelled copy, original scripts and
+artifacts have identical before/after SHA256 hashes in results.json.
+No model files replaced. No database, student records or live application code touched.
+Run: ./machine_learning/.venv/Scripts/python.exe machine_learning/evaluate_ablation.py
+Tests: ./machine_learning/.venv/Scripts/python.exe -m unittest discover -s machine_learning -p test_ablation.py -v
+
+Technical references:
+https://scikit-learn.org/stable/modules/permutation_importance.html
+https://scikit-learn.org/stable/common_pitfalls.html
+https://scikit-learn.org/stable/modules/cross_validation.html

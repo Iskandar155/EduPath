@@ -1,0 +1,3023 @@
+{
+  "retrievedAt": "2026-11-07T17:44:26.299Z",
+  "pages": [
+    {
+      "key": "esyarat",
+      "url": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "file": "tmp/uitm-esyarat-2026-11-08/esyarat.html",
+      "sha256": "184731963223062ff4304ef91804b79637972e13693b8e6a9832293a39f08d05",
+      "retrievedAt": "2026-11-07T17:44:25.624Z"
+    },
+    {
+      "key": "degree",
+      "url": "https://online.uitm.edu.my/degree.cfm",
+      "file": "tmp/uitm-esyarat-2026-11-08/degree.html",
+      "sha256": "beeed837f88f812936ca7a90d6530a42fead1b84f2fdba6c096893638d6c931a",
+      "retrievedAt": "2026-11-07T17:44:25.943Z"
+    },
+    {
+      "key": "diploma",
+      "url": "https://online.uitm.edu.my/diploma.cfm",
+      "file": "tmp/uitm-esyarat-2026-11-08/diploma.html",
+      "sha256": "cfcbe4d228f9a7da5b70824b789035135c6cbfec22a418edc14a9a9f062fbfab",
+      "retrievedAt": "2026-11-07T17:44:26.174Z"
+    }
+  ],
+  "programmes": [
+    {
+      "code": "AS002",
+      "name": "PRA-DIPLOMA SAINS (ALIRAN STEM C DAN SASTERA) (B40)",
+      "codeText": "AS002",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS002_AS003.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS002_AS003"
+    },
+    {
+      "code": "AS003",
+      "name": "PRA-DIPLOMA SAINS (ALIRAN STEM C DAN SASTERA) (BUKAN B40)",
+      "codeText": "AS003",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS002_AS003.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS002_AS003"
+    },
+    {
+      "code": "AS007",
+      "name": "PRA-DIPLOMA (SAINS) (B40)",
+      "codeText": "AS007",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS007_AS008.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS007_AS008"
+    },
+    {
+      "code": "AS008",
+      "name": "PRA-DIPLOMA (SAINS) (BUKAN B40)",
+      "codeText": "AS008",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS007_AS008.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS007_AS008"
+    },
+    {
+      "code": "AT001",
+      "name": "PRA-DIPLOMA AGROTEKNOLOGI (B40)",
+      "codeText": "AT001",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT001_AT002.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT001_AT002"
+    },
+    {
+      "code": "AT002",
+      "name": "PRA-DIPLOMA AGROTEKNOLOGI (BUKAN B40)",
+      "codeText": "AT002",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT001_AT002.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT001_AT002"
+    },
+    {
+      "code": "BA002",
+      "name": "PRA-DIPLOMA PERDAGANGAN (B40)",
+      "codeText": "BA002",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA002_BA003.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA002_BA003"
+    },
+    {
+      "code": "BA003",
+      "name": "PRA-DIPLOMA PERDAGANGAN (BUKAN B40)",
+      "codeText": "BA003",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA002_BA003.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA002_BA003"
+    },
+    {
+      "code": "IC001",
+      "name": "PRA-DIPLOMA PENGAJIAN ISLAM (B40)",
+      "codeText": "IC001",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC001_IC002.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC001_IC002"
+    },
+    {
+      "code": "IC002",
+      "name": "PRA-DIPLOMA PENGAJIAN ISLAM (BUKAN B40)",
+      "codeText": "IC002",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC001_IC002.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC001_IC002"
+    },
+    {
+      "code": "PI005",
+      "name": "ASASI UNDANG-UNDANG (UiTM)",
+      "codeText": "PI005 / UE0380002",
+      "level": "FOUNDATION",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI005.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PI005.pdf"
+    },
+    {
+      "code": "PI007",
+      "name": "ASASI UNDANG-UNDANG (KPM)",
+      "codeText": "PI007 / UE0380001",
+      "level": "FOUNDATION",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI007.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PI007"
+    },
+    {
+      "code": "PI009",
+      "name": "ASASI KEJURUTERAAN",
+      "codeText": "PI009 / UE0520001",
+      "level": "FOUNDATION",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI009.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PI009"
+    },
+    {
+      "code": "PI020",
+      "name": "ASASI TESL #",
+      "codeText": "PI020 / UE0222001",
+      "level": "FOUNDATION",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI020.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PI020"
+    },
+    {
+      "code": "PI080",
+      "name": "ASASI SAINS",
+      "codeText": "PI080 / UE0545001",
+      "level": "FOUNDATION",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PI080.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PI080"
+    },
+    {
+      "code": "AC110",
+      "name": "DIPLOMA PERAKAUNAN",
+      "codeText": "AC110 / UE4344001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AC110"
+    },
+    {
+      "code": "AC120",
+      "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+      "codeText": "AC120 / UE4343001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AC120"
+    },
+    {
+      "code": "AD112",
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA TEKSTIL) #",
+      "codeText": "AD112 / UE4215001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD112"
+    },
+    {
+      "code": "AD113",
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA LOGAM HALUS) #",
+      "codeText": "AD113 / UE4215002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD113.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD113"
+    },
+    {
+      "code": "AD118",
+      "name": "DIPLOMA SENI HALUS #",
+      "codeText": "AD118 / UE4211002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD118.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD118"
+    },
+    {
+      "code": "AD120",
+      "name": "DIPLOMA TEKNOLOGI PERCETAKAN #",
+      "codeText": "AD120 / UE4213006",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD120"
+    },
+    {
+      "code": "AD121",
+      "name": "DIPLOMA SENI REKA GRAFIK #",
+      "codeText": "AD121 / UE4213005",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD121.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD121"
+    },
+    {
+      "code": "AD125",
+      "name": "DIPLOMA REKA BENTUK SERAMIK INDUSTRI KREATIF #",
+      "codeText": "AD125 / UE4214003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD125.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD125"
+    },
+    {
+      "code": "AD126",
+      "name": "DIPLOMA TEKNOLOGI SENI REKA FESYEN #",
+      "codeText": "AD126 / UE4214002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD126.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD126"
+    },
+    {
+      "code": "AD127",
+      "name": "DIPLOMA FOTOMEDIA KREATIF #",
+      "codeText": "AD127 / UE4213004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD127.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD127"
+    },
+    {
+      "code": "AD134",
+      "name": "DIPLOMA TEKNOLOGI SENI REKA PERINDUSTRIAN #",
+      "codeText": "AD134 / UE4214004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD134.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD134"
+    },
+    {
+      "code": "AM110",
+      "name": "DIPLOMA PENTADBIRAN AWAM",
+      "codeText": "AM110 / UE4345001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AM110"
+    },
+    {
+      "code": "AM120",
+      "name": "DIPLOMA PENTADBIRAN KORPORAT",
+      "codeText": "AM120 / UE4345002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AM120"
+    },
+    {
+      "code": "AS113",
+      "name": "DIPLOMA TEKNOLOGI POLIMER",
+      "codeText": "AS113 / UE4545003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS113.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS113"
+    },
+    {
+      "code": "AS114",
+      "name": "DIPLOMA MIKROBIOLOGI",
+      "codeText": "AS114 / UE4421001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS114.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS114"
+    },
+    {
+      "code": "AS116",
+      "name": "DIPLOMA TEKNOLOGI MAKANAN",
+      "codeText": "AS116 / UE4541001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS116.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS116"
+    },
+    {
+      "code": "AS120",
+      "name": "DIPLOMA SAINS",
+      "codeText": "AS120 / UE4545004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS120"
+    },
+    {
+      "code": "AS122",
+      "name": "DIPLOMA TEKNOLOGI TEKSTIL DAN PAKAIAN",
+      "codeText": "AS122 / UE4542001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS122.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS122"
+    },
+    {
+      "code": "AS124",
+      "name": "DIPLOMA TEKNOLOGI HIGIEN INDUSTRI",
+      "codeText": "AS124 / UE4545001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS124.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS124"
+    },
+    {
+      "code": "AS125",
+      "name": "DIPLOMA TEKNOLOGI KIMIA PERINDUSTRIAN",
+      "codeText": "AS125 / UE4524002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS125.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS125"
+    },
+    {
+      "code": "AS127",
+      "name": "DIPLOMA TEKNOLOGI INDUSTRI PERKAYUAN",
+      "codeText": "AS127 / UE4543001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS127.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS127"
+    },
+    {
+      "code": "AT113",
+      "name": "DIPLOMA KEUSAHAWANAN TANI",
+      "codeText": "AT113 / UE4621001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT113.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT113"
+    },
+    {
+      "code": "AT120",
+      "name": "DIPLOMA PENGURUSAN INDUSTRI PERLADANGAN",
+      "codeText": "AT120 / UE4620002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT120"
+    },
+    {
+      "code": "AT122",
+      "name": "DIPLOMA TEKNOLOGI PENGELUARAN HERBA",
+      "codeText": "AT122 / UE4620003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT122.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT122"
+    },
+    {
+      "code": "AT127",
+      "name": "DIPLOMA TEKNOLOGI AKUAKULTUR",
+      "codeText": "AT127 / UE4620001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT127.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT127"
+    },
+    {
+      "code": "BA111",
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN",
+      "codeText": "BA111 / UE4340001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA111"
+    },
+    {
+      "code": "BA114",
+      "name": "DIPLOMA ANALISIS PELABURAN",
+      "codeText": "BA114 / UE4343004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA114.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA114"
+    },
+    {
+      "code": "BA117",
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN)",
+      "codeText": "BA117 / UE4340002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA117.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA117"
+    },
+    {
+      "code": "BA119",
+      "name": "DIPLOMA PENGAJIAN PERBANKAN",
+      "codeText": "BA119 / UE4343002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA119.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA119"
+    },
+    {
+      "code": "BA132",
+      "name": "DIPLOMA PENGURUSAN DAN TEKNOLOGI PEJABAT",
+      "codeText": "BA132 / UE4346001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA132.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA132"
+    },
+    {
+      "code": "BA141",
+      "name": "DIPLOMA PENGAJIAN INSURANS",
+      "codeText": "BA141 / UE4343003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA141.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA141"
+    },
+    {
+      "code": "BE111",
+      "name": "DIPLOMA PERANCANGAN BANDAR DAN WILAYAH #",
+      "codeText": "BE111 / UE4581003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE111"
+    },
+    {
+      "code": "BE114",
+      "name": "DIPLOMA UKUR BAHAN",
+      "codeText": "BE114 / UE4526002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE114.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE114"
+    },
+    {
+      "code": "BE119",
+      "name": "DIPLOMA UKUR BANGUNAN",
+      "codeText": "BE119 / UE4526001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE119.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE119"
+    },
+    {
+      "code": "BE120",
+      "name": "DIPLOMA SAINS GEOMATIK",
+      "codeText": "BE120 / UE4581004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE120"
+    },
+    {
+      "code": "BE123",
+      "name": "DIPLOMA TEKNOLOGI GEOSPATIAL",
+      "codeText": "BE123 / UE4581005",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE123.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE123"
+    },
+    {
+      "code": "BE125",
+      "name": "DIPLOMA PENGURUSAN HARTANAH",
+      "codeText": "BE125 / UE4581002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE125.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE125"
+    },
+    {
+      "code": "BE126",
+      "name": "DIPLOMA TEKNOLOGI BINAAN",
+      "codeText": "BE126 / UE4582001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE126.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE126"
+    },
+    {
+      "code": "BE127",
+      "name": "DIPLOMA REKABENTUK DALAMAN #",
+      "codeText": "BE127 / UE4241127",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE127.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE127"
+    },
+    {
+      "code": "BE148",
+      "name": "DIPLOMA SENIBINA LANDSKAP #",
+      "codeText": "BE148 / UE4581001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE148.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE148"
+    },
+    {
+      "code": "BE243",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SENIBINA #",
+      "codeText": "BE243 / UE4581001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BE243.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE243"
+    },
+    {
+      "code": "CS110",
+      "name": "DIPLOMA SAINS KOMPUTER",
+      "codeText": "CS110 / UE4481001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS110"
+    },
+    {
+      "code": "CS111",
+      "name": "DIPLOMA STATISTIK",
+      "codeText": "CS111 / UE4462001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS111"
+    },
+    {
+      "code": "CS112",
+      "name": "DIPLOMA SAINS AKTUARI",
+      "codeText": "CS112 / UE4462002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS112"
+    },
+    {
+      "code": "CS143",
+      "name": "DIPLOMA SAINS MATEMATIK",
+      "codeText": "CS143 / UE4461001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS143.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS143"
+    },
+    {
+      "code": "DS110",
+      "name": "DIPLOMA PEMBANTU PEMBEDAHAN PERGIGIAN",
+      "codeText": "DS110 / UE4724001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-DS110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-DS110"
+    },
+    {
+      "code": "EC110",
+      "name": "DIPLOMA KEJURUTERAAN AWAM",
+      "codeText": "EC110 / UE4526003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EC110"
+    },
+    {
+      "code": "ED110",
+      "name": "DIPLOMA PENDIDIKAN AWAL KANAK-KANAK #",
+      "codeText": "ED110 / UE4143001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED110"
+    },
+    {
+      "code": "EE111",
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+      "codeText": "EE111 / UE4523001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE111"
+    },
+    {
+      "code": "EE112",
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+      "codeText": "EE112 / UE4522002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE112"
+    },
+    {
+      "code": "EH110",
+      "name": "DIPLOMA KEJURUTERAAN KIMIA",
+      "codeText": "EH110 / UE4524001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EH110"
+    },
+    {
+      "code": "EM110",
+      "name": "DIPLOMA KEJURUTERAAN MEKANIKAL",
+      "codeText": "EM110 / UE4521001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EM110"
+    },
+    {
+      "code": "FF112",
+      "name": "DIPLOMA PENULISAN SKRIP",
+      "codeText": "FF112 / UE4222001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF112"
+    },
+    {
+      "code": "FF113",
+      "name": "DIPLOMA TEATER",
+      "codeText": "FF113 / UE4212002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF113.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF113"
+    },
+    {
+      "code": "FF114",
+      "name": "DIPLOMA PENGURUSAN SENI",
+      "codeText": "FF114 / UE4212003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF114.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF114"
+    },
+    {
+      "code": "FF115",
+      "name": "DIPLOMA ANIMASI #",
+      "codeText": "FF115 / UE4213001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF115.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF115"
+    },
+    {
+      "code": "FF116",
+      "name": "DIPLOMA TARI PERSEMBAHAN",
+      "codeText": "FF116 / UE4212004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF116.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF116"
+    },
+    {
+      "code": "FF121",
+      "name": "DIPLOMA TEKNOLOGI FILEM #",
+      "codeText": "FF121 / UE4213002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF121.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF121"
+    },
+    {
+      "code": "HM110",
+      "name": "DIPLOMA PENGURUSAN HOTEL",
+      "codeText": "HM110 / UE4811002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM110"
+    },
+    {
+      "code": "HM111",
+      "name": "DIPLOMA PENGURUSAN PELANCONGAN",
+      "codeText": "HM111 / UE4812001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM111"
+    },
+    {
+      "code": "HM112",
+      "name": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+      "codeText": "HM112 / UE4811004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM112"
+    },
+    {
+      "code": "HM115",
+      "name": "DIPLOMA SENI KULINARI",
+      "codeText": "HM115 / UE4811004",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM115.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM115"
+    },
+    {
+      "code": "HM116",
+      "name": "DIPLOMA SENI PASTRI",
+      "codeText": "HM116 / UE4811001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM116.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM116"
+    },
+    {
+      "code": "HS110",
+      "name": "DIPLOMA KEJURURAWATAN",
+      "codeText": "HS110 / UE4723001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS110"
+    },
+    {
+      "code": "HS111",
+      "name": "DIPLOMA TEKNOLOGI MAKMAL PERUBATAN",
+      "codeText": "HS111 / UE4725001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS111"
+    },
+    {
+      "code": "HS112",
+      "name": "DIPLOMA PENGIMEJAN PERUBATAN",
+      "codeText": "HS112 / UE4725002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS112"
+    },
+    {
+      "code": "HS113",
+      "name": "DIPLOMA KESIHATAN PERSEKITARAN",
+      "codeText": "HS113 / UE4422001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS113.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS113"
+    },
+    {
+      "code": "HS114",
+      "name": "DIPLOMA FISIOTERAPI",
+      "codeText": "HS114 / UE4726002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS114.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS114"
+    },
+    {
+      "code": "HS115",
+      "name": "DIPLOMA PEMULIHAN CARA KERJA",
+      "codeText": "HS115 / UE4726001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS115.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS115"
+    },
+    {
+      "code": "IC110",
+      "name": "DIPLOMA MUAMALAT",
+      "codeText": "IC110 / UE4343005",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC110"
+    },
+    {
+      "code": "IC120",
+      "name": "DIPLOMA PENGURUSAN HALAL",
+      "codeText": "IC120 / UE4221001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC120"
+    },
+    {
+      "code": "IC130",
+      "name": "DIPLOMA PENDIDIKAN ISLAM #",
+      "codeText": "IC130 / UE4146001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC130.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC130"
+    },
+    {
+      "code": "LG120",
+      "name": "DIPLOMA BAHASA INGGERIS KOMUNIKASI PROFESIONAL #",
+      "codeText": "LG120 / UE4321001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG120.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-LG120"
+    },
+    {
+      "code": "MC110",
+      "name": "DIPLOMA KOMUNIKASI DAN MEDIA",
+      "codeText": "MC110 / UE4321001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC110"
+    },
+    {
+      "code": "MC112",
+      "name": "DIPLOMA TEKNOLOGI KOMUNIKASI MEDIA DIGITAL",
+      "codeText": "MC112 / UE4213003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC112.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC112"
+    },
+    {
+      "code": "MU110",
+      "name": "DIPLOMA SENI MUZIK #",
+      "codeText": "MU110 / UE4212001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MU110"
+    },
+    {
+      "code": "MU111",
+      "name": "DIPLOMA PRODUKSI AUDIO DIGITAL #",
+      "codeText": "MU111 / UE4212005",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MU111"
+    },
+    {
+      "code": "PH110",
+      "name": "DIPLOMA FARMASI",
+      "codeText": "PH110 / UE4727001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PH110"
+    },
+    {
+      "code": "SI110",
+      "name": "DIPLOMA PENGURUSAN MAKLUMAT",
+      "codeText": "SI110 / UE4322001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI110.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SI110"
+    },
+    {
+      "code": "SI144",
+      "name": "DIPLOMA INFORMATIK PERPUSTAKAAN",
+      "codeText": "SI144 / UE4322003",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI144.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SI144"
+    },
+    {
+      "code": "SR111",
+      "name": "DIPLOMA PENGURUSAN SUKAN DAN REKREASI",
+      "codeText": "SR111 / UE4813002",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR111.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SR111"
+    },
+    {
+      "code": "SR113",
+      "name": "DIPLOMA PENGAJIAN SUKAN",
+      "codeText": "SR113 / UE4813001",
+      "level": "DIPLOMA",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR113.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SR113"
+    },
+    {
+      "code": "AC240",
+      "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+      "codeText": "AC240 / UE6314001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AC240"
+    },
+    {
+      "code": "AD233",
+      "name": "SARJANA MUDA SENI REKA PERMAINAN KREATIF (KEPUJIAN) #",
+      "codeText": "AD233 / UE6214005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD233.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD233"
+    },
+    {
+      "code": "AD234",
+      "name": "SARJANA MUDA SENI REKA GERAK KREATIF (KEPUJIAN) #",
+      "codeText": "AD234 / UE6214007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD234.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD234"
+    },
+    {
+      "code": "AD248",
+      "name": "SARJANA MUDA SENI HALUS (KEPUJIAN) #",
+      "codeText": "AD248 / UE6211001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD248.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD248"
+    },
+    {
+      "code": "AD250",
+      "name": "SARJANA MUDA TEKNOLOGI PERCETAKAN (KEPUJIAN) #",
+      "codeText": "AD250 / UE6213003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD250.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD250"
+    },
+    {
+      "code": "AD252",
+      "name": "SARJANA MUDA PENGAJIAN BUDAYA VISUAL (KEPUJIAN) #",
+      "codeText": "AD252 / UE6213005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD252.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD252"
+    },
+    {
+      "code": "AD261",
+      "name": "SARJANA MUDA SENI REKA GRAFIK (KEPUJIAN) #",
+      "codeText": "AD261 / UE6213002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD261.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD261"
+    },
+    {
+      "code": "AD262",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) #",
+      "codeText": "AD262 / UE6215001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD262"
+    },
+    {
+      "code": "AD263",
+      "name": "SARJANA MUDA SENI REKA TEKNOLOGI BARANG KEMAS (KEPUJIAN) #",
+      "codeText": "AD263 / UE6215002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD263.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD263"
+    },
+    {
+      "code": "AD264",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA PERINDUSTRIAN (KEPUJIAN) #",
+      "codeText": "AD264 / UE6214001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD264.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD264"
+    },
+    {
+      "code": "AD265",
+      "name": "SARJANA MUDA SERAMIK PERINDUSTRIAN (KEPUJIAN) #",
+      "codeText": "AD265 / UE6215003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD265.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD265"
+    },
+    {
+      "code": "AD266",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) #",
+      "codeText": "AD266 / UE6214002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD266"
+    },
+    {
+      "code": "AD267",
+      "name": "SARJANA MUDA FOTOMEDIA KREATIF (KEPUJIAN) #",
+      "codeText": "AD267 / UE6213001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD267.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD267"
+    },
+    {
+      "code": "AM235",
+      "name": "SARJANA MUDA PENTADBIRAN KORPORAT (KEPUJIAN)",
+      "codeText": "AM235 / UE6345005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM235.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AM235"
+    },
+    {
+      "code": "AM236",
+      "name": "SARJANA MUDA PENTADBIRAN ALAM SEKITAR (KEPUJIAN)",
+      "codeText": "AM236 / UE6345011",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM236.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AM236"
+    },
+    {
+      "code": "AM238",
+      "name": "SARJANA MUDA SAINS PENTADBIRAN (KEPUJIAN)",
+      "codeText": "AM238 / UE6345006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM238.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AM238"
+    },
+    {
+      "code": "AS211",
+      "name": "SARJANA MUDA SAINS BIOLOGI (KEPUJIAN)",
+      "codeText": "AS211 / UE6421001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS211.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS211"
+    },
+    {
+      "code": "AS213",
+      "name": "SARJANA MUDA SAINS FIZIK (KEPUJIAN)",
+      "codeText": "AS213 / UE6441001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS213.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS213"
+    },
+    {
+      "code": "AS239",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI HIGIENE INDUSTRI DAN KESELAMATAN",
+      "codeText": "AS239 / UE6862002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS239.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS239"
+    },
+    {
+      "code": "AS242",
+      "name": "SARJANA MUDA SAINS KIMIA (KEPUJIAN)",
+      "codeText": "AS242 / UE6422001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS242.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS242"
+    },
+    {
+      "code": "AS249",
+      "name": "SARJANA MUDA SAINS TEKNOLOGI PERSEKITARAN DENGAN KEPUJIAN",
+      "codeText": "AS249 / UE6422001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS249.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS249"
+    },
+    {
+      "code": "AS255",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN BIODIVERSITI",
+      "codeText": "AS255 / UE6421002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS255.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS255"
+    },
+    {
+      "code": "AS256",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI MARIN LESTARI",
+      "codeText": "AS256 / UE6525001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS256.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS256"
+    },
+    {
+      "code": "AS257",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MIKROBIOLOGI GUNAAN",
+      "codeText": "AS257 / UE6421003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS257.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS257"
+    },
+    {
+      "code": "AS258",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) EKO-TEKNOLOGI",
+      "codeText": "AS258 / UE6851001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS258.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS258"
+    },
+    {
+      "code": "AS260",
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "codeText": "AS260 / UE6542001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS260.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS260"
+    },
+    {
+      "code": "AS263",
+      "name": "SARJANA MUDA TEKNOLOGI POLIMER KEJURUTERAAN DENGAN KEPUJIAN",
+      "codeText": "AS263 / UE6545003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS263.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS263"
+    },
+    {
+      "code": "AS264",
+      "name": "SARJANA MUDA SAINS BIOMOLEKUL (KEPUJIAN)",
+      "codeText": "AS264 / UE6421004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS264.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS264"
+    },
+    {
+      "code": "AS265",
+      "name": "SARJANA MUDA SAINS KIMIA GUNAAN DENGAN KEPUJIAN",
+      "codeText": "AS265 / UE6545004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS265.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS265"
+    },
+    {
+      "code": "AS266",
+      "name": "SARJANA MUDA SAINS DAN TEKNOLOGI MAKANAN DENGAN KEPUJIAN",
+      "codeText": "AS266 / UE6541001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS266"
+    },
+    {
+      "code": "AS270",
+      "name": "SARJANA MUDA TEKNOLOGI SAINS BAHAN DENGAN KEPUJIAN",
+      "codeText": "AS270 / UE6527001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS270.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS270"
+    },
+    {
+      "code": "AS271",
+      "name": "SARJANA MUDA SAINS FIZIK INDUSTRI (KEPUJIAN)",
+      "codeText": "AS271 / UE6545001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS271.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS271"
+    },
+    {
+      "code": "AS273",
+      "name": "SARJANA MUDA SAINS KIMIA (ANALISIS FORENSIK) DENGAN KEPUJIAN",
+      "codeText": "AS273 / UE6442002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS273.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS273"
+    },
+    {
+      "code": "AS277",
+      "name": "SARJANA MUDA TEKNOLOGI PERABOT (KEPUJIAN)",
+      "codeText": "AS277 / UE6543001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS277.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS277"
+    },
+    {
+      "code": "AT228",
+      "name": "SARJANA MUDA TEKNOLOGI PINTAR PENGELUARAN TANAMAN DENGAN KEPUJIAN",
+      "codeText": "AT228 / UE6621001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT228.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT228"
+    },
+    {
+      "code": "AT234",
+      "name": "SARJANA MUDA SAINS TEKNOLOGI HORTIKULTUR (KEPUJIAN)",
+      "codeText": "AT234 / UE6622001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT234.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT234"
+    },
+    {
+      "code": "AT240",
+      "name": "SARJANA MUDA TEKNOLOGI PENGURUSAN PERLADANGAN DENGAN KEPUJIAN",
+      "codeText": "AT240 / UE6545002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT240"
+    },
+    {
+      "code": "AT242",
+      "name": "SARJANA MUDA SAINS AGRONOMI DENGAN KEPUJIAN",
+      "codeText": "AT242 / UE6620003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT242.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT242"
+    },
+    {
+      "code": "AT243",
+      "name": "SARJANA MUDA SAINS PERNIAGAANTANI (KEPUJIAN)",
+      "codeText": "AT243 / UE6620001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT243.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT243"
+    },
+    {
+      "code": "AT246",
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI TUMBUHAN DENGAN KEPUJIAN",
+      "codeText": "AT246 / UE6620002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AT246.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AT246"
+    },
+    {
+      "code": "BA251",
+      "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN",
+      "codeText": "BA251 / UE6343005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA251.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA251"
+    },
+    {
+      "code": "BA252",
+      "name": "SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN)",
+      "codeText": "BA252 / UE6342002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA252.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA252"
+    },
+    {
+      "code": "BA262",
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN)",
+      "codeText": "BA262 / UE6345007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA262"
+    },
+    {
+      "code": "BA263",
+      "name": "SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN)",
+      "codeText": "BA263 / UE6340003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA263.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA263"
+    },
+    {
+      "code": "BA264",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN)",
+      "codeText": "BA264 / UE6345009",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA264.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA264"
+    },
+    {
+      "code": "BA265",
+      "name": "SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN)",
+      "codeText": "BA265 / UE6345010",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA265.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA265"
+    },
+    {
+      "code": "BA266",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN)",
+      "codeText": "BA266 / UE6345008",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA266"
+    },
+    {
+      "code": "BA270",
+      "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+      "codeText": "BA270 / UE6342001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA270.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA270"
+    },
+    {
+      "code": "BA271",
+      "name": "SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN)",
+      "codeText": "BA271 / UE6343002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA271.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA271"
+    },
+    {
+      "code": "BA272",
+      "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+      "codeText": "BA272 / UE6343001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA272.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA272"
+    },
+    {
+      "code": "BA273",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN)",
+      "codeText": "BA273 / UE6345002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA273.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA273"
+    },
+    {
+      "code": "BA274",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+      "codeText": "BA274 / UE6345003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA274.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA274"
+    },
+    {
+      "code": "BA275",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN)",
+      "codeText": "BA275 / UE6341001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA275.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA275"
+    },
+    {
+      "code": "BA276",
+      "name": "SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN)",
+      "codeText": "BA276 / UE6345001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA276.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA276"
+    },
+    {
+      "code": "BA277",
+      "name": "SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN)",
+      "codeText": "BA277 / UE6840001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA277.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA277"
+    },
+    {
+      "code": "BA279",
+      "name": "SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN)",
+      "codeText": "BA279 / UE6343003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA279.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA279"
+    },
+    {
+      "code": "BA280",
+      "name": "SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN)",
+      "codeText": "BA280 / UE6340002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-BA280.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA280"
+    },
+    {
+      "code": "BE220",
+      "name": "SARJANA MUDA SAINS UKUR DAN GEOMATIK (KEPUJIAN)",
+      "codeText": "BE220 / UE6581004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE220.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE220"
+    },
+    {
+      "code": "BE221",
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH (KEPUJIAN)",
+      "codeText": "BE221 / UE6581003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE221.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE221"
+    },
+    {
+      "code": "BE243",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SENIBINA #",
+      "codeText": "BE243* / UE6581005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE243"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE243"
+    },
+    {
+      "code": "BE247",
+      "name": "SARJANA MUDA SENIBINA DALAMAN (KEPUJIAN) #",
+      "codeText": "BE247 / UE6214006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE247.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE247"
+    },
+    {
+      "code": "BE248",
+      "name": "SARJANA MUDA SENIBINA LANDSKAP (KEPUJIAN)",
+      "codeText": "BE248 / UE6581002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE248.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE248"
+    },
+    {
+      "code": "BE249",
+      "name": "SARJANA MUDA UKUR BANGUNAN (KEPUJIAN)",
+      "codeText": "BE249 / UE6526001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE249.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE249"
+    },
+    {
+      "code": "BE252",
+      "name": "SARJANA MUDA PENGURUSAN TAMAN DAN AMENITI (KEPUJIAN)",
+      "codeText": "BE252 / UE6341002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE252.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE252"
+    },
+    {
+      "code": "BE254",
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "codeText": "BE254 / UE6526002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE254.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE254"
+    },
+    {
+      "code": "BE255",
+      "name": "SARJANA MUDA PENGURUSAN HARTA TANAH DENGAN KEPUJIAN",
+      "codeText": "BE255 / UE6341002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE255.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE255"
+    },
+    {
+      "code": "BE266",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI PEMBINAAN",
+      "codeText": "BE266 / UE6582001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE266"
+    },
+    {
+      "code": "BE267",
+      "name": "SARJANA MUDA SAINS GUNAAN PENGURUSAN PEMBINAAN DENGAN KEPUJIAN",
+      "codeText": "BE267 / UE6526003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BE267.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BE246"
+    },
+    {
+      "code": "CS240",
+      "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+      "codeText": "CS240 / UE6481002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS240"
+    },
+    {
+      "code": "CS248",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN",
+      "codeText": "CS248 / UE6461002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS248.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS248"
+    },
+    {
+      "code": "CS249",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK",
+      "codeText": "CS249 / UE6461001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS249.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS249"
+    },
+    {
+      "code": "CS250",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+      "codeText": "CS250 / UE6481001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS250.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS230"
+    },
+    {
+      "code": "CS251",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN NETSENTRIK",
+      "codeText": "CS251 / UE6481007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS251.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS251"
+    },
+    {
+      "code": "CS253",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MULTIMEDIA",
+      "codeText": "CS253 / UE6481003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS253.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS253"
+    },
+    {
+      "code": "CS255",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER",
+      "codeText": "CS255 / UE6481004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS255.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS255"
+    },
+    {
+      "code": "CS259",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM PINTAR",
+      "codeText": "CS259 / UE6481006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS259.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS259"
+    },
+    {
+      "code": "CS261",
+      "name": "SARJANA MUDA STATISTIK DATA ANALITIK (KEPUJIAN)",
+      "codeText": "CS261 / UE6462001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS261.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS261"
+    },
+    {
+      "code": "CS262",
+      "name": "SARJANA MUDA SAINS AKTUARI (KEPUJIAN)",
+      "codeText": "CS262 / UE6462002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS262"
+    },
+    {
+      "code": "CS264",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "codeText": "CS264 / UE6482001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS264.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS264"
+    },
+    {
+      "code": "CS266",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM MAKLUMAT",
+      "codeText": "CS266 / UE6481005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS266"
+    },
+    {
+      "code": "CS267",
+      "name": "SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN)",
+      "codeText": "CS267 / UE6461005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS267.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS267"
+    },
+    {
+      "code": "CS270",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+      "codeText": "CS270 / UE6481008",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS270.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS270"
+    },
+    {
+      "code": "DS240",
+      "name": "SARJANA MUDA PEMBEDAHAN PERGIGIAN #",
+      "codeText": "DS240 / UE6724001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-DS240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-DS240"
+    },
+    {
+      "code": "EC211",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PENGURUSAN ASET) DENGAN KEPUJIAN",
+      "codeText": "EC211 / UE6526006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC211.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EC211"
+    },
+    {
+      "code": "EC222",
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "codeText": "EC222 / UE6526004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC222.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EC222"
+    },
+    {
+      "code": "EC223",
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM (INFRASTRUKTUR) DENGAN KEPUJIAN",
+      "codeText": "EC223 / UE6526005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC223.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EC223"
+    },
+    {
+      "code": "EC224",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+      "codeText": "EC224 / UE6526008",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC224.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EC224"
+    },
+    {
+      "code": "EC240",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (INFRASTRUKTUR REL) DENGAN KEPUJIAN",
+      "codeText": "EC240 / UE6526007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EC240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EC240"
+    },
+    {
+      "code": "ED241",
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA #",
+      "codeText": "ED241 / UE6145003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED241.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED241"
+    },
+    {
+      "code": "ED242",
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN SENI DAN SENIREKA #",
+      "codeText": "ED242 / UE6145001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED242.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED242"
+    },
+    {
+      "code": "ED246",
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN JASMANI DAN KESIHATAN #",
+      "codeText": "ED246 / UE6145002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED246.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED246"
+    },
+    {
+      "code": "ED267",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM BIOLOGI (KEPUJIAN) #",
+      "codeText": "ED267 / UE6145004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED267.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED247"
+    },
+    {
+      "code": "ED268",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM FIZIK (KEPUJIAN) #",
+      "codeText": "ED268 / UE6145005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED268.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED248"
+    },
+    {
+      "code": "ED269",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM MATEMATIK (KEPUJIAN) #",
+      "codeText": "ED269 / UE6145007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED269.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED249"
+    },
+    {
+      "code": "ED270",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM KIMIA (KEPUJIAN) #",
+      "codeText": "ED270 / UE6145006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-ED270.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-ED260"
+    },
+    {
+      "code": "EE211",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (ELEKTRONIK INDUSTRI) DENGAN KEPUJIAN",
+      "codeText": "EE211 / UE6523003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE211.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE211"
+    },
+    {
+      "code": "EE212",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+      "codeText": "EE212 / UE6522002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE212.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE212"
+    },
+    {
+      "code": "EE222",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "codeText": "EE222 / UE6523001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE222.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE222"
+    },
+    {
+      "code": "EE223",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "codeText": "EE223 / UE6522001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE223.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE223"
+    },
+    {
+      "code": "EE255",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (SISTEM PINTAR ELEKTRONIK) DENGAN KEPUJIAN",
+      "codeText": "EE255 / UE6523005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE255.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE255"
+    },
+    {
+      "code": "EE260",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+      "codeText": "EE260 / UE6523002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE260.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE260"
+    },
+    {
+      "code": "EE270",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PENDIGITALAN DAN AUTOMASI) DENGAN KEPUJIAN",
+      "codeText": "EE270 / UE6523004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EE270.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EE270"
+    },
+    {
+      "code": "EH230",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "codeText": "EH230 / UE6524001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH230.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EH220"
+    },
+    {
+      "code": "EH225",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (PERSEKITARAN) DENGAN KEPUJIAN",
+      "codeText": "EH225 / UE6524002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH225.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EH225"
+    },
+    {
+      "code": "EH253",
+      "name": "SARJANA MUDA KEJURUTERAAN MINYAK DAN GAS DENGAN KEPUJIAN",
+      "codeText": "EH253 / UE6524003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EH253.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EH243"
+    },
+    {
+      "code": "EM222",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "codeText": "EM222 / UE6521001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM222.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EM222"
+    },
+    {
+      "code": "EM242",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKATRONIK DENGAN KEPUJIAN",
+      "codeText": "EM242 / UE6521004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM242.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EM242"
+    },
+    {
+      "code": "EM243",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN PEMBUATAN DENGAN KEPUJIAN",
+      "codeText": "EM243 / UE6521003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM243.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EM243"
+    },
+    {
+      "code": "EM245",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "codeText": "EM245 / UE6521002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM245.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EM245"
+    },
+    {
+      "code": "EM246",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (KEPUJIAN)",
+      "codeText": "EM246 / UE6521005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-EM246.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-EM246"
+    },
+    {
+      "code": "FF237",
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI KREATIF (KEPUJIAN) PRODUKSI FILEM",
+      "codeText": "FF237 / UE6310003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF237.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF237"
+    },
+    {
+      "code": "FF240",
+      "name": "SARJANA MUDA PENGARAHAN FILEM (KEPUJIAN)#",
+      "codeText": "FF240 / UE6212003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF240"
+    },
+    {
+      "code": "FF241",
+      "name": "SARJANA MUDA SINEMATOGRAFI (KEPUJIAN)#",
+      "codeText": "FF241 / UE6213004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF241.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF241"
+    },
+    {
+      "code": "FF242",
+      "name": "SARJANA MUDA PENULISAN SKRIN (KEPUJIAN)",
+      "codeText": "FF242 / UE6222002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF242.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF242"
+    },
+    {
+      "code": "FF244",
+      "name": "SARJANA MUDA PERSEMBAHAN TEATER (KEPUJIAN)",
+      "codeText": "FF244 / UE6212004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF244.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF234"
+    },
+    {
+      "code": "FF245",
+      "name": "SARJANA MUDA REKAAN TEATERIKAL (KEPUJIAN)",
+      "codeText": "FF245 / UE6212005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF245.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF235"
+    },
+    {
+      "code": "FF246",
+      "name": "SARJANA MUDA PENGURUSAN SENI (KEPUJIAN)",
+      "codeText": "FF246 / UE6310004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF246.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF246"
+    },
+    {
+      "code": "FF248",
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 2D (KEPUJIAN) #",
+      "codeText": "FF248 / UE6310001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF248.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF238"
+    },
+    {
+      "code": "FF249",
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 3D (KEPUJIAN) #",
+      "codeText": "FF249 / UE6310002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF249.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF239"
+    },
+    {
+      "code": "FF252",
+      "name": "SARJANA MUDA PENULISAN KREATIF (KEPUJIAN)",
+      "codeText": "FF252 / UE6222001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-FF252.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-FF252"
+    },
+    {
+      "code": "HM252",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN PERKHIDMATAN MAKANAN DENGAN KEUSAHAWANAN",
+      "codeText": "HM252 / UE6811004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM252.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM252"
+    },
+    {
+      "code": "HM260",
+      "name": "SARJANA MUDA SAINS PENGURUSAN HOSPITALITI (KEPUJIAN)",
+      "codeText": "HM260 / UE6811001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM260.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM260"
+    },
+    {
+      "code": "HM261",
+      "name": "SARJANA MUDA SAINS PENGURUSAN PELANCONGAN (KEPUJIAN)",
+      "codeText": "HM261 / UE6812001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM261.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM261"
+    },
+    {
+      "code": "HM262",
+      "name": "SARJANA MUDA SAINS PENGURUSAN PERKHIDMATAN MAKANAN (KEPUJIAN)",
+      "codeText": "HM262 / UE6811002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM262"
+    },
+    {
+      "code": "HM265",
+      "name": "SARJANA MUDA SAINS PENGURUSAN SENI KULINARI (KEPUJIAN)",
+      "codeText": "HM265 / UE6811003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HM265.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HM265"
+    },
+    {
+      "code": "HS241",
+      "name": "SARJANA MUDA TEKNOLOGI MAKMAL PERUBATAN (KEPUJIAN)",
+      "codeText": "HS241 / UE6725002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS241.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS241"
+    },
+    {
+      "code": "HS243",
+      "name": "SARJANA MUDA KESIHATAN DAN KESELAMATAN PERSEKITARAN (KEPUJIAN)",
+      "codeText": "HS243 / UE6862001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS243.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS243"
+    },
+    {
+      "code": "HS257",
+      "name": "SARJANA MUDA DIETETIK (KEPUJIAN)",
+      "codeText": "HS257 / UE6726001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS257.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS257"
+    },
+    {
+      "code": "HS260",
+      "name": "SARJANA MUDA KEJURURAWATAN (KEPUJIAN)",
+      "codeText": "HS260 / UE6723001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS260.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS260"
+    },
+    {
+      "code": "HS262",
+      "name": "SARJANA MUDA PENGIMEJAN PERUBATAN (KEPUJIAN)",
+      "codeText": "HS262 / UE6725001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS262"
+    },
+    {
+      "code": "HS264",
+      "name": "SARJANA MUDA FISIOTERAPI (KEPUJIAN)",
+      "codeText": "HS264 / UE6726002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS264.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS264"
+    },
+    {
+      "code": "HS265",
+      "name": "SARJANA MUDA PEMULIHAN CARA KERJA(KEPUJIAN)",
+      "codeText": "HS265 / UE6726003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS265.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS265"
+    },
+    {
+      "code": "HS266",
+      "name": "SARJANA MUDA OPTOMETRI (KEPUJIAN)",
+      "codeText": "HS266 / UE6726004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-HS266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-HS266"
+    },
+    {
+      "code": "IC210",
+      "name": "SARJANA MUDA MUAMALAT (KEPUJIAN)",
+      "codeText": "IC210 / UE6343004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC210.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC210"
+    },
+    {
+      "code": "IC220",
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI HALAL (KEPUJIAN)",
+      "codeText": "IC220 / UE6345012",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-IC220.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-IC220"
+    },
+    {
+      "code": "LG240",
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS UNTUK KOMUNIKASI PROFESIONAL",
+      "codeText": "LG240 / UE6224001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-LG240"
+    },
+    {
+      "code": "LG241",
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA MELAYU UNTUK KOMUNIKASI PROFESIONAL #",
+      "codeText": "LG241 / UE6224003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG241.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-LG241"
+    },
+    {
+      "code": "LG242",
+      "name": "SARJANA MUDA BAHASA GUNAAN (KEPUJIAN) BAHASA ARAB KOMUNIKASI PROFESIONAL",
+      "codeText": "LG242 / UE6224004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LG242.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-LG242"
+    },
+    {
+      "code": "LG243",
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI ANTARA BUDAYA",
+      "codeText": "LG243 / UE6224002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UiTM-LG243.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UiTM-LG243"
+    },
+    {
+      "code": "LW224",
+      "name": "SARJANA MUDA UNDANG-UNDANG (KEPUJIAN) #",
+      "codeText": "LW224 / UE6380001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-LW224.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-LW224"
+    },
+    {
+      "code": "MBBS240",
+      "name": "SARJANA MUDA PERUBATAN DAN SARJANA MUDA PEMBEDAHAN #",
+      "codeText": "MBBS240 / UE6721001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MBBS240.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": null
+    },
+    {
+      "code": "MC261",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (KEWARTAWANAN) (KEPUJIAN)",
+      "codeText": "MC261 / UE6321005",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC261.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC241"
+    },
+    {
+      "code": "MC262",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERHUBUNGAN AWAM) (KEPUJIAN)",
+      "codeText": "MC262 / UE6321007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC242"
+    },
+    {
+      "code": "MC263",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENYIARAN) (KEPUJIAN)",
+      "codeText": "MC263 / UE6321008",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC263.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC243"
+    },
+    {
+      "code": "MC264",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERIKLANAN) (KEPUJIAN)",
+      "codeText": "MC264 / UE6321010",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC264.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC244"
+    },
+    {
+      "code": "MC265",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENERBITAN) (KEPUJIAN)",
+      "codeText": "MC265 / UE6321009",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC265.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC245"
+    },
+    {
+      "code": "MC266",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (LATIHAN INSTRUKSIONAL) (KEPUJIAN)",
+      "codeText": "MC266 / UE6321006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC266.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC246"
+    },
+    {
+      "code": "MC267",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (KOMUNIKASI ANTARAPERSONAL) (KEPUJIAN)",
+      "codeText": "MC267 / UE6321004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC267.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC247"
+    },
+    {
+      "code": "MC268",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENGURUSAN KOMUNIKASI ORGANISASI) (KEPUJIAN)",
+      "codeText": "MC268 / UE6321003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC268.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC248"
+    },
+    {
+      "code": "MC269",
+      "name": "SARJANA MUDA (PRODUKSI MEDIA DIGITAL) (KEPUJIAN)",
+      "codeText": "MC269 / UE6321002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MC269.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MC249"
+    },
+    {
+      "code": "MU221",
+      "name": "SARJANA MUDA SENI MUZIK KOMPOSISI (KEPUJIAN) #",
+      "codeText": "MU221 / UE6212001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU221.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MU221"
+    },
+    {
+      "code": "MU222",
+      "name": "SARJANA MUDA SENI MUZIK (KEPUJIAN) PERSEMBAHAN #",
+      "codeText": "MU222 / UE6212002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU222.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MU222"
+    },
+    {
+      "code": "MU223",
+      "name": "SARJANA MUDA PERNIAGAAN MUZIK (KEPUJIAN) #",
+      "codeText": "MU223 / UE6340001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU223.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MU223"
+    },
+    {
+      "code": "MU230",
+      "name": "SARJANA MUDA PENDIDIKAN SENI MUZIK (KEPUJIAN) #",
+      "codeText": "MU230 / UE6146001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-MU230.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-MU230"
+    },
+    {
+      "code": "PH260",
+      "name": "SARJANA MUDA FARMASI DENGAN KEPUJIAN #",
+      "codeText": "PH260 / UE6727001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-PH260.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-PH240"
+    },
+    {
+      "code": "SI260",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN PERPUSTAKAAN",
+      "codeText": "SI260 / UE6322003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI260.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SI260"
+    },
+    {
+      "code": "SI261",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN REKOD",
+      "codeText": "SI261 / UE6322001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI261.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SI261"
+    },
+    {
+      "code": "SI262",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN SISTEM MAKLUMAT",
+      "codeText": "SI262 / UE6322002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI262.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SI262"
+    },
+    {
+      "code": "SI263",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN KANDUNGAN MAKLUMAT",
+      "codeText": "SI263 / UE6322004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SI263.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SI263"
+    },
+    {
+      "code": "SR241",
+      "name": "SARJANA MUDA PENGURUSAN SUKAN (KEPUJIAN)",
+      "codeText": "SR241 / UE6813002",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR241.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SR241"
+    },
+    {
+      "code": "SR243",
+      "name": "SARJANA MUDA SAINS SUKAN (KEPUJIAN)",
+      "codeText": "SR243 / UE6813001",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR243.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SR243"
+    },
+    {
+      "code": "SR245",
+      "name": "SARJANA MUDA KESIHATAN DAN KECERGASAN (KEPUJIAN)",
+      "codeText": "SR245 / UE6813003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-SR245.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-SR245"
+    },
+    {
+      "code": "AS292",
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)",
+      "codeText": "AS292 / UE6545006",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS292.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS292"
+    },
+    {
+      "code": "AS293",
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "codeText": "AS293 / UE6545007",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AS293.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AS293"
+    },
+    {
+      "code": "BA290",
+      "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN DAN SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN",
+      "codeText": "BA290 / UE6340004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA290.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA290"
+    },
+    {
+      "code": "AD292",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN #",
+      "codeText": "AD292 / UE6214003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD290.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD290"
+    },
+    {
+      "code": "AD293",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN) DAN SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN #",
+      "codeText": "AD293 / UE6214004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AD291.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AD291"
+    },
+    {
+      "code": "CS290",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN DAN SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN",
+      "codeText": "CS290 / UE6461004",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS290.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS290"
+    },
+    {
+      "code": "CS291",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIAN",
+      "codeText": "CS291 / UE6462003",
+      "level": "BACHELOR_DEGREE",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-CS291.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-CS291"
+    },
+    {
+      "code": "AC151",
+      "name": "ACCA FOUNDATION IN ACCOUNTANCY (ACCA FIA) #",
+      "codeText": "AC151",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC151.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AC151.pdf"
+    },
+    {
+      "code": "AC551",
+      "name": "THE ASSOCIATION OF CHARTERED CERTIFIED ACCOUNTANTS (UK)(ACCA) #",
+      "codeText": "AC551",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AC551.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AC551.pdf"
+    },
+    {
+      "code": "AM550",
+      "name": "The Institute of Chartered Secretaries and Administration (UK) (ICSA) #",
+      "codeText": "AM550",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-AM550.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-AM550"
+    },
+    {
+      "code": "BA551",
+      "name": "Chartered Institute of Marketing (CIM) (UK) #",
+      "codeText": "BA551",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA551.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA551"
+    },
+    {
+      "code": "BA552",
+      "name": "Chartered Institute of Logistics and Transport (UK) (CILT) #",
+      "codeText": "BA552",
+      "level": "OTHER",
+      "links": [
+        "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-BA552.pdf"
+      ],
+      "parent": "https://pengambilan.uitm.edu.my/index.php/e-aplikasi/e-syarat",
+      "legacyLink": "https://afb.my/UITM-BA552"
+    }
+  ],
+  "campusDocuments": [
+    {
+      "label": "1 Taburan Kampus Mengikut Program Pra Diploma Muat Turun",
+      "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-PRA-DIPLOMA.pdf"
+    },
+    {
+      "label": "2 Taburan Kampus Mengikut Program Diploma Muat Turun",
+      "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-DIPLOMA.pdf"
+    },
+    {
+      "label": "3 Taburan Kampus Mengikut Program Sarjana Muda Muat Turun",
+      "url": "https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-TABURAN-SARJANA-MUDA.pdf"
+    }
+  ]
+}

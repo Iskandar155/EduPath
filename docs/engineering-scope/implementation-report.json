@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-03",
+  "task": "Extend the existing four-field implementation with Engineering, without rebuilding it.",
+  "filesModified": [
+    "shared/studentScope.js",
+    "shared/studentProgrammeScope.json",
+    "server/roadmapEngine.js",
+    "server/roadmapRoutes.js",
+    "server/catalogue.js",
+    "server/index.js",
+    "src/EducationRoadmap.jsx",
+    "src/CareerAssessment.jsx",
+    "src/StudentScopeNotice.jsx",
+    "tests/node/studentScope.test.js",
+    "scripts/test-student-scope.js"
+  ],
+  "filesAdded": [
+    "scripts/audit-engineering-scope.js"
+  ],
+  "generatedReports": [
+    "docs/engineering-scope/baseline.json",
+    "docs/engineering-scope/programme-audit.json",
+    "docs/engineering-scope/live/audit.json"
+  ],
+  "field": {
+    "key": "ENGINEERING",
+    "parent": "ENGINEERING",
+    "en": "Engineering",
+    "bm": "Kejuruteraan",
+    "scopeVersion": "five-field-reference-v2"
+  },
+  "implementation": [
+    "Extended the existing central configuration and explicit programme manifest. No duplicate database category, programme or requirement.",
+    "Exact Engineering academic outcomes now render an Engineering roadmap directly. Technology/Business still require their existing subfield choice. Other predictions are never forced into Engineering.",
+    "Engineering flows through existing interest selectors, university filters, SPM targets, comparisons, roadmap layers and stored programme career lists.",
+    "Reviewed pending-field records can match the Engineering catalogue scope by exact identity instead of requiring a rewritten database category.",
+    "Engineering Technology is retained under the broad educational Engineering field where the actual award title is explicit. This is not equivalence of professional registration or accreditation.",
+    "New Engineering mappings include qualification-level identity guards. The 62 prior four-field manifest entries remain exactly unchanged.",
+    "Updated four-field-specific UI wording to supported-field wording in both languages. Existing styling/branding unchanged.",
+    "Admin endpoints retain full catalogue access. No approval workflow added."
+  ],
+  "programmeMappings": {
+    "totalNew": 73,
+    "UiTM": 26,
+    "UTHM": 23,
+    "UTM": 23,
+    "UPSI": 0,
+    "KPM": 1,
+    "visibleUniversityProgrammes": 68,
+    "visibleUniversityOfferings": 83,
+    "existingNationalPathway": "KPM Jurusan Kejuruteraan ID 457 is an existing matriculation option, not a fifth university.",
+    "fullRecordLevelEvidence": "programme-audit.json records name, code, level, fieldOfStudy, provider, campuses, durations, requirement conditions/routes/sources and current completeness for every inspected candidate."
+  },
+  "exclusionExamples": [
+    {
+      "codes": [
+        "BE126",
+        "AS263",
+        "BE266"
+      ],
+      "reason": "Construction/polymer/building technology awards with insufficient explicit evidence to assign Engineering safely."
+    },
+    {
+      "codes": [
+        "CS259",
+        "CS266",
+        "UA6481001"
+      ],
+      "reason": "Information-systems or educational-software qualifications are not automatically Engineering."
+    },
+    {
+      "codes": [
+        "UB6525002"
+      ],
+      "reason": "Professional Piloting award held out pending clarification of its engineering learning/career scope; no equivalence inferred from the umbrella award title."
+    },
+    {
+      "codes": [
+        "UT6146001",
+        "UT6146004",
+        "UT6146005"
+      ],
+      "reason": "Technology with Education awards, not automatically Engineering degrees."
+    },
+    {
+      "ids": [
+        21,
+        361,
+        413,
+        414
+      ],
+      "reason": "Software/data-engineering qualifications already mapped to Computing remain unchanged."
+    },
+    {
+      "ids": [
+        22
+      ],
+      "reason": "Archived sample record remains inactive; official civil engineering ID 326 is used."
+    },
+    {
+      "ids": [
+        472,
+        489
+      ],
+      "reason": "General STEM/STPM or Science Foundation is not automatically assigned to Engineering."
+    }
+  ],
+  "observedRoadmap": {
+    "subjectPackages": [
+      "Science Stream",
+      "Technical Stream"
+    ],
+    "postSpm": [
+      {
+        "id": 319,
+        "code": "UB4526001",
+        "name": "Diploma Kejuruteraan Awam"
+      },
+      {
+        "id": 457,
+        "name": "Jurusan Kejuruteraan (KPM)"
+      },
+      {
+        "id": 487,
+        "code": "PI009",
+        "name": "Asasi Kejuruteraan"
+      }
+    ],
+    "degrees": [
+      {
+        "id": 326,
+        "code": "UB6526001"
+      },
+      {
+        "id": 328,
+        "code": "UB6522001"
+      },
+      {
+        "id": 329,
+        "code": "UB6523005"
+      }
+    ],
+    "careers": "The three currently highest-ranked degrees above have no stored career names. The existing honest empty state is displayed; no careers are invented or copied from unrelated programmes.",
+    "progression": "Existing documented programme links only. Accepted qualification routes and AND/OR requirements remain unchanged. At most three recommendations per layer."
+  },
+  "verification": {
+    "unit": "PASS: 236 tests. Includes Engineering catalogue identity, unsupported/missing data, unchanged assessment analysis, exact academic parent, bilingual comparison and mocked save-handler tests.",
+    "frontendBuild": "PASS; existing >500 kB bundle warning remains.",
+    "liveApiBrowser": "PASS: all five fields, unchanged original-four programme choices/counts, Engineering comparisons with all four fields, university filters and empty states, exact stored requirements, admin access, seven existing historical records. BM/EN at 360, 768 and 1440 pixels.",
+    "spmBrowser": "PASS: scripts/test-spm-preparation.js; 13 offering audits, exact SPM subject/grade cards, programme switching, nested alternatives/counts, responsive bilingual comparison and saved-snapshot UI fixture.",
+    "integrity": "PASS: fingerprints match the pre-change baseline for all 20 Prisma models and the four protected algorithm/question/scoring source files. Original 62 mappings match byte-equivalent JSON content.",
+    "writes": "No real student assessment submission, profile edit, recommendation save, migration, seed or other database write executed. Save/recommendation creation logic tested against mocks."
+  },
+  "limitations": [
+    "UPSI has no confidently mapped Engineering award in the existing catalogue; its Engineering filter intentionally shows no matches.",
+    "UiTM EH230/EH253 and UTM Diploma in Electronic Engineering / Diploma in Chemical Engineering are mapped but remain excluded from active complete lists because campus information is absent.",
+    "KPM national matriculation has no university campus by design and remains an existing national-pathway option.",
+    "Missing career data for currently selected degree options produces the existing empty state.",
+    "No claim of current intake availability, accreditation, admission eligibility, specific engineering-specialisation assessment score or trained model was added."
+  ],
+  "databaseChanges": 0,
+  "commands": [
+    "npm test",
+    "npm run build",
+    "node scripts/audit-engineering-scope.js",
+    "node scripts/test-student-scope.js",
+    "node scripts/test-spm-preparation.js"
+  ],
+  "browserDependency": "Set EDUPATH_PLAYWRIGHT_MODULE to the existing installed Playwright index.mjs before running browser scripts.",
+  "url": "http://edupath.test:8080/student/roadmap"
+}

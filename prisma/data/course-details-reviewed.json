@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "offeringId": 281,
+      "provider": "UTHM",
+      "programmeName": "Diploma Kejuruteraan Awam",
+      "facts": {
+        "description": "Training in civil engineering practice, technical problem-solving and further study preparation.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=25&catid=9",
+        "sourceTitle": "Diploma Kejuruteraan Awam — UTHM programme information",
+        "sourceHash": "098b2d6faa6bc1ee154f4b923177631680e202792560502b24ba8b25395053c1",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 282,
+      "provider": "UTHM",
+      "programmeName": "Diploma Kejuruteraan Elektrik",
+      "facts": {
+        "description": "Training in electrical engineering for technical work and progression to further study.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=132&catid=9",
+        "sourceTitle": "Diploma Kejuruteraan Elektrik — UTHM programme information",
+        "sourceHash": "7a954b4ae9beda7118864294cdc01647060729b730d69ef6c875bec477ee3d8b",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 283,
+      "provider": "UTHM",
+      "programmeName": "Diploma Kejuruteraan Mekanikal",
+      "facts": {
+        "description": "Training in mechanical engineering techniques, practical problem-solving and professional practice.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=133&catid=9",
+        "sourceTitle": "Diploma Kejuruteraan Mekanikal — UTHM programme information",
+        "sourceHash": "5d1f9be24b1024d2cb92bef4cfe645d71571b1947809f5328229bfcac3afcbba",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 284,
+      "provider": "UTHM",
+      "programmeName": "Diploma Teknologi Maklumat",
+      "facts": {
+        "description": "Information technology training covering technical problem-solving, professional skills and further study preparation.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=144&catid=9",
+        "sourceTitle": "Diploma Teknologi Maklumat — UTHM programme information",
+        "sourceHash": "a864fe079e130622c08ceb255253e7591af46fd0c47e1fd479ee55f87cfba9d6",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 285,
+      "provider": "UTHM",
+      "programmeName": "Diploma Teknologi Animasi",
+      "facts": {
+        "description": "Animation technology training with practical skills for animation and related creative technology work.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=145&catid=9",
+        "sourceTitle": "Diploma Teknologi Animasi — UTHM programme information",
+        "sourceHash": "ba3d1ac5659e8fc089020ef2df87e82f54810306f1ff3c8c6155a91d248d4847",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 286,
+      "provider": "UTHM",
+      "programmeName": "Diploma Teknologi Kejuruteraan Kimia",
+      "facts": {
+        "description": "Training in chemical engineering technology combining theoretical and practical skills.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=147&catid=9",
+        "sourceTitle": "Diploma Teknologi Kejuruteraan Kimia — UTHM programme information",
+        "sourceHash": "ea3ce2842a10a548b0e518f80b53f80bfecf67d0a620289e6f99bb3aaf4f5104",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 287,
+      "provider": "UTHM",
+      "programmeName": "Diploma Sains Gunaan",
+      "facts": {
+        "description": "Applied science training combining theoretical knowledge, practical work and professional skills.",
+        "duration": "5 semesters",
+        "studyMode": "Full-Time",
+        "intake": "July/August"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?view=article&id=146&catid=9",
+        "sourceTitle": "Diploma Sains Gunaan — UTHM programme information",
+        "sourceHash": "af08e8082b214ddc618b663305acdf0273e27271243f18332841ed8ff6acf36e",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Quick Info: Duration 5 Semesters; Mode Full-Time; Intake July/August. Description summarises the programme-specific About/Course Aims sections. No academic session or campus is inferred.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "offeringId": 360,
+      "provider": "UTM",
+      "programmeName": "Foundation Programme",
+      "facts": {
+        "description": "Pre-university preparation in engineering, science and social science before further study.",
+        "duration": "1 year / 2 semesters",
+        "creditUnits": 50,
+        "applicationChannel": "Direct university application",
+        "applicationUrl": "https://space.utm.my/admission-apply-now/",
+        "applicationMethod": "Online application through the official SPACE UTM admissions page.",
+        "structure": "Two semesters. Physical Science, Life Science and Social Science alternatives; refer to the official curriculum for the subjects within each alternative."
+      },
+      "provenance": {
+        "sourceUrl": "https://space.utm.my/foundation/",
+        "sourceTitle": "SPACE UTM Foundation Programme",
+        "sourceHash": "c117626129e31e6e1c5e9ece83342b6971ffbf9389ab864099e8ed18247db2fa",
+        "verifiedAt": "2026-10-24T11:56:55.101Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "evidence": "Programme details, study mode and FAQ sections specify one year, two semesters, 50 credits and the official online application link. No application window or current session inferred.",
+        "status": "VERIFIED"
+      }
+    }
+  ]
+}

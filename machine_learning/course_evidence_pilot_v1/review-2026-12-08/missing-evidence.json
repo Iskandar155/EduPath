@@ -1,0 +1,614 @@
+[
+  {
+    "mappingKey": "413:375",
+    "subject": "ADDMATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "BI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "BM",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "CS",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Current module outcomes/synopses and ASK-to-catalogue-CS equivalence confirmation."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "DT",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "GEO",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "HIST",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "ISL",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "MATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Current mathematics module syllabus."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "PJPK",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "PSV",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "413:375",
+    "subject": "SCI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Detailed current module synopses are missing from the inspected sections.",
+      "Campus is not recorded in the source inventory.",
+      "A broad module title alone cannot establish a Form 3 subject bridge.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "ADDMATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "BI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "BM",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "CS",
+    "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Human pedagogical review and confirmation that the recorded CS subject represents ASK."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "DT",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "GEO",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "HIST",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "ISL",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "MATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "PJPK",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "PSV",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "322:284",
+    "subject": "SCI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "The 2023/2024 proforma does not confirm today's offering/session.",
+      "Campus is not recorded in the inventory.",
+      "ASK is not taken by every Form 3 student.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "ADDMATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "BI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "BM",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "CS",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "DT",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "GEO",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "HIST",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "ISL",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "MATH",
+    "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Human review of depth, transfer and current Segamat curriculum applicability."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "PJPK",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "PSV",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "64:1608",
+    "subject": "SCI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Study plan and module document do not state a current effective session.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "ADDMATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "BI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "BM",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "CS",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "DT",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "GEO",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "HIST",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "ISL",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "MATH",
+    "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Human confirmation of offering applicability and pedagogical transfer."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "PJPK",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "PSV",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "40:639",
+    "subject": "SCI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Programme-wide curriculum is not proof of this exact Alor Gajah offering's effective syllabus.",
+      "No direct Form 3 bridge to all professional accounting modules has been established.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "ADDMATH",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "BI",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "BM",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "CS",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "DT",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "GEO",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "HIST",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "ISL",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "MATH",
+    "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Educator review of the progression from school drawing to the university module."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "PJPK",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "PSV",
+    "evidenceStatus": "INSUFFICIENT_EVIDENCE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Locate actual module and Form 3 outcomes before proposing relevance."
+    ]
+  },
+  {
+    "mappingKey": "399:361",
+    "subject": "SCI",
+    "evidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+    "missingEvidence": [
+      "Document effective session and applicability to the 2026/2027 offering are unconfirmed.",
+      "Campus is not recorded in the inventory.",
+      "Human review of topic depth and curriculum applicability."
+    ]
+  }
+]

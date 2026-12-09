@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:edupath:design:course-preparation-pair:1",
+  "title": "PROPOSED course-preparation pair contract - not implemented",
+  "description": "Design only. No student examples, course mappings, readiness labels or trained models are supplied. Provenance/context is not a model feature vector. See design-report.txt for semantic checks and required human review.",
+  "oneOf": [
+    { "$ref": "#/$defs/input" },
+    { "$ref": "#/$defs/output" }
+  ],
+  "$defs": {
+    "field": { "enum": ["COMPUTING", "ICT", "BUSINESS_STUDIES", "ACCOUNTING", "ENGINEERING"] },
+    "grade": { "enum": ["A+", "A", "A-", "B+", "B", "C+", "C", "D", "E", "F", null] },
+    "reference": { "type": "string", "minLength": 1 },
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "category": { "enum": ["STRONG_FOUNDATION", "DEVELOPING_FOUNDATION", "PREPARATION_PRIORITY"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceRef", "url", "contentHash", "locator", "academicSession", "evidenceStatus"],
+      "properties": {
+        "evidenceRef": { "$ref": "#/$defs/reference" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "contentHash": { "$ref": "#/$defs/digest" },
+        "locator": { "type": "string", "minLength": 1, "description": "Page/section identifying the actual cited course material." },
+        "academicSession": { "type": ["string", "null"] },
+        "evidenceStatus": { "enum": ["VERIFIED_REFERENCE", "REFERENCE_NOT_FULLY_VERIFIED", "OUTDATED"] }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceRef", "subjectCode", "grade", "recordedAt", "missingReason"],
+      "properties": {
+        "evidenceRef": { "$ref": "#/$defs/reference" },
+        "subjectCode": { "type": "string", "minLength": 1 },
+        "grade": { "$ref": "#/$defs/grade" },
+        "recordedAt": { "type": ["string", "null"], "format": "date-time" },
+        "missingReason": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "grade": { "type": "null" } } },
+          "then": { "properties": { "missingReason": { "type": "string", "minLength": 1 } } },
+          "else": { "properties": { "recordedAt": { "type": "string", "format": "date-time" }, "missingReason": { "type": "null" } } }
+        }
+      ]
+    },
+    "courseRelevance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subjectCode", "relevance", "sourceRefs", "reviewRef", "rationale"],
+      "properties": {
+        "subjectCode": { "type": "string", "minLength": 1 },
+        "relevance": { "enum": ["RELEVANT", "NOT_ESTABLISHED", "UNKNOWN"] },
+        "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/reference" }, "uniqueItems": true },
+        "reviewRef": { "type": ["string", "null"], "description": "Actual course-mapping review reference only; never fabricated." },
+        "rationale": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "relevance": { "const": "RELEVANT" } } },
+          "then": { "properties": { "sourceRefs": { "minItems": 1 }, "reviewRef": { "type": "string", "minLength": 1 }, "rationale": { "type": "string", "minLength": 1 } } }
+        }
+      ]
+    },
+    "courseIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["programmeId", "offeringId", "universityCode", "officialCode", "qualificationLevel", "academicSession", "snapshotHash"],
+      "properties": {
+        "programmeId": { "type": "integer", "minimum": 1 },
+        "offeringId": { "type": "integer", "minimum": 1 },
+        "universityCode": { "enum": ["UiTM", "UTM", "UTHM", "UPSI"] },
+        "officialCode": { "type": ["string", "null"] },
+        "qualificationLevel": { "enum": ["BACHELOR_DEGREE", "DIPLOMA"], "description": "Proposed destination scope to confirm before implementation; no silent mixing of levels." },
+        "academicSession": { "type": ["string", "null"] },
+        "snapshotHash": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "contractVersion", "selectedField", "qualification", "gradeScaleVersion", "observations", "course", "courseSubjectRelevance", "sources", "context"],
+      "properties": {
+        "kind": { "const": "PREPARATION_INPUT" },
+        "contractVersion": { "const": "course-preparation-design-v1" },
+        "selectedField": { "$ref": "#/$defs/field" },
+        "qualification": { "const": "FORM3" },
+        "gradeScaleVersion": { "$ref": "#/$defs/reference" },
+        "observations": { "type": "array", "items": { "$ref": "#/$defs/observation" } },
+        "course": { "$ref": "#/$defs/courseIdentity" },
+        "courseSubjectRelevance": { "type": "array", "items": { "$ref": "#/$defs/courseRelevance" } },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "context": {
+          "type": "object",
+          "description": "Audit-only metadata. Exclude all context and course identity IDs from model predictors.",
+          "additionalProperties": false,
+          "required": ["pairRef", "profileGroupRef", "mode", "assessmentSnapshotRef", "scopeMapVersion", "courseMapVersion", "inputRevision"],
+          "properties": {
+            "pairRef": { "$ref": "#/$defs/reference" },
+            "profileGroupRef": { "$ref": "#/$defs/reference", "description": "Pseudonymous grouping key; all this student's pairs stay together in research splits." },
+            "mode": { "enum": ["ASSESSMENT", "CUSTOM"] },
+            "assessmentSnapshotRef": { "type": ["string", "null"] },
+            "scopeMapVersion": { "$ref": "#/$defs/reference" },
+            "courseMapVersion": { "type": ["string", "null"] },
+            "inputRevision": { "$ref": "#/$defs/digest" }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "mode": { "const": "ASSESSMENT" } } },
+              "then": { "properties": { "assessmentSnapshotRef": { "type": "string", "minLength": 1 } } }
+            }
+          ]
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "messageKey", "evidenceRefs"],
+      "properties": {
+        "kind": { "enum": ["OBSERVED_RESULT", "SUPPORTED_STRENGTH", "PREPARATION_STEP", "MISSING_EVIDENCE", "LIMITATION"] },
+        "messageKey": { "$ref": "#/$defs/reference", "description": "Controlled BM/English explanation template; no invented student facts." },
+        "evidenceRefs": { "type": "array", "items": { "$ref": "#/$defs/reference" }, "uniqueItems": true }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["OBSERVED_RESULT", "SUPPORTED_STRENGTH", "PREPARATION_STEP"] } } },
+          "then": { "properties": { "evidenceRefs": { "minItems": 1 } } }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "contractVersion", "inputRevision", "programmeId", "offeringId", "status", "method", "readinessCategory", "modelVersion", "rubricVersion", "featureSchemaVersion", "reasons", "explanations", "eligibilityStatus"],
+      "properties": {
+        "kind": { "const": "PREPARATION_OUTPUT" },
+        "contractVersion": { "const": "course-preparation-design-v1" },
+        "inputRevision": { "$ref": "#/$defs/digest" },
+        "programmeId": { "type": "integer", "minimum": 1 },
+        "offeringId": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["REFERENCE_ONLY", "INSUFFICIENT_EVIDENCE", "MODEL_ESTIMATE"] },
+        "method": { "enum": ["TRANSPARENT_REFERENCE", "RESEARCH_DECISION_TREE"] },
+        "readinessCategory": { "anyOf": [{ "$ref": "#/$defs/category" }, { "type": "null" }] },
+        "modelVersion": { "type": ["string", "null"] },
+        "rubricVersion": { "type": ["string", "null"] },
+        "featureSchemaVersion": { "type": ["string", "null"] },
+        "reasons": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "explanations": { "type": "array", "items": { "$ref": "#/$defs/explanation" } },
+        "eligibilityStatus": { "const": "FUTURE_ELIGIBILITY_NOT_YET_DETERMINED" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "MODEL_ESTIMATE" } } },
+          "then": {
+            "properties": {
+              "method": { "const": "RESEARCH_DECISION_TREE" },
+              "readinessCategory": { "$ref": "#/$defs/category" },
+              "modelVersion": { "type": "string", "minLength": 1 },
+              "rubricVersion": { "type": "string", "minLength": 1 },
+              "featureSchemaVersion": { "type": "string", "minLength": 1 }
+            }
+          },
+          "else": {
+            "properties": {
+              "method": { "const": "TRANSPARENT_REFERENCE" },
+              "readinessCategory": { "type": "null" },
+              "modelVersion": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

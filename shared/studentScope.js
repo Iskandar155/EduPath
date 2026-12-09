@@ -1,0 +1,40 @@
+import reviewed from './studentProgrammeScope.json' with {type:'json'};
+// Reversible display policy, NOT database categories or new prediction labels.
+export const STUDENT_SCOPE_VERSION='five-field-reference-v2';
+export const STUDENT_FIELDS={
+ COMPUTING:{enabled:true,parent:'TECHNOLOGY',bm:'Pengkomputeran',en:'Computing'},
+ ICT:{enabled:true,parent:'TECHNOLOGY',bm:'ICT',en:'ICT'},
+ BUSINESS_STUDIES:{enabled:true,parent:'BUSINESS',bm:'Perniagaan',en:'Business'},
+ ACCOUNTING:{enabled:true,parent:'BUSINESS',bm:'Perakaunan',en:'Accounting'},
+ ENGINEERING:{enabled:true,parent:'ENGINEERING',bm:'Kejuruteraan',en:'Engineering'}
+};
+export const ACTIVE_STUDENT_FIELDS=Object.keys(STUDENT_FIELDS).filter(k=>STUDENT_FIELDS[k].enabled);
+export const scopeParent=field=>STUDENT_FIELDS[field]?.parent||field;
+export const scopeName=(field,language='en')=>STUDENT_FIELDS[field]?.[language]||field;
+export const supportedSubfields=parent=>ACTIVE_STUDENT_FIELDS.filter(f=>scopeParent(f)===parent);
+export const isActiveStudentField=field=>ACTIVE_STUDENT_FIELDS.includes(field);
+const normalize=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+// IDs keep all relationships intact. Name, provider and code guards prevent a
+// changed/reused record from inheriting a reviewed mapping silently.
+export function programmeSubfield(programme) {
+ const p=programme?.programme||programme;if(!p)return null;
+ const match=reviewed.find(r=>r.id===p.id);if(!match||!isActiveStudentField(match.field))return null;
+ const provider=p.provider?.code||p.university?.universityCode;
+ if(match.level&&p.level&&match.level!==p.level)return null;
+ if(p.university?.universityCode&&normalize(p.university.universityCode)!==normalize(match.provider))return null;
+ if(normalize(p.name)!==normalize(match.name)||provider&&normalize(provider)!==normalize(match.provider)||p.officialCode&&p.officialCode!==match.officialCode||p.fieldOfStudy&&p.fieldOfStudy!==match.fieldOfStudy)return null;
+ return match.field;
+}
+export const studentProgrammeAllowed=p=>Boolean(programmeSubfield(p));
+export function historyOutsideScope(record) {
+ const snapshot=record?.decisionTrace?.roadmapSnapshot||record;
+ if(snapshot?.recommended){
+  return [snapshot.recommended,snapshot.interest].filter(Boolean).some(plan=>
+   plan.field&&!isActiveStudentField(plan.field)&&!supportedSubfields(plan.field).length||
+   [...(plan.postSpm||[]),...(plan.degrees||[])].some(o=>!studentProgrammeAllowed(o.course?.programme||{...o,id:o.programmeId})));
+ }
+ const p=record?.decisionTrace?.catalogueSnapshot?.programme||record?.programme;
+ const parent=record?.decisionTrace?.inputSnapshot?.analysis?.primary;
+ return p?!studentProgrammeAllowed(p):Boolean(parent&&!supportedSubfields(parent).length);
+}
+export {reviewed as REVIEWED_PROGRAMME_SCOPE};

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "file": "programmes-live-en.pdf",
+      "pages": 23,
+      "a4": true,
+      "noBlankPages": true,
+      "textWithinMargins": true,
+      "allPageNumbers": true
+    },
+    {
+      "file": "layout-stress-en.pdf",
+      "pages": 9,
+      "a4": true,
+      "noBlankPages": true,
+      "textWithinMargins": true,
+      "allPageNumbers": true
+    }
+  ]
+}

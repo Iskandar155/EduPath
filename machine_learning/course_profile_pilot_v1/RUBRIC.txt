@@ -1,0 +1,89 @@
+PHASE 4D.2 - research-preparation-rubric-v1
+DRAFT RESEARCH RUBRIC, NOT AN ADMISSION POLICY OR EXPERT-VALIDATED SCALE
+
+PURPOSE
+Make a provisional judgement about how a synthetic student's recorded grades
+relate to an explicitly adopted research course profile. A course profile is
+not a label, and a label is not observed student success. The actual student
+researcher must make and document each decision. Do not copy AI explanations
+as if they were an independent human review.
+
+BEFORE ANY PAIR LABEL
+1. Read and, if appropriate, edit the five-subject course profile and all six
+   assumptions (five subjects plus offering scope). Check rationale consistency.
+2. Accept or reject the proposed profile openly. Only explicit actual adoption
+   permits completed pair reviews. Unknown official curriculum remains unknown
+   even after a researcher adopts an experimental hypothesis.
+3. Read raw grades and missing-evidence notes. Do not inspect model predictions;
+   this phase supplies none. Examine BOTH strengths and preparation needs.
+4. Use all relevant evidence under the adopted profile. Do not convert emphasis
+   categories into a weighted total, hard-coded score or automatically chosen label.
+5. Record contrary evidence or uncertainty and explain the judgement in your own
+   words. A short, specific rationale is better than repeating the label name.
+
+CHOICES
+STRONG_FOUNDATION / ASAS KUKUH
+  A clear pattern of preparatory strengths under the adopted profile, with no
+  major unresolved evidence gap preventing the judgement. Explain the actual
+  subjects/grades and any remaining preparation. Not a guarantee of admission.
+DEVELOPING_FOUNDATION / ASAS SEDANG DIBANGUNKAN
+  Useful preparation is present, but the pattern is mixed or less convincing.
+  Identify what supports this judgement and what needs further development.
+PREPARATION_PRIORITY / KEUTAMAAN PERSEDIAAN
+  Important areas in the adopted profile need attention. Explain specific
+  subjects, not a claim that the student is unsuitable or cannot study a course.
+DEFERRED / DITANGGUHKAN
+  No justified single target now: missing supporting/central grades, uncertain
+  course profile, contradictory evidence, or judgement that cannot yet be made.
+  Set decision.status to DEFERRED and targetLabel to null. It is not a fourth
+  class and is excluded from any later labelled training subset.
+
+There are NO official minimum grades or automatic cutoffs in this rubric.
+Do not label solely to fill class quotas or create three different course ranks.
+It is legitimate to give the same student the same label for multiple courses.
+Weak grades never remove the course from the student's future choices.
+
+MISSING EVIDENCE
+Raw missing grades stay null, not F/0. For this initial research contract a
+supporting/central missing subject requires deferral, not an invented class.
+If only a NOT_EMPHASISED subject is missing, record the uncertainty; a researcher
+may still judge the pair. Its numeric feature stays null, so later preprocessing
+must explicitly handle it without misrepresenting an actual recorded grade.
+If you change which subjects are emphasised, rebuild the pair revision before
+reviewing. The required-missing decision follows the edited profile, not a fixed
+assumption that every course needs the same subjects.
+
+ILLUSTRATIVE AI-ASSISTED DISCUSSION ONLY - NO COMPLETED JUDGEMENTS
+Example 1: SYN-BUS-001 has MATH A+, SCI B, BI C, BM C+, HIST B+.
+  Finance hypothesis: note strong recorded Mathematics, and language preparation
+  that may need attention. A researcher might consider STRONG or DEVELOPING,
+  depending on their reasoned assessment of the adopted profile. Neither is
+  preselected. Marketing hypothesis: the same languages carry CENTRAL emphasis,
+  so the rationale should discuss them rather than automatically reuse Finance.
+Example 2: SYN-BUS-003 has MATH C, SCI B, BI A+, BM A, HIST A-.
+  Marketing hypothesis: strong recorded languages may be an advantage; Mathematics
+  still needs consideration. Finance hypothesis: Mathematics has CENTRAL emphasis.
+  These are review prompts, not a claimed model preference or predetermined label.
+Example 3: SYN-BUS-009 has MATH F, SCI E, BI F, BM D, HIST E.
+  Discuss preparation needs under each profile. PREPARATION_PRIORITY is an option,
+  but no course becomes ineligible and no future success probability is inferred.
+Example 4: SYN-BUS-010 lacks MATH. Under the supplied profiles it is supporting or
+  central in all three. A completed review must defer with a null target while
+  that evidence is missing. The delivered worksheet itself remains NOT_REVIEWED.
+Example 5: SYN-BUS-011 lacks SCI, currently NOT_EMPHASISED in the three hypotheses.
+  Disclose it rather than inserting a grade. Whether to defer more conservatively
+  is a researcher decision; it must not be hidden in a numeric score.
+
+PROVENANCE
+Use your actual non-identifying researcher reference. Do not invent a supervisor,
+expert, consent statement or review date. Date reflects when you actually adopt
+the judgement. labelOrigin is RESEARCHER_PROVISIONAL, not EXPERT_VALIDATED.
+Course-profile and label authors may be the same person for this FYP prototype,
+but this dependency must be disclosed. This process does not satisfy or alter
+the separate human-approved real-data workflow's approval/export requirements.
+
+TRAINING LATER
+Freeze a complete revision before splitting. All pairs from a student, including
+identical grade patterns under another artificial ID, must share a split group.
+The 36 examples are a workflow pilot, not evidence of generalisable accuracy.
+Do not retrain, export to a production model or activate recommendations here.

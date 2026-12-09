@@ -1,0 +1,57 @@
+EduPath — Admin Programme Code correction (22 November 2026)
+
+Root cause
+The legacy admin resource configuration bound the Programme Code column and
+form field to programmeCode, the unique internal catalogue identifier. The
+generic search also omitted officialCode. Prisma already has a separate nullable
+officialCode field; no schema change was necessary.
+
+Changes
+- Programme Code now displays the stored officialCode as its primary value.
+- Missing/unassigned values display an em dash, never an internal CAT/PRG code.
+- Inspected all 37 records without a stored officialCode and their metadata.
+  No fuzzy matching or extraction of apparent codes from URLs was used.
+- One existing reviewed DUPLICATE mapping, programme 22 -> retained programme
+  326, supplies UB6526001 for admin display only. The review source, institution
+  and qualification level must agree. Its provenance is explained in the modal.
+- Official Programme Code is explicitly labelled in both View and Edit. It is
+  read-only in this legacy form; actual code corrections remain in the existing
+  source-reviewed catalogue workflow, not an unverified general update.
+- Internal Catalogue Identifier is in a collapsed Admin technical details
+  section for existing records, read-only and excluded from edit submissions.
+  The new-record form keeps its required internal identifier field available.
+- The update API rejects attempts to change an existing internal programmeCode.
+- Admin search supports official code, name, internal identifier and mapped
+  display code. Pagination/statistics continue to work.
+- Existing catalogue editing restrictions remain in place.
+
+Files
+NEW server/adminProgrammeCodes.js
+MODIFIED server/index.js
+MODIFIED src/App.jsx
+MODIFIED src/design-system.css
+NEW tests/node/adminProgrammeCodes.test.js
+NEW scripts/test-admin-programme-codes.js
+
+Verification
+PASS npm test: 141 tests.
+PASS npm run test:integration: 1,534 HTTP assertions; fixtures rolled back.
+PASS npm run build. Existing large-chunk warning remains, not a build error.
+PASS node scripts/test-admin-programme-codes.js:
+  473 programmes compared against Prisma; 11 authenticated API checks.
+  436 stored official codes, 1 reviewed display-only mapping, 36 unassigned.
+  Browser searches: PI005, AC110, UB6521001, an internal CAT code and mapped code.
+  View/Edit labels, read-only values and technical disclosures checked.
+  Desktop/mobile screenshots inspected; no uncaught browser errors or document
+  horizontal overflow. Browser checks were read-only in headless Microsoft Edge.
+
+No database records were changed by this implementation. No migrations, seeds,
+identifier replacements, relationship changes or officialCode updates were run.
+Student modules, classification and recommendation snapshots were not modified.
+All-model database hashes before/after verification and reconnect are identical:
+8e6df9777339fb3d6a3b0a15d1c7f5ec960a261ba28a88976f8154748512ace6
+
+Open: http://edupath.test:8080/admin/programmes
+Browser verification command (PowerShell):
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+node scripts/test-admin-programme-codes.js

@@ -1,0 +1,4251 @@
+{
+  "generatedAt": "2026-11-03T05:43:18.373Z",
+  "programmesToInsert": [],
+  "requirementsToInsert": [],
+  "requirementsToUpdate": [],
+  "deletions": [],
+  "relationshipMigrations": [],
+  "archives": [
+    {
+      "programmeId": 22,
+      "candidateRetainedId": 326,
+      "classification": "CONFIRMED_IDENTITY_ARCHIVE_PROPOSED",
+      "reason": "Same university and bachelor award. Official bilingual page identifies Civil Engineering / Kejuruteraan Awam; retained record has official UB6526001 code. Engineering Technology specialisations are distinct and excluded.",
+      "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=27:bachelor-of-civil-engineering-with-honours&catid=10",
+      "action": "ARCHIVE_ONLY",
+      "expectedVersion": "d7d94da30d000520f01eb5b6cd4ddbb75bd41a63f34e6e91cf16975d4bcd5139",
+      "retainedVersion": "96ae2b7482ab78cdc837c54a9ae67ab5670e46933dda1dbfad1db58045d44436",
+      "relationships": {
+        "recommendationIds": [
+          36,
+          37
+        ],
+        "snapshotReferences": [
+          {
+            "recommendationId": 36,
+            "paths": [
+              "programmeOptions.0.programme.id",
+              "catalogueSnapshot.programme.id"
+            ]
+          },
+          {
+            "recommendationId": 37,
+            "paths": [
+              "programmeOptions.0.programme.id",
+              "catalogueSnapshot.programme.id"
+            ]
+          },
+          {
+            "recommendationId": 208,
+            "paths": [
+              "verifiedOfferings.64.programme.id",
+              "verifiedOfferings.64.programmeId"
+            ]
+          }
+        ],
+        "pathwayId": 16,
+        "offeringRelationIds": [],
+        "universityFavoriteCount": 0,
+        "favoriteNote": "Favorites reference the university, not the programme. No favorite migration needed."
+      }
+    }
+  ],
+  "ambiguousDuplicates": [],
+  "unsupported": [],
+  "unresolved": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "missingInformation": [
+    {
+      "programmeId": 17,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 18,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 19,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 20,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 21,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 22,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 23,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 24,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "NO_SOURCE_BACKED_OFFERING",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 39,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 40,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 41,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 42,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 43,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 44,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 45,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 46,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 47,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 48,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 49,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 50,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 51,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 52,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 53,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 54,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 55,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 56,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 57,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 58,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 59,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 60,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 61,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 62,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 63,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 64,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 65,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 66,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 67,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 68,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 69,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 70,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 71,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 72,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 73,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 74,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 75,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 76,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 77,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 78,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 79,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 80,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 81,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 82,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 83,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 84,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 85,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 86,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 87,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 88,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 89,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 90,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 91,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 92,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 93,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 94,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 95,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 96,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 97,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 98,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 99,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 100,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 101,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 102,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 103,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 104,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 105,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 106,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 107,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 108,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 109,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 110,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 111,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 112,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 113,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 114,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 115,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 116,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 117,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 118,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 119,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 120,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 121,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 122,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 123,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 124,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 125,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 126,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 127,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 128,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 129,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 130,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 131,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 132,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 133,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 134,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 135,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 136,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 137,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 138,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 139,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 140,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 141,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 142,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 143,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 144,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 145,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 146,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 147,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 148,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 149,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 150,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 151,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 152,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 153,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 154,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 155,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 156,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 157,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 158,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 159,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 160,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 161,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 162,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 163,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 164,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 165,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 166,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 167,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 168,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 169,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 170,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 171,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 172,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 173,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 174,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 175,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 176,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 177,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 178,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 179,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 180,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 181,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 182,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 183,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 184,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 185,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 186,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 187,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 188,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 189,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 190,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 191,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 192,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 193,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 194,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 195,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 196,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 197,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 198,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 199,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 200,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 201,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 202,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 203,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 204,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 205,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 206,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 207,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 208,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 209,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 210,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 211,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 212,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 213,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 214,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 215,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 216,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 217,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 218,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 219,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 220,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 221,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 222,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 223,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 224,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 225,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 226,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 227,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 228,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 229,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 230,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 231,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 232,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 233,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 234,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 235,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 236,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 237,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 238,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 239,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 240,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 241,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 242,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 243,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 244,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 245,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 246,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 247,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 248,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 249,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 250,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 251,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 252,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 253,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 254,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 255,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 256,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 257,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 258,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 259,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 260,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 261,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 262,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 263,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 264,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 265,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 266,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 267,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 268,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 269,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 270,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 271,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 272,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 273,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 274,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 275,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 276,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 277,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 278,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 279,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 280,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 281,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 282,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 283,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 284,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 285,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 286,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 287,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 288,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 289,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 290,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 291,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 292,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 293,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 294,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 295,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 296,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 297,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 298,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 299,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 300,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 301,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 302,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 303,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 304,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 305,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 306,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 307,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 308,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 309,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 310,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 311,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 312,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 313,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 314,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 315,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 316,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 317,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 318,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 319,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 320,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 321,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 322,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 323,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 324,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 325,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 326,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 327,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 328,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 329,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 330,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 331,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 332,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 333,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 334,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 335,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 336,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 337,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 338,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 339,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 340,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 341,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 342,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 343,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 344,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 345,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 346,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 347,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 348,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 349,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 350,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 351,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 352,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 353,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 354,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 355,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 356,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 357,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 358,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 359,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 360,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 361,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 362,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 363,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 364,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 365,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 366,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 367,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 368,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 369,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 370,
+      "gaps": [
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 371,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 372,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 373,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 374,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 375,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 376,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 377,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 378,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 379,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 380,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 381,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 382,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 383,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 384,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 385,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 386,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 387,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 388,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 389,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 390,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 391,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 392,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 393,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 394,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 395,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 396,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 397,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 398,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 399,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 400,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 401,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 402,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 403,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 404,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 405,
+      "gaps": [
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 406,
+      "gaps": [
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 407,
+      "gaps": [
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 408,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 409,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 410,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 411,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 412,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 413,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 414,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 415,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 416,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "SOME_OFFERINGS_WITHOUT_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 417,
+      "gaps": [
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 418,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 419,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 420,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 421,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 422,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 423,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 424,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 425,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 426,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 427,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 428,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 429,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 430,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 431,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 432,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 433,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 434,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 435,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 436,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 437,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 438,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 439,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 440,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 441,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 442,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 443,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 444,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 445,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 446,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 447,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 448,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 449,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 450,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 451,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 452,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 453,
+      "gaps": [
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 454,
+      "gaps": [
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 486,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 487,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 488,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 489,
+      "gaps": [
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    },
+    {
+      "programmeId": 490,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 491,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 492,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 493,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 494,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 495,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 496,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 497,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 498,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 499,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 500,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 501,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 502,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 503,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 504,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 505,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 506,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 507,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 508,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 509,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 510,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 511,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 512,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 513,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 514,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 515,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 516,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 517,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 518,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 519,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 520,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 521,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 522,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 523,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 524,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 527,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 528,
+      "gaps": [
+        "OFFICIAL_CODE_NOT_ESTABLISHED",
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "NO_REQUIREMENTS",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN"
+      ]
+    },
+    {
+      "programmeId": 529,
+      "gaps": [
+        "CAMPUS_MISSING",
+        "DURATION_MISSING",
+        "ACCEPTED_ROUTE_COVERAGE_NOT_PROVEN",
+        "PARTIAL_REQUIREMENT_TEXT_OR_RULES"
+      ]
+    }
+  ],
+  "note": "Archive only after separate approval. All historical recommendation FKs and JSON snapshots remain on their original IDs. No deletion, merge, or migration is necessary for archival. Missing requirements are not proof of invalidity. Non-destructive insert/fill preview is a separate file.",
+  "planHash": "4a664120fa80a82df59c77d50f6c7e8a3a127afa6880772050f833cb0fa9a688"
+}

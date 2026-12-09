@@ -1,0 +1,61 @@
+// One-off AI-authored draft judgements for the 12 inspected synthetic patterns.
+// NOT a runtime labelling algorithm, grade cutoff policy or DecisionTree output.
+// Course IDs/names/university/requirements are deliberately absent from judgements.
+const D='DEVELOPING_FOUNDATION',S='STRONG_FOUNDATION',P='PREPARATION_PRIORITY',X='DEFERRED';
+export const profilePatterns={
+ quantitative:{MATH:'CENTRAL',SCI:'NOT_EMPHASISED',BI:'SUPPORTING',BM:'SUPPORTING',HIST:'NOT_EMPHASISED'},
+ language:{MATH:'SUPPORTING',SCI:'NOT_EMPHASISED',BI:'CENTRAL',BM:'CENTRAL',HIST:'NOT_EMPHASISED'},
+ combined:{MATH:'CENTRAL',SCI:'NOT_EMPHASISED',BI:'CENTRAL',BM:'SUPPORTING',HIST:'NOT_EMPHASISED'}
+};
+// Each authored entry: label, strengths, preparation needs, rationale. The builder
+// only binds these already-written judgements to exact matching observed evidence.
+export const cases=[
+ {grades:['A+','B','C','C+','B+'],drafts:{
+  quantitative:[D,'MATH A+ is a clear recorded strength in the central subject.','Develop BI C and BM C+, which support the adopted profile.','Mathematics is strong, but both supporting language grades make the overall pattern mixed. Developing is suggested rather than ignoring language preparation.'],
+  language:[D,'MATH A+ provides strong supporting quantitative preparation.','Focus on BI C and BM C+, the two central subjects in this profile.','The strongest grade is in a supporting area while the central languages need development. The evidence supports a developing profile, not an admission rejection.'],
+  combined:[D,'MATH A+ is strong in one central area.','Develop central BI C and supporting BM C+.','The two central subjects differ substantially: strong Mathematics and less-developed English. A mixed foundation is more defensible than treating Mathematics as sufficient on its own.'] }},
+ {grades:['A','C','B','B','C'],drafts:{
+  quantitative:[S,'MATH A is strong in the central subject; BI B and BM B support it.','Continue developing language precision while maintaining Mathematics practice.','Strong central Mathematics with consistent supporting language grades suggests a strong provisional foundation under this limited research profile.'],
+  language:[D,'BI B and BM B provide consistent central preparation; MATH A is a supporting strength.','Deepen both central language areas beyond the currently recorded B grades.','The central languages show useful, consistent preparation rather than a pronounced strength. Developing is a reasonable draft despite strong supporting Mathematics.'],
+  combined:[S,'MATH A and BI B form a positive central-subject pattern; BM B adds support.','Continue strengthening English alongside quantitative work.','A clear Mathematics strength and useful English preparation, with supporting BM B, suggest a strong overall foundation for this provisional combined profile.'] }},
+ {grades:['C','B','A+','A','A-'],drafts:{
+  quantitative:[D,'BI A+ and BM A are strong supporting language grades.','Prioritise central MATH C for further preparation.','Strong supporting languages do not remove the need to develop central Mathematics. The combination is mixed, so Developing is suggested.'],
+  language:[S,'BI A+ and BM A are clear strengths in both central subjects.','Improve supporting MATH C; strong languages do not make quantitative preparation unnecessary.','Both central language subjects are strong. A strong provisional foundation is suggested while retaining the Mathematics preparation need.'],
+  combined:[D,'BI A+ is a clear central strength and BM A supports it.','Develop MATH C, the other central subject.','English and Mathematics point in different directions within this profile. Developing reflects that contrast without treating either subject as a complete substitute.'] }},
+ {grades:['B','C','A-','A+','B+'],drafts:{
+  quantitative:[D,'BI A- and BM A+ provide strong support; MATH B is a useful foundation.','Deepen central Mathematics preparation.','Central Mathematics is useful but less pronounced than the language strengths. Developing is a cautious provisional judgement for this central-Mathematics profile.'],
+  language:[S,'BI A- and BM A+ are strong central language grades.','Maintain supporting MATH B and strengthen numerical interpretation.','Strong results in both central language subjects, supported by MATH B, suggest a strong provisional foundation.'],
+  combined:[S,'Central BI A- and MATH B combine with strong supporting BM A+.','Continue consolidating Mathematics alongside English.','One central subject is strong and the other shows useful preparation, with strong language support. Strong is suggested without claiming guaranteed success.'] }},
+ {grades:['B','B','B','B','B'],drafts:{
+  quantitative:[D,'MATH B, BI B and BM B provide a consistent recorded base.','Deepen central Mathematics and maintain supporting language development.','The pattern is balanced rather than marked by a distinct academic strength. Developing is suggested; a different label is not forced for this course.'],
+  language:[D,'BI B and BM B are consistent central grades, with supporting MATH B.','Continue developing both central language areas.','Balanced B grades support a developing foundation. There is no evidence here to manufacture a different label from other profiles.'],
+  combined:[D,'MATH B and BI B give consistent central preparation; BM B provides support.','Deepen both central areas through further practice.','This balanced pattern supports Developing. The extra central emphasis is not used to invent a different rank or probability.'] }},
+ {grades:['B+','A','C+','B','A'],drafts:{
+  quantitative:[D,'MATH B+ provides useful central preparation, supported by BM B.','Develop supporting BI C+ while consolidating Mathematics.','Mathematics is useful, but English remains an area for development. Science and History A grades are recorded strengths, not substitutes for the emphasised subjects.'],
+  language:[D,'BM B provides a central base and MATH B+ supports it.','Develop central BI C+ and deepen BM preparation.','The central languages form a mixed pattern. Strong Science and History do not justify inflating this profile because they are not emphasised in the adopted assumptions.'],
+  combined:[D,'MATH B+ is useful central preparation and BM B provides support.','Develop BI C+, the other central subject.','Mathematics and English are uneven within the combined profile. Developing preserves that distinction rather than using Science or History to compensate automatically.'] }},
+ {grades:['C+','C','B+','C','D'],drafts:{
+  quantitative:[D,'BI B+ is a useful supporting strength.','Develop central MATH C+ and supporting BM C.','There is some useful preparation, but Mathematics and Bahasa Melayu need development. The mixed profile supports Developing rather than a forced low or high class.'],
+  language:[D,'BI B+ is the stronger central language grade.','Develop central BM C and supporting MATH C+.','English is a useful strength while the other central language needs work. Developing reflects the mixed evidence.'],
+  combined:[D,'BI B+ is the stronger of the central grades.','Develop central MATH C+ and supporting BM C.','The central-subject pattern is uneven but contains useful preparation. Developing is suggested without converting History D into a penalty for this profile.'] }},
+ {grades:['D','E','D','C','E'],drafts:{
+  quantitative:[P,'BM C is relatively stronger than the other emphasised grades, though it still needs development.','Prioritise central MATH D and supporting BI D.','Low recorded Mathematics and English point to substantial preparation needs in the adopted profile. Preparation Priority is guidance, not a claim of ineligibility.'],
+  language:[P,'BM C is relatively stronger than BI D and MATH D.','Prioritise central BI D, develop central BM C, and support MATH D.','Important central language preparation and supporting Mathematics need attention. Preparation Priority does not exclude the student from this pathway.'],
+  combined:[P,'BM C is a relative supporting strength, not evidence of a strong overall foundation.','Prioritise both central subjects, MATH D and BI D.','Both central grades indicate preparation needs. Preparation Priority is suggested while preserving freedom to choose the course.'] }},
+ {grades:['F','E','F','D','E'],drafts:{
+  quantitative:[P,'BM D is relatively stronger than MATH F and BI F; no clear strong emphasised area is recorded.','Build foundations in central MATH F and supporting BI F; also develop BM D.','The recorded emphasised grades indicate substantial preparation priorities. F is an actual recorded grade here, not a replacement for missing data.'],
+  language:[P,'BM D is relatively stronger than BI F, but does not establish strong language preparation.','Prioritise central BI F and BM D, together with supporting MATH F.','Both central language grades and supporting Mathematics need attention. The draft describes preparation needs, never admission rejection or future inability.'],
+  combined:[P,'No clear strong central area is recorded; BM D is only a relative supporting strength.','Build foundations in central MATH F and BI F, and develop BM D.','Both central subjects have recorded F grades. Preparation Priority is suggested, without interpreting the student as unsuitable or unable to improve.'] }},
+ {grades:[null,'B','A','B','C'],drafts:{
+  quantitative:[X,'BI A and BM B provide recorded supporting language preparation.','Obtain the missing MATH grade before judging the central area.','Central Mathematics is missing. Defer the label rather than treating the absence as F or assuming language strengths fill the gap.'],
+  language:[X,'BI A and BM B provide useful evidence in the central languages.','Obtain the missing supporting MATH grade before completing this review.','Even with useful language evidence, the initial rubric requires supporting grades to be present. Defer because Mathematics is missing, not because its performance is poor.'],
+  combined:[X,'BI A is a strong recorded central grade, with supporting BM B.','Obtain the missing MATH grade for the other central subject.','One central area is unobserved. Defer rather than letting English determine a complete label on its own.'] }},
+ {grades:['A',null,'B','B','C'],drafts:{
+  quantitative:[S,'MATH A is a strong central grade, with BI B and BM B providing support.','Maintain Mathematics and develop language precision; record Science as missing.','The emphasised grades match the strong provisional pattern in the complete counterpart. Missing Science remains unknown and does not alter this draft because it is not emphasised in the adopted profile.'],
+  language:[D,'BI B and BM B give a consistent central base; MATH A is supporting strength.','Deepen the central language areas and keep the Science gap visible.','Useful central language grades suggest Developing. Missing non-emphasised Science is not a penalty or an invented F, and remains an explicit uncertainty.'],
+  combined:[S,'MATH A and BI B provide a positive central pattern, supported by BM B.','Consolidate English preparation and preserve the missing Science indicator.','The observed emphasised subjects support a strong provisional foundation. Science is missing, but the current adopted profile does not emphasise it; no grade is imputed.'] }},
+ {grades:['B','B',null,'B','A'],drafts:{
+  quantitative:[X,'MATH B and BM B provide observed preparation in the central and supporting areas.','Obtain the missing supporting BI grade before completing the judgement.','English is supporting evidence in the adopted profile and is missing. Defer rather than assuming an average, a failure or adequate language preparation.'],
+  language:[X,'BM B gives observed evidence for one central language; MATH B provides support.','Obtain missing BI, the other central language grade.','The central language evidence is incomplete. History A does not supply the missing English observation, so the draft is Deferred.'],
+  combined:[X,'MATH B gives observed central preparation and BM B provides support.','Obtain the missing BI grade for the second central subject.','The combined profile cannot be judged completely with central English missing. Defer; do not replace it with F or use History A as a substitute.'] }}
+];

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "profile_id": "",
+  "profile_sha256": "",
+  "review_ids": [],
+  "coordinator_ref": "",
+  "rubric_revision": "",
+  "resolution_date": "",
+  "status": "unresolved",
+  "supported_fields": [],
+  "final_target_field": null,
+  "academic_rationale": "",
+  "interest_rationale": "",
+  "uncertainty_resolution": "",
+  "decision_rationale": "",
+  "relied_on_nonfeature_evidence": null
+}

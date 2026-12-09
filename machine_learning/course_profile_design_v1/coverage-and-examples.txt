@@ -1,0 +1,102 @@
+PHASE 4D.1 - REAL COURSE CANDIDATES AND CONDITIONAL EXAMPLES
+All subject-emphasis examples below are ILLUSTRATIVE AI-ASSISTED RESEARCH
+ASSUMPTIONS, NOT adopted profiles, official requirements or trained predictions.
+No training or prediction was performed using the new proposed feature schema.
+
+COVERAGE FEASIBILITY
+Computing: 18 programmes (4 diploma/14 degree). Many useful specialisation name
+  leads: data, bioinformatics, networks, multimedia, web, games. Moderate potential
+  for a pilot; math/science contrasts may be investigable. Graphic/spatial or
+  programming differences are not measured reliably by five core subject grades.
+ICT: 3 (1 diploma/2 degree). General IT titles do not justify different academic
+  profiles. Inspect local content; accept shared profiles/ties. At most TWO
+  degree candidates or ONE diploma, even with complete evidence. Never pad to 3.
+Business: 27 (7 diploma/20 degree). Finance/marketing/operations are distinct name
+  leads with plausible quantitative-versus-communication research hypotheses.
+  This is the most practical first 3-course curation slice, not proven readiness.
+Accounting: 5 (3 diploma/2 degree). AC120 offers an accounting-systems lead, but
+  ordinary accounting diplomas may share the same five-subject profile. Optional
+  computing evidence might matter later; do not invent it. At most TWO degrees.
+Engineering: 67 (12 diploma/55 degree). Plenty of specialisation leads, but the
+  five core grades often collapse to the same Mathematics/Science foundations.
+  Do not assign opposite weights just to separate Civil, Mechanical or Electrical.
+  Additional observed Design Technology/topic evidence could help a later model;
+  it is not part of the current five-grade contract and must not be guessed.
+
+Three different claims must be counted separately in the next experiment:
+(1) profiles curated, (2) distinct complete academic feature vectors, (3) courses
+with genuinely differing model predictions for the SAME student/field/level.
+More topic tags or more records do not automatically improve claim (3).
+
+CONTRAST A - BUSINESS, THREE REAL DEGREE CANDIDATES
+UiTM BA272 Finance: programme167 / offering1822.
+UiTM BA270 Marketing: programme165 / offering1812.
+UiTM BA274 Operations: programme169 / offering1836.
+Names/codes/identities are recorded facts; the following values are assumptions.
+                       MATH           SCI             BI          BM          HIST
+Finance hypothesis     CENTRAL        NOT_EMPHASISED  SUPPORTING  SUPPORTING  NOT_EMPHASISED
+Marketing hypothesis   SUPPORTING     NOT_EMPHASISED  CENTRAL     CENTRAL     NOT_EMPHASISED
+Operations hypothesis  CENTRAL        NOT_EMPHASISED  CENTRAL     SUPPORTING  NOT_EMPHASISED
+Rationale to review: compare quantitative planning against communication-related
+preparation within a deliberately simple prototype. Not a statement of actual
+module distribution, language of instruction or degree difficulty. Each value,
+including NOT_EMPHASISED, must be adopted or rejected by the real researcher.
+
+Synthetic profile Q: MATH A, SCI B, BI C, BM C, HIST B.
+Synthetic profile L: MATH C, SCI B, BI A, BM A, HIST B.
+A trained tree COULD distinguish these pairs if actual provisional pair labels
+show a grade-by-course-emphasis interaction. It may instead predict the same
+class; either result must be reported. No output class or winning course is
+claimed here. Merely changing names/IDs must never affect predictions.
+Counterfactual: Q with only BI changed C->A. Test whether the SAME course's
+prediction changes and whether a within-field comparison changes. Do not only
+test a synthetic unconnected course fixture or a display-order swap.
+
+CONTRAST B - COMPUTING, TWO REAL DEGREE CANDIDATES
+UTM Data Engineering UT6481002: 414/376.
+UTM Bioinformatics UT6481003: 417/379.
+Name leads: data analytics versus biological applications. Existing UTM handbook
+structure is a source lead for Data Engineering, not a Bioinformatics syllabus.
+Hypothesis to review: Data MATH CENTRAL, SCI SUPPORTING; Bioinformatics MATH
+SUPPORTING, SCI CENTRAL; both BI/BM SUPPORTING and HIST NOT_EMPHASISED.
+These are explicitly invented-for-discussion RESEARCH ASSUMPTIONS, not evidence-
+supported course claims. No catalogue field or inference mapping receives them.
+Synthetic R: MATH A, SCI C, BI B, BM B, HIST B.
+Synthetic S: MATH C, SCI A, BI B, BM B, HIST B.
+If a researcher adopts the profiles and separately labels these pairs, a future
+tree can test the contrast. Do not generate the labels from this example table.
+If both courses are ultimately curated with the same profile, retain the tie.
+
+NEGATIVE CONTROL - SAME COURSE PROFILE MUST NOT FORCE DIFFERENT RANKS
+UiTM AC110 Accountancy 40/639 and UTM Diploma Accounting 390/685 have different
+universities/IDs, but no inspected evidence establishes different five-subject
+preparation demands. Give neither an artificial advantage. Identical adopted
+academic profiles must yield identical baseline features for the same grades.
+UiTM AC120 Accounting Information Systems 41/1558 supplies a distinct topic
+lead, not proof that Mathematics or English should be weighted differently.
+
+LIMITED-DATA CONTROL - ICT
+UiTM CS240 IT 187/1873 and UTHM UB6481001 IT 363/325 are two degree candidates.
+General names cannot establish that one favours Science and the other English.
+Missing detailed profiles -> unranked exploration; same profiles -> tied outputs.
+The UTHM diploma 322/284 is a DIFFERENT destination level, never a filler card.
+
+ENGINEERING CONTROL
+UTHM Civil diploma319/281, Electrical320/282, Mechanical321/283 are real courses
+with generic stored descriptions. They are valid curation candidates but do not
+yet supply differentiated academic vectors. Do not use university prestige,
+programme ID, admission cutoffs or random emphasis values to manufacture a Top3.
+
+ALL-STRONG / ALL-WEAK / MISSING CONTROLS
+- All A grades across subjects can legitimately produce all tied classes.
+- All D grades must not remove courses or claim ineligibility; outputs, if any,
+  discuss preparation priorities and preserve student choice.
+- Missing Science is not F. Defer Science-dependent pairs; show missing evidence.
+- Changing irrelevant identity fields must not change the feature vector.
+- Changing actual relevant grades should be tested across real course pairs,
+  but failure to change a class can be valid within a learned leaf interval.
+- An all-course topic-only effect without grade sensitivity fails the intended
+  academic comparison objective even if aggregate accuracy looks high.
+
+None of these examples is an observed model result. Executable counterfactual
+experiments belong to the NEXT authorised training phase after labels exist.

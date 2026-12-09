@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+# Evidence manifests use byte-level SHA256. Preserve these originals exactly.
+machine_learning/** -text
+*.json -text
+*.csv -text
+*.joblib -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.ico -text
+*.woff2 -text
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore

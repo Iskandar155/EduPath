@@ -1,0 +1,2875 @@
+{
+  "auditedAt": "2026-10-24T05:34:38.999Z",
+  "allProgrammes": 431,
+  "catalogueProgrammes": 423,
+  "offerings": 424,
+  "requirements": 39,
+  "verified": 33,
+  "explicitSessionVerified": 19,
+  "undatedPolicyVerified": 14,
+  "byProvider": {
+    "UiTM": {
+      "programmes": 217,
+      "withRequirements": 1,
+      "requirements": 1,
+      "verified": 0,
+      "pending": 1
+    },
+    "UPSI": {
+      "programmes": 63,
+      "withRequirements": 0,
+      "requirements": 0,
+      "verified": 0,
+      "pending": 0
+    },
+    "UTHM": {
+      "programmes": 64,
+      "withRequirements": 7,
+      "requirements": 7,
+      "verified": 7,
+      "pending": 0
+    },
+    "UTM": {
+      "programmes": 72,
+      "withRequirements": 6,
+      "requirements": 20,
+      "verified": 20,
+      "pending": 0
+    },
+    "KPM": {
+      "programmes": 7,
+      "withRequirements": 7,
+      "requirements": 11,
+      "verified": 6,
+      "pending": 5
+    }
+  },
+  "protectedCounts": {
+    "user": 2,
+    "studentProfile": 1,
+    "academicResult": 10,
+    "careerAnswer": 10,
+    "assessmentAttempt": 2,
+    "recommendation": 6,
+    "favorite": 1,
+    "report": 8
+  },
+  "protectedFingerprint": "c681d257ccf7e7c00a039498d07df20a0fb8ae00282da1119e4dd68d96aba7c8",
+  "missing": [
+    {
+      "id": 40,
+      "provider": "UiTM",
+      "name": "DIPLOMA PERAKAUNAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 41,
+      "provider": "UiTM",
+      "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 42,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA TEKSTIL)",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 43,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI LUKIS DAN SENI REKA (SENI REKA LOGAM HALUS)",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 44,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI HALUS",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 45,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI PERCETAKAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 46,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI REKA GRAFIK",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 47,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI SENI REKA FESYEN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 48,
+      "provider": "UiTM",
+      "name": "DIPLOMA FOTOMEDIA KREATIF",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 49,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI SENI REKA PERINDUSTRIAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 50,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENTADBIRAN AWAM",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 51,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENTADBIRAN KORPORAT",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 52,
+      "provider": "UiTM",
+      "name": "DIPLOMA BAHASA INGGERIS KOMUNIKASI PROFESIONAL",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 53,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI POLIMER",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 54,
+      "provider": "UiTM",
+      "name": "DIPLOMA MIKROBIOLOGI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 55,
+      "provider": "UiTM",
+      "name": "DIPLOMA SAINS",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 56,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI TEKSTIL DAN PAKAIAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 57,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI HIGIEN INDUSTRI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 58,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI KIMIA PERINDUSTRIAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 59,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI INDUSTRI PERKAYUAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 60,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEUSAHAWANAN TANI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 61,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN INDUSTRI PERLADANGAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 62,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI PENGELUARAN HERBA",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 63,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI AKUAKULTUR",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 64,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 65,
+      "provider": "UiTM",
+      "name": "DIPLOMA ANALISIS PELABURAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 66,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGAJIAN PERNIAGAAN (PENGANGKUTAN)",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 67,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGAJIAN PERBANKAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 68,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 69,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGAJIAN INSURANS",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 70,
+      "provider": "UiTM",
+      "name": "DIPLOMA PERANCANGAN BANDAR DAN WILAYAH",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 71,
+      "provider": "UiTM",
+      "name": "DIPLOMA UKUR BAHAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 72,
+      "provider": "UiTM",
+      "name": "DIPLOMA UKUR BANGUNAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 73,
+      "provider": "UiTM",
+      "name": "DIPLOMA SAINS GEOMATIK",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 74,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI GEOSPATIAL",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 75,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN HARTANAH",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 76,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI BINAAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 77,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI REKABENTUK DALAMAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 78,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENIBINA LANDSKAP",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 79,
+      "provider": "UiTM",
+      "name": "DIPLOMA SAINS KOMPUTER",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 80,
+      "provider": "UiTM",
+      "name": "DIPLOMA STATISTIK",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 81,
+      "provider": "UiTM",
+      "name": "DIPLOMA SAINS AKTUARI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 82,
+      "provider": "UiTM",
+      "name": "DIPLOMA SAINS MATEMATIK",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 83,
+      "provider": "UiTM",
+      "name": "DIPLOMA PEMBANTU PEMBEDAHAN PERGIGIAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 84,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEJURUTERAAN AWAM",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 85,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENDIDIKAN AWAL KANAK-KANAK",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 86,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 87,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 88,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEJURUTERAAN KIMIA",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 89,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEJURUTERAAN MEKANIKAL",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 90,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN SENI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 91,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI FILEM",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 92,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI ANIMASI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 93,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN HOTEL",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 94,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN PELANCONGAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 95,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 96,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI KULINARI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 97,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI PASTRI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 98,
+      "provider": "UiTM",
+      "name": "DIPLOMA KEJURURAWATAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 99,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI MAKMAL PERUBATAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 100,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGIMEJAN PERUBATAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 101,
+      "provider": "UiTM",
+      "name": "DIPLOMA KESIHATAN PERSEKITARAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 102,
+      "provider": "UiTM",
+      "name": "DIPLOMA FISIOTERAPI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 103,
+      "provider": "UiTM",
+      "name": "DIPLOMA PEMULIHAN CARA KERJA",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 104,
+      "provider": "UiTM",
+      "name": "DIPLOMA MUAMALAT",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 105,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN HALAL",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 106,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENDIDIKAN ISLAM",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 107,
+      "provider": "UiTM",
+      "name": "DIPLOMA KOMUNIKASI DAN MEDIA",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 108,
+      "provider": "UiTM",
+      "name": "DIPLOMA TEKNOLOGI KOMUNIKASI MEDIA DIGITAL",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 109,
+      "provider": "UiTM",
+      "name": "DIPLOMA SENI MUZIK",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 110,
+      "provider": "UiTM",
+      "name": "DIPLOMA FARMASI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 111,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN MAKLUMAT",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 112,
+      "provider": "UiTM",
+      "name": "DIPLOMA INFORMATIK PERPUSTAKAAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 113,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGURUSAN SUKAN DAN REKREASI",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 114,
+      "provider": "UiTM",
+      "name": "DIPLOMA PENGAJIAN SUKAN",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 115,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 116,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SENI REKA PERMAINAN KREATIF (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 117,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SENI REKA GERAK KREATIF (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 118,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SENI HALUS (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 119,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SENI REKA GRAFIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 120,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA PERINDUSTRIAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 121,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 122,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA FOTOMEDIA KREATIF (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 123,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA TEKSTIL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 124,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SAINS TEKSTIL DAN TEKNOLOGI FESYEN DAN SARJANA MUDA SENI REKA FESYEN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 125,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENTADBIRAN KORPORAT (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 126,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENTADBIRAN ALAM SEKITAR (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 127,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS PENTADBIRAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 128,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI PROFESIONAL",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 129,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA MELAYU KOMUNIKASI PROFESIONAL",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 130,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA BAHASA GUNAAN (KEPUJIAN) BAHASA ARAB KOMUNIKASI PROFESIONAL",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 131,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGAJIAN BAHASA GUNAAN (KEPUJIAN) BAHASA INGGERIS KOMUNIKASI ANTARA BUDAYA",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 132,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS BIOLOGI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 133,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS FIZIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 134,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI HIGIENE INDUSTRI DAN KESELAMATAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 135,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS KIMIA (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 136,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS TEKNOLOGI PERSEKITARAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 137,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN BIODIVERSITI",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 138,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI MARIN LESTARI",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 139,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MIKROBIOLOGI GUNAAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 140,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) EKO-TEKNOLOGI",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 141,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 142,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI POLIMER KEJURUTERAAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 143,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS BIOMOLEKUL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 144,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS KIMIA GUNAAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 145,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS DAN TEKNOLOGI MAKANAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 146,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI SAINS BAHAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 147,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS FIZIK INDUSTRI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 148,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS KIMIA (ANALISIS FORENSIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 149,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI PERABOT (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 150,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA TEKSTIL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 151,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI TEKSTIL DAN PAKAIAN DENGAN KEPUJIAN DAN SARJANA MUDA TEKNOLOGI SENI REKA FESYEN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 152,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI PINTAR PENGELUARAN TANAMAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 153,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS TEKNOLOGI HORTIKULTUR (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 154,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI PENGURUSAN PERLADANGAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 155,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS AGRONOMI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 156,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS PERNIAGAANTANI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 157,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI TUMBUHAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 158,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) PENGURUSAN PELABURAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 159,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PEMASARAN DIGITAL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 160,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGURUSAN TEKNOLOGI PERNIAGAAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 161,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN KEUSAHAWANAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 162,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERKHIDMATAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 163,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENTADBIRAN KESIHATAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 164,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN ACARA (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 165,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 166,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN INSURANS (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 167,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 168,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN SUMBER MANUSIA (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 169,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 170,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN PERUNCITAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 171,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN ANTARABANGSA (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 172,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PENGANGKUTAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 173,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERNIAGAAN PERBANKAN ISLAM (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 174,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA EKONOMI PERNIAGAAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 175,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN DAN SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 176,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS UKUR DAN GEOMATIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 177,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 178,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) SENIBINA",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 179,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SENIBINA DALAMAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 180,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SENIBINA LANDSKAP (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 181,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA UKUR BANGUNAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 182,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGURUSAN TAMAN DAN AMENITI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 183,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 184,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGURUSAN HARTA TANAH DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 185,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) TEKNOLOGI PEMBINAAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 186,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS GUNAAN PENGURUSAN PEMBINAAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 187,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 188,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 189,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 190,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 191,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) RANGKAIAN KOMPUTER",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 192,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM PINTAR",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 193,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA STATISTIK ANALITIK DATA (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 194,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS AKTUARI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 195,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 196,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM MAKLUMAT",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 197,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 198,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PENGURUSAN ASET) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 199,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 200,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM (INFRASTRUKTUR) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 201,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (PEMBINAAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 202,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN AWAM (INFRASTRUKTUR REL) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 203,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 204,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN SENI DAN SENIREKA",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 205,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN (KEPUJIAN) PENDIDIKAN JASMANI DAN KESIHATAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 206,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM BIOLOGI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 207,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM FIZIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 208,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM MATEMATIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 209,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN SAINS DALAM KIMIA (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 210,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (ELEKTRONIK INDUSTRI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 211,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 212,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 213,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 214,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRONIK (SISTEM PINTAR ELEKTRONIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 215,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 216,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN (PENDIGITALAN DAN AUTOMASI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 217,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (PERSEKITARAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 218,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 219,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MINYAK DAN GAS DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 220,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 221,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKATRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 222,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN PEMBUATAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 223,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 224,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA TEKNOLOGI KEJURUTERAAN MEKANIKAL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 225,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGARAHAN FILEM (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 226,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SINEMATOGRAFI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 227,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGURUSAN SENI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 228,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 2D (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 229,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PRODUKSI ANIMASI 3D (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 230,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENULISAN KREATIF (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 231,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN PERKHIDMATAN MAKANAN DENGAN KEUSAHAWANAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 232,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS PENGURUSAN HOSPITALITI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 233,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS PENGURUSAN PELANCONGAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 234,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS PENGURUSAN PERKHIDMATAN MAKANAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 235,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS PENGURUSAN SENI KULINARI (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 236,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA MUAMALAT (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 237,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI HALAL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 238,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA UNDANG-UNDANG (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 239,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (KEWARTAWANAN) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 240,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERHUBUNGAN AWAM) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 241,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENYIARAN) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 242,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PERIKLANAN) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 243,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI MASSA (PENERBITAN) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 244,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI (LATIHAN INSTRUKSIONAL) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 245,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI (KOMUNIKASI ANTARAPERSONAL) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 246,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KOMUNIKASI (PENGURUSAN KOMUNIKASI ORGANISASI) (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 247,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PRODUKSI MEDIA DIGITAL (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 248,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENDIDIKAN SENI MUZIK (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 249,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN PERPUSTAKAAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 250,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN REKOD",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 251,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN SISTEM MAKLUMAT",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 252,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN KANDUNGAN MAKLUMAT",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 253,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA PENGURUSAN SUKAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 254,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA SAINS SUKAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 255,
+      "provider": "UiTM",
+      "name": "SARJANA MUDA KESIHATAN DAN KECERGASAN (KEPUJIAN)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 256,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Seni) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 257,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Animasi) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 258,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Pengiklanan) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 259,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Reka Bentuk (Permainan Digital) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 260,
+      "provider": "UPSI",
+      "name": "Diploma Bahasa Inggeris",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 261,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Kesusasteraan Melayu) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 262,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Melayu) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 263,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Pengajaran Bahasa Inggeris Sebagai Bahasa Kedua) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 264,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Bahasa Arab Dengan Pendidikan",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 265,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Bahasa Cina Dengan Pendidikan",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 266,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Tamil) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 267,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Bahasa Etnik) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 268,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Komunikasi (Komunikasi Sosial) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 269,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Komunikasi (Pembangunan Kandungan) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 270,
+      "provider": "UPSI",
+      "name": "Diploma Pendidikan Awal Kanak-Kanak",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 271,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Awal Kanak-Kanak) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 272,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Bimbingan dan Kaunseling) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 273,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Khas) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 274,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Psikologi dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 275,
+      "provider": "UPSI",
+      "name": "Diploma Sains",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 276,
+      "provider": "UPSI",
+      "name": "Diploma Sains (Matematik)",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 277,
+      "provider": "UPSI",
+      "name": "Diploma Teknologi Makmal",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 278,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Biologi) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 279,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Fizik) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 280,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Kimia) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 281,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Sains) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 282,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Matematik) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 283,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Sains (Matematik) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 284,
+      "provider": "UPSI",
+      "name": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 285,
+      "provider": "UPSI",
+      "name": "Diploma Sains Komputer",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 286,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 287,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 288,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Reka Bentuk Berbantukan Komputer) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 289,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 290,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Sains Komputer Dan Teknologi Internet Perkara Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 291,
+      "provider": "UPSI",
+      "name": "Diploma Muzik",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 292,
+      "provider": "UPSI",
+      "name": "Diploma Tarian",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 293,
+      "provider": "UPSI",
+      "name": "Diploma Teater",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 294,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Muzik) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 295,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Seni Persembahan (Tarian) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 296,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Seni Persembahan (Teater) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 297,
+      "provider": "UPSI",
+      "name": "Diploma Keusahawanan",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 298,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan ( Pengurusan Perniagaan) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 299,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan ( Perakaunan) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 300,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Ekonomi) Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 301,
+      "provider": "UPSI",
+      "name": "Diploma Turath Islami",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 302,
+      "provider": "UPSI",
+      "name": "Sarjana Muda Pendidikan (Geografi) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 303,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Sejarah) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 304,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Moral) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 305,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Islam) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 306,
+      "provider": "UPSI",
+      "name": "Sarjana Muda Pengajian Malaysia dengan Pendidikan",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 307,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan Tahfiz Al-Quran dan Qira'at dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 308,
+      "provider": "UPSI",
+      "name": "Diploma Sains Sukan dan Kejurulatihan",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 309,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Sains Sukan) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 310,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Pendidikan Jasmani) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 311,
+      "provider": "UPSI",
+      "name": "Sarjana Muda Pendidikan (Sains Kejurulatihan) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 312,
+      "provider": "UPSI",
+      "name": "Sarjana Muda Sains Sukan (Sains Kejurulatihan) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 313,
+      "provider": "UPSI",
+      "name": "Sarjana Muda Sains Sukan (Pemulihan Sukan) dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 314,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Reka Bentuk Teknologi",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 315,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Reka Cipta",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 316,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan (Ekonomi Rumah Tangga)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 317,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Sains Pertanian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 318,
+      "provider": "UPSI",
+      "name": "Ijazah Sarjana Muda Pendidikan dalam Pembangunan Pertanian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 326,
+      "provider": "UTHM",
+      "name": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 327,
+      "provider": "UTHM",
+      "name": "Sarjana Muda Sains Senibina",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 328,
+      "provider": "UTHM",
+      "name": "Bachelor of Electrical Engineering with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 329,
+      "provider": "UTHM",
+      "name": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 330,
+      "provider": "UTHM",
+      "name": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 331,
+      "provider": "UTHM",
+      "name": "Bachelor of Electronic Engineering with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 332,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology Internet of Things (IoT) With Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 333,
+      "provider": "UTHM",
+      "name": "Bachelor of Mechanical Engineering with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 334,
+      "provider": "UTHM",
+      "name": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 335,
+      "provider": "UTHM",
+      "name": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 336,
+      "provider": "UTHM",
+      "name": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 337,
+      "provider": "UTHM",
+      "name": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 338,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Oil and Gas Plant Operation with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 339,
+      "provider": "UTHM",
+      "name": "Bachelor of Real Estate Management with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 340,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology Management (Construction) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 341,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology Management (Furniture Design and Manufacturing) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 342,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 343,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology Management with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 344,
+      "provider": "UTHM",
+      "name": "Bachelor in Food Service Industry with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 345,
+      "provider": "UTHM",
+      "name": "Bachelor in Food Service Technology with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 346,
+      "provider": "UTHM",
+      "name": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 347,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Building Construction with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 348,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Electrical System Maintenance with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 349,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Industrial Electronic Automation with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 350,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Industrial Machining with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 351,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Refrigeration and Air Conditioning with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 352,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Welding with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 353,
+      "provider": "UTHM",
+      "name": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 354,
+      "provider": "UTHM",
+      "name": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 355,
+      "provider": "UTHM",
+      "name": "Bachelor of Vocational Education (Catering) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 356,
+      "provider": "UTHM",
+      "name": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 357,
+      "provider": "UTHM",
+      "name": "Bachelor of Vocational Education (General Machining) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 358,
+      "provider": "UTHM",
+      "name": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 359,
+      "provider": "UTHM",
+      "name": "Bachelor of Computer Science (Information Security) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 360,
+      "provider": "UTHM",
+      "name": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 361,
+      "provider": "UTHM",
+      "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 362,
+      "provider": "UTHM",
+      "name": "Bachelor of Computer Science (Web Technology) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 363,
+      "provider": "UTHM",
+      "name": "Bachelor of Information Technology with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 364,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 365,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Applied Physics) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 366,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 367,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Food Technology) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 368,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 369,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Industrial Statistics) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 370,
+      "provider": "UTHM",
+      "name": "Bachelor of Science (Mathematics Technology) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 371,
+      "provider": "UTHM",
+      "name": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 372,
+      "provider": "UTHM",
+      "name": "Bachelor of Civil Engineering Technology (Building Services) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 373,
+      "provider": "UTHM",
+      "name": "Bachelor of Civil Engineering Technology (Construction) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 374,
+      "provider": "UTHM",
+      "name": "Bachelor of Civil Engineering Technology (Environment) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 375,
+      "provider": "UTHM",
+      "name": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 376,
+      "provider": "UTHM",
+      "name": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 377,
+      "provider": "UTHM",
+      "name": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 378,
+      "provider": "UTHM",
+      "name": "Bachelor of Engineering Technology in Rail Transportation with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 379,
+      "provider": "UTHM",
+      "name": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 380,
+      "provider": "UTHM",
+      "name": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 381,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Furniture Design and Manufacturing with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 382,
+      "provider": "UTHM",
+      "name": "Bachelor of Technology in Occupational Safety and Health with Honours",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 383,
+      "provider": "UTM",
+      "name": "Diploma in Sport and Fitness",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 384,
+      "provider": "UTM",
+      "name": "Diploma in Land Surveying",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 385,
+      "provider": "UTM",
+      "name": "Diploma in Computer Science",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 386,
+      "provider": "UTM",
+      "name": "Diploma in Civil Engineering",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 387,
+      "provider": "UTM",
+      "name": "Diploma in Architecture",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 388,
+      "provider": "UTM",
+      "name": "Diploma in Quantity Surveying",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 389,
+      "provider": "UTM",
+      "name": "Diploma in Property Management",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 390,
+      "provider": "UTM",
+      "name": "Diploma in Accounting",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 391,
+      "provider": "UTM",
+      "name": "Diploma in Islamic Studies Education",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 392,
+      "provider": "UTM",
+      "name": "Diploma in Mechanical Engineering",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 393,
+      "provider": "UTM",
+      "name": "Diploma in Electrical Engineering",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 394,
+      "provider": "UTM",
+      "name": "Diploma in Electronic Engineering",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 395,
+      "provider": "UTM",
+      "name": "Diploma in Chemical Engineering",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 396,
+      "provider": "UTM",
+      "name": "Diploma in Technology Management",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 397,
+      "provider": "UTM",
+      "name": "Diploma in Urban and Regional Planning",
+      "level": "DIPLOMA",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 399,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 400,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 401,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 402,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 403,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 404,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 405,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN DALAM SENIBINA KAPAL DAN KEJURUTERAAN LUAR PANTAI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 406,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 407,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (AERONAUTIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 408,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 409,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 410,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 411,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 412,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 418,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 419,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 420,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 421,
+      "provider": "UTM",
+      "name": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 422,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 423,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 424,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 425,
+      "provider": "UTM",
+      "name": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 426,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 427,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS (FIZIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 428,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 429,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 430,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS (KIMIA) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 431,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS (MATEMATIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 432,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 433,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 434,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 435,
+      "provider": "UTM",
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 436,
+      "provider": "UTM",
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 437,
+      "provider": "UTM",
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN AWAM) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 438,
+      "provider": "UTM",
+      "name": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 439,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 440,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (SAINS SUKAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 441,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (FIZIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 442,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (KIMIA) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 443,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (MATEMATIK) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 444,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 445,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 446,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 447,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 448,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 449,
+      "provider": "UTM",
+      "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 450,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 451,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 452,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 453,
+      "provider": "UTM",
+      "name": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    },
+    {
+      "id": 454,
+      "provider": "UTM",
+      "name": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "level": "BACHELOR_DEGREE",
+      "status": "REQUIREMENTS_NOT_YET_VERIFIED"
+    }
+  ],
+  "protectedUnchanged": true
+}

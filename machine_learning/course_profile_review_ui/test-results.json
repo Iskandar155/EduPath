@@ -1,0 +1,39 @@
+{
+  "phase": "Local researcher review UI for Phase 4D.2",
+  "date": "2026-12-08",
+  "serviceAndPreservation": {
+    "command": "node --test machine_learning/course_profile_review_ui/test_review.mjs machine_learning/course_profile_pilot_v1/test_workflow.mjs machine_learning/course_profile_design_v1/test_design.mjs",
+    "tests": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "browser": {
+    "command": "node --test machine_learning/course_profile_review_ui/browser.test.mjs",
+    "browser": "Microsoft Edge headless through existing bundled Playwright",
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "widths": [390, 768, 1440],
+    "runtimeErrors": [],
+    "verified": ["Blank initial labels", "Explicit profile adoption", "Explicit pair review", "DEFERRED with missing Mathematics", "Separate draft export", "Profile edit invalidates dependent reviews", "Keyboard focus", "No horizontal layout overflow"],
+    "visualInspection": ["Desktop course profile screenshot", "Mobile pair review screenshot"]
+  },
+  "safetyVerified": [
+    "Default dataset still unadopted/unlabelled",
+    "Local loopback binding and Host validation",
+    "Same-origin and request-token enforcement",
+    "No client timestamps or arbitrary predictor fields accepted",
+    "Stale/concurrent submission conflict",
+    "Failed write does not mark progress saved",
+    "Separate new export; no overwrite or path traversal",
+    "Review completion checked by original Phase 4D.2 validator",
+    "Completed TEST-ONLY review exports 30 labelled / 6 deferred pairs and resumes with identical evidence",
+    "Original model file integrity"
+  ],
+  "testDataNotice": "All completed judgements were synthetic TEST-ONLY fixtures in OS temporary folders, not actual researcher reviews in the delivered dataset.",
+  "initialTestCorrection": "The first HTTP test attempted to override Host using fetch, which normalised that header. Replaced it with a raw HTTP request that genuinely sends the hostile Host; the intended rejection then passed. No server guard or assertion was weakened.",
+  "productionChanged": false,
+  "databaseAccessed": false,
+  "modelTrainedOrActivated": false,
+  "notRun": ["Production frontend build or application regression tests: isolated static tool, production source unchanged", "Real human research review or validation of educational labels"]
+}

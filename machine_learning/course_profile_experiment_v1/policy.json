@@ -1,0 +1,15 @@
+{
+  "version": "business-synthetic-policy-v1",
+  "labelOrigin": "SYNTHETIC_POLICY_GENERATED",
+  "meaning": "Simulation assumptions only, not individual researcher decisions or official academic cutoffs.",
+  "strongCentralMeanMinimum": 7,
+  "strongSupportingMeanMinimum": 5,
+  "priorityCentralMeanBelow": 5,
+  "prioritySupportingMeanBelow": 3,
+  "missingRelevantEvidence": "DEFERRED_WITH_NULL_TARGET",
+  "method": "Compute unweighted mean grade points separately within CENTRAL and SUPPORTING subject groups. Missing CENTRAL or SUPPORTING grade, or absent group, defers. If central mean >=7 and supporting mean >=5: STRONG_FOUNDATION. Otherwise if central mean <5 OR supporting mean <3: PREPARATION_PRIORITY. Otherwise DEVELOPING_FOUNDATION. NOT_EMPHASISED subjects never determine the simulation label. These thresholds were specified before training and are not validated educational criteria.",
+  "researcherReviewed": false,
+  "independentlyValidated": false,
+  "requirementsUsed": false,
+  "ranking": "Model-predicted class only: STRONG, DEVELOPING, PRIORITY. Same class has same rank; display order within ties is not academic preference. Deferred courses remain visible without rank. Never exclude courses because of weak grades."
+}

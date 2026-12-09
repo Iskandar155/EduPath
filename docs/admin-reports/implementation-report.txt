@@ -1,0 +1,119 @@
+EduPath Admin Reports implementation
+Completed: 24 November 2026 (Asia/Kuala_Lumpur)
+
+RESULT
+Replaced raw JSON report preview with structured, bilingual reports using the
+existing EduPath logo, real MySQL metrics, tables, distribution charts, findings
+and a report footer. No branding, student records or recommendation algorithms
+were changed.
+
+SUPPORTED TYPES
+Student Summary; Academic Performance; Career Assessment; Student Recommendation
+Summary; University and Programme; University Summary; Subject Packages;
+Education Pathways; System Summary.
+
+IMPLEMENTATION
+- Accessible responsive preview: fixed header/close and export controls, scrolling
+  body, keyboard focus handling, Escape dismissal and focus restoration.
+- Date, student-status and university filters appear only for applicable reports.
+- Recommendation history totals are separate from the latest matching saved
+  recommendation per student. Alternative options count once per student and
+  are explicitly labelled; no Decision Tree recomputation occurs.
+- PDF and CSV use the same normalized report model as the preview. A short-lived,
+  actor-scoped preview key ensures exports match the displayed data and filters.
+- Structured A4 PDF includes logo, charts, tables, repeated table headers,
+  wrapping/pagination, findings and page numbers. It is not a screenshot export.
+- CSV uses Section/Row/Column/Value fields rather than nested JSON and protects
+  spreadsheet cells from formula injection.
+- Existing report records are preserved. Generation saves a report record;
+  confirmed deletion removes only that report record.
+- All report endpoints enforce authenticated Admin access. Report queries omit
+  password hashes, tokens, phone numbers, full identity numbers and student email.
+
+SOURCE FILES ADDED
+shared/reports.js
+server/reportData.js
+server/reportExport.js
+server/reportRoutes.js
+src/AdminReports.jsx
+src/ReportPreviewModal.jsx
+src/reports.css
+
+SOURCE FILES MODIFIED
+server/index.js - register structured Admin report routes instead of raw JSON routes
+src/App.jsx - use the new Admin Reports page inside the existing shell
+
+TEST FILES ADDED
+tests/node/reports.test.js
+scripts/test-admin-reports.js
+scripts/verify-admin-report-pdfs.py
+
+TEST FILES UPDATED
+scripts/test-integration.js - assert structured report content and email exclusion
+scripts/test-admin-workspace.js - exercise the new report preview selectors
+
+DATABASE
+No schema changes, migrations, resets, seeds or persistent test fixtures.
+Real report generate/delete and integration fixtures ran inside rollback-only
+transactions. Existing-record fingerprints matched after rollback/reconnection.
+
+EXECUTED TEST RESULTS
+PASS npm test: 173 tests, zero failures/skips.
+PASS npm run test:integration: 1,534 HTTP assertions, plus classifier, bcrypt,
+     ownership, PDFs, uploads and database checks. Fixtures rolled back.
+PASS node scripts/test-admin-reports.js: all nine report categories, real MySQL
+     metrics, API/PDF/CSV, relevant filters, authorization, empty results,
+     generate/view/delete confirmation and actual browser downloads.
+PASS responsive browser checks: English/BM, 360/768/1440 pixel viewports,
+     visible close button, Escape/focus restoration, no outer horizontal overflow
+     and no browser runtime errors.
+PASS node scripts/test-admin-workspace.js: existing Admin route/navigation,
+     responsive and authentication regression checks; other-module CRUD controls
+     were tested with mocked writes, not persistent production mutations.
+PASS PDF checks: 23-page actual programme report and 9-page synthetic long-row
+     stress report; A4 pages, no blank pages, text within margins, all page numbers,
+     all programme preview values present in PDF columns, all stress rows present.
+     Contact sheets and mobile preview were visually inspected.
+PASS npm run build.
+PASS node --check for server/index.js and the three new server report modules.
+
+EVIDENCE
+docs/admin-reports/tests.json
+docs/admin-reports/pdf-validation.json
+docs/admin-workspace/tests.json
+docs/admin-reports/preview-en-360.png (metadata masked for privacy)
+docs/admin-reports/preview-bm-360.png (metadata masked for privacy)
+docs/admin-reports/programmes-live-en-contact-sheet.png
+
+LIMITATIONS / SEMANTICS
+- The existing Report schema stores name/category/description/date, not historical
+  aggregate snapshots or filter selections. Reopening history reads current data;
+  filters are live-view/export scope, not permanently saved with report records.
+  The UI and report disclose this explicitly.
+- Preview export copies expire after 15 minutes or server restart; reopen preview
+  when expired. The cache is in-process and is suitable for this local deployment,
+  not shared across multiple server instances.
+- Existing Vite large-chunk warning remains (approximately 936 kB main JS chunk).
+  The build succeeds; unrelated application code splitting was not changed.
+- Windows Arial is used for PDF fonts. Other deployment hosts may provide
+  EDUPATH_REPORT_FONT and EDUPATH_REPORT_BOLD_FONT; otherwise Helvetica is used.
+- No dedicated lint/typecheck script exists in package.json.
+
+RUN LOCALLY
+From C:\laragon\www\EduPath, with Laragon MySQL running:
+  npm run dev
+Do not start a second instance if ports 5173 and 4000 are already occupied by
+EduPath. Existing local services were reused during verification.
+Admin Reports: http://edupath.test:8080/admin/reports
+Direct Vite: http://localhost:5173/admin/reports
+
+REPEAT TESTS (PowerShell)
+  npm test
+  npm run test:integration
+  npm run build
+  $env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+  node scripts/test-admin-reports.js
+  node scripts/test-admin-workspace.js
+  python scripts/verify-admin-report-pdfs.py
+Browser tests require the existing application services and local Edge/Playwright.
+PDF validation requires pdfplumber, Pillow and pdftoppm (Poppler).

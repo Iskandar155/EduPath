@@ -1,0 +1,86 @@
+{
+  "version": "course-profile-design-v1",
+  "status": "PROPOSED_RESEARCH_VOCABULARY_NOT_OFFICIAL",
+  "topics": [
+    {
+      "id": "SOFTWARE_SYSTEMS",
+      "en": "Software and application development",
+      "bm": "Pembangunan perisian dan aplikasi"
+    },
+    {
+      "id": "DATA_ANALYTICS",
+      "en": "Data management and analysis",
+      "bm": "Pengurusan dan analisis data"
+    },
+    {
+      "id": "NETWORKS_SECURITY",
+      "en": "Networks and information security",
+      "bm": "Rangkaian dan keselamatan maklumat"
+    },
+    {
+      "id": "DIGITAL_MEDIA",
+      "en": "Graphics, multimedia and games",
+      "bm": "Grafik, multimedia dan permainan"
+    },
+    {
+      "id": "INFORMATION_SYSTEMS",
+      "en": "Organisational information systems",
+      "bm": "Sistem maklumat organisasi"
+    },
+    {
+      "id": "IT_OPERATIONS",
+      "en": "IT deployment and user support",
+      "bm": "Pelaksanaan IT dan sokongan pengguna"
+    },
+    {
+      "id": "MARKETS_COMMUNICATION",
+      "en": "Markets, marketing and communication",
+      "bm": "Pasaran, pemasaran dan komunikasi"
+    },
+    {
+      "id": "ORGANISATIONS_OPERATIONS",
+      "en": "Organisation and operations",
+      "bm": "Organisasi dan operasi"
+    },
+    {
+      "id": "FINANCE_INVESTMENT",
+      "en": "Finance and investment",
+      "bm": "Kewangan dan pelaburan"
+    },
+    {
+      "id": "ACCOUNTING_REPORTING",
+      "en": "Accounting and reporting",
+      "bm": "Perakaunan dan pelaporan"
+    },
+    {
+      "id": "ACCOUNTING_SYSTEMS",
+      "en": "Accounting information systems",
+      "bm": "Sistem maklumat perakaunan"
+    },
+    {
+      "id": "MECHANICS_STRUCTURES",
+      "en": "Mechanics and structures",
+      "bm": "Mekanik dan struktur"
+    },
+    {
+      "id": "ELECTRICAL_AUTOMATION",
+      "en": "Electrical systems and automation",
+      "bm": "Sistem elektrik dan automasi"
+    },
+    {
+      "id": "CHEMICAL_PROCESSES",
+      "en": "Chemical and process systems",
+      "bm": "Sistem kimia dan proses"
+    },
+    {
+      "id": "BIOLOGICAL_APPLICATIONS",
+      "en": "Biological applications",
+      "bm": "Aplikasi biologi"
+    },
+    {
+      "id": "SPATIAL_DESIGN",
+      "en": "Spatial and geometric design",
+      "bm": "Reka bentuk ruang dan geometri"
+    }
+  ]
+}

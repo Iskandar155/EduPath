@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07",
+  "researchOnly": true,
+  "newPythonTests": {"passed": 16, "failed": 0},
+  "existingDataCollectionTests": {"passed": 30, "failed": 0},
+  "courseRecommendationAndRoadmapTests": {"passed": 35, "failed": 0},
+  "mappingAudit": {"programmes": 125, "offerings": 349, "unknownSubjectMappings": 4188, "humanApproved": 0},
+  "databaseOperations": "Catalogue and subject SELECTs only, no student reads or writes",
+  "officialSourcesRevalidatedExternally": false,
+  "trainingDatasetExported": false,
+  "modelsTrainedOrActivated": false,
+  "frontendBuild": "Not run; production files unchanged",
+  "limitations": ["Approval checks verify recorded attestations and hashes, not real-world authenticity", "Real reviewed export was not performed", "All course foundational mappings need genuine source review"]
+}

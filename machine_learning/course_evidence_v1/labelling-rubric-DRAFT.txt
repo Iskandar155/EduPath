@@ -1,0 +1,46 @@
+COURSE FOUNDATION RUBRIC v0.1 - DRAFT, NOT APPROVED
+
+Unit: one pseudonymous student's frozen Form 3 evidence paired with one exact
+course offering and reviewed curriculum-to-Form-3 mapping. Not admission
+eligibility, innate ability, course suitability, employment or future success.
+No grade cutoffs, subject weights or automatic label rules are defined here.
+
+STRONG_FOUNDATION: documented relevant academic foundations consistently support
+exploration of the course's reviewed learning demands, under a calibrated rubric,
+with sufficient evidence and no unresolved material gap. Not university-ready.
+DEVELOPING_FOUNDATION: a documented mixed pattern of relevant strengths and
+learning needs; identify which observations support both parts, and practical
+preparation steps. Not a numeric average or default middle class.
+PREPARATION_PRIORITY: sufficient relevant observations justify prioritising
+learning support before deeper course exploration. Describe supportive actions;
+never label the learner unsuitable or permanently exclude a course.
+DEFERRED: insufficient, conflicting, ambiguous or unreviewed evidence. Leave the
+target null. This is a workflow status, NOT a fourth ordered training class.
+
+Before use: genuine educators/course-domain reviewers must calibrate evidence
+coverage, learning-demand anchors and boundary cases; document differences among
+fields/courses, subject contexts and grade scales. Freeze and approve a revision.
+Do not manufacture calibration thresholds from official SPM entry grades.
+
+Reviewer 1 and 2 independently record actual reviewer reference, frozen rubric
+hash, course mapping review reference, observed subject evidence, strengths,
+preparation needs, rationale, proposed label (or null), uncertainty and status.
+Do not show career interest scores, workflow mode, previous synthetic targets or
+model predictions to reviewers judging academic foundation. Do not infer missing
+grades or practical skills. Optional subjects count only with reviewed provenance.
+
+A separate coordinator records reconciliation and a reasoned resolution. Two
+reviews are not proof of truth; preserve disagreement and defer when necessary.
+No label is automatically taken from grades, interest ranking or majority vote.
+Approval of a dataset must cover each consent, mapping/source revision, rubric,
+review and resolution, and collection/export purpose. Independent evaluation
+requires students not used in reviewer calibration/AI demonstration exercises.
+
+Examples of PROCESS, not labelled examples:
+- Mathematics and course quantitative foundations are independently evidenced:
+  explain the link and discuss observed grades, but do not assign a class from
+  Mathematics alone.
+- Strong interest but weak/absent academic evidence: do not use interest as a
+  substitute; document missing relevant evidence and defer if not sufficient.
+- SPM Physics condition but Form 3 Science grade: keep different qualifications
+  separate; this is not a validated equivalence or minimum Form 3 threshold.

@@ -1,0 +1,270 @@
+EDUPATH PHASE 4D.1 - PRACTICAL COURSE ACADEMIC PROFILE DESIGN
+Date: 2026-12-08. DESIGN ONLY. No training, inference or production integration.
+
+1. RECOMMENDED FYP SOLUTION
+Use a small researcher-curated COURSE PROFILE dataset, separate from official
+programme facts and from STUDENT-COURSE LABELS. Train a future DecisionTreeClassifier
+on individual student-course pairs, not a classifier whose target is a course ID.
+Field selection remains the Career Assessment/manual choice. Academic evidence
+compares courses within that field and destination level; it never selects a
+different interest field or decides admission eligibility.
+
+The practical change from 4D is an explicitly declared RESEARCH_ASSUMPTION lane.
+A researcher may describe a provisional subject-preparation profile for an FYP
+experiment without claiming official curriculum verification or expert approval.
+This is not a way to relabel assumptions as supported facts or to bypass the
+existing genuinely human-reviewed training-export restrictions. Keep this lane
+in a new isolated experiment; do not import it into the Phase 4A/4B/4C registries.
+
+Minimum workflow:
+catalogue facts -> candidate topic -> manual course profile -> separate pair
+judgement -> future trained Decision Tree -> predicted class/tie group -> up to
+three distinct selectable courses, with all others still available to explore.
+There is NO deterministic weighted grade score or fixed-rule Top3 selector here.
+
+2. ACTUAL INVENTORY INSPECTED
+Inputs: frozen SELECT-only Phase 4D snapshot dated 2026-12-08. All 120 visible
+course records, all 232 offerings, names, codes, fields and catalogue attributes
+were read. No new MySQL query was necessary; these counts describe that snapshot,
+not a promise about later database edits. All four universities are retained.
+
+Field          Diploma  Degree  Total  Description  Stored structure
+Computing      4        14      18     0            0
+ICT            1         2       3     1            0
+Business       7        20      27     0            0
+Accounting     3         2       5     0            0
+Engineering   12        55      67     4            0
+Descriptions are generic UTHM programme summaries, not subject-demand ratings.
+Categories appear for 11/1/26/4/40 programmes respectively; these are broad field
+classifications, not within-field academic differentiation. No existing field
+or official code is rewritten by this proposal.
+
+Available local curriculum evidence is documented in the earlier inspected
+curriculum-followup.txt and pilot_definition.json: UTM Computing module/credit
+structures; UTHM ICT programming/database synopses; UiTM BA111/AC110 structures
+and MAT112 outcomes; UTM Civil synopses; Form 3 curriculum copies. Those records
+retain their existing source/campus/session limitations. No fresh external
+verification or new PDF inspection is claimed in this design phase.
+
+3. THREE KINDS OF INFORMATION - KEEP THEM SEPARATE
+A. SUPPORTED_ATTRIBUTE: exact catalogue name/code/field/identity or an actual
+   inspected content fact, supported by a named source and precise section.
+   Example: the recorded course title contains Data Engineering; a previously
+   inspected handbook contains its module structure. The name is not a claim
+   that Mathematics predicts success. Preserve the source's original limitations.
+B. RESEARCH_ASSUMPTION: a researcher proposes that mathematical preparation is
+   central to the experiment's data-oriented course profile. Record why, what
+   was observed, what was inferred, author reference, revision and limitations.
+   This is permitted for a labelled prototype, but is not an official university
+   requirement, validated educational relationship or independent training label.
+C. UNKNOWN: evidence or judgement not provided. Use null, never zero, F, absent
+   topic, or a convenient generic profile copied from the broad field.
+
+Name-derived candidateTopics are a fourth WORKLIST state, not predictor data.
+Only manual consideration can turn a lead into a sourced or assumed topic profile.
+Do not infer subject relevance from a title, department, duration or SPM condition.
+Even a verified module list does not independently verify its Form 3 relevance.
+
+4. PROPOSED PROFILE SCHEMA
+Machine-readable schema: proposal-v1/course-profile.schema.json.
+Templates: proposal-v1/course-profile-templates.json (120 programmes).
+
+identity: programmeId, officialCode, name, university, canonical field, level,
+  source snapshot SHA256, exact offering IDs/campus/session. Identity is context,
+  not a predictor. Each offering has UNKNOWN/RESEARCH_ASSUMED/DOCUMENTED
+  applicability; never silently share a profile with another campus.
+candidateTopics: controlled topic IDs suggested for manual review; never exported.
+topicProfile: one assertion for each shared topic, initially UNKNOWN/null.
+subjectPreparation: one assertion per MATH, SCI, BI, BM, HIST, initially UNKNOWN.
+  Values: NOT_EMPHASISED / SUPPORTING / CENTRAL / null.
+  These describe the RESEARCH PROFILE, not official minimum grades or actual
+  difficulty. NOT_EMPHASISED requires a conscious, justified choice; it does not
+  mean a subject is irrelevant or that weak performance is desirable.
+Every assertion: value, basis, sourceRefs, assumptionRef, rationale.
+sources: exact local/reference locator, source kind and inspection status.
+researchAssumptions: explicit claims, their basis/limitations, actual author ref.
+curation: actual author ref, research review state, revision note.
+targetLabel: always null in a course profile. Targets exist only on pairs later.
+
+UNREVIEWED -> DRAFT_RESEARCH -> RESEARCH_FROZEN are research revision states,
+not institutional approval. A real author must acknowledge adopted assumptions
+before freezing; AI-generated examples never impersonate that author.
+No minimum Form 3 grade, prestige, admission rule or suitability score is stored.
+
+Required semantic checks for the NEXT implementation (not supplied merely by
+JSON shape validation): resolve every source/assumption reference; verify exact
+offering membership; prevent an admissions-only source supporting a preparation
+claim; require an actual author before RESEARCH_FROZEN; require five non-null
+emphasis judgements for the first training contract; and reject UNKNOWN offering
+applicability for training. A documented content fact and an inferred educational
+bridge need separate assertions. A state string is never proof of review.
+
+5. CONTROLLED TOPIC TAXONOMY
+16 reusable, multi-label topics with BM/English names in taxonomy.json:
+software systems; data analytics; networks/security; digital media; information
+systems; IT operations; markets/communication; organisations/operations;
+finance/investment; accounting/reporting; accounting systems; mechanics/structures;
+electrical/automation; chemical processes; biological applications; spatial design.
+Topics can cross fields. They do not reclassify a course's canonical field.
+
+Examples of NAME leads, not verified academic assignments:
+Computing: Data Engineering -> data; Bioinformatics -> biological applications;
+  Graphics/Multimedia -> digital media. General CS stays broad until curated.
+ICT: both IT degrees have general names. Do NOT invent support-versus-development
+  specialisations just to distinguish UiTM from UTHM. Inspect their actual content.
+Business: Finance / Marketing / Operations offer distinct specialisation leads.
+Accounting: Accountancy versus Accounting Information Systems is a useful lead;
+  two general Accountancy programmes need not have different academic profiles.
+Engineering: Civil / Electrical / Mechanical / Chemical identify candidate topic
+  groups, but many share Mathematics/Science foundations and may remain tied.
+
+The taxonomy is a proposed research vocabulary, not an official curriculum
+standard. Version changes explicitly; no per-course singleton tags to encode IDs.
+At first, keep topics as curation/explanation metadata. Add topic predictors only
+as a separate ablation after checking that they are not course-identity shortcuts.
+
+6. REPEATABLE PREPARATION METHOD
+Step 1: Copy recorded facts and exact identities from a frozen catalogue snapshot.
+Step 2: Manually note 1-3 candidate topics from names/descriptions/content. Keep
+  broad or ambiguous programmes unassigned. Use code/university to avoid aliases.
+Step 3: Read available local curriculum first. Record what it actually says. A
+  short relevant module list can support a topic description without pretending
+  to be a complete subject-relevance proof. Do not begin a large external audit.
+Step 4: Researcher writes a five-subject preparation profile and rationale. If
+  a link is a pedagogical hypothesis, label RESEARCH_ASSUMPTION. Use UNKNOWN when
+  there is neither evidence nor a consciously justified research assumption.
+Step 5: Explicitly state offering applicability, including assumptions. An
+  undated general curriculum is not automatically current at all campuses.
+Step 6: Freeze a modest pilot revision. Check duplicate profiles and compare
+  them before labelling. Same profile is allowed and should lead to ties.
+Step 7: Prepare student-course pair judgements separately using the frozen
+  profiles. Do not generate labels merely by copying profile emphasis values.
+Step 8: In a later authorised phase, build features and train/evaluate offline.
+  Research-assumed records remain visibly provisional; never enter the existing
+  human-approved export route with fabricated approval metadata.
+
+Completeness rule for the first model: five subject-emphasis decisions per
+pilot profile, or defer it. Do not compare an incompletely described course as
+if it were academically easier. This is a small curation task, not a demand to
+verify every module in all 120 programmes before a prototype can be studied.
+
+7. STUDENT-COURSE FEATURES (PROPOSED NEW CONTRACT)
+Keep each raw Form 3 grade. Reuse existing shared grade points:
+A+=10,A=9,A-=8,B+=7,B=6,C+=5.5,C=5,D=3,E=1,F=0.
+This encoding is inherited from EduPath; it is not university assessment policy.
+Input block A: five grade points + five missing-value indicators.
+Input block B: five subject-emphasis categories, one-hot encoded (including an
+  explicit unknown category if a later research model supports partial profiles).
+Tree splits can learn interactions such as a different relationship between
+Mathematics and outcomes when the course's math emphasis differs. Do NOT compute
+an assumed weighted sum and use it as the recommendation result.
+Optional later block C: shared curated topic categories, with a missingness
+representation. Never pass candidateTopics, titles, one-hot programme IDs,
+university, author, source quality, campus or evidence count as suitability inputs.
+Selected field, level, offering ID and workflow mode remain filtering/context.
+Interest scores do not enter the academic model; they select the field upstream.
+Subject masks/emphasis are course attributes; student grades are observations.
+
+Missing grades remain null in research data. For the smallest pilot, defer a
+pair if a CENTRAL or SUPPORTING subject is missing; never convert to F. A later
+imputation experiment must fit preprocessing on training groups only and retain
+missing flags, not disguise imputation as an actual recorded grade.
+Do not infer absent ASK/CS, Design Technology or Art grades. An optional-subject
+extension requires observed grades and clear canonical identity, not a guess.
+
+Same student + same adopted course academic profile = same baseline inputs.
+Changing the programme ID must not change the prediction. If coarse five-subject
+grades cannot distinguish course specialisations, report ties. The design supports
+within-field differences; it does not guarantee justified differences everywhere.
+
+8. SUPERVISED TARGET LABEL DESIGN
+Unit: one pseudonymous synthetic student profile paired with one exact course
+profile revision and offering scope. Course rows alone cannot train this task.
+Proposed target: research academic-preparation alignment, with three ordinal
+classes STRONG_FOUNDATION, DEVELOPING_FOUNDATION, PREPARATION_PRIORITY.
+DEFERRED is a review status with blank target, not a fourth suitability class.
+
+STRONG: the recorded pattern gives a clear preparatory advantage under the
+  declared course profile, with no major conflicting evidence identified.
+DEVELOPING: useful preparation is present but mixed performance limits the
+  strength of the conclusion; record the particular subjects to develop.
+PRIORITY: important preparatory areas merit attention under this profile.
+  This never means reject, cannot study, cannot succeed, or ineligible.
+DEFERRED: missing evidence, unclear profile, contradiction or judgement too
+  uncertain to justify a label. Do not force balanced classes or break ties.
+
+Source of labels for a PRACTICAL FYP:
+- The actual student researcher may make provisional pair judgements using this
+  written rubric. Record RESEARCHER_PROVISIONAL, actual author and rationale.
+  No requirement for a new institutional/expert panel just to run this synthetic
+  prototype. A supervisor may check a small sample if available; report their
+  real involvement accurately, never upgrade it to independent expert validation.
+- AI explanations remain AI_ASSISTED_UNADOPTED until genuinely considered by the
+  researcher. Do not prefill author names, labels or completed review statuses.
+- A course-profile author and label author may be the same person, but disclose
+  dependency. Freeze profiles before labelling, hide any model predictions, and
+  never relabel the holdout to match a model. Hand-picked features are NOT labels.
+- Labels are research judgements about synthetic cases, not observed student
+  outcomes. No real-student collection/consent restriction is changed.
+
+Do not use highest interest score, admission grades, course prestige, alphabetical
+order or a fixed subject-weight formula to assign final targets. If a separate
+future simulation chooses algorithmic targets, disclose that its accuracy only
+measures recovery of that rule; it is not this human-curated experiment.
+The previous Phase 4C thresholds/labels/model are not reused as new ground truth.
+
+9. FUTURE TRAINING AND RANKING, NOT EXECUTED NOW
+One genuine sklearn DecisionTreeClassifier trained on pair features and separately
+recorded labels. Fit preprocessing and tuning only on training student groups.
+Keep ALL pairs for a student in one split; repeated academic profiles must share
+a group. Use a student-held-out test and grouped CV on the training portion.
+Also test held-out programme/profile families as a separate, harder experiment
+before claiming generalisation to newly curated courses. Do not leak labels from
+the same profile revisions or use near-identical curricula as independent proof.
+
+Compare grade-only, course-profile-only and combined models, plus most-frequent
+baseline. Consider a small shallow-tree depth/leaf-size search, report actual
+train/test metrics, per-class confusion, uncertainty and class imbalance. Do not
+repeatedly tweak curation to improve the locked test. Topic-only success with
+weak grade sensitivity is a warning, not a good recommendation result.
+
+At inference, apply the trained tree to each in-scope course pair. Use predicted
+class order only to form academic planning groups. This is ordering model
+outputs, not a hand-coded per-course recommendation rule. Equal classes are
+ties; do not invent decimal scores or call leaf frequencies admission probability.
+Stable code/name order can display up to three cards within a tied group, but
+must remain labelled display-only, with other tied courses accessible. If all
+classes tie, say no comparative advantage was established. Deduplicate programme
+IDs; multiple offerings never fill multiple Top3 positions. Entry requirements
+are separately displayed for future planning and never gate courses by Form 3.
+
+10. FEASIBILITY AND SMALLEST NEXT STEP
+See coverage-and-examples.txt and proposal-v1/pilot-candidates.json.
+Propose 14 programme/offering candidates: 3 Computing degrees, 2 ICT degrees,
+3 Business degrees, 3 Accounting diplomas and 3 Engineering diplomas. This is a
+worklist, NOT 14 ready profiles or an exclusive engine ID list. The same schema
+supports all 120 and future additions. UPSI is included in the full queue; no
+artificial four-university quota is necessary for the initial demonstration.
+
+FIRST implementation slice: curate THREE Business degree profiles (Finance,
+Marketing, Operations) because their name leads are distinct and the five core
+subjects offer a plausible contrast to investigate. Prepare 12 diverse synthetic
+grade patterns, 36 pair-review rows, blank labels for the actual researcher.
+This is a workflow smoke test, not enough data for a credible accuracy claim.
+Then expand to around 30 distinct synthetic profiles x 14 candidates = 420 pairs,
+including disagreements, missing values and repeated-profile grouping. This is
+a manageable researcher exercise; actual labelled count may be lower due to
+deferrals. Small held-out groups mean metrics will be uncertain.
+
+No training until profiles and pair labels have actually been supplied. A future
+training script must not fabricate those labels to satisfy a deliverable.
+Keep the entire experiment local, versioned and disabled. Only after measurable
+grade-sensitive differences on real course identities and preservation tests
+should production integration be considered separately.
+
+11. WHAT WAS IMPLEMENTED THIS PHASE
+Design schema, bilingual topic vocabulary, 120 unknown templates, 14 actual
+identity-bound candidate examples, coverage counts, pair-review blank example,
+repeatable design generator and design-artifact tests. No course academic values
+adopted, no final labels, no new training dataset, no model invocation/training,
+no application changes and no database writes. See README.txt for commands.

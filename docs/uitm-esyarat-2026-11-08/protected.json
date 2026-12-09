@@ -1,0 +1,18 @@
+{
+  "hash": "67503a64c995a1d910c7acde0e2189b11f3f1ca4d071d0ff81f7d00f31de82f5",
+  "student": {
+    "hash": "d16bc8111aa201217e64ea9abf568f0cd38ee328bb248d6ece009fdd0305c98c",
+    "counts": {
+      "user": 2,
+      "studentProfile": 1,
+      "subject": 10,
+      "academicResult": 10,
+      "careerQuestion": 10,
+      "careerAnswer": 10,
+      "assessmentAttempt": 2,
+      "favorite": 1,
+      "recommendation": 7,
+      "report": 8
+    }
+  }
+}

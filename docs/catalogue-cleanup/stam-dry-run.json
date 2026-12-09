@@ -1,0 +1,2225 @@
+{
+  "generatedAt": "2026-11-03T05:47:49.466Z",
+  "scope": "Reviewed STAM routes supplement the consolidated four-university audit; retain all prior accepted routes.",
+  "facts": [],
+  "identities": [],
+  "requirements": [
+    {
+      "offeringId": 305,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345004",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 305,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6345004. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39–40",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345004",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 304,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 304,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6345001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39–40",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 302,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management (Construction) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345002",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 302,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management (Construction) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6345002. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39–40",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345002",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 301,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Real Estate Management with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345003",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 301,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Real Estate Management with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6345003. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39–40",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6345003",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Inggeris",
+                "minimum": "E"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 308,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6400001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 308,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Creative Multimedia Technology with Education with Honour",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6400001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "40",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6400001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik) dalam mana-mana dua mata pelajaran."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "MANUAL",
+                "text": "Lulus ujian MEdSI dan temu duga."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 325,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Information Technology with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 325,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Information Technology with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6481001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "40–41",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Matematik",
+                "minimum": "C"
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 322,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481003",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 322,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6481003. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "41",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481003",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik) dalam mana-mana dua mata pelajaran."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Fizik",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Kimia",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Biologi",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Sains Tambahan",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Lukisan Kejuruteraan",
+                            "minimum": "C"
+                          }
+                        ],
+                        "label": null
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Jika tiada kepujian Matematik Tambahan: perlu mengikuti pengukuhan Matematik yang bersesuaian dengan Sains Komputer pada awal pengajian."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 321,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Information Security) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481004",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 321,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Information Security) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6481004. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "41",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481004",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik) dalam mana-mana dua mata pelajaran."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Fizik",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Kimia",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Biologi",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Sains Tambahan",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Lukisan Kejuruteraan",
+                            "minimum": "C"
+                          }
+                        ],
+                        "label": null
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Jika tiada kepujian Matematik Tambahan: perlu mengikuti pengukuhan Matematik yang bersesuaian dengan Sains Komputer pada awal pengajian."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 324,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Web Technology) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481005",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 324,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Web Technology) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6481005. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "41",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6481005",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik) dalam mana-mana dua mata pelajaran."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "ALL",
+                    "children": [
+                      {
+                        "type": "GRADE",
+                        "qualification": "SPM",
+                        "subject": "Matematik",
+                        "minimum": "C"
+                      },
+                      {
+                        "type": "ANY",
+                        "children": [
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Fizik",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Kimia",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Biologi",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Sains Tambahan",
+                            "minimum": "C"
+                          },
+                          {
+                            "type": "GRADE",
+                            "qualification": "SPM",
+                            "subject": "Lukisan Kejuruteraan",
+                            "minimum": "C"
+                          }
+                        ],
+                        "label": null
+                      },
+                      {
+                        "type": "MANUAL",
+                        "text": "Jika tiada kepujian Matematik Tambahan: perlu mengikuti pengukuhan Matematik yang bersesuaian dengan Sains Komputer pada awal pengajian."
+                      }
+                    ],
+                    "label": null
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 332,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Mathematics Technology) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6461001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 332,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Mathematics Technology) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6461001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "42",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6461001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 327,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Applied Physics) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6441001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 327,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Applied Physics) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6441001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "42",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6441001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fizik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Biologi",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Kimia",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Komputer",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 330,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6442001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 330,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6442001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "42–43",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6442001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Kimia",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fizik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Biologi",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Tambahan",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 331,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Statistics) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6462001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 331,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Statistics) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6462001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "43",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6462001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 326,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6462002",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 326,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6462002. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "43",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6462002",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Komputer",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 328,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat am UTHM bagi pemegang STAM; baca bersama syarat khusus program.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "39",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6421001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Lulus SPM/setaraf; kepujian Bahasa Melayu/Bahasa Malaysia atau kertas Julai; bagi SPM 2013 dan selepasnya, lulus Sejarah."
+              },
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 328,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "requirement": {
+        "qualificationRoute": "STAM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://amo.uthm.edu.my/images/UPKP/2026/BUKU%20-%20Syarat%20Kemasukan%20Penuh%20V3_.pdf",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:47:49.466Z",
+        "conditions": {
+          "officialText": "Syarat khusus laluan STAM bagi kod UB6421001. Syarat am universiti turut terpakai.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [
+            "Buku 2026 tidak membuktikan pengambilan sesi tertentu. Penawaran tertakluk semester yang ditetapkan fakulti.",
+            "STAM dikekalkan sebagai pangkat asal; tiada penukaran CGPA atau keputusan kelayakan Form 3."
+          ],
+          "sourceTitle": "UTHM Buku Syarat Kemasukan 2026 — Laluan STAM",
+          "sourcePages": "44",
+          "sourceHash": "5e59a19df7daeb41d9bedf7a51d75ee20b513b895e5c015d43e48ed47faa4d1b",
+          "programmeCode": "UB6421001",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "STAM: sekurang-kurangnya pangkat Jayyid (Baik)."
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Fizik",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Biologi",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Kimia",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Tambahan",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Pertanian",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Sukan",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Sains Komputer",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Matematik Tambahan",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Lukisan Kejuruteraan",
+                    "minimum": "D"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Asas Kelestarian",
+                    "minimum": "D"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "ALL",
+                "children": [
+                  {
+                    "type": "MUET",
+                    "scale": "CEFR",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "MANUAL",
+                    "text": "Keputusan MUET mesti masih sah pada tarikh permohonan."
+                  }
+                ],
+                "label": null
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    }
+  ],
+  "held": [
+    {
+      "officialCode": "UB6481002",
+      "programmeId": 361,
+      "reason": "New Software Engineering award versus legacy Computer Science (Software Engineering) award: identity reconciliation required; no name-only match."
+    }
+  ],
+  "programmesToInsert": [],
+  "deletions": [],
+  "relationshipMigrations": [],
+  "manifestHash": "cc4b31830ebe46916453ba5de92323df50df16c4dbc63332d94f1f0968c051c7"
+}

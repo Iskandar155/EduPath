@@ -1,0 +1,7 @@
+INCOMPLETE RUN — DO NOT USE
+Training/counterfactual calculation completed, but evaluation JSON serialization
+failed on a NumPy int64 tree statistic. No COMPLETE marker was written.
+The failure is retained for traceability; its artifacts are not final deliverables.
+The fix explicitly converts depth/leaves to built-in int before JSON serialization.
+Policy, labels, split, seed, preprocessing and parameter grid are unchanged.
+Rerun destination: ../provisional-v1-2026-12-05-run02

@@ -1,0 +1,455 @@
+{
+  "mode": "PREVIEW_ONLY_NO_DATABASE_WRITES",
+  "source": "https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf",
+  "note": "Names are reconciled within the same provider, level and session against the existing source identity. Final visual source review and approval are required before any update. Existing programme IDs and recommendation snapshots must remain unchanged.",
+  "rows": [
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-1",
+      "currentName": "Sarjana Muda Kejuruteraan Awam dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6526003",
+      "officialName": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-2",
+      "currentName": "Sarjana Muda Kejuruteraan Elektrik dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6522002",
+      "officialName": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-3",
+      "currentName": "Sarjana Muda Kejuruteraan Elektronik dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6523001",
+      "officialName": "SARJANA MUDA KEJURUTERAAN ELEKTRONIK DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-4",
+      "currentName": "Sarjana Muda Kejuruteraan (Elektrik-Mekatronik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6523002",
+      "officialName": "SARJANA MUDA KEJURUTERAAN (ELEKTRIK- MEKATRONIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-5",
+      "currentName": "Sarjana Muda Kejuruteraan Bioperubatan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6523003",
+      "officialName": "SARJANA MUDA KEJURUTERAAN BIOPERUBATAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-6",
+      "currentName": "Sarjana Muda Kejuruteraan Mekanikal dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6521001",
+      "officialName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-7",
+      "currentName": "Sarjana Muda Kejuruteraan Senibina Kapal dan Kejuruteraan Luar Pantai dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6525003",
+      "officialName": "SARJANA MUDA KEJURUTERAAN DALAM SENIBINA KAPAL DAN KEJURUTERAAN LUAR PANTAI DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-8",
+      "currentName": "Sarjana Muda Kejuruteraan Mekanikal (Pembuatan) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6521003",
+      "officialName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (PEMBUATAN) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-9",
+      "currentName": "Sarjana Muda Kejuruteraan Mekanikal (Aeronautik) Dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6525001",
+      "officialName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL (AERONAUTIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-10",
+      "currentName": "Sarjana Muda Kejuruteraan Kimia dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6524001",
+      "officialName": "SARJANA MUDA KEJURUTERAAN KIMIA DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-11",
+      "currentName": "Sarjana Muda Kejuruteraan Kimia (Bioproses) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6524002",
+      "officialName": "SARJANA MUDA KEJURUTERAAN KIMIA (BIOPROSES) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-12",
+      "currentName": "Sarjana Muda Kejuruteraan Petroleum dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6544001",
+      "officialName": "SARJANA MUDA KEJURUTERAAN PETROLEUM DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-13",
+      "currentName": "Sarjana Muda Kejuruteraan Kimia (Gas) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6524003",
+      "officialName": "SARJANA MUDA KEJURUTERAAN KIMIA (GAS) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-14",
+      "currentName": "Sarjana Muda Kejuruteraan Nuklear dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6522001",
+      "officialName": "SARJANA MUDA KEJURUTERAAN NUKLEAR DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-15",
+      "currentName": "Sarjana Muda Kejuruteraan Perisian dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6481006",
+      "officialName": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-16",
+      "currentName": "Sarjana Muda Sains Komputer (Kejuruteraan Data) dengan Kepujian (2U2i)",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6481002",
+      "officialName": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-17",
+      "currentName": "Sarjana Muda Sains Komputer (Rangkaian & Keselamatan Komputer) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6481004",
+      "officialName": "SARJANA MUDA SAINS KOMPUTER (RANGKAIAN DAN KESELAMATAN KOMPUTER) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-18",
+      "currentName": "Sarjana Muda Sains Komputer (Perisian Grafik dan Multimedia) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6481005",
+      "officialName": "SARJANA MUDA SAINS KOMPUTER (PERISIAN GRAFIK DAN MULTIMEDIA) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-19",
+      "currentName": "Sarjana Muda Sains Komputer (Bioinformatik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6481003",
+      "officialName": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-20",
+      "currentName": "Sarjana Muda Sains Senibina dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6581001",
+      "officialName": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-21",
+      "currentName": "Sarjana Muda Senibina Landskap dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6581002",
+      "officialName": "SARJANA MUDA SENIBINA LANDSKAP DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-22",
+      "currentName": "Sarjana Muda Perancangan Bandar dan Wilayah dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6581003",
+      "officialName": "SARJANA MUDA PERANCANGAN BANDAR DAN WILAYAH DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-23",
+      "currentName": "Sarjana Muda Ukur Bahan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6526001",
+      "officialName": "SARJANA MUDA UKUR BAHAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-24",
+      "currentName": "Sarjana Muda Sains Pembinaan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6526002",
+      "officialName": "SARJANA MUDA SAINS PEMBINAAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-25",
+      "currentName": "Sarjana Muda Kejuruteraan Geomatik dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6581004",
+      "officialName": "SARJANA MUDA KEJURUTERAAN GEOMATIK DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-26",
+      "currentName": "Sarjana Muda Sains Geoinformatik dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6520001",
+      "officialName": "SARJANA MUDA SAINS GEOINFORMATIK DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-27",
+      "currentName": "Sarjana Muda Harta Tanah dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6341003",
+      "officialName": "SARJANA MUDA HARTA TANAH DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-28",
+      "currentName": "Sarjana Muda Sains Pentadbiran dan Pembangunan Tanah dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6341002",
+      "officialName": "SARJANA MUDA SAINS PENTADBIRAN DAN PEMBANGUNAN TANAH DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-29",
+      "currentName": "Sarjana Muda Sains (Fizik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6441001",
+      "officialName": "SARJANA MUDA SAINS (FIZIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-30",
+      "currentName": "Sarjana Muda Sains (Fizik Industri) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6440001",
+      "officialName": "SARJANA MUDA SAINS (FIZIK INDUSTRI) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-31",
+      "currentName": "Sarjana Muda Sains (Kimia Industri) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6442001",
+      "officialName": "SARJANA MUDA SAINS (KIMIA INDUSTRI) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-32",
+      "currentName": "Sarjana Muda Sains (Kimia) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6442002",
+      "officialName": "SARJANA MUDA SAINS (KIMIA) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-33",
+      "currentName": "Sarjana Muda Sains (Matematik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6461001",
+      "officialName": "SARJANA MUDA SAINS (MATEMATIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-34",
+      "currentName": "Sarjana Muda Sains (Matematik Industri) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6440002",
+      "officialName": "SARJANA MUDA SAINS (MATEMATIK INDUSTRI) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-35",
+      "currentName": "Sarjana Muda Sains Bioteknologi dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6421003",
+      "officialName": "SARJANA MUDA SAINS BIOTEKNOLOGI DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-36",
+      "currentName": "Sarjana Muda Sains Biologi dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6421001",
+      "officialName": "SARJANA MUDA SAINS BIOLOGI DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-37",
+      "currentName": "Sarjana Muda Teknologi dengan Pendidikan (Kejuruteraan Mekanikal) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6146001",
+      "officialName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN MEKANIKAL) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-38",
+      "currentName": "Sarjana Muda Teknologi dengan Pendidikan (Kejuruteraan Elektrik dan Elektronik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6146004",
+      "officialName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-39",
+      "currentName": "Sarjana Muda Teknologi dengan Pendidikan (Kejuruteraan Awam) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6146005",
+      "officialName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (KEJURUTERAAN AWAM) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-40",
+      "currentName": "Sarjana Muda Teknologi dengan Pendidikan (Reka Bentuk dan Teknologi) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6146006",
+      "officialName": "SARJANA MUDA TEKNOLOGI DENGAN PENDIDIKAN (REKA BENTUK DAN TEKNOLOGI) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-41",
+      "currentName": "Sarjana Muda Pendidikan (Pengajaran Bahasa Inggeris sebagai Bahasa Kedua) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6145002",
+      "officialName": "SARJANA MUDA PENDIDIKAN (PENGAJARAN BAHASA INGGERIS SEBAGAI BAHASA KEDUA) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-42",
+      "currentName": "Sarjana Muda Sains dengan Pendidikan (Sains Sukan) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6145001",
+      "officialName": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (SAINS SUKAN) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-43",
+      "currentName": "Sarjana Muda Sains dengan Pendidikan (Fizik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6145004",
+      "officialName": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (FIZIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-44",
+      "currentName": "Sarjana Muda Sains dengan Pendidikan (Kimia) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6145005",
+      "officialName": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (KIMIA) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-45",
+      "currentName": "Sarjana Muda Sains dengan Pendidikan (Matematik) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6145006",
+      "officialName": "SARJANA MUDA SAINS DENGAN PENDIDIKAN (MATEMATIK) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-46",
+      "currentName": "Sarjana Muda Pendidikan (Pengajian Islam) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6145007",
+      "officialName": "SARJANA MUDA PENDIDIKAN (PENGAJIAN ISLAM) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-47",
+      "currentName": "Sarjana Muda Pembangunan Sumber Manusia dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6345001",
+      "officialName": "SARJANA MUDA PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-48",
+      "currentName": "Sarjana Muda Psikologi Dengan Pembangunan Sumber Manusia dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6311001",
+      "officialName": "SARJANA MUDA PSIKOLOGI DENGAN PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-49",
+      "currentName": "Sarjana Muda Pengurusan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6345003",
+      "officialName": "SARJANA MUDA PENGURUSAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-50",
+      "currentName": "Sarjana Muda Pengurusan (Pemasaran) dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6342001",
+      "officialName": "SARJANA MUDA PENGURUSAN (PEMASARAN) DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-51",
+      "currentName": "Sarjana Muda Perakaunan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6344001",
+      "officialName": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-52",
+      "currentName": "Sarjana Muda Kejuruteraan Proses Kimia dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6524004",
+      "officialName": "SARJANA MUDA KEJURUTERAAN PROSES KIMIA DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-53",
+      "currentName": "Sarjana Muda Kejuruteraan Sistem Elektronik dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6523004",
+      "officialName": "SARJANA MUDA KEJURUTERAAN SISTEM ELEKTRONIK DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-54",
+      "currentName": "Sarjana Muda Kejuruteraan Mekanikal Kejituan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6521005",
+      "officialName": "SARJANA MUDA KEJURUTERAAN MEKANIKAL KEJITUAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-55",
+      "currentName": "Sarjana Muda Sains dengan Kepujian (Rekabentuk Industri)",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6214001",
+      "officialName": "SARJANA MUDA SAINS DENGAN KEPUJIAN (REKABENTUK INDUSTRI)",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    },
+    {
+      "sourceIdentity": "utm-perdana-guide-2026-2027/programme-56",
+      "currentName": "Sarjana Muda Kecerdasan Buatan dengan Kepujian",
+      "currentOfficialCode": null,
+      "proposedOfficialCode": "UT6481007",
+      "officialName": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "status": "MATCH_REQUIRES_APPROVAL"
+    }
+  ]
+}

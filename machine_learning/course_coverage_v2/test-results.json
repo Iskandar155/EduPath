@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-08",
+  "phase": "4D",
+  "coverageAcceptance": "BLOCKED_MISSING_DIFFERENTIATING_COURSE_EVIDENCE",
+  "usableProgrammesBefore": 3,
+  "usableProgrammesAfter": 3,
+  "visibleProgrammes": 120,
+  "newMappings": 0,
+  "realWithinFieldTop3Demonstrations": 0,
+  "realCatalogueScenarios": 50,
+  "checks": [
+    {"command": "node --test machine_learning/course_coverage_v2/test_features.mjs", "passed": 12, "failed": 0},
+    {"command": "node --test tests/node/courseCoverage.test.js tests/node/courseRanking.test.js tests/node/courseRecommendation.test.js tests/node/courseRoadmap.test.js tests/node/coursePreviewFrontend.test.js", "passed": 58, "failed": 0},
+    {"command": "machine_learning/.venv/Scripts/python.exe -m unittest discover -s machine_learning/course_ranking_v1 -p test_model.py -v", "passed": 10, "failed": 0},
+    {"command": "npm test", "passed": 309, "failed": 6, "note": "Initial run alongside browser test: four legacy failures and two model invocation failures at the 15-second timeout boundary."},
+    {"command": "npm test -- --test-concurrency=1", "passed": 311, "failed": 4, "note": "Rerun after concurrent browser job ended; only legacy studentScope failures remain. No tests relaxed."},
+    {"command": "node --test tests/browser/courseRanking.test.js", "registry": "v2", "initialFailed": 1, "isolatedRerunPassed": 1, "note": "Initial navigation load timeout; isolated rerun passed unchanged. Real catalogue/model, synthetic user and grades, no MySQL writes. BM/English and widths 390, 768, 1440."},
+    {"command": "npm run build", "status": "PASSED", "warning": "Existing >500kB JavaScript bundle warning."}
+  ],
+  "legacyFailures": [
+    {"file": "tests/node/studentScope.test.js:24", "reason": "Expects two academic exploration options; existing hybrid roadmapEngine sets academicOptions=[]"},
+    {"file": "tests/node/studentScope.test.js:32", "reason": "Expects deprecated academicField to reject; current legacy engine ignores compatibility input"},
+    {"file": "tests/node/studentScope.test.js:57", "reason": "Expects academic Engineering primary without current assessment; current hybrid engine returns null"},
+    {"file": "tests/node/studentScope.test.js:87", "reason": "Save fixture lacks completed assessment; current legacy save requires READY and returns 422"}
+  ],
+  "modelRetrained": false,
+  "reason": "No defensible feature-space change; retain genuine existing trained sklearn artifact and report inadequate real course coverage.",
+  "runtimeFlagsObserved": {"previewEnabled": false, "mlEnabled": false, "registry": "v1"},
+  "preservation": {"mysqlWrites": 0, "schemaChanges": 0, "savedRoadmapOverwrites": 0, "newLabels": 0},
+  "notTested": ["Real-student production login/save/restart", "Expanded comparative Top3 with new source-backed course features", "Educational validity against independent human-labelled cases"]
+}

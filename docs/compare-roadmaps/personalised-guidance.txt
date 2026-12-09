@@ -1,0 +1,81 @@
+EduPath — personalised Compare Roadmaps guidance
+
+Implemented
+- Two balanced cards: Decision Tree Recommended and My Interest.
+- Each shows the pathway, selected programme, Advantages, Challenges and What to Improve.
+- One short personalised summary replaces the old shared-subject/route/name lists.
+- Long guidance lists expand on demand. Existing SPM selectors, table, complete
+  AND/OR/AT_LEAST conditions and roadmap stages remain intact.
+- Desktop columns and mobile stacking/switching retain the existing blue/teal theme.
+- English and Bahasa Melayu are supported.
+
+Evidence and safeguards
+- Academic relevance reuses FIELD_SUBJECTS plus actual package subjects and the
+  selected offering's SPM subject names. No new admission cutoffs are created.
+- Highest related saved Form 3 grades are described as relative strengths using
+  GRADE_POINTS; lower related grades receive practice guidance. This is a relative
+  comparison within Form 3 results, not an absolute proficiency or eligibility rating.
+- Form 3 grades are never compared numerically to SPM minimum grades in this module.
+- The existing SPM renderer retains actual thresholds, group boundaries and alternatives.
+- Career assessment is the authenticated student's latest completed attempt, not a draft.
+  Its canonical answers are scored by the existing scorer; client/cached scores are not trusted.
+  Ties and secondary positive signals are described honestly. No percentages are shown.
+- Unsupported assessment versions/invalid answers are marked unavailable, not fabricated.
+  Students with no completed attempt receive the requested completion prompt.
+- Unknown or unrecorded subjects are not failures. Text-only/missing requirements
+  remain explicitly identified instead of becoming invented grade targets.
+- Assessment inputs are explanation-only: the academic classifier and programme ranking
+  are unchanged. Neither pathway is called better or unsuitable.
+- Current plans refresh on window focus or route re-entry, retaining the explored field.
+  Programme selections immediately update guidance. Historical snapshots remain frozen;
+  older snapshots without assessment evidence say that it is unavailable.
+- No MySQL writes, migrations, seeds, student edits or history modifications were executed.
+
+Application files changed
+src/CompareRoadmaps.jsx
+src/pathwayGuidance.js (new)
+src/compare-roadmaps.css
+src/EducationRoadmap.jsx
+server/roadmapAssessment.js (new read-only helper)
+server/roadmapEngine.js (include assessment evidence; classifier/ranking unchanged)
+
+Tests changed
+tests/node/pathwayGuidance.test.js (new)
+tests/node/roadmapComparison.test.js
+scripts/test-compare-roadmaps.js
+scripts/test-spm-preparation.js
+
+Automated calculations
+npm test — 218 passed, 0 failed.
+Covers strong Mathematics/weaker Science, strong Science/Business interest,
+no completed assessment, same fields, missing grades/requirements, different
+programme selections, ties, secondary signals, text-only conditions, BM/EN,
+student-scoped assessment reads and invalid/unsupported assessment data.
+
+Desktop/mobile browser checks
+node scripts/test-compare-roadmaps.js — passed.
+English and BM at 360, 768, 1024 and 1440px; two cards, three content sections,
+selectors, keyboard disclosures, unchanged roadmap layers, no horizontal overflow
+or browser runtime errors. Programme changes update guidance. Focus refresh with
+changed academic/assessment fixtures updates explanations without leaving comparison.
+These UI fixtures were intercepted API responses only, never database records.
+Screenshots: docs/compare-roadmaps/en-1440.png and bm-360.png (plus other widths).
+Results: docs/compare-roadmaps/tests.json.
+
+Real MySQL/API checks (read-only)
+node scripts/test-spm-preparation.js — passed.
+The actual completed assessment matched the student-owned database attempt.
+18 offering audits across six interest fields matched stored requirements.
+Interest preview left academic classification and the recommended plan unchanged.
+Before/after fingerprints of student and catalogue records matched.
+No real saved snapshot existed for the selected student: its fallback display was
+tested using a synthetic response, without creating any history record.
+Results: docs/spm-academic-targets/tests.json.
+
+Build
+npm run build — passed. Existing >500 kB JavaScript bundle warning remains.
+
+Browser test prerequisite on this workstation
+$env:EDUPATH_PLAYWRIGHT_MODULE='C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+
+Open http://edupath.test:8080/student/roadmap and choose Compare Roadmaps.

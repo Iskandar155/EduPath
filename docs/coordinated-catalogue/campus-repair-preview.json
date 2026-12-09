@@ -1,0 +1,309 @@
+{
+  "generatedAt": "2026-11-05T16:18:49.412Z",
+  "scope": "Correct missing BM-labelled fields on the existing coordinated import references; no duplicate offerings or old facts replaced.",
+  "facts": [
+    {
+      "offeringId": 622,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN TEKNOLOGI PEJABAT",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=678",
+        "sourceTitle": "UiTM Terengganu BA132 - Diploma in Office Technology Management",
+        "sourceHash": "648728fd59e523e4e45c04a09ccd52ea8b83049276cdca3421bd5515e97ee1b9",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "12d3319c64cea44642208c5ea6c96a170759511e78b236257a31d27510a5ec0a"
+    },
+    {
+      "offeringId": 623,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SAINS KOMPUTER",
+      "facts": {
+        "campus": "UiTM Kuala Terengganu Campus",
+        "duration": "5 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=693",
+        "sourceTitle": "UiTM Terengganu CS110 - Diploma In Computer Science",
+        "sourceHash": "a13b985c25ebb786dc1fb895dc2446d218b1cddd5db9ee83c5a3827b68ac1933",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "99160581623f3117afe3f74c9eea969ae01768931891e3e86f3fdae315928042"
+    },
+    {
+      "offeringId": 624,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "facts": {
+        "campus": "UiTM Kuala Terengganu Campus",
+        "duration": "7 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=696",
+        "sourceTitle": "UiTM Terengganu CS264 - Bachelor of Information Systems (Honours) Business Computing",
+        "sourceHash": "1c0391ec0d6a17cb5c51de6e186ad02c198a4f528e12f790e2112ccda4e9a1bb",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "511a34785dbbbc79eff50e15b0b607f046a25763bbc04cce10177e04f5918e50"
+    },
+    {
+      "offeringId": 625,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SAINS MATEMATIK PEMODELAN DAN ANALITIK (KEPUJIAN)",
+      "facts": {
+        "campus": "UiTM Kuala Terengganu Campus",
+        "duration": "7 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=697",
+        "sourceTitle": "UiTM Terengganu CS267 - Bachelor of Science Mathematical Modelling and Analytics (Honours)",
+        "sourceHash": "405ef92a5547ed7f02caf83b3c20ff0978b7ece79b79efc0c2bfea2ca2f4fcbb",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "91269c6f1e2f2776b0a47a38701f40320ba79bf4caf0c0a75825948e6b73b5af"
+    },
+    {
+      "offeringId": 626,
+      "provider": "UiTM",
+      "programmeName": "SARJANA MUDA SAINS KOMPUTER (KEPUJIAN) PENGKOMPUTERAN MUDAH ALIH",
+      "facts": {
+        "campus": "UiTM Kuala Terengganu Campus",
+        "duration": "7 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=698",
+        "sourceTitle": "UiTM Terengganu CS270 - Bachelor in Computer Science (Mobile Computing) (Honours)",
+        "sourceHash": "a28b97716de43f48aabed18a9aa3b8bf9d34b93cf6ea68e0b5a40baa703bbcb0",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "3120c6f16baff786759a158d2a3018f11fd9ae19e39ac023214f0d27243db0b9"
+    },
+    {
+      "offeringId": 627,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA KEJURUTERAAN ELEKTRIK (ELEKTRONIK)",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "6 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=683",
+        "sourceTitle": "UiTM Terengganu EE111/CEEE111 - Diploma in Electrical Engineering (Electronic)",
+        "sourceHash": "f86b39443458054264563ba5186d23bc8ca2c40b2fc561e3cb505a3144fdf72f",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "59bed5d986b3a53b0c8b5db58cb6bf0fea244d3f91f2c1307019d74640fa133d"
+    },
+    {
+      "offeringId": 628,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA KEJURUTERAAN ELEKTRIK (KUASA)",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "6 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=684",
+        "sourceTitle": "UiTM Terengganu EE112/CEEE112 - Diploma in Electrical Engineering (Power)",
+        "sourceHash": "76d2edc19335f5ce4d12248b3f160f8fdb74fcf0d9d9f666ba17f147b749d1ed",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "05cd1a24c07ad58cada017b31e5378ab2f0781c80c7f81555fe55171051b7e75"
+    },
+    {
+      "offeringId": 629,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN HOTEL",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=685",
+        "sourceTitle": "UiTM Terengganu HM110 - Diploma in Hotel Management",
+        "sourceHash": "af5c68c974da39811d09043b6e2a7818ff4f93ba3f1415e4bf05f91138055c88",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "b472c45d94c8b75d2a6495cfc9e93d212dd5ce2e96136b3736d00c2b6f68dedb"
+    },
+    {
+      "offeringId": 630,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN PELANCONGAN",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=686",
+        "sourceTitle": "UiTM Terengganu HM111 - Diploma in Tourism Management",
+        "sourceHash": "9aefb3591a545289190da7ee44406d8a2c13992f4db9f022fe062c25f4f8d14d",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "d1dc476429fd723ed4181e79f85139be4104720aa910395b9e4fd982faa5f283"
+    },
+    {
+      "offeringId": 631,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=687",
+        "sourceTitle": "UiTM Terengganu HM112 - Diploma in Food Service and Management",
+        "sourceHash": "76e0c114b26198310ac3d01e1df664860d472229d03930582e7c8bec3d6cb8c8",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "5a4cb48228338a748d83b39be474837bccf36d196f8e608872049cd2d0ee93e3"
+    },
+    {
+      "offeringId": 632,
+      "provider": "UiTM",
+      "programmeName": "DIPLOMA SENI KULINARI",
+      "facts": {
+        "campus": "UiTM Dungun Campus",
+        "duration": "5 semester"
+      },
+      "provenance": {
+        "sourceUrl": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=688",
+        "sourceTitle": "UiTM Terengganu HM115 - Diploma in Culinary Arts",
+        "sourceHash": "f8d29b6a22bb0af848c225dde97ecd656116f2073d0b17629bd413b4382492a2",
+        "verifiedAt": "2026-11-05T16:18:49.412Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit Lokasi Penawaran, Tempoh Program and Mod Pengajian fields in the programme content, not the footer. Fill missing fields on the existing new reference; preserve ID and identity key."
+      },
+      "expectedOfferingVersion": "9cbd107638747ede10e8f959eacd9351a7815935756849f9a11450c10f995099"
+    }
+  ],
+  "identities": [],
+  "requirements": [],
+  "campusOfferings": [],
+  "sources": [
+    {
+      "file": "tmp/course-completion/uitm-campus-BA132.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=678",
+      "title": "UiTM Terengganu BA132 - Diploma in Office Technology Management",
+      "sha256": "648728fd59e523e4e45c04a09ccd52ea8b83049276cdca3421bd5515e97ee1b9",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-CS110.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=693",
+      "title": "UiTM Terengganu CS110 - Diploma In Computer Science",
+      "sha256": "a13b985c25ebb786dc1fb895dc2446d218b1cddd5db9ee83c5a3827b68ac1933",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-CS264.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=696",
+      "title": "UiTM Terengganu CS264 - Bachelor of Information Systems (Honours) Business Computing",
+      "sha256": "1c0391ec0d6a17cb5c51de6e186ad02c198a4f528e12f790e2112ccda4e9a1bb",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-CS267.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=697",
+      "title": "UiTM Terengganu CS267 - Bachelor of Science Mathematical Modelling and Analytics (Honours)",
+      "sha256": "405ef92a5547ed7f02caf83b3c20ff0978b7ece79b79efc0c2bfea2ca2f4fcbb",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-CS270.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=698",
+      "title": "UiTM Terengganu CS270 - Bachelor in Computer Science (Mobile Computing) (Honours)",
+      "sha256": "a28b97716de43f48aabed18a9aa3b8bf9d34b93cf6ea68e0b5a40baa703bbcb0",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-EE111.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=683",
+      "title": "UiTM Terengganu EE111/CEEE111 - Diploma in Electrical Engineering (Electronic)",
+      "sha256": "f86b39443458054264563ba5186d23bc8ca2c40b2fc561e3cb505a3144fdf72f",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-EE112.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=684",
+      "title": "UiTM Terengganu EE112/CEEE112 - Diploma in Electrical Engineering (Power)",
+      "sha256": "76d2edc19335f5ce4d12248b3f160f8fdb74fcf0d9d9f666ba17f147b749d1ed",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-HM110.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=685",
+      "title": "UiTM Terengganu HM110 - Diploma in Hotel Management",
+      "sha256": "af5c68c974da39811d09043b6e2a7818ff4f93ba3f1415e4bf05f91138055c88",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-HM111.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=686",
+      "title": "UiTM Terengganu HM111 - Diploma in Tourism Management",
+      "sha256": "9aefb3591a545289190da7ee44406d8a2c13992f4db9f022fe062c25f4f8d14d",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-HM112.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=687",
+      "title": "UiTM Terengganu HM112 - Diploma in Food Service and Management",
+      "sha256": "76e0c114b26198310ac3d01e1df664860d472229d03930582e7c8bec3d6cb8c8",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    },
+    {
+      "file": "tmp/course-completion/uitm-campus-HM115.html",
+      "url": "https://terengganu.uitm.edu.my/index.php/en/component/sppagebuilder/?view=page&id=688",
+      "title": "UiTM Terengganu HM115 - Diploma in Culinary Arts",
+      "sha256": "f8d29b6a22bb0af848c225dde97ecd656116f2073d0b17629bd413b4382492a2",
+      "checkedAt": "2026-11-05T09:32:01.799Z"
+    }
+  ],
+  "manifestHash": "363e42506e610d17ea52900a1ddee9db63e714f29468d4b5fc27b60e439b4bcd"
+}

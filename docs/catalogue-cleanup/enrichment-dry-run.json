@@ -1,0 +1,2043 @@
+{
+  "generatedAt": "2026-11-03T05:42:20.762Z",
+  "scope": "All four universities; fill missing only, preserve existing requirements and student records.",
+  "facts": [
+    {
+      "offeringId": 1,
+      "provider": "UiTM",
+      "programmeName": "ASASI UNDANG-UNDANG UITM",
+      "facts": {
+        "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+        "duration": "2 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+        "sourceTitle": "UiTM Pusat Asasi — PI005",
+        "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+      },
+      "expectedOfferingVersion": "d67c1757bb6335a494b508428d059a428ec15e2b671b24e48d5b5dba7584843d"
+    },
+    {
+      "offeringId": 437,
+      "provider": "UiTM",
+      "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+      "facts": {
+        "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+        "duration": "2 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+        "sourceTitle": "UiTM Pusat Asasi — PI007",
+        "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+      },
+      "expectedOfferingVersion": "0adcb2d582af8dbe7fe4edc9393779de37cecf55299b90c3b73668a3fc561159"
+    },
+    {
+      "offeringId": 438,
+      "provider": "UiTM",
+      "programmeName": "ASASI KEJURUTERAAN",
+      "facts": {
+        "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+        "duration": "2 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+        "sourceTitle": "UiTM Pusat Asasi — PI009",
+        "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+      },
+      "expectedOfferingVersion": "79982496b7539e50fa59c9b8476b9d78d88c718c50c9aa4c555c68ac3aa353fb"
+    },
+    {
+      "offeringId": 439,
+      "provider": "UiTM",
+      "programmeName": "ASASI TESL",
+      "facts": {
+        "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+        "duration": "2 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+        "sourceTitle": "UiTM Pusat Asasi — PI020",
+        "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+      },
+      "expectedOfferingVersion": "a4a5c28f63e34c7e1841de9506ec7459914dd4496314e1fa622b6d66875c252c"
+    },
+    {
+      "offeringId": 440,
+      "provider": "UiTM",
+      "programmeName": "ASASI SAINS",
+      "facts": {
+        "campus": "UiTM Cawangan Selangor, Kampus Dengkil",
+        "duration": "2 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+        "sourceTitle": "UiTM Pusat Asasi — PI080",
+        "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Official programme page and programme-specific contact reviewed. Duration corroborated for all five exact codes by https://asasi.uitm.edu.my/index.php/academic/introduction (SHA256 8ad470107406f75306ed7e7d549ebdad30625da2ca72156ee74698b36a8fca8c); Dengkil programme list corroborated by https://selangor.uitm.edu.my/index.php/ms/?id=26&task=view (SHA256 52587b7179b59cfac2ff3ae0750655fe74c078bc0a573749c8193b27b2196984). Two semesters retained without guessed years. No current intake claim."
+      },
+      "expectedOfferingVersion": "7ad301bdf8177e97f8dd575e5f2895afc083350eee43d97c637c96ba1c1e0050"
+    },
+    {
+      "offeringId": 322,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=166:bachelor-of-computer-science-multimedia-computing-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Computer Science (Multimedia Computing) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "7e6a3ccde84564a0f04efba21c92c510a5d4669b9155c27a19715eabded7d358",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "73c469494a5c3f065c62f0068214cd371c5a63aba7fbb01c7a542a08f51d6281"
+    },
+    {
+      "offeringId": 574,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Multimedia Computing) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=166:bachelor-of-computer-science-multimedia-computing-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Computer Science (Multimedia Computing) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "7e6a3ccde84564a0f04efba21c92c510a5d4669b9155c27a19715eabded7d358",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "b366b61c62ae6141449c4f1e6ee83d610021871744f5f1c874b644859ca999d6"
+    },
+    {
+      "offeringId": 329,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Food Technology) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=167:bachelor-of-science-food-technology-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Science (Food Technology) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "1b5f7decf562a4c0840de1ec1d94bd8d3d2b65653692d0dfaf65b0fd97e9e4f7",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "2907a3de3ff74e8280cbc5a07aef3e1ceff5ffec48d1df493a69dddfa3b1cf74"
+    },
+    {
+      "offeringId": 301,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Real Estate Management with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=168:real-estate&catid=30",
+        "sourceTitle": "Bachelor of Real Estate Management with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d64ab409c51e1488336edd37c7f6816551e70d0f39c80d164b67b9a8904b2d8b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "a9b0411135b9eea89027ec8a5cafb34516be09c4368e4406866f6ded68ad4aa3"
+    },
+    {
+      "offeringId": 302,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management (Construction) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=169:construction&catid=30",
+        "sourceTitle": "Bachelor of Technology Management (Construction) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d43c640c451cd8aa3d9c8b68f21ff07a491777da0bd291b7525a64684aeaed5b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "51c8dd4610efeb0192f1e2cd8b9f6fb79a3dfed77da4037267db570ef2850ace"
+    },
+    {
+      "offeringId": 300,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Oil and Gas Plant Operation with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=174:bachelor-of-technology-in-oil-and-gas-plant-operation&catid=30",
+        "sourceTitle": "Bachelor of Technology in Oil and Gas Plant Operation with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "775799bd6a7d9017ee181626f761a426e8f23b5dcf7fc762128bd367d433f893",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "9a75e5aa4c4490a4799db135171873782a7d3899a1d9b87363f31b5b24d004f6"
+    },
+    {
+      "offeringId": 334,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Civil Engineering Technology (Building Services) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=175:bachelor-of-civil-engineering-technology-building-services-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Civil Engineering Technology (Building Services) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "5a3cea466b6bb38ccb549110f5b3e7b7bf20f4389e99f8dfaca23024feee35bb",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "1754849150218ca0e5e8b039991282e360f6b36408bdc72b8bca7a8dd97b9058"
+    },
+    {
+      "offeringId": 331,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Statistics) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=177:bachelor-of-science-industrial-statistics-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Science (Industrial Statistics) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "e82e1ba93bff78d14c2e0dfbcb060c525ad45db7b58d29817f1084a85d02b1ea",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "7772706adec44cf96db0d3d0c693e322e31f9d3b35f1b3908f671658474a4a0d"
+    },
+    {
+      "offeringId": 578,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Statistics) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=177:bachelor-of-science-industrial-statistics-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Science (Industrial Statistics) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "e82e1ba93bff78d14c2e0dfbcb060c525ad45db7b58d29817f1084a85d02b1ea",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "24bef6ec4b607b430e3f2c9019da786c704063d3af0f89fc91febceda8862a89"
+    },
+    {
+      "offeringId": 328,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Biodiversity and Conservation) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=178:bachelor-of-science-biodiversity-and-conservation-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Science (Biodiversity and Conservation) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "120416e36c69f59bbccd61a044051d8e8a49a148dd92d3e424aadbddc5e939b3",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "9c9413f8ccd195fc66780593bda2c8c295115f4671fde2d30fbfd2ee625a995c"
+    },
+    {
+      "offeringId": 332,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Mathematics Technology) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=180:bachelor-of-science-mathematics-technology-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Science (Mathematics Technology) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d1a26f16724e8145488782432ec5abf93670ee45b764bc6d99a50fbb42fb49de",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "b7f7c2ac8f356bcd9d57983a4e2af08d6e5ad062dcf2384f4e05eab11bba7540"
+    },
+    {
+      "offeringId": 576,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Mathematics Technology) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=180:bachelor-of-science-mathematics-technology-with-honours-2&catid=30",
+        "sourceTitle": "Bachelor of Science (Mathematics Technology) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d1a26f16724e8145488782432ec5abf93670ee45b764bc6d99a50fbb42fb49de",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "a85e4ceb53c5fc15585b8c3807623d25432d81ac2bb3c9a52b6b1f287570f135"
+    },
+    {
+      "offeringId": 318,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=182:bachelor-of-vocational-education-electrical-and-electronics-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Electrical and Electronics) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "a266af9ffdb2b1c15fb5947aa3c54db4d2f9c7891a6262ce5ca62603afce39fe",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "425984e1d164042c368afd535a20e3c5c0bcaf8018e7cab0c16f7ab8d229af34"
+    },
+    {
+      "offeringId": 571,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Electrical and Electronics) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=182:bachelor-of-vocational-education-electrical-and-electronics-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Electrical and Electronics) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "a266af9ffdb2b1c15fb5947aa3c54db4d2f9c7891a6262ce5ca62603afce39fe",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "1d28813d64830173cee5c96682529240ce6bb30f6a4749d88bef424b23ff1dc2"
+    },
+    {
+      "offeringId": 317,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Catering) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=183:bachelor-of-vocational-education-catering-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Catering) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "311e1a9fde4b85cfbb181f6a189fb48879fb4d8470c3ccceccba329df7782a36",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "78d79e35cbd2fbedff4f7347c1adc333a94742b585f3429782da4782212774c1"
+    },
+    {
+      "offeringId": 569,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Catering) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=183:bachelor-of-vocational-education-catering-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Catering) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "311e1a9fde4b85cfbb181f6a189fb48879fb4d8470c3ccceccba329df7782a36",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "cc91013a2fcf98b60434019dc532240c4f938d0e119220a21830a8cb96c866ea"
+    },
+    {
+      "offeringId": 330,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Industrial Chemistry) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=184:bachelor-of-science-industrial-chemistry-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Science (Industrial Chemistry) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "1bd2d870a6288ec7baa350876beb90b1f2efa709bb9649511d07984cc676785e",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "db9ac9c0fbfd8bad379060ac89fb5f8894c4bb3973c6d0090c383b25fb550ade"
+    },
+    {
+      "offeringId": 321,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Information Security) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=185:bachelor-of-computer-science-information-security-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Computer Science (Information Security) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "2421faee00593f7c70291ea22677a17991c441cd55ef08cc9165e1a7e659decb",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "0de4c152d1a328096976dd48bfaf1ddc274aa44afdd261a4322014b80e25c5d2"
+    },
+    {
+      "offeringId": 326,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=192:bachelor-of-science-computational-data-analytics-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Science (Computational Data Analytics) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "6e1efcc9cfefda79c39519ab67380f830cf4ea5aba4c4fc1b8d8825349d6c8ca",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "e76c74f1bba54c187559962801c8f72a017f0b123746fadc127949c7be56c879"
+    },
+    {
+      "offeringId": 324,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Web Technology) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=196:bachelor-of-computer-science-web-technology-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Computer Science (Web Technology) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "2b95e1d78efa491fbdaab692a1400364ee817c417a2409c5fe326702b4752b01",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "2876e5f5598f50f3450587806fbc2972d7cba5cc3aef04859555acb7997061a6"
+    },
+    {
+      "offeringId": 575,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Computer Science (Web Technology) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=196:bachelor-of-computer-science-web-technology-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Computer Science (Web Technology) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "2b95e1d78efa491fbdaab692a1400364ee817c417a2409c5fe326702b4752b01",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "00084c503a3255df77bc4c71c5851801f7807e0324d5eb0e30cc20ac13dbf855"
+    },
+    {
+      "offeringId": 291,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=219:bachelor-of-electronic-engineering-robotics-and-artificial-intelligence-systems-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "27f3e7052d35747812342591a61f9b03657620facc9bca5edaef82732d18715b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "8d551aafb41b93a7239e473070a53b8a01b1132a1eafd2ea8bb4a3e2a8f2d445"
+    },
+    {
+      "offeringId": 559,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=219:bachelor-of-electronic-engineering-robotics-and-artificial-intelligence-systems-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electronic Engineering (Robotics And Artificial Intelligence Systems) With Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "27f3e7052d35747812342591a61f9b03657620facc9bca5edaef82732d18715b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "2f9f0ef38c986dbd23456d650fdaf3d1d22b21f6ef7c04d54702cb779e32d4c7"
+    },
+    {
+      "offeringId": 292,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=220:bachelor-of-electronic-engineering-semiconductor-and-integrated-circuit-design-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "8b60449e7e37f6fde72b1956f3dc253cc70b5cbb0c4a2b4daafc37c3f7955126",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "365be8cde3559e4649e8905cee3bb805bf0bfef63bd5ab1fbb941ef42e4afacd"
+    },
+    {
+      "offeringId": 560,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=220:bachelor-of-electronic-engineering-semiconductor-and-integrated-circuit-design-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electronic Engineering (Semiconductor and Integrated Circuit Design) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "8b60449e7e37f6fde72b1956f3dc253cc70b5cbb0c4a2b4daafc37c3f7955126",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "724935465eab17132c7f7cf97214847daa115e2a2865815ef6fa4d58638a7e8a"
+    },
+    {
+      "offeringId": 306,
+      "provider": "UTHM",
+      "programmeName": "Bachelor in Food Service Industry with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=222:bachelor-in-food-service-industry-with-honours&catid=30",
+        "sourceTitle": "Bachelor in Food Service Industry with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "72f05902ea233673ac24104b3d4de344d1beca1207e93f0727bb3388f5fdec62",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "fd0ee4746d1c3cfaa95313d93d7682bcff7ff5a4a1f94a8eb5aae6246f8935a6"
+    },
+    {
+      "offeringId": 288,
+      "provider": "UTHM",
+      "programmeName": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=27:bachelor-of-civil-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Civil Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "4292dc9c027d82bbd583b754d6f4ce8abe52ab65650893222a55838085a53de2",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "5d8a108550eefbdcccfec3084b158008407d42320cd58ef95cdabfe8235bcc5a"
+    },
+    {
+      "offeringId": 558,
+      "provider": "UTHM",
+      "programmeName": "Sarjana Muda Kejuruteraan Awam Dengan Kepujian",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=27:bachelor-of-civil-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Civil Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "4292dc9c027d82bbd583b754d6f4ce8abe52ab65650893222a55838085a53de2",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "e563814e8b8fab1dcf9f404567bf8b93c3a39b78b62ea070f36541f8a4ab9da8"
+    },
+    {
+      "offeringId": 315,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=28:bachelor-of-vocational-education-air-conditioning-and-refrigeration-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "204b207caf1a3df2d8ec2b65435ea0a121a07215c2af016a0d350a3f3e1837d0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "42b2ed837dc2f5e600e5766c75366da553a1f161b041e91c25ef710b242adadd"
+    },
+    {
+      "offeringId": 572,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=28:bachelor-of-vocational-education-air-conditioning-and-refrigeration-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Air Conditioning and Refrigeration) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "204b207caf1a3df2d8ec2b65435ea0a121a07215c2af016a0d350a3f3e1837d0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "bae8fb9daa873803aa79b12629db4296ceb889f341060cdb8e5a11cd395e3edc"
+    },
+    {
+      "offeringId": 336,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Civil Engineering Technology (Environment) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=30:bachelor-of-civil-engineering-technology-environment-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Civil Engineering Technology (Environment) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "6b554798b966ce4c1568bbb22c791b5554bc275e31157b34afdf4c90eada8006",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "3a58ad8a8338064082800bcb68087126509f7741d931f0aac32d87cef9e59d3d"
+    },
+    {
+      "offeringId": 333,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=33:bachelor-of-chemical-engineering-technology-biotechnology-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Chemical Engineering Technology (Biotechnology) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "1a3ad83a04402efadab372380a3e8846a47e309be3398f06c91e359551399eb8",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "ce23f0b67f00451f70080685c08e7ee840602ef26d801f4496330c3af8497b06"
+    },
+    {
+      "offeringId": 341,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=35:bachelor-of-mechanical-engineering-technology-automotive-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Mechanical Engineering Technology (Automotive) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "649e3316880ad0e42b3acc77bdd03fb1e5dc9146a603ae49cc16bd938042abe1",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "56127aae227d960a1908c77c08e88515077fdbd8fcd2ff264a8b085b50333f50"
+    },
+    {
+      "offeringId": 320,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=36:bachelor-of-vocational-education-welding-and-metal-fabrication-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "9c3b584212a55182cb9447adca166de1f35503c584ce98e93ae641f16403ec3c",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "c2fcac51e51141b103813d6b72c9f9207f94136f459ff214644ce085c0d54a89"
+    },
+    {
+      "offeringId": 570,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=36:bachelor-of-vocational-education-welding-and-metal-fabrication-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Welding and Metal Fabrication) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "9c3b584212a55182cb9447adca166de1f35503c584ce98e93ae641f16403ec3c",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "f1cc844cba77db11295a1a57c0e4f652e6570a27b1709295b62617c4ae475661"
+    },
+    {
+      "offeringId": 299,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=38:bachelor-of-mechanical-engineering-technology-plant-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Mechanical Engineering Technology (Plant) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "83ec4df2b83c67d7908bb74ef663ef49964972619d590ad2e82123e75e736d05",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "34d9cd57d9222dcff912850f4c987ce3c82c1ad622615992fbc1739706e28964"
+    },
+    {
+      "offeringId": 564,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Mechanical Engineering Technology (Plant) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=38:bachelor-of-mechanical-engineering-technology-plant-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Mechanical Engineering Technology (Plant) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "83ec4df2b83c67d7908bb74ef663ef49964972619d590ad2e82123e75e736d05",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "45dc0e8d45c79ffa8c1e6a1309896f7b2c11400cb15ba81ea40d9d6e4d3c7cbe"
+    },
+    {
+      "offeringId": 319,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (General Machining) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=39:bachelor-of-vocational-education-general-machining-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (General Machining) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "46c94394b47a16ac93e320accff215d8a7f5b3fe28e48b1a2aee26f944e8d629",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "2310e342beaaeaebe7d8106a1bc6e92738c8dd0d1a3a3eabcdd2be161b00f28c"
+    },
+    {
+      "offeringId": 567,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (General Machining) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=39:bachelor-of-vocational-education-general-machining-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (General Machining) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "46c94394b47a16ac93e320accff215d8a7f5b3fe28e48b1a2aee26f944e8d629",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "ddbf1cc7c11a1b8cd5573085cb5147c40c31ab7981241f0f593bf520a9d6b73c"
+    },
+    {
+      "offeringId": 316,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=43:bachelor-of-vocational-education-building-construction-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Building Construction) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "a0a65e2b9049f1b3b58e31299972d670a1b52f99eda13bd952a27a687928a887",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "f7b43971b15e2be25b23c49ba8c1dff8bf1336a2c50bac45cb651b7dd87004a4"
+    },
+    {
+      "offeringId": 568,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Vocational Education (Building Construction) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=43:bachelor-of-vocational-education-building-construction-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Vocational Education (Building Construction) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "a0a65e2b9049f1b3b58e31299972d670a1b52f99eda13bd952a27a687928a887",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "d4439ef86eb13e58630ad9619e55dd8e6595ecea570aeb3f3439b8de3d11ac93"
+    },
+    {
+      "offeringId": 342,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=46:bachelor-of-mechanical-engineering-technology-manufacturing-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Mechanical Engineering Technology (Manufacturing) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "76633b4cdbb850ec989086955c7b4104485dbdeed5e1c76a131da90d613b7ebb",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "4dc4da346f2f3b5e8976a30bb4af6f85f970ba7c80d83679a7f7dff04af1cd9f"
+    },
+    {
+      "offeringId": 307,
+      "provider": "UTHM",
+      "programmeName": "Bachelor in Food Service Technology with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=47:bachelor-in-food-service-technology-with-honours&catid=30",
+        "sourceTitle": "Bachelor in Food Service Technology with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "7f51aa2415eadbefa51fae9b7f90e1a4922f7dea84b48c8bfe5609f83053171f",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "e95675c7fe1f90486904b78e3fa58e1e0c65855b5f145a0062e1733d94d764f7"
+    },
+    {
+      "offeringId": 337,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=51:bachelor-of-electrical-engineering-technology-electrical-power-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Electrical Engineering Technology (Electrical Power) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "a2df91900ad91038e417fdf3ccef866ac242a2bfb256a7b7adbe99a76d9106df",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "9d28ea5030313ddb533e32d57142660659b66ff438e4acda43fce42c0f1910ca"
+    },
+    {
+      "offeringId": 295,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Mechanical Engineering with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=52:bachelor-of-mechanical-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Mechanical Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "fc9020450517c6ed2d1a1dae832eba4158f274d26676791e90ec593e64dfb22b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "e69d5580ebfb56c97e2766b58072f1193c1bb4235850ebf88601cad1b2c720cc"
+    },
+    {
+      "offeringId": 563,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Mechanical Engineering with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=52:bachelor-of-mechanical-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Mechanical Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "fc9020450517c6ed2d1a1dae832eba4158f274d26676791e90ec593e64dfb22b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "a0a89a589404542f88ef9c721157dacce6802deb79635c207e8b7479ace58eb3"
+    },
+    {
+      "offeringId": 313,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Refrigeration and Air Conditioning with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=53:bachelor-of-technology-in-refrigeration-and-air-conditioning-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology in Refrigeration and Air Conditioning with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d1391d15b06f8a413fa4bd6e1b6554e22afa3b9df17822d6333844646f68d524",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "2a55e6a4ee350671e9f0d213795172a19d683242e34eea87359e53a8a0b36231"
+    },
+    {
+      "offeringId": 309,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Building Construction with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=56:bachelor-of-technology-in-building-construction-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology in Building Construction with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "710723ed192c03ac6410cc5f1e1cdc161e7dabf354bbf89f6731562086be5817",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "6aee655d8cb1d78cf1c661bae0dccb87a638ba0d29c57f74ca26c34d93a1deaf"
+    },
+    {
+      "offeringId": 339,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=57:bachelor-of-electronic-engineering-technology-industrial-automation-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Electronic Engineering Technology (Industrial Automation) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "821f69204541090171b47c1fd5458f6af523bef3aae724e49139ac80b02c2a90",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "bfdcce1754aedf904c362dc714f9d74187d59917f6dd9ca8c099f08db2dfacb3"
+    },
+    {
+      "offeringId": 314,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Welding with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=69:bachelor-of-technology-in-welding-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology in Welding with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "6fd89481831a482af6e6227117e0f5adf03be9dcbc1806b9543d47fb235bc417",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "ee2e7fb5d9518b57ff35a02be03cd77115b199d51d25de27077a8a9c219bb844"
+    },
+    {
+      "offeringId": 290,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electrical Engineering with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=7:bachelor-of-electrical-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electrical Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "0c6273921eab03026a318708e011cc96b3937eb6e795c347d01787df04f10607",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "3a1056e2937bfaadd72b4d884a5f8fce5a946d1b70e29200dc7156f27d9d7ed9"
+    },
+    {
+      "offeringId": 562,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electrical Engineering with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=7:bachelor-of-electrical-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electrical Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "0c6273921eab03026a318708e011cc96b3937eb6e795c347d01787df04f10607",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "59aadce79c1231a75f4c48ee1a2e816c5ea624e04ecd4bef0f39f34bae94d321"
+    },
+    {
+      "offeringId": 338,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=70:bachelor-of-electronic-engineering-technology-communication-and-computer-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Electronic Engineering Technology (Communication and Computer) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "181a26fca766a92c4728b68b5eecfcd008b39ea9e8ea0a752fc7e36a93b69ab1",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "e5cd6f6609280c5d24c28a22df3416713a834e32282367d8edafdee0d38ab37c"
+    },
+    {
+      "offeringId": 297,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=71:bachelor-of-aeronautical-engineering-technology-professional-piloting-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d5b3f475061e386c95db4906f5a4e675d67144c3786806707ea08bcc461c57fd",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "6df93ea1cef1cd6aa62ed9d625af1b701c6f69a1bfd61f2deceab8d485c6db2f"
+    },
+    {
+      "offeringId": 340,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Engineering Technology in Rail Transportation with Honours",
+      "facts": {
+        "studyMode": "Full-time, 2u2i with Work-Based Learning (WBL)"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=73:bachelor-of-engineering-technology-in-rail-transportation-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Engineering Technology in Rail Transportation with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "3e67e4307ff93183d63481aa40b1716670fc369df34f32fba1d2839fac8bb901",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "0e98a0ec733fea3fe5b9c57e43703c8932e511a19332d739665161b3e3298c67"
+    },
+    {
+      "offeringId": 311,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Industrial Electronic Automation with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=74:bachelor-of-technology-in-industrial-electronic-automation-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology in Industrial Electronic Automation with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "8af3f3a5134114da997fa17aa9fe1c1ba1e2a9ad1d6882c8b285d7aac68960ac",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "70a7edfda551f7e180e0c10df543676daf00b8fb0d5eb5e05242e679b3fb41f5"
+    },
+    {
+      "offeringId": 344,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Occupational Safety and Health with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=75:bachelor-of-technology-in-occupational-safety-and-health-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology in Occupational Safety and Health with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "05755feff9409ebcd38700361f112ffed22c4fc38fb5694f283d187fc3c7dd26",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "5ea1ba58750487b0deb92e47f9a5a960c4f7bb81779a5d3de3a4dd96707e9332"
+    },
+    {
+      "offeringId": 325,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Information Technology with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=77:bachelor-of-information-technology-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Information Technology with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "7d459b2cdf4ef85810ad2861b3111d828214d8903f34e2321ff3a7022de0e644",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "adc817e611dba654204eadf529ac9eddcad6ac7dfe0ca04b35b5654814454455"
+    },
+    {
+      "offeringId": 289,
+      "provider": "UTHM",
+      "programmeName": "Sarjana Muda Sains Senibina",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=8:bachelor-of-science-in-architecture&catid=10",
+        "sourceTitle": "Bachelor of Science in Architecture - Laman Rasmi Study @ UTHM",
+        "sourceHash": "dd816ad62e54a5dee08f723c8cf4857d19d2537c9f8a0a3cefa1ccc4664a9a68",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "e934c62e591b5d7237423ace3c6a4d6b77e6b00aa4bc0c7b5651b1e869f64b6d"
+    },
+    {
+      "offeringId": 293,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=80:bachelor-of-electronic-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electronic Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "c82682ab67e73f70d2eab4149ca59c8e5d2b2b8e6774a4474094a6101a693cd0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "20717d6bf10a621e1637515fa1a21779b75b4c3ddaee8a17da42825598e46419"
+    },
+    {
+      "offeringId": 561,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Electronic Engineering with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=80:bachelor-of-electronic-engineering-with-honours&catid=10",
+        "sourceTitle": "Bachelor of Electronic Engineering with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "c82682ab67e73f70d2eab4149ca59c8e5d2b2b8e6774a4474094a6101a693cd0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "3fd0def6afe22c88add54eff0004409eca26bf223a4f989581df7d72004b8cde"
+    },
+    {
+      "offeringId": 310,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology in Electrical System Maintenance with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=81:bachelor-of-technology-in-electrical-system-maintenance-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology in Electrical System Maintenance with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "9c90c30f0fffee2f05dd28b64fade9c0747edd1d2e8c72037db4cd6bd42741b3",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "c0524e894b73d7851d68bde8ad4c0fac63ac08e1ff449599bfd37d278b93ab93"
+    },
+    {
+      "offeringId": 305,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=83:bachelor-of-technology-management-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology Management with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "91611f104a4d5b9a5fedfe24f2363473c49597e6b6ba6fa436f94bb6476766ad",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "76ac83e162b5b3928a6819773efeea657444d9c562c561994e4ca7aa65ca2f82"
+    },
+    {
+      "offeringId": 296,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=85:bachelor-of-aeronautical-engineering-technology-aircraft-maintenance-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d79e60eff1c5f569812af046b41893066e5fd311afe1360b0015e8e839767fd0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "d83d76ce9f803d9f7af4c00bc9b507e023f2cf9516e58f27b61d870bf7673d18"
+    },
+    {
+      "offeringId": 565,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=85:bachelor-of-aeronautical-engineering-technology-aircraft-maintenance-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Aeronautical Engineering Technology (Aircraft Maintenance) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "d79e60eff1c5f569812af046b41893066e5fd311afe1360b0015e8e839767fd0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "4e5d53c23ef33d83a43ab806ca2f14f55fef60a8531b521f82c216639bd4a16d"
+    },
+    {
+      "offeringId": 304,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=87:bachelor-of-technology-management-production-and-operation-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Technology Management (Production and Operation) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "ab02e6dfc061f58641af392683a3e38b0b9e60a9e5f5ee5b21bdf24cdebc858b",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "22ca7f56ab95008af4b435f566f1d19d91d6654bce82bc843e9e45d30cf4ec10"
+    },
+    {
+      "offeringId": 298,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=90:bachelor-of-engineering-technology-aircraft-manufacturing-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "be21e1cdf4cde6d3d831c2fb6fec4ca607b5cc1286e456a864a357eba90fee96",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "000b0bc68e052f9eb96b0c1f4c73acfd09b953bb58cbd3f4d6dbba0b3a5befed"
+    },
+    {
+      "offeringId": 566,
+      "provider": "UTHM",
+      "programmeName": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours",
+      "facts": {
+        "studyMode": "Full-Time"
+      },
+      "provenance": {
+        "sourceUrl": "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=90:bachelor-of-engineering-technology-aircraft-manufacturing-with-honours&catid=30",
+        "sourceTitle": "Bachelor of Engineering Technology (Aircraft Manufacturing) with Honours - Laman Rasmi Study @ UTHM",
+        "sourceHash": "be21e1cdf4cde6d3d831c2fb6fec4ca607b5cc1286e456a864a357eba90fee96",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Exact official programme heading and explicit Duration/Campus/Mode quick-info fields matched. No session-currentness claim. Existing nonempty values preserved."
+      },
+      "expectedOfferingVersion": "0829b0dadd2fd574fe1fcabfe13e818890223cdcc4c2b3fc76644cda014ef882"
+    },
+    {
+      "offeringId": 380,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA SAINS SENIBINA DENGAN KEPUJIAN",
+      "facts": {
+        "duration": "6 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://admission.utm.my/programme-fees-ug-malaysian/",
+        "sourceTitle": "Programme Fees UG Malaysian | Admission to UTM",
+        "sourceHash": "075f62e47f103afe224f6b7f9b84535b5b0cb74176271c7a08bfc05b61f875f3",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit mainstream award duration; code matched to reviewed UTM 2026/2027 programme list. Not applied to SPACE, part-time or international offerings. Semester units retained."
+      },
+      "expectedOfferingVersion": "22a9c1bee01351d2589221673d77fd27ed4c2899f7c1066e2b3299c2b131fa9f"
+    },
+    {
+      "offeringId": 411,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "facts": {
+        "duration": "7 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://admission.utm.my/programme-fees-ug-malaysian/",
+        "sourceTitle": "Programme Fees UG Malaysian | Admission to UTM",
+        "sourceHash": "075f62e47f103afe224f6b7f9b84535b5b0cb74176271c7a08bfc05b61f875f3",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit mainstream award duration; code matched to reviewed UTM 2026/2027 programme list. Not applied to SPACE, part-time or international offerings. Semester units retained."
+      },
+      "expectedOfferingVersion": "673719a247d9f2c0599c0b8f7b55bb70be9edd2b7b4e4c422fa0d50d8bf997a6"
+    },
+    {
+      "offeringId": 416,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "facts": {
+        "duration": "6 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://admission.utm.my/programme-fees-ug-malaysian/",
+        "sourceTitle": "Programme Fees UG Malaysian | Admission to UTM",
+        "sourceHash": "075f62e47f103afe224f6b7f9b84535b5b0cb74176271c7a08bfc05b61f875f3",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit mainstream award duration; code matched to reviewed UTM 2026/2027 programme list. Not applied to SPACE, part-time or international offerings. Semester units retained."
+      },
+      "expectedOfferingVersion": "903074aeb5ea4beb4d96383554a924b2352283d386fc19d7864deda10409c446"
+    },
+    {
+      "offeringId": 417,
+      "provider": "UTM",
+      "programmeName": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "facts": {
+        "duration": "6 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://admission.utm.my/programme-fees-ug-malaysian/",
+        "sourceTitle": "Programme Fees UG Malaysian | Admission to UTM",
+        "sourceHash": "075f62e47f103afe224f6b7f9b84535b5b0cb74176271c7a08bfc05b61f875f3",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": "2026/2027",
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Explicit mainstream award duration; code matched to reviewed UTM 2026/2027 programme list. Not applied to SPACE, part-time or international offerings. Semester units retained."
+      },
+      "expectedOfferingVersion": "1286a57ba11cbb57c5eebc5e3050927719ab1576727e1270183344a305d1473b"
+    },
+    {
+      "offeringId": 270,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Sukan dan Kejurulatihan",
+      "facts": {
+        "duration": "6 semesters"
+      },
+      "provenance": {
+        "sourceUrl": "https://fssk.upsi.edu.my/?page_id=784",
+        "sourceTitle": "DIPLOMA - UPSI | Fakulti Sains Sukan dan Kejurulatihan",
+        "sourceHash": "e3b97561d8016b86d727fcf77b9939f536073bf6625df75409c90bd4f10754c0",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "academicSession": null,
+        "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+        "status": "VERIFIED",
+        "evidence": "Programme-specific A2039 duration. Undated faculty page includes older curriculum links; does not establish current intake. Old page entry requirements NOT imported over the 2026 PDF rules."
+      },
+      "expectedOfferingVersion": "611eb236a5bf57488d61f9b2afb328da18969abb411626ae9c63d75c83e25cea"
+    }
+  ],
+  "identities": [
+    {
+      "programmeId": 260,
+      "provider": "UPSI",
+      "programmeName": "Diploma Bahasa Inggeris",
+      "officialCode": "UA4224001",
+      "expectedVersion": "52e86c03160a5221194d3191d5b9da6b82435a4b03e72e0a9fca3c65a295d2dc",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "64",
+        "localCode": "A2150",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 270,
+      "provider": "UPSI",
+      "programmeName": "Diploma Pendidikan Awal Kanak-Kanak",
+      "officialCode": "UA4143001",
+      "expectedVersion": "ee78e2227fafbdb721239385135d875d1da1d1bfe5126cd6521b21914b0b578e",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "66",
+        "localCode": "A2520",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 275,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains",
+      "officialCode": "UA4440001",
+      "expectedVersion": "644df5cf05ad2144baa94d192e4dcf9ab1ed74dd7be85fc6420d76e4789e9709",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "67",
+        "localCode": "A2000",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 276,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains (Matematik)",
+      "officialCode": "UA4461001",
+      "expectedVersion": "4aa4a1a5d8ac125b152bf7e10cd7999597d93ac586537144f99f547e4dafb5f4",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "67",
+        "localCode": "A2002",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 277,
+      "provider": "UPSI",
+      "programmeName": "Diploma Teknologi Makmal",
+      "officialCode": "UA4545001",
+      "expectedVersion": "23a0b162b87d7a3881311befd4825c47d5cf217bc51ebe5abc5157da0d42cd14",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "67",
+        "localCode": "A2003",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 284,
+      "provider": "UPSI",
+      "programmeName": "Diploma Reka Bentuk Dan Pembangunan Permainan",
+      "officialCode": "UA4481002",
+      "expectedVersion": "890b961ddd4b24b21ac18bb174a149a78c3c198f0cac3d42800ad73de07e928a",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "68",
+        "localCode": "A2160",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 285,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Komputer",
+      "officialCode": "UA4481001",
+      "expectedVersion": "23b4178e4a73920671a327716b883c5b0cb5e0c4d27767bf898adfc4485c75ae",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "68",
+        "localCode": "A2813",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 291,
+      "provider": "UPSI",
+      "programmeName": "Diploma Muzik",
+      "officialCode": "UA4212001",
+      "expectedVersion": "8e33303771cfe59cc92a282e1cdaa401960d8db0e90c5dd9f8daf4d296159ff0",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "69",
+        "localCode": "A2112",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 292,
+      "provider": "UPSI",
+      "programmeName": "Diploma Tarian",
+      "officialCode": "UA4212002",
+      "expectedVersion": "d7099ef9584f42d5358a35d58be378b766dfd1769550badd9513958b3e2f835e",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "69",
+        "localCode": "A2125",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 293,
+      "provider": "UPSI",
+      "programmeName": "Diploma Teater",
+      "officialCode": "UA4212003",
+      "expectedVersion": "184d0a138c8d38a0e4d0971f17100073d3eb1c8eb582c671ace091fd21878139",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "69",
+        "localCode": "A2126",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 297,
+      "provider": "UPSI",
+      "programmeName": "Diploma Keusahawanan",
+      "officialCode": "UA4345001",
+      "expectedVersion": "7ce74e0bd439cc604e0e1af0dc18ed23fb84e939085ee0ae4c6034da772e4e55",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "64",
+        "localCode": "A2212",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 301,
+      "provider": "UPSI",
+      "programmeName": "Diploma Turath Islami",
+      "officialCode": "UA4220001",
+      "expectedVersion": "c5928e0ccc33115afe7bb6d37b6ab49040e2e7960b3d1e37060d127a8394e687",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "69",
+        "localCode": "A2201",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    },
+    {
+      "programmeId": 308,
+      "provider": "UPSI",
+      "programmeName": "Diploma Sains Sukan dan Kejurulatihan",
+      "officialCode": "UA4813001",
+      "expectedVersion": "cb7891d1281770c12f5246d8cd85815c4480e0b23a3371f606339743b2d801be",
+      "evidence": {
+        "url": "https://kemasukan.upsi.edu.my/wp-content/uploads/2026/07/SYARAT-DIPLOMA.pdf",
+        "sourceHash": "887f9e015c2c6f604ff814e47698fd9a6c2beaa7d2d5ac861b71c7dd791bd458",
+        "pages": "65–66",
+        "localCode": "A2039",
+        "verifiedAt": "2026-11-03T05:42:20.762Z",
+        "basis": "Printed programme row and local code reviewed on original PDF pages 64–69. Existing programme-specific requirement has identical PDF hash and both printed identifiers; name-only matching not used."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "offeringId": 437,
+      "provider": "UiTM",
+      "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "conditions": {
+          "officialText": "Distinction (A-) in English Language",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [],
+          "sourceTitle": "UiTM Pusat Asasi — PI007: entry requirements",
+          "sourcePages": null,
+          "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+          "programmeCode": "PI007",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "English",
+                "minimum": "A-"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Mathematics",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Additional Mathematics",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "SUBJECT_COUNT",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "A-",
+                "exclude": [
+                  "Mathematics",
+                  "Additional Mathematics",
+                  "English"
+                ]
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 437,
+      "provider": "UiTM",
+      "programmeName": "ASASI UNDANG-UNDANG (KPM)",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "PROGRAMME_SPECIFIC",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/law-foundation",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "conditions": {
+          "officialText": "Distinction (A-) in English Language",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [],
+          "sourceTitle": "UiTM Pusat Asasi — PI007: entry requirements",
+          "sourcePages": null,
+          "sourceHash": "fed931ce00431726b6ef5d0793f9bd6e0e94148da998e0ae6d1151abcd2a18fe",
+          "programmeCode": "PI007",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "English",
+                "minimum": "A-"
+              },
+              {
+                "type": "ANY",
+                "children": [
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Mathematics",
+                    "minimum": "C"
+                  },
+                  {
+                    "type": "GRADE",
+                    "qualification": "SPM",
+                    "subject": "Additional Mathematics",
+                    "minimum": "C"
+                  }
+                ],
+                "label": null
+              },
+              {
+                "type": "SUBJECT_COUNT",
+                "qualification": "SPM",
+                "count": 3,
+                "minimum": "A-",
+                "exclude": [
+                  "English",
+                  "Mathematics"
+                ]
+              },
+              {
+                "type": "MANUAL",
+                "text": "Read both sections together: the general section also excludes Additional Mathematics from the three-subject count; the programme section lists English and Mathematics only. Ask UiTM to clarify this wording before applying. These are published targets, not a computed admission decision."
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 438,
+      "provider": "UiTM",
+      "programmeName": "ASASI KEJURUTERAAN",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/engineering-foundation",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "conditions": {
+          "officialText": "Be Malaysian citizen with Bumiputera status.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [],
+          "sourceTitle": "UiTM Pusat Asasi — PI009: entry requirements",
+          "sourcePages": null,
+          "sourceHash": "e1e7ea91373399c3606af9e8b0a685a3bd5b3144a6a09204e74a02113fce4037",
+          "programmeCode": "PI009",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+              },
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 5,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 439,
+      "provider": "UiTM",
+      "programmeName": "ASASI TESL",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/tesl-foundation",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "conditions": {
+          "officialText": "Be Malaysian citizen with Bumiputera status.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [],
+          "sourceTitle": "UiTM Pusat Asasi — PI020: entry requirements",
+          "sourcePages": null,
+          "sourceHash": "0335417bc45122c576c19e101de73806c3efe88416cfd9a27386f00bbb4a23fd",
+          "programmeCode": "PI020",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+              },
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 5,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    },
+    {
+      "offeringId": 440,
+      "provider": "UiTM",
+      "programmeName": "ASASI SAINS",
+      "requirement": {
+        "qualificationRoute": "SPM",
+        "scope": "GENERAL",
+        "verificationStatus": "VERIFIED",
+        "sourceUrl": "https://asasi.uitm.edu.my/index.php/about-us/science-foundation",
+        "academicSession": null,
+        "verifiedAt": "2026-11-03T05:37:09.698Z",
+        "conditions": {
+          "officialText": "Be Malaysian citizen with Bumiputera status.",
+          "subjectGroups": [],
+          "minimumCGPA": null,
+          "muet": null,
+          "interview": null,
+          "additional": [],
+          "sourceTitle": "UiTM Pusat Asasi — PI080: entry requirements",
+          "sourcePages": null,
+          "sourceHash": "5031fa7e66193e86b5a8d74238d9cf7a3309c41595f684dbccf96ea59711371e",
+          "programmeCode": "PI080",
+          "sessionBasis": "UNDATED_OFFICIAL_POLICY",
+          "completeness": "PARTIAL",
+          "rules": {
+            "type": "ALL",
+            "children": [
+              {
+                "type": "MANUAL",
+                "text": "Malaysian citizenship and Bumiputera status are required by the published policy."
+              },
+              {
+                "type": "CREDITS",
+                "qualification": "SPM",
+                "count": 5,
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Bahasa Melayu",
+                "minimum": "C"
+              },
+              {
+                "type": "GRADE",
+                "qualification": "SPM",
+                "subject": "Sejarah",
+                "minimum": "E"
+              }
+            ],
+            "label": null
+          }
+        }
+      }
+    }
+  ],
+  "held": [
+    {
+      "offeringId": 1,
+      "scope": "GENERAL",
+      "reason": "Existing requirement preserved. Replacement requires separate semantic review and approval."
+    },
+    {
+      "offeringId": 1,
+      "scope": "PROGRAMME_SPECIFIC",
+      "reason": "Existing requirement preserved. Replacement requires separate semantic review and approval."
+    },
+    {
+      "offeringId": 438,
+      "scope": "PROGRAMME_SPECIFIC",
+      "reason": "Existing requirement preserved. Replacement requires separate semantic review and approval."
+    },
+    {
+      "offeringId": 439,
+      "scope": "PROGRAMME_SPECIFIC",
+      "reason": "Existing requirement preserved. Replacement requires separate semantic review and approval."
+    },
+    {
+      "offeringId": 440,
+      "scope": "PROGRAMME_SPECIFIC",
+      "reason": "Existing requirement preserved. Replacement requires separate semantic review and approval."
+    },
+    {
+      "programmeId": 341,
+      "reason": "Award/lifecycle conflict retained for manual review."
+    },
+    {
+      "programmeId": 332,
+      "reason": "Award/lifecycle conflict retained for manual review."
+    },
+    {
+      "programmeId": 361,
+      "reason": "Award/lifecycle conflict retained for manual review."
+    }
+  ],
+  "programmesToInsert": [],
+  "deletions": [],
+  "relationshipMigrations": [],
+  "manifestHash": "c4d33cf63f45b9be9ab2a7917ab5d258e2effabbcfb1aa175cb152bf163e6004"
+}

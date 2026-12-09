@@ -1,0 +1,2909 @@
+{
+  "status": "DRAFT_PENDING_HUMAN_REVIEW",
+  "instructions": "Two independent humans inspect the cited evidence, confirm exact offering applicability and school subject identity. Keep approvals and targets blank until genuinely justified. This pilot is not accepted training evidence.",
+  "rows": [
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "ADDMATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "BI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "BM",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "CS",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [
+        "utm-computing",
+        "form3-cs"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "DT",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "GEO",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "HIST",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "ISL",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "MATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [
+        "utm-computing",
+        "form3-math"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "PJPK",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "PSV",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "413:375",
+      "identity": {
+        "programmeId": 413,
+        "offeringId": 375,
+        "officialCode": "UT6481006",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "COMPUTING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "SCI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "ADDMATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "BI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "BM",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "CS",
+      "proposalEvidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+      "sourceRefs": [
+        "uthm-ict",
+        "form3-cs"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "DT",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "GEO",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "HIST",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "ISL",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "MATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "PJPK",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "PSV",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "322:284",
+      "identity": {
+        "programmeId": 322,
+        "offeringId": 284,
+        "officialCode": "UB4481001",
+        "university": "UTHM",
+        "level": "DIPLOMA",
+        "field": "ICT",
+        "academicSession": null,
+        "campus": null
+      },
+      "subjectCode": "SCI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "ADDMATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "BI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "BM",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "CS",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "DT",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "GEO",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "HIST",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "ISL",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "MATH",
+      "proposalEvidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+      "sourceRefs": [
+        "uitm-business",
+        "uitm-mat112",
+        "form3-math"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "PJPK",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "PSV",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "64:1608",
+      "identity": {
+        "programmeId": 64,
+        "offeringId": 1608,
+        "officialCode": "BA111",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "BUSINESS_STUDIES",
+        "academicSession": null,
+        "campus": "UiTM KAMPUS SEGAMAT, JOHOR"
+      },
+      "subjectCode": "SCI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "ADDMATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "BI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "BM",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "CS",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "DT",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "GEO",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "HIST",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "ISL",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "MATH",
+      "proposalEvidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+      "sourceRefs": [
+        "uitm-accounting",
+        "uitm-mat112",
+        "form3-math"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "PJPK",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "PSV",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "40:639",
+      "identity": {
+        "programmeId": 40,
+        "offeringId": 639,
+        "officialCode": "AC110",
+        "university": "UiTM",
+        "level": "DIPLOMA",
+        "field": "ACCOUNTING",
+        "academicSession": null,
+        "campus": "UiTM Alor Gajah, Melaka"
+      },
+      "subjectCode": "SCI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "ADDMATH",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "BI",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "BM",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "CS",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "DT",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "GEO",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "HIST",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "ISL",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "MATH",
+      "proposalEvidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+      "sourceRefs": [
+        "utm-civil",
+        "form3-math"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "PJPK",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "PSV",
+      "proposalEvidenceStatus": "INSUFFICIENT_EVIDENCE",
+      "sourceRefs": [],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    },
+    {
+      "mappingKey": "399:361",
+      "identity": {
+        "programmeId": 399,
+        "offeringId": 361,
+        "officialCode": "UT6526003",
+        "university": "UTM",
+        "level": "BACHELOR_DEGREE",
+        "field": "ENGINEERING",
+        "academicSession": "2026/2027",
+        "campus": null
+      },
+      "subjectCode": "SCI",
+      "proposalEvidenceStatus": "EVIDENCE_SUPPORTED_CANDIDATE",
+      "sourceRefs": [
+        "utm-civil",
+        "form3-science"
+      ],
+      "reviews": [
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        },
+        {
+          "reviewerRef": null,
+          "reviewDate": null,
+          "rubricRevision": null,
+          "courseEvidence": null,
+          "form3Evidence": null,
+          "offeringApplicability": null,
+          "subjectIdentityConfirmed": null,
+          "rationale": null,
+          "uncertainty": null,
+          "decision": null
+        }
+      ],
+      "resolution": {
+        "coordinatorRef": null,
+        "decision": null,
+        "rationale": null,
+        "approvalRef": null
+      }
+    }
+  ]
+}

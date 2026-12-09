@@ -1,0 +1,50 @@
+{
+  "basis": "FROZEN_REAL_CATALOGUE_2026-12-08_NOT_FRESH_MYSQL_QUERY",
+  "fields": [
+    {
+      "field": "COMPUTING",
+      "programmes": 18,
+      "diplomas": 4,
+      "degrees": 14,
+      "withDescription": 0,
+      "withStructure": 0,
+      "withCategories": 11
+    },
+    {
+      "field": "ICT",
+      "programmes": 3,
+      "diplomas": 1,
+      "degrees": 2,
+      "withDescription": 1,
+      "withStructure": 0,
+      "withCategories": 1
+    },
+    {
+      "field": "BUSINESS_STUDIES",
+      "programmes": 27,
+      "diplomas": 7,
+      "degrees": 20,
+      "withDescription": 0,
+      "withStructure": 0,
+      "withCategories": 26
+    },
+    {
+      "field": "ACCOUNTING",
+      "programmes": 5,
+      "diplomas": 3,
+      "degrees": 2,
+      "withDescription": 0,
+      "withStructure": 0,
+      "withCategories": 4
+    },
+    {
+      "field": "ENGINEERING",
+      "programmes": 67,
+      "diplomas": 12,
+      "degrees": 55,
+      "withDescription": 4,
+      "withStructure": 0,
+      "withCategories": 40
+    }
+  ]
+}

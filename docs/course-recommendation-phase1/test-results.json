@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Kuala_Lumpur",
+  "newServiceTests": {
+    "command": "node --test tests/node/courseRecommendation.test.js",
+    "passed": 24,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "selectedRegression": {
+    "command": "node --test tests/node/courseRecommendation.test.js tests/node/academicRoadmap.test.js tests/node/studentScope.test.js tests/node/assessmentV2.test.js tests/node/catalogueCompleteness.test.js tests/node/catalogueVisibility.test.js tests/node/requirementSummary.test.js tests/node/roadmapComparison.test.js tests/node/assessmentHistory.test.js tests/node/courseDetails.test.js tests/node/entryRequirements.test.js",
+    "passed": 97,
+    "failed": 4,
+    "total": 101,
+    "exitCode": 1,
+    "note": "Executed before adding the mock-response reproducibility test. Final new-service suite was rerun separately: 24/24 passed."
+  },
+  "isolatedExistingFailureCheck": {
+    "command": "node --test tests/node/studentScope.test.js",
+    "passed": 9,
+    "failed": 4,
+    "exitCode": 1,
+    "staticLocalDependencyCount": 34,
+    "importsNewPreviewModulesOrServerIndex": false,
+    "failures": [
+      {
+        "file": "tests/node/studentScope.test.js",
+        "line": 24,
+        "reason": "Expects two academicOptions; existing hybrid roadmap returns no explicit academicOptions."
+      },
+      {
+        "file": "tests/node/studentScope.test.js",
+        "line": 32,
+        "reason": "Expects deprecated academicField argument rejection; existing engine ignores it."
+      },
+      {
+        "file": "tests/node/studentScope.test.js",
+        "line": 57,
+        "reason": "Expects academic-only Engineering primary; existing hybrid requires completed current assessment."
+      },
+      {
+        "file": "tests/node/studentScope.test.js",
+        "line": 87,
+        "reason": "Expects save without hybrid READY; existing route rejects with 422."
+      }
+    ]
+  },
+  "frontendBuild": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "status": "PASS",
+    "modulesTransformed": 2339,
+    "warning": "Existing large JavaScript bundle warning (>500 kB). No unrelated code splitting was attempted."
+  },
+  "scope": {
+    "realExpressAndJwtWithMockDatabase": true,
+    "liveMySqlTested": false,
+    "databaseWritesPerformed": false,
+    "migrationsRun": false,
+    "seedsRun": false,
+    "frontendSourceChanged": false,
+    "legacyRoadmapLogicChanged": false,
+    "assessmentScoringChanged": false,
+    "modelTrainingOrActivation": false,
+    "featureEnabledByThisTask": false
+  },
+  "sample": "sample-preview.mock.json is mock-only; fixture-reproducibility test passed.",
+  "remaining": [
+    "New frontend",
+    "Explicit course/offering selection and roadmap saves",
+    "Reviewed course-academic evidence",
+    "Live catalogue validation",
+    "Separately approved course-readiness ML research"
+  ]
+}

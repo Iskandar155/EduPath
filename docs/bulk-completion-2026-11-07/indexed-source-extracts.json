@@ -1,0 +1,44 @@
+{
+  "retrieval": "Official-source text returned by web search/open on 7 November 2026. Direct binary downloads failed. SHA-256 of this file identifies this extraction snapshot, NOT the original PDF bytes.",
+  "sources": [
+    {
+      "key": "uitm-as124",
+      "url": "https://terengganu.uitm.edu.my/images/FAKULTI/FSG/Appendix_I.pdf",
+      "title": "UiTM AS124 official requirements, updated December 2023 (indexed extraction)",
+      "pages": "1",
+      "code": "AS124",
+      "duration": "2.5 years / 5 semesters",
+      "general": "Pemohon aliran Sains/Teknikal; terbuka kepada Melayu, Anak Negeri Sabah, Anak Negeri Sarawak dan Orang Asli. SPM/setaraf: sekurang-kurangnya 3 kepujian termasuk Bahasa Melayu DAN lulus Sejarah (SPM 2013 dan selepasnya).",
+      "requirements": [
+        {"route":"SPM","text":"Kepujian Matematik ATAU Matematik Tambahan; DAN kepujian Bahasa Inggeris; DAN sekurang-kurangnya SATU kepujian daripada: Fizik, Kimia, Biologi, Sains, Sains Tambahan, Asas Kelestarian, Reka Cipta, Pengajian Kejuruteraan Awam, Pengajian Kejuruteraan Mekanikal, Pengajian Kejuruteraan Elektrik dan Elektronik, Lukisan Kejuruteraan, Kerja Paip Domestik, Pembinaan Domestik, Pembuatan/Membuat Perabot, Pendawaian Domestik, Menservis Peralatan Elektrik Domestik, Menservis Automobil, Kimpalan Arka dan Gas, Menservis Motorsikal, atau Menservis Peralatan Penyejuk dan Penyaman Udara."},
+        {"route":"OTHER","text":"Pilih laluan yang berkenaan (bukan syarat serentak):\n\nPRA DIPLOMA UiTM: Lulus Naik Taraf Pra Diploma Sains AS007/AS008 ATAU Pra Diploma Sains (STEM C & Sastera) AS002/AS003.\n\nAPEL: Lulus penilaian MQA (aptitud dan portfolio), umur sekurang-kurangnya 20 tahun pada tahun permohonan, sekurang-kurangnya 5 tahun pengalaman kerja berkaitan, DAN lulus temu duga fakulti."}
+      ],
+      "note":"Rujukan dokumen Disember 2023; bukan pengesahan sesi pengambilan semasa. MUET perlu memenuhi ketetapan apabila memohon ke peringkat sarjana muda kelak."
+    },
+    {
+      "key":"uitm-ac120",
+      "url":"https://melaka.uitm.edu.my/index.php/en/component/content/article/317-ac120-diploma-in-accounting-information-system?Itemid=102&catid=118",
+      "title":"UiTM Melaka AC120 programme requirements (indexed extraction)",
+      "pages":"AC120 row, not the separate AC110 row",
+      "code":"AC120",
+      "duration":"2.5 years / 5 semesters",
+      "general":"Terbuka kepada Bumiputera daripada aliran Sains/Teknikal atau Sastera. SPM/setaraf: 3 kepujian termasuk Bahasa Melayu DAN lulus Sejarah (SPM 2013 dan selepasnya).",
+      "requirements":[
+        {"route":"SPM","text":"Kepujian Matematik DAN Bahasa Inggeris sekurang-kurangnya gred B DAN lulus Matematik Tambahan."},
+        {"route":"OTHER","text":"APEL: Lulus penilaian MQA (aptitud dan portfolio), umur sekurang-kurangnya 20 tahun pada tahun permohonan, sekurang-kurangnya 5 tahun pengalaman kerja berkaitan, DAN lulus temu duga fakulti."}
+      ],
+      "note":"Rujukan laman program tanpa sesi khusus. Syarat AC110 pada halaman yang sama tidak dipindahkan kepada AC120."
+    },
+    {
+      "key":"upsi-pamphlet",
+      "url":"https://kemasukan.upsi.edu.my/wp-content/uploads/2026/01/pamplet_2026.pdf",
+      "title":"UPSI Pamplet 2026 (indexed extraction; original download returned HTML)",
+      "pages":"Syarat am / programme duration list",
+      "general":"SPM: kepujian Bahasa Melayu/Bahasa Malaysia (termasuk SPMU) DAN lulus Sejarah bagi SPM mulai 2013. MUET sekurang-kurangnya Band 2. Permohonan calon yang sedang belajar di mana-mana UA tidak dipertimbangkan.",
+      "routes":{"STPM":"PNGK sekurang-kurangnya 2.00, gred C Pengajian Am DAN gred C dalam dua mata pelajaran lain.","MATRICULATION":"Matrikulasi: PNGK sekurang-kurangnya 2.00.","FOUNDATION":"Asasi: PNGK sekurang-kurangnya 2.00.","STAM":"STAM: sekurang-kurangnya pangkat Jayyid.","DIPLOMA":"Diploma IPTA/ILKA/IPTS atau kelayakan lain yang diiktiraf setaraf oleh Kerajaan Malaysia."},
+      "education":"Bagi program pendidikan: lulus Matematik SPM; melepasi tahap minimum MEdSI; sihat tubuh badan, tidak menghidap penyakit mental atau fizikal yang menghalang penyertaan dalam program. Program pendidikan ialah pasaran terbuka, tanpa jaminan lantikan guru KPM.",
+      "diplomas":[[260,"Diploma Bahasa Inggeris",6],[529,"Diploma Etnik",6],[291,"Diploma Muzik",7],[292,"Diploma Tari",6],[293,"Diploma Teater",6],[270,"Diploma Pendidikan Awal Kanak-Kanak",6],[284,"Diploma Reka Bentuk dan Pembangunan Permainan",6],[285,"Diploma Sains Komputer",6],[275,"Diploma Sains",6],[276,"Diploma Sains (Matematik)",6],[277,"Diploma Teknologi Makmal",6],[308,"Diploma Sains dan Kejurulatihan",6],[297,"Diploma Keusahawanan",6],[301,"Diploma Pengajian Turath Islami",6]],
+      "note":"Sumber menyatakan 6 semester = 2 tahun untuk diploma ini, dan 7 semester = 2.5 tahun bagi Diploma Muzik; jangan guna andaian dua semester setahun."
+    }
+  ]
+}

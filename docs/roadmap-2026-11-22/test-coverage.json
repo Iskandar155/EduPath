@@ -1,0 +1,120 @@
+{
+  "fields": [
+    {
+      "field": "TECHNOLOGY",
+      "packages": 2,
+      "postSpm": [
+        "DIPLOMA",
+        "MATRICULATION",
+        "STPM"
+      ],
+      "degrees": 3,
+      "careers": 3
+    },
+    {
+      "field": "HEALTH_SCIENCE",
+      "packages": 1,
+      "postSpm": [
+        "STPM",
+        "FOUNDATION",
+        "DIPLOMA"
+      ],
+      "degrees": 0,
+      "careers": 0
+    },
+    {
+      "field": "ENGINEERING",
+      "packages": 2,
+      "postSpm": [
+        "MATRICULATION",
+        "STPM",
+        "FOUNDATION"
+      ],
+      "degrees": 3,
+      "careers": 1
+    },
+    {
+      "field": "BUSINESS",
+      "packages": 1,
+      "postSpm": [
+        "DIPLOMA",
+        "MATRICULATION",
+        "STPM"
+      ],
+      "degrees": 3,
+      "careers": 0
+    },
+    {
+      "field": "CREATIVE",
+      "packages": 1,
+      "postSpm": [
+        "DIPLOMA",
+        "STPM",
+        "DIPLOMA"
+      ],
+      "degrees": 3,
+      "careers": 0
+    },
+    {
+      "field": "EDUCATION_SOCIAL",
+      "packages": 1,
+      "postSpm": [
+        "FOUNDATION",
+        "DIPLOMA",
+        "STPM"
+      ],
+      "degrees": 3,
+      "careers": 0
+    }
+  ],
+  "browserChecks": [
+    {
+      "width": 1440,
+      "lang": "en",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "lang": "bm",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "bm",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "lang": "en",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "lang": "bm",
+      "comparison": true,
+      "selection": true,
+      "requirements": true,
+      "overflow": false
+    }
+  ]
+}

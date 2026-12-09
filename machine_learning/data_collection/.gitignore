@@ -1,0 +1,5 @@
+__pycache__/
+local_workspace/
+private_workspaces/
+exports/
+*.lock

@@ -1,0 +1,103 @@
+PHASE 4D.3 — ACTUAL EXPERIMENTAL RESULTS (2026-12-09)
+Successful run: run-v2. SYNTHETIC_POLICY_GENERATED labels only.
+
+DATA
+1,200 newly generated artificial students; 3,600 exact course/offering pairs.
+3,075 labelled pairs; 525 deferred with null targets (not a fourth model class).
+Class counts: Priority 1,325; Developing 875; Strong 875.
+Student-group split: 960 training / 240 holdout students; no group overlap.
+Non-deferred pairs: 2,451 training / 624 holdout.
+All original 36 researcher decisions remain NOT_REVIEWED; profile adoptions kept.
+
+METRICS                    TRAIN      HOLDOUT      DUMMY HOLDOUT
+Accuracy                   1.000000   1.000000     0.362179
+Macro F1                   1.000000   1.000000     0.177255
+Macro precision            1.000000   1.000000     0.120726
+Macro recall               1.000000   1.000000     0.333333
+Per-class holdout precision/recall/F1: 1.0 for all three synthetic classes.
+Five-fold training-only CV best mean macro F1: 1.0.
+Chosen max_depth 4, min_samples_leaf 5; actual tree depth 4, leaves 6.
+Training-minus-holdout accuracy and macro F1 gaps: 0.0.
+
+Holdout confusion matrix (rows truth, columns prediction):
+                     Priority   Developing   Strong
+Priority                 226             0        0
+Developing                 0           198        0
+Strong                     0             0      200
+Dummy always predicts the training majority class, Priority.
+
+FEATURE IMPORTANCE
+central_mean:    0.7331953324 (73.32%)
+supporting_mean: 0.2668046676 (26.68%)
+All 15 individual grade/emphasis/missing columns: 0 in this fitted tree.
+This is NOT evidence that grades contribute nothing: both selected features are
+computed directly from actual input grades and course-emphasis assumptions.
+SCI/HIST do not affect this particular policy/profile set; no general claim of
+irrelevance to education is justified. Importance is impurity reduction, not
+causal educational importance.
+
+WHY 100% IS NOT EDUCATIONAL ACCURACY
+The two engineered means closely match the simple rule that creates every label.
+A shallow tree can reconstruct its cutoffs. The holdout is independent at student
+level but shares the SAME synthetic label mechanism and course assumptions.
+Thus 100% measures fidelity to that mechanism. It is neither expert validation,
+measured student outcomes nor proof that synthetic thresholds are appropriate.
+An oracle invoking the generating policy would agree by definition; the learned
+model adds a demonstrable ML pipeline, not independent evidence for the policy.
+Zero train/test gap does not eliminate structural bias or real-world overfitting.
+
+ACTUAL REAL-COURSE OUTPUTS FROM RELOADED MODEL
+All cases: Science/History B unless otherwise stated. Context identities:
+Finance BA272 167/1822; Marketing BA270 165/1812; Operations BA274 169/1836.
+
+MATH A, BI C, BM C:
+  Rank 1 (tied): Finance STRONG, Operations STRONG.
+  Rank 2: Marketing DEVELOPING.
+MATH C, BI A, BM A:
+  Rank 1 (tied): Marketing STRONG, Operations STRONG.
+  Rank 2: Finance DEVELOPING.
+MATH D, BI C, BM C:
+  Rank 1: Marketing DEVELOPING.
+  Rank 2 (tied): Finance PRIORITY, Operations PRIORITY.
+All grades A: all three STRONG, same rank 1.
+All grades B: all three DEVELOPING, same rank 1.
+All grades E: all three PRIORITY, same rank 1; no course removed.
+Missing MATH: all three visible but DEFERRED, no prediction/rank.
+Missing SCI with MATH A / BI C / BM C: same first comparison, SCI stays null.
+
+SINGLE-GRADE COUNTERFACTUALS
+270 changes: six predefined complete profiles x five subjects x nine alternative
+recorded grades. All non-changed subjects held fixed. These inputs were excluded
+from generated training/holdout students before fitting.
+86 changes alter at least one course prediction; 79 alter relative rank groups.
+Subject   Prediction changes   Rank changes
+MATH                      37             33
+SCI                        0              0
+BI                        29             27
+BM                        20             19
+HIST                       0              0
+Changing only MATH from D to A while BI/BM stay C switches Finance/Operations
+from Priority below Marketing to Strong above Marketing. This result is produced
+by the loaded sklearn model, not an ID/name-specific ranking branch.
+Equal classes remain tied; course input ordering inside a tie is not a signal.
+
+TESTS AND PRESERVATION
+20 new Python tests passed; 55 existing research/data/UI-service regression tests
+passed. All 26 hashed prior checkpoint/dataset/model files are unchanged. The
+original course profile revisions and review timestamps are preserved exactly.
+Tree and confusion-matrix images were opened and visually checked.
+No production build/browser test was required or claimed: production code/UI
+did not change. The existing local research-review server is separate and unchanged.
+
+FAILURE DISCLOSURE
+Initial run-v1 failed while writing evaluation.json (NumPy int64 serialization).
+Its partial artifacts were not overwritten or used for the final results.
+The serialization fix completed run-v2; tests and report use run-v2 only.
+
+COVERAGE LIMIT
+Three actual Business programmes and three exact offerings, using researcher-
+adopted assumptions. No new coverage for Computing/ICT/Accounting/Engineering.
+Against the frozen 120-programme inventory, this new pipeline supports 3/120,
+not the whole catalogue. It demonstrates within-three-course ordering, not
+validated retrieval of three optimal courses from all Business programmes.
+See expansion-plan.txt for the smallest honest next steps.
