@@ -22,8 +22,9 @@ test('Phase 4E.1: real Data Engineering content, route links, disclosures, EN/BM
       create: async ({ data }) => { const row = { id: 1, ...structuredClone(data) }; saved.push(row); return row; }
     }
   }; db.$transaction = fn => fn(db);
-  const vite = await createViteServer({ server: { middlewareMode: true, hmr: false }, appType: 'spa' });
-  const server = createServer(vite.middlewares).listen(0, '127.0.0.1'); await once(server, 'listening');
+  const server = createServer();
+  const vite = await createViteServer({ server: { middlewareMode: true, hmr: { server } }, appType: 'spa' });
+  server.on('request', vite.middlewares).listen(0, '127.0.0.1'); await once(server, 'listening');
   const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   t.after(async () => { await browser.close(); await vite.close(); await new Promise(resolve => server.close(resolve)); });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });

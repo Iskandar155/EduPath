@@ -1,9 +1,14 @@
 import { fieldName } from '../shared/roadmap.js';
 import { recordedQualificationRoutes, qualificationRouteName, recordedCareerExamples } from '../shared/courseRoadmapPresentation.js';
+import { preparationEvidence } from '../src/coursePreparation.js';
 
 export function writeCourseRoadmapReport(doc, s) {
- const line = v => doc.fontSize(10).text(String(v).replace(/[–—]/g, '-'));
- line('Course-anchored educational reference. No academic ranking or admission eligibility.');
+ const line = v => { doc.fillColor?.('#243447'); doc.fontSize(10).text(String(v).replace(/[–—−]/g, '-'), { lineGap: 2 }); };
+ const heading = value => {
+  if (doc.y > 660) doc.addPage?.();
+  doc.moveDown?.(.6); doc.fillColor?.('#1d64a6'); doc.fontSize(14).text(value); doc.moveDown?.(.3);
+ };
+ line('Course-anchored educational planning. Form 3 results do not establish admission eligibility.');
  if(s.experimentalRanking) {
   line('Selected using opt-in experimental Decision Tree preview. Synthetic provisional labels; draft mappings; not validated educational suitability.');
   line(s.experimentalRanking.selectedOfferingHasPrediction ? 'A provisional prediction was recorded for this exact offering.' : 'Exploration choice: no prediction applies to this exact offering.');
@@ -13,25 +18,50 @@ export function writeCourseRoadmapReport(doc, s) {
  line('Destination: '+s.programme.level);
  for(const key of ['campus','studyMode','duration']) line(key+': '+(s.offering.facts[key]||'Unavailable'));
  line('Reference session: '+(s.offering.academicSession||'Unspecified')+'; not current-intake confirmation.');
+ heading('Stage 1 - Form 3 Academic Results');
  line('Form 3 results (not SPM grades):');
+ if(!s.academicEvidence.results.length)line('No Form 3 results recorded in this snapshot.');
  for(const r of s.academicEvidence.results)line(r.subjectName+': '+(r.grade||'Unavailable'));
+ heading('Stage 2 - Form 4 and Form 5 Preparation');
  line('Form 4/5 preparation: discuss subject choices with your school using the conditions below. Alternatives are not all compulsory.');
- line('Subjects mentioned in SPM conditions (including alternatives): '+(s.preparationSubjects?.join(', ')||'Not recorded'));
- const requirements = offering => { for(const r of offering.requirements){line('Alternative qualification route: '+r.qualificationRoute+' / '+r.verificationStatus);for(const v of ruleText(r.conditions?.rules))line(v);line(r.conditions?.officialText||'');line(r.sourceUrl||'');} };
- requirements(s.offering);
+ const subjects = [...new Set(preparationEvidence(s.offering, s.programme.university.code, s.programme.officialCode).flatMap(r => r.subjects))];
+ line(subjects.length ? 'Subjects mentioned in source-backed SPM conditions, including alternatives: '+subjects.join(', ') : 'Structured, source-backed SPM subject information is unavailable. Read the full reference conditions and discuss subject choices with your school.');
+ heading('Stage 3 - Future SPM Targets');
+ line('SPM is a future qualification. Read the complete requirements in the appendix; ALL, ANY and AT_LEAST groups and alternative routes remain separate. No Form 3 admission decision is made.');
+ heading('Stage 4 - Post-SPM Options');
  line('Recorded post-SPM qualification routes (alternative options to explore):');
  const routes = recordedQualificationRoutes(s.offering, s.programme.university.code, s.programme.officialCode);
  if(!routes.length)line('No source-matched qualification routes recorded in this snapshot.');
- for(const r of routes)line(qualificationRouteName(r.route,(_bm,en)=>en)+' / '+(r.fullyVerified?'Reference verified in catalogue':'Partial or not fully verified reference')+'; see the complete route conditions above.');
+ for(const r of routes)line(qualificationRouteName(r.route,(_bm,en)=>en)+' / '+(r.fullyVerified?'Reference verified in catalogue':'Partial or not fully verified reference')+'; see the complete route conditions in the appendix.');
  line('These are qualification types, not documented connections from particular programmes. Admission, progression and credit transfer are not guaranteed.');
  line('Documented conditional post-SPM connections (not guaranteed progression):');
  if(!s.pathways.length)line('No documented programme-specific connection available.');
- for(const p of s.pathways){line(p.name+' / offering '+p.offeringId+' / '+p.course.facts.campus);line(p.connection.conditions.officialText||p.connection.conditions.description||p.connection.conditions.note);line(p.connection.sourceUrl);requirements(p.course);}
- line('Future careers:');
+ for(const p of s.pathways){line(p.name+' / offering '+p.offeringId+' / '+p.course.facts.campus);line(p.connection.conditions.officialText||p.connection.conditions.description||p.connection.conditions.note||'Full connection conditions unavailable.');line(p.connection.sourceUrl);}
+ heading('Stage 5 - Selected Course and Campus');
+ line(s.programme.name+' / '+(s.programme.officialCode||'Code unavailable'));
+ line('Programme ID: '+s.programme.programmeId+' / Offering ID: '+s.offering.offeringId);
+ for(const key of ['campus','studyMode','duration'])line(key+': '+(s.offering.facts[key]||'Unavailable'));
+ heading('Stage 6 - Future Careers');
  const careers=recordedCareerExamples(s);
  if(!careers.length)line('No sourced course-specific career information recorded. Consult the official programme description or a counsellor.');
  else line('Examples from recorded course references; not an employment guarantee.');
  for(const c of careers){line(c.name);line(c.sourceUrl);}
+ // Full original references follow the six-stage overview, without mutating
+ // stored snapshots or interpreting prose as new compulsory subject rules.
+ doc.addPage?.(); heading('Appendix - Full Recorded Requirements');
+ const requirements = offering => {
+  if(!offering.requirements.length)line('No requirements recorded for this offering.');
+  for(const r of offering.requirements){
+   heading('Alternative qualification route: '+r.qualificationRoute+' / '+r.verificationStatus);
+   for(const v of ruleText(r.conditions?.rules))line(v);
+   if(!r.conditions?.rules && r.conditions?.subjectGroups?.length)line('Recorded legacy subject groups: '+JSON.stringify(r.conditions.subjectGroups));
+   if(r.conditions?.officialText)line(r.conditions.officialText);
+   for(const note of r.conditions?.additional||[])if(!/^Continuation SHA256:/.test(note))line(note);
+   line(r.sourceUrl||'Source URL unavailable.');
+  }
+ };
+ requirements(s.offering);
+ for(const p of s.pathways){heading(p.name+' / offering '+p.offeringId);requirements(p.course);}
 }
 
 // Reuses the existing authenticated PDF endpoint and its document/font setup.

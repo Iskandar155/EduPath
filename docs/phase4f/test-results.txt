@@ -1,0 +1,70 @@
+PHASE 4F - EXECUTED RESULTS (10-11 DECEMBER 2026)
+================================================
+PASS: node --test tests/node/coursePdf.test.js tests/node/courseRoadmap.test.js tests/node/courseRoadmapPresentation.test.js
+      19 tests, 19 passed. New PDF regression first failed against the old writer.
+
+PARTIAL: node --test --test-concurrency=2 tests/node/*.test.js
+         337 tests: 333 passed, 4 known legacy failures; no skips/cancellations.
+         Duration 163.56 seconds. Initial pre-change run: 332/336, same 4 failures.
+         The suite exit status is FAILURE, not a fully green regression suite.
+
+PASS: machine_learning/.venv/Scripts/python.exe machine_learning/five_field_experiment_v1/test_expanded.py
+      18/18; artifact preservation, actual fitted predictions, grouping and evidence.
+PASS: machine_learning/.venv/Scripts/python.exe machine_learning/course_ranking_v1/test_model.py
+      10/10. No retraining or artifact replacement.
+
+PASS: node --test --test-concurrency=1 tests/browser/*.test.js
+      4/4, 189.71 seconds; actual Edge headless desktop/tablet/mobile viewports.
+      Initial run 3/4: coursePreview failed solely on two WebSocket runtime errors.
+      Fixed test-server WebSocket isolation; kept all existing assertions intact.
+
+PASS: RUN_EDUPATH_PHASE4F=true node --test tests/integration/phase4f.test.js
+      1/1, 90.19 seconds including runner overhead. Actual React -> Express/JWT ->
+      Prisma/MySQL -> Python/sklearn; SQL Save and repeat Save; rollback confirmed.
+      Initial harness attempt reached PDF download, then timed out looking for
+      a History-list View button while already on the saved detail page. Corrected
+      test navigation to the actual History list; final complete run passed.
+      No application route was changed to accommodate that test mistake.
+
+PASS: scripts/verify-phase4f-pdfs.py using bundled Python with pypdf/pdfplumber.
+      Course PDF 5 pages; synthetic legacy PDF 1 page. Required text and page
+      bounds passed. PDF extraction inserts kerning whitespace in TEST IDs;
+      checker normalizes whitespace only, retaining punctuation/content checks.
+      All 6 pages separately rendered with Poppler and visually reviewed.
+
+PASS: npm run build
+      2349 modules; 9.93 seconds. Existing >500 kB bundle-size warning remains
+      (main JS about 1062 kB, gzip about 307 kB). Not a build failure.
+PASS: git diff --check (before staging).
+
+FOUR LEGACY FAILURES - RECONFIRMED AGAINST CURRENT SOURCE
+-------------------------------------------------------
+tests/node/studentScope.test.js:24 expects two academic parent exploration options;
+server/roadmapEngine.js now deliberately uses hybrid.primaryField and no options.
+
+studentScope.test.js:32 expects rejection of deprecated fourth academicField arg;
+roadmapEngine intentionally ignores that old override. Actual interest validation
+and the new course preview's strict selectedField validation remain in force.
+
+studentScope.test.js:57 expects grade-only Engineering as the primary roadmap;
+hybridRoadmap requires current interest plus academic evidence. The original
+academic prediction remains unchanged; hybrid primary is null for this fixture.
+
+studentScope.test.js:87 expects a grade-only legacy Save; roadmapRoutes requires
+hybrid READY, so correctly enforces its current contract with a 422 response.
+
+These are unresolved historical contract/specification mismatches, not new
+course-anchored workflow failures. They require a separate product decision on
+the legacy hybrid workflow. No assertion was removed or weakened to hide them.
+
+TEST BOUNDARIES
+---------------
+No real-student Save, permanent synthetic commit, MySQL restart or independent
+multi-connection concurrent Save was executed. Sequential SQL idempotency and
+serialized fixture concurrency passed, not proof of every database race.
+Existing real-user old PDFs were not exported; synthetic legacy-format coverage
+and immutable history fixtures were used. All browser mobile tests are emulated
+viewports, not physical devices. See README.txt for scope and exact commands.
+
+Public release audit/commit/push is performed after this report and verified
+against origin/main; the final chat response reports the actual resulting hash.

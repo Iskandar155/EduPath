@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "dataOrigin": "SYNTHETIC_ROLLBACK_FIXTURES",
+  "course": {
+    "pages": 5,
+    "requiredContentPresent": true,
+    "textWithinPageBounds": true
+  },
+  "legacy": {
+    "pages": 1,
+    "requiredContentPresent": true,
+    "textWithinPageBounds": true
+  },
+  "visualInspection": "Separate rendered-page review required; not inferred from these checks."
+}

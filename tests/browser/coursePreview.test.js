@@ -14,8 +14,9 @@ import { mockRepository, mockOffering, mappedRecords, mockAttempt, mockContrasti
 test('browser: navigation, modes, ties, course/offering selection, mobile and feature-off', { timeout: 120000 }, async t => {
   const require = createRequire(import.meta.url);
   const { chromium } = require(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
-  const vite = await createViteServer({ server: { middlewareMode: true, hmr: false }, appType: 'spa' });
-  const server = createHttpServer(vite.middlewares).listen(0, '127.0.0.1');
+  const server = createHttpServer();
+  const vite = await createViteServer({ server: { middlewareMode: true, hmr: { server } }, appType: 'spa' });
+  server.on('request', vite.middlewares).listen(0, '127.0.0.1');
   await once(server, 'listening');
   const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   t.after(async () => { await browser.close(); await vite.close(); await new Promise(resolve => server.close(resolve)); });

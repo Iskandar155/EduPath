@@ -1,0 +1,13 @@
+{
+  "fixture": "SYNTHETIC_ACCOUNTS_MYSQL_ROLLBACK_ONLY",
+  "checks": [
+    "CUSTOM without assessment; actual Python predictions for all 13 exact live pilot offerings; JWT/role/body authorization",
+    "Browser submits all 15 questions; five results; completed page refresh; academic grades do not override interest",
+    "Six-stage EN/BM browser at 390/768/1440; real SQL Save and retry idempotency; history refresh; downloaded PDF; ownership; stale grade rejection; frozen history",
+    "Explicit equal-score choice; rejected non-top field; saved history/PDF with ML off; synthetic legacy PDF compatibility"
+  ],
+  "durableCommitTested": false,
+  "independentConnectionConcurrencyTested": false,
+  "status": "PASS",
+  "databaseRecordsUnchanged": true
+}

@@ -20,8 +20,9 @@ test('experimental browser: real model, opt-in, exact offering, exploration, BM/
  const rows=await prisma.programmeOffering.findMany({where:referenceOfferingWhere,include:offeringInclude,orderBy:{id:'asc'}});
  const db={programmeOffering:{findMany:async()=>structuredClone(rows)},assessmentAttempt:{findFirst:async()=>mockAttempt('BUSINESS_STUDIES')},
   academicResult:{findMany:async()=>['MATH','SCI','BI'].map((code,i)=>({id:i+1,grade:'A',subjectId:i+1,subject:{id:i+1,code,name:code}}))}};
- const vite=await viteServer({server:{middlewareMode:true,hmr:false},appType:'spa'});t.after(()=>vite.close());
- const server=httpServer(vite.middlewares).listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>new Promise(r=>server.close(r)));
+ const server=httpServer();
+ const vite=await viteServer({server:{middlewareMode:true,hmr:{server}},appType:'spa'});t.after(()=>vite.close());
+ server.on('request',vite.middlewares).listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>new Promise(r=>server.close(r)));
  const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');
  const browser=await chromium.launch({headless:true,channel:'msedge'});t.after(()=>browser.close());
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];let lastPreview,requests=[];

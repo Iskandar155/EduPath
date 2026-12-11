@@ -29,9 +29,10 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   app.get(['/api/student/roadmaps', '/api/student/roadmaps/current'], (_req, res) => res.status(503).json({ message: 'Legacy data unavailable in isolated course-workflow fixture.' }));
   app.use(createApp(db, { jwtSecret: secret, uploadsDir: dir, courseRecommendationPreviewEnabled: true }));
   const backend = app.listen(0, '127.0.0.1'); await once(backend, 'listening');
+  const web = createServer();
   const vite = await createViteServer({ define: { 'import.meta.env.VITE_API_URL': JSON.stringify('/api') }, server: {
-    middlewareMode: true, hmr: false, proxy: { '/api': { target: `http://127.0.0.1:${backend.address().port}` } } }, appType: 'spa' });
-  const web = createServer(vite.middlewares).listen(0, '127.0.0.1'); await once(web, 'listening');
+    middlewareMode: true, hmr: { server: web }, proxy: { '/api': { target: `http://127.0.0.1:${backend.address().port}` } } }, appType: 'spa' });
+  web.on('request', vite.middlewares).listen(0, '127.0.0.1'); await once(web, 'listening');
   const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   t.after(async () => { await browser.close(); await vite.close(); await new Promise(r => web.close(r)); await new Promise(r => backend.close(r)); rmdirSync(dir); });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
