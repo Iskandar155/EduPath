@@ -1,0 +1,1079 @@
+{
+  "scope": "READ_ONLY_DATABASE_AUDIT_WITH_SYNTHETIC_GRADE_INFERENCE",
+  "sqlWrites": 0,
+  "endpoints": [
+    {
+      "url": "http://localhost:5173",
+      "status": "UNREACHABLE"
+    },
+    {
+      "url": "http://localhost:4000/api/health",
+      "status": "UNREACHABLE"
+    },
+    {
+      "url": "http://edupath.test:8080",
+      "status": 502,
+      "reactVite": false,
+      "databaseConnected": false
+    },
+    {
+      "url": "http://edupath.test:8080/api/health",
+      "status": 502,
+      "reactVite": false,
+      "databaseConnected": false
+    }
+  ],
+  "catalogue": {
+    "programmes": 473,
+    "offerings": 1043,
+    "progressionLinks": 0,
+    "visibility": {
+      "VISIBLE": 674,
+      "INCOMPLETE": 369
+    },
+    "byUniversity": {
+      "UiTM": {
+        "offerings": 715,
+        "missingCampus": 250,
+        "missingDuration": 5,
+        "missingRequirements": 5
+      },
+      "UPSI": {
+        "offerings": 65,
+        "missingCampus": 0,
+        "missingDuration": 1,
+        "missingRequirements": 2
+      },
+      "UTHM": {
+        "offerings": 85,
+        "missingCampus": 2,
+        "missingDuration": 0,
+        "missingRequirements": 18
+      },
+      "UTM": {
+        "offerings": 171,
+        "missingCampus": 82,
+        "missingDuration": 28,
+        "missingRequirements": 72
+      },
+      "KPM": {
+        "offerings": 7,
+        "missingCampus": 7,
+        "missingDuration": 0,
+        "missingRequirements": 0
+      }
+    },
+    "fields": {
+      "COMPUTING": {
+        "BACHELOR_DEGREE": {
+          "availableProgrammes": 14,
+          "unavailable": {
+            "incompleteOfferingCount": 13,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "COMPUTING",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 414,
+                  "code": "UT6481002",
+                  "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+                  "offeringId": 376,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 413,
+                  "code": "UT6481006",
+                  "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+                  "offeringId": 375,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 417,
+                  "code": "UT6481003",
+                  "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+                  "offeringId": 379,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 2
+                }
+              ],
+              "browseCount": 11
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "COMPUTING",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 417,
+                  "code": "UT6481003",
+                  "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+                  "offeringId": 379,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 414,
+                  "code": "UT6481002",
+                  "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+                  "offeringId": 376,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 2
+                },
+                {
+                  "programmeId": 413,
+                  "code": "UT6481006",
+                  "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+                  "offeringId": 375,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 2
+                }
+              ],
+              "browseCount": 11
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "COMPUTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 14
+            }
+          ]
+        },
+        "DIPLOMA": {
+          "availableProgrammes": 4,
+          "unavailable": {
+            "incompleteOfferingCount": 3,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "COMPUTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 4
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "COMPUTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 4
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "COMPUTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 4
+            }
+          ]
+        }
+      },
+      "ICT": {
+        "BACHELOR_DEGREE": {
+          "availableProgrammes": 2,
+          "unavailable": {
+            "incompleteOfferingCount": 1,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "ICT",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 187,
+                  "code": "CS240",
+                  "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+                  "offeringId": 1873,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 363,
+                  "code": "UB6481001",
+                  "name": "Bachelor of Information Technology with Honours",
+                  "offeringId": 325,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                }
+              ],
+              "browseCount": 0
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "ICT",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 187,
+                  "code": "CS240",
+                  "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+                  "offeringId": 1873,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 363,
+                  "code": "UB6481001",
+                  "name": "Bachelor of Information Technology with Honours",
+                  "offeringId": 325,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                }
+              ],
+              "browseCount": 0
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "ICT",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 2
+            }
+          ]
+        },
+        "DIPLOMA": {
+          "availableProgrammes": 1,
+          "unavailable": {
+            "incompleteOfferingCount": 0,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "ICT",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 1
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "ICT",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 1
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "ICT",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 1
+            }
+          ]
+        }
+      },
+      "BUSINESS_STUDIES": {
+        "BACHELOR_DEGREE": {
+          "availableProgrammes": 20,
+          "unavailable": {
+            "incompleteOfferingCount": 22,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "BUSINESS_STUDIES",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 167,
+                  "code": "BA272",
+                  "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+                  "offeringId": 1822,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 169,
+                  "code": "BA274",
+                  "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+                  "offeringId": 1836,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 165,
+                  "code": "BA270",
+                  "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+                  "offeringId": 1812,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 2
+                }
+              ],
+              "browseCount": 17
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "BUSINESS_STUDIES",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 165,
+                  "code": "BA270",
+                  "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+                  "offeringId": 1812,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 169,
+                  "code": "BA274",
+                  "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+                  "offeringId": 1836,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 167,
+                  "code": "BA272",
+                  "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+                  "offeringId": 1822,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 2
+                }
+              ],
+              "browseCount": 17
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "BUSINESS_STUDIES",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 20
+            }
+          ]
+        },
+        "DIPLOMA": {
+          "availableProgrammes": 7,
+          "unavailable": {
+            "incompleteOfferingCount": 6,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "BUSINESS_STUDIES",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 7
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "BUSINESS_STUDIES",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 7
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "BUSINESS_STUDIES",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 7
+            }
+          ]
+        }
+      },
+      "ACCOUNTING": {
+        "BACHELOR_DEGREE": {
+          "availableProgrammes": 2,
+          "unavailable": {
+            "incompleteOfferingCount": 3,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "ACCOUNTING",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 115,
+                  "code": "AC240",
+                  "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+                  "offeringId": 1729,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 449,
+                  "code": "UT6344001",
+                  "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+                  "offeringId": 411,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                }
+              ],
+              "browseCount": 0
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "ACCOUNTING",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 115,
+                  "code": "AC240",
+                  "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+                  "offeringId": 1729,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 449,
+                  "code": "UT6344001",
+                  "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+                  "offeringId": 411,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                }
+              ],
+              "browseCount": 0
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "ACCOUNTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 2
+            }
+          ]
+        },
+        "DIPLOMA": {
+          "availableProgrammes": 3,
+          "unavailable": {
+            "incompleteOfferingCount": 4,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "ACCOUNTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 3
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "ACCOUNTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 3
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "ACCOUNTING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 3
+            }
+          ]
+        }
+      },
+      "ENGINEERING": {
+        "BACHELOR_DEGREE": {
+          "availableProgrammes": 55,
+          "unavailable": {
+            "incompleteOfferingCount": 52,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "ENGINEERING",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 404,
+                  "code": "UT6521001",
+                  "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+                  "offeringId": 366,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 400,
+                  "code": "UT6522002",
+                  "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+                  "offeringId": 362,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 399,
+                  "code": "UT6526003",
+                  "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+                  "offeringId": 361,
+                  "label": "DEVELOPING_FOUNDATION",
+                  "rank": 1
+                }
+              ],
+              "browseCount": 52
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "ENGINEERING",
+              "modelInvoked": true,
+              "recommended": [
+                {
+                  "programmeId": 404,
+                  "code": "UT6521001",
+                  "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+                  "offeringId": 366,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 400,
+                  "code": "UT6522002",
+                  "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+                  "offeringId": 362,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                },
+                {
+                  "programmeId": 399,
+                  "code": "UT6526003",
+                  "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+                  "offeringId": 361,
+                  "label": "STRONG_FOUNDATION",
+                  "rank": 1
+                }
+              ],
+              "browseCount": 52
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "ENGINEERING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 55
+            }
+          ]
+        },
+        "DIPLOMA": {
+          "availableProgrammes": 12,
+          "unavailable": {
+            "incompleteOfferingCount": 13,
+            "missingIdentityEvidenceCount": 0
+          },
+          "modelExamples": [
+            {
+              "syntheticGrades": [
+                "A",
+                "E",
+                "C",
+                "C",
+                "B"
+              ],
+              "selectedField": "ENGINEERING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 12
+            },
+            {
+              "syntheticGrades": [
+                "C",
+                "A",
+                "A",
+                "A",
+                "B"
+              ],
+              "selectedField": "ENGINEERING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 12
+            },
+            {
+              "syntheticGrades": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "selectedField": "ENGINEERING",
+              "modelInvoked": false,
+              "recommended": [],
+              "browseCount": 12
+            }
+          ]
+        }
+      }
+    },
+    "visibleScopedProgrammes": 121
+  },
+  "flags": {
+    "COURSE_RECOMMENDATION_PREVIEW_ENABLED": "UNSET",
+    "COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED": "UNSET",
+    "COURSE_RECOMMENDATION_MODEL": "UNSET"
+  },
+  "schemaChecks": [
+    "User",
+    "StudentProfile",
+    "Subject",
+    "AcademicResult",
+    "CareerQuestion",
+    "CareerAnswer",
+    "AssessmentAttempt",
+    "SubjectPackage",
+    "EducationPathway",
+    "DegreeProgramme",
+    "EducationProvider",
+    "ProgrammeOffering",
+    "ProgrammeSource",
+    "ProgrammeEntryRequirement",
+    "PathwayProgrammeRelation",
+    "ProgrammeImportLog",
+    "University",
+    "Recommendation",
+    "Favorite",
+    "Report"
+  ],
+  "pilot": [
+    {
+      "programmeId": 167,
+      "offeringId": 1822,
+      "name": "SARJANA MUDA PERNIAGAAN KEWANGAN (KEPUJIAN)",
+      "officialCode": "BA272",
+      "university": "UiTM",
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 165,
+      "offeringId": 1812,
+      "name": "SARJANA MUDA PERNIAGAAN PEMASARAN (KEPUJIAN)",
+      "officialCode": "BA270",
+      "university": "UiTM",
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 169,
+      "offeringId": 1836,
+      "name": "SARJANA MUDA PERNIAGAAN PENGURUSAN OPERASI (KEPUJIAN)",
+      "officialCode": "BA274",
+      "university": "UiTM",
+      "field": "BUSINESS_STUDIES",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 413,
+      "offeringId": 375,
+      "name": "SARJANA MUDA KEJURUTERAAN PERISIAN DENGAN KEPUJIAN",
+      "officialCode": "UT6481006",
+      "university": "UTM",
+      "field": "COMPUTING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": true
+    },
+    {
+      "programmeId": 414,
+      "offeringId": 376,
+      "name": "SARJANA MUDA SAINS KOMPUTER (KEJURUTERAAN DATA) DENGAN KEPUJIAN",
+      "officialCode": "UT6481002",
+      "university": "UTM",
+      "field": "COMPUTING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 417,
+      "offeringId": 379,
+      "name": "SARJANA MUDA SAINS KOMPUTER (BIOINFORMATIK) DENGAN KEPUJIAN",
+      "officialCode": "UT6481003",
+      "university": "UTM",
+      "field": "COMPUTING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 187,
+      "offeringId": 1873,
+      "name": "SARJANA MUDA TEKNOLOGI MAKLUMAT (KEPUJIAN)",
+      "officialCode": "CS240",
+      "university": "UiTM",
+      "field": "ICT",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM SHAH ALAM, SELANGOR",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 363,
+      "offeringId": 325,
+      "name": "Bachelor of Information Technology with Honours",
+      "officialCode": "UB6481001",
+      "university": "UTHM",
+      "field": "ICT",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTHM Main Campus Parit Raja",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 115,
+      "offeringId": 1729,
+      "name": "SARJANA MUDA PERAKAUNAN (KEPUJIAN)",
+      "officialCode": "AC240",
+      "university": "UiTM",
+      "field": "ACCOUNTING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UiTM KAMPUS PUNCAK ALAM, SELANGOR",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 449,
+      "offeringId": 411,
+      "name": "SARJANA MUDA PERAKAUNAN DENGAN KEPUJIAN",
+      "officialCode": "UT6344001",
+      "university": "UTM",
+      "field": "ACCOUNTING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 399,
+      "offeringId": 361,
+      "name": "SARJANA MUDA KEJURUTERAAN AWAM DENGAN KEPUJIAN",
+      "officialCode": "UT6526003",
+      "university": "UTM",
+      "field": "ENGINEERING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": true
+    },
+    {
+      "programmeId": 400,
+      "offeringId": 362,
+      "name": "SARJANA MUDA KEJURUTERAAN ELEKTRIK DENGAN KEPUJIAN",
+      "officialCode": "UT6522002",
+      "university": "UTM",
+      "field": "ENGINEERING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": false
+    },
+    {
+      "programmeId": 404,
+      "offeringId": 366,
+      "name": "SARJANA MUDA KEJURUTERAAN MEKANIKAL DENGAN KEPUJIAN",
+      "officialCode": "UT6521001",
+      "university": "UTM",
+      "field": "ENGINEERING",
+      "level": "BACHELOR_DEGREE",
+      "campus": "UTM Johor Bahru",
+      "hasCareerEnrichment": false
+    }
+  ],
+  "historyScopeProbe": {
+    "fullProgrammeOutsideScope": false,
+    "courseSaveShapeOutsideScope": true
+  },
+  "adminReportCourseSnapshotProbe": {
+    "expectedField": "COMPUTING",
+    "reportedField": null,
+    "expectedDegreeCount": 1,
+    "reportedDegreeCount": 0
+  },
+  "isolatedReadOnlyApi": [
+    {
+      "role": "STUDENT",
+      "path": "/student/dashboard",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/student/profile",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/student/academic-results",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/student/assessments",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/student/roadmaps/current",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/student/recommendations",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/student/favorites",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/universities",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/catalogue",
+      "status": 200
+    },
+    {
+      "role": "STUDENT",
+      "path": "/admin/dashboard",
+      "status": 403,
+      "currentCompletedAttempts": 1
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/dashboard",
+      "status": 200,
+      "reportedAssessments": 0,
+      "currentCompletedAttempts": 1
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/students?search=demo",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/programmes?search=computer",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/catalogue/offerings",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/requirement-options",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/requirement-programmes",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/reports",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/subject-packages",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/pathways",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "path": "/admin/universities",
+      "status": 200
+    }
+  ],
+  "isolatedSnapshotChecks": [
+    {
+      "programmeId": 414,
+      "offeringId": 376,
+      "mappedField": "COMPUTING",
+      "snapshotField": "COMPUTING",
+      "snapshotLevel": "BACHELOR_DEGREE",
+      "outsideScope": true,
+      "reportField": null,
+      "reportedDegreeCount": 0
+    }
+  ],
+  "unauthenticatedProfileStatus": 401,
+  "completed": true
+}

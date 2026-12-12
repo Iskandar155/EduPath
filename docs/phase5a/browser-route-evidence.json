@@ -1,0 +1,576 @@
+{
+  "database": "ISOLATED_SYNTHETIC_ONLY",
+  "sqlWrites": 0,
+  "pages": [
+    {
+      "role": "STUDENT",
+      "path": "dashboard",
+      "landedPath": "/student/dashboard",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "Dashboard",
+        "Career Interests",
+        "My Progress",
+        "Career Assessments Completed",
+        "Recommendations Available",
+        "Saved Favorites",
+        "Latest Recommendations",
+        "Next Steps"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "profile",
+      "landedPath": "/student/profile",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "My Profile",
+        "Personal Information"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "academic-results",
+      "landedPath": "/student/academic-results",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "Academic Results",
+        "Subject Results"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "career-assessment",
+      "landedPath": "/student/career-assessment",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "Career Assessment",
+        "Discover Your Interests",
+        "Assessment History"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "universities",
+      "landedPath": "/student/universities",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "University Information",
+        "Universiti Teknologi MARA (UiTM)",
+        "About"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "roadmap",
+      "landedPath": "/student/roadmap",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "Education Roadmap",
+        " Your Current Academic Strengths",
+        "Business",
+        "Saved roadmaps"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "history",
+      "landedPath": "/student/history",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "Recommendation History"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "favorites",
+      "landedPath": "/student/favorites",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "My Favorites"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "STUDENT",
+      "path": "settings",
+      "landedPath": "/student/settings",
+      "headings": [
+        "MAIN",
+        "PLANNING",
+        "SYSTEM",
+        "Settings",
+        "Change Password"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "dashboard",
+      "landedPath": "/admin/dashboard",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Admin Dashboard",
+        "Student Registration Trend",
+        "Data Overview",
+        "Recent Activity",
+        "Quick Actions"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "students",
+      "landedPath": "/admin/students",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Manage Students"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "academic-information",
+      "landedPath": "/admin/academic-information",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Academic Management",
+        "Subject Packages",
+        "Education Pathways",
+        "Programmes",
+        "Universities"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "subject-packages",
+      "landedPath": "/admin/subject-packages",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Subject Packages"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "pathways",
+      "landedPath": "/admin/pathways",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Education Pathways"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "entry-requirements",
+      "landedPath": "/admin/entry-requirements",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Manage Entry Requirements"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "catalogue",
+      "landedPath": "/admin/catalogue",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Educational Programme Catalogue"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "programmes",
+      "landedPath": "/admin/programmes",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Manage Programmes"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "universities",
+      "landedPath": "/admin/universities",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Universities"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "settings",
+      "landedPath": "/admin/settings",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Settings",
+        "Change Password"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "role": "ADMIN",
+      "path": "reports",
+      "landedPath": "/admin/reports",
+      "headings": [
+        "Main",
+        "Academic Management",
+        "System",
+        "Reports",
+        "Available Reports 0"
+      ],
+      "runtimeErrors": [],
+      "failedApi": [],
+      "layout": [
+        {
+          "width": 390,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1440,
+          "horizontalOverflow": false
+        }
+      ]
+    }
+  ],
+  "blockedMutations": [],
+  "countsUnchanged": true,
+  "completed": true
+}

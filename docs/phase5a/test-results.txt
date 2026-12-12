@@ -1,0 +1,84 @@
+PHASE 5A - TEST RESULTS AND EVIDENCE
+===================================
+Audited baseline 01439c5; local authorized evidence files present.
+
+EXECUTED IN THIS AUDIT
+1. node --test --test-concurrency=2 tests/node/*.test.js
+   PASS 338/338; 0 fail, 0 skipped; 166.79 seconds.
+   The four historic studentScope failures were already resolved in Phase 4G.
+   A passing suite does not cover the three newly identified adapter/count bugs.
+2. machine_learning/.venv/Scripts/python.exe machine_learning/five_field_experiment_v1/test_expanded.py
+   PASS 18/18; 5.77 seconds.
+3. machine_learning/.venv/Scripts/python.exe machine_learning/course_ranking_v1/test_model.py
+   PASS 10/10; 0.07 seconds. No training/artifact update.
+4. node --test --test-concurrency=1 tests/browser/*.test.js
+   PASS 5/5; 0 fail/skip; 207.32 seconds, headless Microsoft Edge.
+   coursePreview: mocked API; courseRanking: read-only real catalogue/synthetic
+   grades/actual Python; courseRoadmapPresentation: frozen catalogue/in-memory
+   Save; fiveFieldIntegration: Express/JWT/Python/in-memory student and saves;
+   phase4gDemo: fresh API/Vite processes, actual isolated synthetic login and
+   CUSTOM/no-assessment, read-only SQL. No production writes or real student login.
+5. npm.cmd run build
+   PASS 2349 modules, 13.12 seconds; existing main chunk >500 kB warning remains.
+6. node scripts/audit-phase5a.mjs
+   Completed read-only current catalogue/20-model scalar-column checks; four local
+   URLs initially HTTP 200. The final audit capture precedes recovery; see 9.
+   30 experimental previews: 5 fields x 2 levels x 3 artificial grade patterns.
+   10 invoked the model (degrees with grades); 15 diploma and 5 missing-grade
+   degree cases did not. No invented predictions; selected field stayed fixed.
+   20 authenticated synthetic GET probes: expected normal 200 and student/admin
+   boundary 403. Separate unauthenticated profile 401.
+   Confirmed admin metric mismatch: career answers 0 vs completed attempt 1.
+   Pure probes: valid course Save shape erroneously outside scope; admin report
+   loses its field/degree despite full courseRoadmap being present.
+   Same results on the actual isolated saved 414/376 snapshot (read-only).
+   Evidence: runtime-evidence.json. No names/emails/tokens/credentials exported.
+7. node scripts/audit-phase5a-browser.mjs <ready isolated marker>
+   Completed 20 routes (9 student, 11 admin), actual synthetic credential login.
+   All expected paths; 0 JS runtime errors; 0 failed API responses; no horizontal
+   document overflow at 390/768/1440 pixels. Database counts unchanged; no blocked
+   mutation attempts. This is page-load/viewport coverage, NOT all-button coverage.
+   Evidence: browser-route-evidence.json. No screenshots/entered personal values
+   or credentials included in public evidence.
+8. Fresh GitHub main clone (01439c5, separate temporary directory, no .env)
+   npm.cmd ci --prefer-offline --ignore-scripts --no-fund --no-audit: PASS, 369 packages.
+   npm.cmd run prisma:generate: PASS (package.json Prisma config deprecation warning).
+   npm.cmd run build: PASS, 2349 modules, 9.25 seconds, same chunk warning.
+   node --test --test-concurrency=2 tests/node/assessmentV2.test.js tests/node/courseRecommendation.test.js tests/node/coursePreviewFrontend.test.js tests/node/studentScope.test.js
+   PASS 67/67 (subset, not additional to the 338 local tests).
+   Direct server/fiveFieldCourseModel.js fiveFieldConfiguration() load: BLOCKED,
+   ENOENT for the intentionally private run-v1/source.json; combined.joblib present.
+   This is a reproducibility limitation, not a failure of local model inference.
+9. Local application cold start (shared MySQL and Nginx stayed up)
+   Repeat probe: no 5173/4000 listeners; 8080 root and health returned HTTP 502.
+   Started npm.cmd run dev once. Rechecked both pairs of URLs with Node fetch:
+   http://localhost:5173 and http://edupath.test:8080 -> 200, EduPath + /@vite/client
+   http://localhost:4000/api/health and http://edupath.test:8080/api/health
+   -> 200, database connected. No DB or proxy changes required.
+
+CONFIRMED DEFECTS DESPITE GREEN REGRESSION TESTS
+- A1: admin dashboard reads retired assessment answers instead of current attempts.
+- A2: historyOutsideScope lacks new courseRoadmap schema handling.
+- A3: recommendationFacts omits new courseRoadmap field/degree information.
+No fixes were implemented in audit-only Phase 5A. Backlog records acceptance tests
+to add during repair, not passing tests that silently accept defective behaviour.
+
+PRIOR VERIFIED, NOT RERUN AS WRITES HERE
+Phase 4G isolated committed MySQL concurrent Save/restart/idempotency/owner/PDF
+verification and rendered five-page PDF inspection. See docs/phase4g/.
+Existing browser/in-memory Save tests are not a substitute for that SQL evidence.
+
+NOT TESTED / LIMITATIONS
+- All UI buttons, every modal and full CRUD through SQL/browser were not exercised.
+- No registration/real-user password/profile/catalogue writes in this audit.
+- No fresh public clone end-to-end MySQL bootstrap. Three schema
+  migrations are tracked but were not deployed here; private ML evidence and
+  reference-data/account provisioning remain explicit prerequisites.
+- No production service/MySQL/laptop restart, power-loss or backup restore drill.
+- No real student's Save/PDF was generated; no external official requirements
+  revalidation; no physical mobile/tablet, screen-reader or penetration testing.
+- No lint/TypeScript pipeline exists; PHPUnit examples are unrelated scaffolding.
+- No private evidence was published to make ML tests falsely reproducible.
+
+Publication audit and final Git result are reported in the completion message.
+The reports intentionally do not contain live credentials or test database URLs.

@@ -1,0 +1,151 @@
+PHASE 5A - MODULE COMPLETION CHECKLIST
+=====================================
+Legend: IMPLEMENTED is not synonymous with fully tested or evidence-complete.
+Test references: N=338 Node tests; P=28 Python tests; B=5 existing browser suites;
+R=20-page read-only real synthetic-login route audit; Q=read-only SQL/API probes;
+G=PRIOR Phase 4G isolated persistence verification, not rerun writes in 5A.
+
+01 STUDENT REGISTRATION / AUTHENTICATION - PARTIAL / MEDIUM
+Implemented: registration, bcrypt, email normalization, JWT, roles, active account
+  checks, remember-session choice, refresh, logout, password change, validation.
+Tested: R real synthetic login, role navigation; Q unauthenticated 401/student
+  admin 403; B JWT protections; source-reviewed registration and password updates.
+Missing: self-service recovery, email verification, rate limiting/session revocation.
+Bugs/inconsistency: logout/password change do not revoke previously issued JWTs;
+  treat as hardening gap, not a demonstrated unauthorized-access exploit.
+Dead/unused: admin option is not offered in public registration; API rejects it.
+Dependencies: MySQL, JWT secret, browser token storage, private account provisioning.
+Not tested here: real registration/password persistence or email delivery.
+
+02 STUDENT DASHBOARD / PROFILE - PARTIAL / HIGH
+Implemented: database-derived progress, current assessment counts, latest three
+  plans, next steps, personal fields, avatar, password UI in Settings.
+Tested: N progress/profile/menu contracts; R dashboard/profile/settings responsive;
+  Q real synthetic GETs. G preserved existing accounts and history.
+Missing: complete school/class management; all-app localization.
+Bugs: A2 false outside-scope warning for course-anchored recommendation summaries.
+Dead/unused: removed academic/contact/security profile tabs stay absent; unique
+  profile data remains in schema. Notifications are an explicit unavailable notice.
+Dependencies: correct snapshot adapter, owner-scoped API, local upload storage.
+
+03 FORM 3 ACADEMIC RESULTS - IMPLEMENTED WITH TESTING GAPS / MEDIUM
+Implemented: dynamic common/custom subjects, grades A+ through F, duplicate checks,
+  own-record add/update/remove, confirmation, persistence, recommendation staleness.
+Tested: N subject aliases/grades/ownership/duplicate contracts; R page/grade controls;
+  Q saved values; B/G actual academic inputs drive predictions.
+Missing: full BM strings; comprehensive SQL/browser add/edit/delete rerun in 5A.
+Bugs: no new academic CRUD defect established. Grade fields do not represent SPM.
+Dead/unused: no forced uniform subject list; unsupported extra subjects may be
+  stored but are not automatically five-field ML features.
+Dependencies: Subject/AcademicResult unique constraint and canonical subject codes.
+
+04 CAREER ASSESSMENT - CORE IMPLEMENTED / MEDIUM
+Implemented: one 15-question five-field Likert set, draft resume, optimistic
+  revisions, completion scoring, ties, historical records without score conversion.
+Tested: N scorer/drafts/history; B assessment-mode/ties; Q current stored attempts;
+  G actual HTTP answer submission in isolated SQL database.
+Missing: uniform onward navigation to new engine, questionnaire validation research.
+Bugs: current admin metric ignores these attempts (A1); student counts are correct.
+Dead/unused: retired old question endpoints 410; historical answers preserved.
+Dependencies: AssessmentAttempt table, canonical questions/scorer; no model needed
+  to compute interest. Do not describe expressed interest as measured aptitude.
+
+05 CUSTOM ROADMAP - NEW ENGINE IMPLEMENTED, DEFAULT JOURNEY SPLIT / HIGH
+Implemented: explicit manual five-field choice, no assessment required, same shared
+  engine, degree default/diploma choice, exact programme/campus selection.
+Tested: N/B all five fields, no-assessment, ties, missing evidence; R normal entry.
+Missing: main roadmap/Explore My Interest still expose legacy custom exploration.
+Bugs/inconsistency: two reachable workflows with different methods/explanations.
+Dead/unused: old explore endpoint is still used, so not safe to delete as dead.
+Dependencies: capability flag and evidence-qualified course catalogue.
+
+06 DECISION TREE COURSE RECOMMENDATIONS - EXPERIMENTAL PILOT / HIGH LIMITATION
+Implemented: trusted sklearn model adapter, hash/identity checks, grouped courses,
+  provisional classes, abstentions, exact offerings, honest ties and browse fallback.
+Tested: P 28; N/B adapter and real model; Q 30 synthetic field/level/grade previews.
+Missing: full catalogue/diploma predictions; differentiated ICT/Accounting/
+  Engineering profiles; genuinely reviewed outcome labels and external validation.
+Bugs: no new inference defect established. Identical profiles correctly tie.
+Dead/unused: old five-field field-classification models are NOT readiness models;
+  historical Phase 4C is a separately selected adapter, not the new default.
+Dependencies: original private integrity-checked source, Python/sklearn/joblib,
+  explicit flags, 15-second subprocess timeout/two concurrent jobs per process.
+Exactly 13 degree offerings; no UPSI ML pilot, no diploma pilot. No ranking scores
+  or admission probability should be claimed for the other 107 candidates.
+
+07 COURSE CATALOGUE / UNIVERSITY OFFERINGS - PARTIAL / HIGH
+Implemented: four universities plus national reference providers, scoped filters,
+  facts/provenance, exact offering requirements, images, reference visibility.
+Tested: N scope/completeness/identity; Q 473 programmes/1,043 offerings and current
+  candidate counts; R Universities/admin catalogue loads; B offering switching.
+Missing: campus/duration/requirement facts on 369 incomplete offerings; scope
+  publication UI for new programmes; programme-level favourites (currently universities).
+Bugs/gap: A4 new Admin records/changed identities need code registry review before
+  student visibility; safe evidence guards must not be bypassed.
+Dead/unused: unsupported programmes retained but excluded; approval metadata is
+  not an admission decision. Not every programme belongs in the five-field scope.
+Dependencies: source-backed data, reviewed mapping JSON, campus-specific facts.
+
+08 ROADMAP GENERATION - UI/ENGINE IMPLEMENTED, CONTENT PARTIAL / HIGH
+Implemented: six stages, exact destination, source-grounded preparation, full
+  conditions, alternative routes, honest missing careers/progression.
+Tested: N/B requirements/ALL/ANY/AT_LEAST/identity/history; Q no SQL progression
+  records, two pilot career-enrichment markers; G actual generation.
+Missing: sourced programme-to-programme links and many sourced career examples;
+  new course-anchored Compare Roadmaps integration.
+Bugs: no new stage-rendering error established; lack of evidence is not a UI bug.
+Dead/unused: legacy CompareRoadmaps remains active with legacy plans only.
+Dependencies: actual course conditions/enrichment, chosen exact campus; no guarantee
+  of admission, credit transfer, employment or school subject availability.
+
+09 SAVE / HISTORY / PDF - CORE VERIFIED, ADAPTER DEFECTS / HIGH
+Implemented: owner-locked/idempotent explicit Save, stale revision rejection,
+  immutable snapshots, owned history, course/legacy PDF branches.
+Tested: N/B generation/history/PDF fixtures; G committed concurrent Save and API
+  restart/PDF retrieval; Phase 4G five-page rendered visual inspection preserved.
+Missing: Phase 5A does not repeat write/power-loss/service-restart tests.
+Bugs: A2 incorrect scope notice; A3 admin report fails to extract new snapshot facts.
+Dead/unused: retired generation API returns 409; old history formats remain readable.
+Dependencies: JSON snapshot schemas and format-aware consumers; data in MySQL,
+  not merely React state. Report preview cache is not persistent report history.
+
+10 ADMIN DASHBOARD / MANAGEMENT - PARTIAL / HIGH
+Implemented: real statistics, student/resource CRUD, programme search/official
+  codes, reference editor, requirement form/AND-OR groups, logs, reports/PDF/CSV.
+Tested: N requirement/report/reference contracts; R 11 pages; Q GET/search/role
+  checks. No destructive CRUD performed on actual or synthetic SQL rows in 5A.
+Missing: simple add/edit offering/session/progression flow, field-mapping review,
+  comprehensive admin browser CRUD suite, admin-user provisioning UI.
+Bugs: A1 assessment metric; A3 report snapshot extraction; A4 publication gap.
+Dead/unused: progression create API lacks visible direct launch; advanced import
+  remains intentional; protected legacy edits correctly redirect to catalogue.
+Dependencies: uniqueness/versions, official data sources, coherent publication
+  mapping and model fingerprints after any accepted catalogue edit.
+
+11 SECURITY / VALIDATION - BASELINE IMPLEMENTED, NOT PRODUCTION CERTIFIED / MEDIUM
+Implemented: bcrypt, role/owner checks, active-user reload, Zod, upload size and
+  signatures, current snapshot validation, no password hashes in normal responses.
+Tested: N/B guards; Q 401/403; G cross-owner 404, concurrency and stale evidence.
+Missing: rate limit, token revocation, recovery, HTTPS deployment, backup/restore
+  drill, formal penetration/dependency audit and privacy/retention policy.
+Bugs: no critical bypass observed. Permissive fallback CORS and token storage are
+  hardening risks, not proof that arbitrary outsiders can read authenticated data.
+Dead/unused: no hidden functioning email service; notices explicitly say absent.
+Dependencies: private .env, host/process security, correct production configuration.
+
+12 RESPONSIVE UI / BILINGUAL SUPPORT - PARTIAL / MEDIUM
+Implemented: responsive sidebar/menu/cards/dialogs, course layouts and education
+  language controls; existing EduPath branding unchanged.
+Tested: R 20 routes x 3 widths, no overflow/runtime/API failures; B English/BM
+  course workflows and mobile/tablet viewports. Desktop screenshot/PDF prior review.
+Missing: Academic Results/auth/history/favourites/sidebar full localization;
+  physical-device, keyboard/screen-reader and all-modal visual review.
+Bugs: no page-load/layout failure observed in tested route/viewport matrix.
+Dead/unused: no redesign justified by this audit; informational notices not services.
+Dependencies: shared language preference plus inconsistent per-component strings.
+
+Completion decision
+-------------------
+No module should be labelled "fully complete" merely because its landing page
+loads. Resolve HIGH cross-module defects and agree the finite FYP scope first.
+Preserve prior historical reports, students and research while improving adapters.

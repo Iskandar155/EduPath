@@ -1,0 +1,92 @@
+PHASE 5A - RANKED DEVELOPMENT BACKLOG
+====================================
+CRITICAL: none established by this audit. No assurance of absence is implied.
+Do not implement this backlog automatically: Phase 5A authorizes audit, not rollout.
+
+1 HIGH - A2, course snapshot scope adapter
+  Files: shared/studentScope.js, src/dashboardPresentation.js, history consumers.
+  Acceptance: supported saved course is inside scope using immutable snapshot
+  identities; genuine unsupported legacy plans remain labelled; no DB rewrites.
+
+2 HIGH - A3, admin course-roadmap reporting
+  File: server/reportData.js recommendationFacts and tests/node/reports.test.js.
+  Acceptance: courseRoadmap field/qualification/course/university/pathways extracted
+  from snapshot; legacy formats unchanged; diploma not miscounted as a degree.
+
+3 HIGH - Default entry-point consistency (policy decision needed)
+  Files: EducationRoadmap, CareerAssessment, StudentDashboard, studentDashboard,
+  CoursePreviewEntry; preserve historical route handling.
+  Acceptance: when new workflow capability is enabled, normal intended actions
+  reach explicit ASSESSMENT/CUSTOM; flag OFF remains backward compatible. ML remains
+  separately opt-in; entering new course workflow must not silently enable ML.
+
+4 MEDIUM - A1, admin assessment metric
+  Files: server/index.js admin dashboard, src/App.jsx chart and translations.
+  Add current/legacy/draft counting tests and label the new unit explicitly.
+  Acceptance: submitted current attempts count consistently with student progress;
+  one completed attempt is not represented as zero or as fifteen answers.
+
+5 HIGH - Reproducible installation/current architecture documentation
+  Files: README, setup checks, existing migration verification, evidence instructions.
+  Acceptance: separately tested fresh EMPTY database setup with no production
+  reset; documented approved catalogue/bootstrap/admin creation; frontend/API start
+  commands; normal non-ML workflows run. Explicitly list private ML prerequisites.
+  Three schema migrations are already tracked. Test them against a separately
+  authorized empty database before proposing any change; do not alter migration
+  history or publish private provenance simply to make a clone appear complete.
+
+6 HIGH - A4, admin scope maintenance and invalidation visibility
+  Files: referenceAdmin, ProgrammeCatalogue, studentScope registry, courseRanking.
+  Acceptance: admin can see why a valid record is not student-visible/ML-covered;
+  reviewed field identity updates have an explicit safe publication process.
+  Renaming does not silently masquerade as an approved old ML profile. Never use
+  broad category/name guesses to bypass evidence checks.
+
+7 HIGH (scope limitation) - Agree demonstrable ML coverage
+  Acceptance now: state 13 exact degrees, 3/2/3/2/3; all 27 diplomas informational;
+  genuine ties and missing-grade abstentions. Future expansion needs differentiated
+  course evidence/reviewed assumptions and a separate versioned model evaluation.
+  No need to retrain merely to repair UI/report adapters in Phase 5B.
+
+8 MEDIUM - Sourced roadmap content enrichment
+  Focus: selected pilot progression/careers/structured curriculum bridges first.
+  Acceptance: exact official sources/route semantics, honest unknowns, separate
+  approval for any real catalogue update. Zero recorded progression links is not
+  proof that no real-world pathway exists. Do not invent links to fill stages.
+
+9 MEDIUM - Offering/session/progression administration
+  Acceptance: safe direct forms or clearly documented advanced import; exact
+  offering identity, duplicate/stale checks, source evidence and history preserved.
+
+10 MEDIUM - End-to-end CRUD test coverage
+  Registration, profile/avatar, academic CRUD, requirement/reference/offering
+  maintenance, admin reports and both roles through real browser + disposable DB.
+  Acceptance: isolated synthetic fixture only, no actual student inserts or resets;
+  meaningful expected values, not just page-load HTTP 200.
+
+11 MEDIUM - Security/operational hardening for deployment beyond local FYP
+  Rate limit, session invalidation/recovery policy, allowed origins/HTTPS, backup
+  and restore, privacy/retention controls; test negative cases before rollout.
+
+12 MEDIUM - Complete English/BM UI and accessibility pass
+  Centralise remaining auth/academic/history/favourite/sidebar strings; keyboard,
+  focus, dialogs and physical-device checks. Preserve branding and core layout.
+
+13 LOW - Documentation and legacy cleanup
+  Mark retained/dead generation functions and PHP scaffold accurately. Remove only
+  proven unreachable source in a later scoped change; never erase model artifacts,
+  old snapshots or historical phase reports. Add lint/format checking gradually.
+
+14 LOW - Bundle and startup convenience
+  Build has >500 kB chunk warning. Consider measured code splitting separately;
+  document process lifecycle/ports, don't kill arbitrary 5173/4000 processes.
+
+RECOMMENDED NEXT PHASE: 5B - WORKFLOW AND SNAPSHOT CONSISTENCY
+----------------------------------------------------------
+Small deliverable: backlog 1,2,4 + explicit approved navigation policy for 3;
+update current README and add format-aware regression/browser tests.
+No schema change, dataset changes, retraining or UI redesign should be needed.
+Definition of done: correct counts/warnings/reports; both new modes reachable
+from intended actions; old history unchanged; feature rollback tested; security
+audit, build, normal commit/push. Then plan installation and admin publication
+work separately. Do not combine unrelated catalogue repairs into the bug fix.

@@ -1,0 +1,297 @@
+EDUPATH PHASE 5A - FULL SYSTEM COMPLETION AUDIT
+=============================================
+Audit date: 12 December 2026 (Asia/Kuala_Lumpur).
+Inspected baseline: 01439c5d303da58c1eb043415ebeeee36f254c85, main.
+Audit only: no production source, schema, model, scoring or database record changes.
+
+VERDICT
+-------
+EduPath is a working, tested local FYP prototype, NOT yet a fully completed,
+uniformly integrated application or a full-catalogue academic ranking system.
+Most core operations are implemented. The audit found real cross-module defects
+despite the existing tests passing. The supported demonstration is narrower than
+"all courses, all levels, all workflows fully developed".
+No CRITICAL data-loss/authentication-bypass defect was established by these checks.
+This is not a penetration-test certification or an assurance that no such defect
+exists. HIGH issues below should be resolved before a final completion claim.
+
+Evidence classification
+-----------------------
+EXECUTED: Phase 5A read-only SQL/API/browser checks and regression commands.
+PRIOR VERIFIED: Phase 4G committed isolated Save/restart/PDF verification; not
+  represented as another Phase 5A persistence write test.
+SOURCE CONFIRMED: inspected implementation, with reproducible pure-function
+  probes where possible. Not every admin write/form was submitted in this audit.
+LIMITATION: explicit prototype scope or absent evidence, not a fabricated bug.
+All grade experiments use artificial inputs. Real student rows were not edited.
+
+A. NORMAL STUDENT ENTRY POINTS - HIGH INTEGRATION GAP
+---------------------------------------------------
+src/StudentNavigation.jsx points to /student/roadmap. StudentDashboard and
+server/studentDashboard.js use the same generic path. CareerAssessment.jsx has
+primary Open Roadmap and field links using ?interest=..., plus a separate
+CoursePreviewEntry for ASSESSMENT. EducationRoadmap.jsx only renders CoursePreview
+when workflow=course AND the server capability is enabled; otherwise CurrentRoadmap
+calls /student/roadmaps/current or /explore and uses the legacy hybrid workflow.
+The new URL is /student/roadmap?workflow=course&mode=ASSESSMENT or mode=CUSTOM.
+
+This is deliberate backward compatibility/opt-in from earlier phases, not a flag
+implementation failure. It is nevertheless a gap against a final product whose
+normal journey should use the new shared course engine. The legacy main screen
+still calls itself "Decision Tree Recommended Roadmap", which can be confused
+with the genuine Python model even though the algorithms differ.
+The local .env parsed for this audit has all three course/ML flags UNSET (defaults
+OFF); .env.example also defaults OFF and model phase4c. Running production process
+environment was not authenticated through a real student's account, so .env
+observations are not claimed to prove that process's inherited flags.
+Do not simply remove the flags or rewrite historical routes. A later phase should
+make the selected supported workflow explicit and retain legacy history access.
+
+B. ACTUAL MODEL COVERAGE AND RANKING
+----------------------------------
+server/courseRecommendation.js resolves the latest completed current assessment
+by recalculating original answers, preserves highest-interest ties, and requires
+explicit selection among ties. CUSTOM never requires an assessment and never
+changes the manually selected field. Both use courseRanking.js.
+fiveFieldCourseModel.js verifies source hashes and exact programme/offering
+fingerprints; predict_web.py invokes the fitted sklearn pipeline. Missing or
+changed evidence abstains; no prediction is copied to an unmatched campus.
+
+Current live catalogue: 473 programme records, 1,043 offerings; 121 distinct
+scope-mapped programmes pass general completeness/visibility. The preview's
+degree/diploma + evidence rules produce 120 distinct candidates (93 degrees,
+27 diplomas). These are different predicates, not contradictory counts.
+
+Field             Degree candidates / ML pilot    Diploma candidates / ML pilot
+Computing                     14 / 3                         4 / 0
+ICT                            2 / 2                         1 / 0
+Business Studies              20 / 3                         7 / 0
+Accounting                     2 / 2                         3 / 0
+Engineering                   55 / 3                        12 / 0
+TOTAL                         93 / 13                       27 / 0
+
+Exact 13 pilot identities (programmeId / offeringId; all BACHELOR_DEGREE):
+Computing: UTM UT6481006 Software Engineering 413/375;
+  UT6481002 Data Engineering 414/376; UT6481003 Bioinformatics 417/379.
+  All resolved campuses: UTM Johor Bahru.
+ICT: UiTM CS240 Information Technology 187/1873 (Shah Alam);
+  UTHM UB6481001 Information Technology 363/325 (Main Campus Parit Raja).
+Business: UiTM BA272 Finance 167/1822, BA270 Marketing 165/1812,
+  BA274 Operations Management 169/1836 (Puncak Alam).
+Accounting: UiTM AC240 115/1729 (Puncak Alam), UTM UT6344001 449/411
+  (Johor Bahru).
+Engineering: UTM UT6526003 Civil 399/361, UT6522002 Electrical 400/362,
+  UT6521001 Mechanical 404/366 (Johor Bahru).
+Full original programme names and exact identities are in runtime-evidence.json.
+UPSI has no pilot in this fitted model; do not imply four-university ML coverage.
+
+Executed actual model examples use MATH/SCI/BI/BM/HIST:
+A = A/E/C/C/B; B = C/A/A/A/B; MISSING = no recorded grades.
+- Computing A: Data/Software STRONG; Bioinformatics DEVELOPING.
+  B: Bioinformatics STRONG; Data/Software DEVELOPING. Relative tiers change.
+- Business A: Finance/Operations STRONG; Marketing DEVELOPING.
+  B: Marketing/Operations STRONG; Finance DEVELOPING. Relative tiers change.
+- ICT and Accounting: both courses share STRONG under A and DEVELOPING under B.
+- Engineering: all three share DEVELOPING under A and STRONG under B.
+- Missing grades: zero predicted courses in every field; reference browsing remains.
+- Diplomas: zero predicted courses at either grade pattern; no fabricated degree
+  substitute or third option. All 27 evidence-qualified diplomas remain browseable.
+Tied class display ordering is explicitly NOT academic ranking within the tie.
+Therefore meaningful within-field differentiation is demonstrated for Computing
+and Business, NOT all five fields. Coverage limitation, not an inference bug.
+Synthetic-policy targets and assumed subject emphasis are NOT validated educational
+outcomes, admission probabilities or evidence of real-world suitability.
+
+C. UNSUPPORTED COURSES / DIPLOMAS
+-------------------------------
+Experimental previews return browseCourses for non-pilot choices. Generation
+accepts exact selections from recommended OR browseCourses, preserves offeringId
+and does not require a predicted class. Reference mode has a stable non-academic
+Top 3 display; Universities provides the wider catalogue. Candidates still need
+scope identity, relevant official identity evidence and minimum catalogue facts.
+"Uncovered by ML remains usable" does NOT mean incomplete/out-of-scope records
+are automatically published. 369 offerings are incomplete across the whole DB.
+No requirements were fetched anew or independently revalidated in this audit.
+
+D. SIX-STAGE ROADMAP CONTENT
+---------------------------
+CourseRoadmap builds immutable selected-course/selected-offering snapshots.
+CourseAnchoredJourney, CoursePreparationSummary and coursePreparation distinguish
+Form 3 evidence from SPM conditions and preserve ALL/ANY/AT_LEAST/route alternatives.
+Full conditions remain expandable. No admission guarantees are calculated.
+Generation reads current grades; Save rechecks evidence, uses owner-row locking,
+Serializable transaction, snapshot hash and idempotency lookup. Historical
+rendering and PDF use the saved snapshot, not regenerated predictions.
+
+The current DB contains ZERO PathwayProgrammeRelation records. Stage 4 can list
+recorded qualification routes (STPM/Foundation/etc.) but cannot show sourced
+programme-to-programme progression that does not exist. Of the 13 pilots only
+Software Engineering and Civil Engineering have roadmap career-enrichment markers;
+the remaining 11 must keep unavailable messages unless reliable data is supplied.
+Markers are catalogue evidence, not a new audit of the external official source.
+The six stages are implemented; complete sourced content for every stage/course
+is NOT established. Do not manufacture subject packages, careers or progression.
+
+E. ADMIN MAINTENANCE AND CONFIRMED DEFECTS
+---------------------------------------
+DEFECT A1 - Admin assessment metric uses retired storage (MEDIUM).
+server/index.js /api/admin/dashboard counts careerAnswer, not completed current
+AssessmentAttempt. src/App.jsx AdminDashboard displays this in Data Overview
+under "Assessment Answers". The isolated fixture has one completed attempt but
+reports zero answers. These units differ: this is a retired data source, not an
+off-by-one error. Rename the metric if switching to completed attempts.
+Student dashboard correctly uses current attempts; admin reports' system counts
+also use AssessmentAttempt. This is an inconsistent dashboard metric.
+
+DEFECT A2 - New course history incorrectly marked outside scope (HIGH).
+shared/studentScope.js historyOutsideScope understands legacy roadmapSnapshot
+but not courseRoadmap. saveCourseRoadmap stores a minimal catalogueSnapshot
+programme {name, university}, without id/officialCode. The helper checks that
+minimal object instead of the full course snapshot and cannot match the registry.
+Pure-function probe: actual full UTM programme 414 -> false (inside scope);
+the current Save snapshot shape -> true. Dashboard/history can show a misleading
+"outside scope / mapping unconfirmed" notice on a valid supported saved plan.
+The saved data itself remains intact. Fix the adapter, not historical records.
+
+DEFECT A3 - Admin recommendation reports miss course-anchored facts (HIGH).
+server/reportData.js recommendationFacts only branches for roadmapSnapshot and
+the older catalogueSnapshot. With the current Save shape it returns field=null,
+degrees=[], even when courseRoadmap contains Computing and a degree destination.
+Executed probe: expected Computing/one degree; actual null/zero degrees. Report
+statistics/details can understate the new workflow. Student PDF has a separate
+correct courseRoadmap branch; this is NOT a claim that that PDF is broken.
+Both A2 and A3 were also reproduced on a stored synthetic MySQL snapshot for
+UTM Data Engineering 414/376. See isolatedSnapshotChecks in runtime-evidence.json.
+
+MAINTENANCE GAP A4 - Student scope cannot be maintained fully by Admin (HIGH).
+ReferenceProgrammeEditor/referenceAdmin support direct Add/Edit/Hide; requirement
+forms support sources, conditions and version checks. However shared/studentScope.js
+requires a match in static shared/studentProgrammeScope.json by ID, name, code,
+provider, level and field. New admin-created programmes have no reviewed registry
+entry; changing mapped names/codes/fields can unmap existing programmes. No normal
+UI publishes/reviews this separate mapping. ML additionally freezes exact hashes;
+valid edits can correctly abstain until a controlled research revision exists.
+This safety policy needs an explicit maintenance workflow, not a silent bypass.
+
+Other Admin limits: legacy Manage Programmes edits sourced catalogueKey rows via
+the catalogue editor (409 guard is intentional). New offerings/sessions and
+progression still rely on advanced JSON/import/API; the progression API exists
+but no active setEdit(...type:'progression') launch control was found. There is
+no simple end-to-end offering/progression CRUD panel. Subject packages use a
+fixed package-to-field registry, so arbitrary admin package IDs do not automatically
+become recommendations. Admin account management itself is not a general CRUD UI.
+
+F. BUTTONS, FORMS, RESPONSIVENESS AND LANGUAGE
+-------------------------------------------
+20 authenticated student/admin pages were opened using real synthetic login and
+isolated MySQL. All landed at expected paths, no JS runtime errors, no failed API
+responses and no horizontal document overflow at 390/768/1440 widths. Existing
+five browser suites exercise actual selection, ties, course/offering changes,
+Generate, in-memory Save, languages and model invocation; see test-results.txt.
+This does not prove every modal, upload, destructive action or form submission.
+The audit browser blocks writes except login and read-only course previews.
+No production accounts were logged into for this route audit.
+
+English/BM is substantial but NOT application-wide: student sidebar mostly stays
+English, registration/login, Academic Results and history/favourites strings in
+App.jsx remain English. Education/assessment/profile and many admin screens have
+localised content. An entire-system bilingual completion claim is unsupported.
+Forgot Password explicitly tells the user recovery is not configured; notification
+bell displays a notice, not notifications. These are honest missing services, not
+silent buttons. Settings handles password change, not full security/session control.
+School/class defaults are retained but no comprehensive school/class editor is
+present; default "Form 3 Science" is not student-confirmed academic placement.
+
+G. CURRENT ENVIRONMENT AND RESTART
+--------------------------------
+The four URLs initially responded 200. A repeat audit (runtime-evidence.json)
+found both upstream ports absent, Nginx returning 502 and MySQL still reachable.
+No cause for the processes exiting was established. With both ports free, running
+npm.cmd run dev restored localhost:5173 and edupath.test:8080 to EduPath/Vite
+(200); localhost:4000/api/health and proxied /api/health returned connected (200).
+This is a startup dependency, not evidence of a database failure or bad vhost.
+See test-results.txt for before/after checks. All 20 Prisma models'
+scalar-column queries succeeded (no schema change or migration was run).
+Fresh isolated API/Vite processes and real synthetic login passed in the demo
+browser run. Phase 4G previously proved committed Save/History/PDF after API
+process restart; its reports remain the persistence evidence for this audit.
+The user's normal dev processes and shared MySQL service were NOT stopped.
+No whole-laptop restart, MySQL-service restart, power-loss recovery or unattended
+startup was verified. npm start starts API only and Express does not serve dist;
+production static hosting/startup documentation remains incomplete. Current
+edupath.test is a development reverse proxy and needs both dev processes alive.
+
+H. ASSESSMENT VS CUSTOM CONSISTENCY
+---------------------------------
+The new modes share preview/generate/save and the same model adapter. Field source
+is the only intentional selection difference; grade changes cannot override it.
+The legacy recommended/hybrid and legacy interest actions remain separately
+reachable, so the whole application is not yet one consistent new-workflow UX.
+CompareRoadmaps remains the legacy two-plan comparison; it does not compare two
+new course-anchored selections. Treat course-anchored comparison as an integration
+decision for a later phase, not claim it is already fully wired.
+
+I. PUBLIC CLONE REPRODUCIBILITY - HIGH DELIVERY GAP
+------------------------------------------------
+PUBLIC-REPOSITORY.txt accurately says private source.json and research checkpoints
+are excluded. combined.joblib alone cannot pass integrity-checked five-field
+inference; tests importing private evidence cannot run on an unaugmented clone.
+Playwright/browser provisioning is external, not a package.json dev dependency;
+Python environment and approved catalogue bootstrap also require setup.
+Git inventory confirms THREE tracked Prisma migrations: initial schema,
+AssessmentAttempt, and the catalogue extension. The base/assessment SQL files are
+present; they must not be incorrectly reported missing from a filtered file search.
+A fresh shallow clone of public main at the inspected baseline, outside the
+working tree, installed the locked dependencies with lifecycle scripts disabled.
+Prisma Client generation, frontend build and 67 selected non-ML tests passed.
+Calling fiveFieldConfiguration() there failed with ENOENT for run-v1/source.json
+as expected. No private file was copied. No empty-database migration deployment
+was executed, so migration-chain execution and complete bootstrap are NOT verified.
+The protected demo helper can build an explicitly NEW isolated synthetic database
+using the current schema and frozen catalogue, but is not the normal installation
+procedure and does not supply private ML evidence.
+
+README.md's recommendation section still says there is no labelled/trained model
+and describes the retired predefined tree/old questionnaire as the current method.
+It also says all generation requires assessment/three grades (not true for CUSTOM)
+and links obsolete legacy-failure notes. Do not retroactively rewrite historical
+phase reports; provide an updated current architecture/setup guide instead.
+
+SECURITY / VALIDATION POSITION
+-----------------------------
+Implemented: bcrypt, normalised email, HS256 JWT checks, active user reload, role
+guards, owner filters, strict schemas in new workflows, parameterised owner lock,
+optimistic evidence/revision checks, safe upload signatures/size and generic errors.
+Executed: unauthenticated profile 401; student admin-dashboard 403; all queried
+admin pages returned 200 to synthetic admin. Prior 4G owner/PDF 404 tests retained.
+Hardening gaps (not claimed exploits): no login rate limiter, no email recovery
+verification, client-storage bearer tokens, no server session revocation/token
+version on password change/logout, permissive reflected CORS fallback if unset,
+no automatic backups/restore drill and no security-header middleware in Express.
+Public avatars are statically served; establish privacy/retention policy before
+using real minors' information. HTTPS/public deployment was not security tested.
+Do not label a local FYP demo production-ready for real schools from these tests.
+
+DEAD / LEGACY / UNFINISHED INVENTORY
+----------------------------------
+- Laravel scaffold and example PHPUnit tests are not the active application.
+- Retired CareerQuestion/CareerAnswer records remain for historical preservation;
+  student old-question endpoints deliberately return 410.
+- index.js generateRecommendation is unreachable from the retired generate route
+  (that endpoint now returns 409 ROADMAP_REQUIRED); candidate sorting is legacy.
+- Old model/academicTree/hybrid code is historical/compatibility, not the five-field
+  sklearn inference engine. Do not delete models or saved snapshots during cleanup.
+- Approval/import interfaces are advanced, not automatic admission approval.
+- Report preview cache is in memory/15 minutes; metadata reports are live views,
+  not immutable report exports. Reopen preview after restart.
+- No lint/TypeScript pipeline, complete modal/CRUD browser coverage, formal
+  accessibility audit or physical-device testing is established.
+
+RECOMMENDATION
+--------------
+Next phase: 5B, focused workflow/snapshot consistency, not retraining/redesign.
+Fix A1/A2/A3 with regression tests and choose explicit default-new-navigation policy
+when the capability is enabled, preserving flag-off and saved legacy paths.
+Then address admin scope maintenance and reproducible installation as separate
+reviewed tasks. Content collection and ML expansion need evidence, not cosmetic
+placeholder filling. See ranked-backlog.txt and module-checklist.txt.
