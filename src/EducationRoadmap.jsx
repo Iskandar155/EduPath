@@ -20,9 +20,8 @@ import {V2_VERSION} from '../shared/assessmentV2.js';
 import {historyOutsideScope,isActiveStudentField} from '../shared/studentScope.js';
 import './assessment.css';
 import './roadmap.css';
-import CoursePreviewEntry from './CoursePreviewEntry';
-import { useCoursePreviewCapability } from './CoursePreviewEntry';
-import CoursePreview from './CoursePreview';
+import { CourseChoices, useCoursePreviewCapability } from './CoursePreviewEntry';
+import { CoursePreview } from './CoursePreview';
 
 const featureNames={count:['Bilangan subjek','Subject count'],math:['Matematik','Mathematics'],science:['Sains','Science'],computing:['Asas Sains Komputer','Computing'],technical:['RBT','Design & Technology'],humanities:['Bahasa dan kemanusiaan','Languages & humanities'],creative:['Seni dan muzik','Arts & music'],stemMinimum:['Indeks terendah Matematik/Sains','Lower Mathematics/Science index'],scienceAboveMath:['Perbezaan indeks Sains − Matematik','Science − Mathematics index']};
 const levelNames={CERTIFICATE:['Sijil','Certificate'],PRE_DIPLOMA:['Pra-Diploma','Pre-Diploma'],DIPLOMA:['Diploma','Diploma'],FOUNDATION:['Asasi','Foundation'],MATRICULATION:['Matrikulasi','Matriculation'],STPM:['STPM / Tingkatan 6','STPM / Form 6']};
@@ -39,7 +38,7 @@ function Journey({plan,language,t,snapshot=false,spmId,onSpmSelect,academics,com
  const onward=id=>plan.connections.some(e=>selected?.kind==='post'&&e.from===selected.id&&e.to===id);
  const isSelected=(kind,id)=>selected?.kind===kind&&selected.id===id;
  const selectionButton=(kind,id)=><button type="button" className="button outline journey-select" aria-pressed={isSelected(kind,id)} onClick={()=>{setSelected(s=>s?.kind===kind&&s.id===id?null:{kind,id});if(kind==='post')onSpmSelect(id);}}>{isSelected(kind,id)?t('Dipilih — batal pilihan','Selected — clear'):t('Pilih laluan ini','Select this option')}</button>;
- const title=compact?(plan.mode==='RECOMMENDED'?t('Bidang Cadangan Akademik','Academic Recommended Field'):t('Minat Pilihan Saya','My Chosen Interest')):plan.mode==='RECOMMENDED'?t('Roadmap Cadangan Decision Tree','Decision Tree Recommended Roadmap'):t('Roadmap Minat Saya','My Interest Roadmap');
+ const title=compact?(plan.mode==='RECOMMENDED'?t('Bidang Cadangan Akademik','Academic Recommended Field'):t('Minat Pilihan Saya','My Chosen Interest')):plan.mode==='RECOMMENDED'?t('Roadmap Panduan Akademik','Academic Guidance Roadmap'):t('Roadmap Minat Saya','My Interest Roadmap');
  const empty=t('Tiada pilihan lengkap yang berkaitan dan disokong sumber dalam katalog. Rujuk kaunselor atau semak semula selepas data ditambah.','No relevant, source-supported complete options in the catalogue. Consult a counsellor or check again when data is added.');
  return <article className="journey-plan" data-roadmap-mode={plan.mode} aria-label={title}>
   <header className="journey-plan-heading"><span>{title}</span><h2>{fieldName(plan.field,language)}</h2>{!compact&&<p>{plan.mode==='RECOMMENDED'?(plan.scopeSelection?t('Subbidang pilihan anda dalam arah akademik umum; bukan ramalan khusus subbidang.','Your chosen subfield within a broad academic direction; not a specific subfield prediction.'):t('Arah utama daripada keputusan akademik yang disimpan.','Primary direction from saved academic results.')):t('Bidang pilihan anda; ramalan akademik asal tidak diubah.','Your chosen field; the original academic prediction is unchanged.')}</p>}</header>
@@ -116,7 +115,6 @@ function CurrentRoadmap() {
    </section>);
  const savedRoadmaps=data&&(<section className="panel career-panel">{mode!=='COMPARE'&&<details><summary>{t('Bagaimana tiga pilihan teratas disusun?','How are the top three options ranked?')}</summary><p>{t('Ramalan pokok keputusan memilih bidang sahaja. Ranking berasingan mengutamakan padanan kategori katalog, syarat berstruktur dan laluan kelayakan direkodkan. Satu program dikira sekali; selepas SPM mengutamakan kepelbagaian jenis laluan. Skor bukan kebarangkalian kemasukan.','The tree predicts the field only. Separate ranking prioritises catalogue category matches, structured requirements and recorded qualification routes. Each programme appears once; Post-SPM favours a diversity of pathway types. Scores are not admission probabilities.')}</p><p>{data.recommended.ranking.method}</p></details>}<h2>{t('Roadmap tersimpan','Saved roadmaps')}</h2>{history.length?<ul>{history.map(h=><li key={h.id}><Link to={'/student/roadmap?plan='+h.id}>{new Date(h.createdAt).toLocaleString(language==='bm'?'ms-MY':'en-MY')} · {fieldName(h.field,language)}{h.interestField&&' / '+fieldName(h.interestField,language)}</Link></li>)}</ul>:<p>{t('Pratonton tidak disimpan secara automatik. Gunakan Simpan Roadmap untuk menyimpan sejarah dan bidang minat.','Previews are not saved automatically. Use Save Roadmaps to preserve history and your interest field.')}</p>}<Link to="/student/history">{t('Sejarah penilaian dan cadangan terdahulu','Earlier assessment and recommendation history')}</Link></section>);
  return <div className="career-module education-roadmap academic-journey" lang={language==='bm'?'ms':'en'}>
-  {!planId&&<CoursePreviewEntry mode="CUSTOM" t={t}/>}
   <header className="career-header"><div><span className="journey-eyebrow"><Route size={18}/> EDUPATH · {t('Rancang perjalanan anda','Plan your journey')}</span><h1>{t('Peta Laluan Pendidikan','Education Roadmap')}</h1><p>{t('Daripada kekuatan hari ini kepada pilihan masa hadapan.','From today’s strengths to tomorrow’s possibilities.')}</p></div><div className="career-language"><Languages size={18}/><button onClick={()=>setLanguage('bm')} aria-pressed={language==='bm'}>BM</button><button onClick={()=>setLanguage('en')} aria-pressed={language==='en'}>EN</button></div></header>
   <EducationDisclaimer t={t}/>{data?.careerAssessment?.version===V2_VERSION&&<p className="career-notice">{t('Roadmap menggunakan penilaian minat tersimpan; gred dan arah akademik tidak diubah.','This roadmap uses your saved interests; grades and academic direction are unchanged.')} <Link to={'/student/career-assessment?attempt='+data.careerAssessment.attemptId+'&view=history'}>{t('Lihat skor minat','View interest scores')}</Link></p>}
   {error&&<div role="alert" className="form-error">{t('Roadmap tidak dapat diproses.','The roadmap could not be processed.')} {error.status===409?t('Data telah berubah; muat semula sebelum menyimpan.','Data changed; reload before saving.'):error.message}<button className="button outline" onClick={()=>setReload(n=>n+1)}>{t('Cuba lagi','Retry')}</button></div>}
@@ -124,7 +122,7 @@ function CurrentRoadmap() {
   {data&&<>
    {planId&&<div className="career-notice" role="status">{t('Snapshot tersimpan','Saved snapshot')} #{planId}. {stale&&t('Gred semasa telah berubah.','Current grades have changed.')} <Link to="/student/roadmap">{t('Jana pelan daripada gred terkini','Generate from current grades')}</Link></div>}
    {notice&&<p className="career-notice" role="status">{notice}</p>}
-   {mode!=='COMPARE'&&!data.scopeVersion&&data.prediction.status==='CLASSIFIED'&&<section className="field-summary" aria-label={t('Bidang cadangan anda','Your recommended field')}><div><span className="journey-eyebrow">{t('BIDANG CADANGAN ANDA','YOUR RECOMMENDED FIELD')}</span><h2>{fieldName(data.prediction.field,language)}</h2><p>{t('Arah daripada pokok keputusan berdasarkan gred yang anda simpan. Lihat jejak keputusan di bawah untuk sebab setiap cabang.','A direction from the decision tree using your saved grades. See the decision path below for each branch’s reasoning.')}</p></div><a className="button" href="#education-journey-start">{t('Terokai Roadmap','Explore Roadmap')}<ArrowDown size={16}/></a></section>}
+   {mode!=='COMPARE'&&!data.scopeVersion&&data.prediction.status==='CLASSIFIED'&&<section className="field-summary" aria-label={t('Bidang cadangan anda','Your recommended field')}><div><span className="journey-eyebrow">{t('BIDANG CADANGAN ANDA','YOUR RECOMMENDED FIELD')}</span><h2>{fieldName(data.prediction.field,language)}</h2><p>{t('Panduan berdasarkan peraturan akademik dan gred yang anda simpan. Lihat jejak keputusan di bawah untuk sebab setiap cabang.','Guidance from academic rules using your saved grades. See the decision path below for each branch’s reasoning.')}</p></div><a className="button" href="#education-journey-start">{t('Terokai Roadmap','Explore Roadmap')}<ArrowDown size={16}/></a></section>}
    {planId&&historyOutsideScope(data)&&<StudentScopeNotice historical/>}
    {!planId&&data.scopeVersion&&<section className="panel career-panel"><StudentScopeNotice/>{data.academicField&&data.academicField===data.prediction.field?<p>{t('Arah akademik yang direkodkan','Your recorded academic direction')}: <strong>{fieldName(data.academicField,language)}</strong>. {t('Terokai pilihan berkaitan di bawah. Ini panduan persediaan, bukan jaminan kemasukan.','Explore related options below. This is preparation guidance, not an admission guarantee.')}</p>:data.academicOptions?.length?<><p>{t('Keputusan akademik menyokong bidang umum. Pilih subbidang untuk diterokai; pilihan ini bukan ramalan khusus.','Your grades support a broad area. Choose a subfield to explore; this choice is not a specific prediction.')}</p><label>{t('Pilihan dalam arah akademik','Explore within your academic direction')}<select data-academic-subfield value={data.academicField||''} disabled={busy} onChange={e=>chooseAcademic(e.target.value)}><option value="">{t('Pilih subbidang','Choose a subfield')}</option>{data.academicOptions.map(f=><option key={f} value={f}>{fieldName(f,language)}</option>)}</select></label></>:<p>{t('Belum ada arah akademik yang disokong dalam skop semasa. Keputusan asal dikekalkan; anda boleh meneroka bidang yang disokong melalui Minat Saya.','No supported academic direction is available in the current scope. Your original result is preserved; you can explore the supported fields through My Interest.')}</p>}</section>}
    {mode!=='COMPARE'&&academicOverview}
@@ -144,10 +142,34 @@ function CurrentRoadmap() {
  </div>;
 }
 export default function EducationRoadmap(){
- const {id}=useParams(),[search]=useSearchParams(),{token}=useAuth();
- const capability=useCoursePreviewCapability(token);
+ const {id}=useParams(),[search]=useSearchParams();
+ // Saved plans and explicit classic links must never depend on discovery or ML.
  if(id)return <HistoricalEducationRoadmap/>;
- if(search.get('workflow')==='course'&&capability.loading)return <p role="status">Loading…</p>;
- if(search.get('workflow')==='course'&&capability.enabled)return <div className="career-module education-roadmap academic-journey"><CoursePreview/></div>;
- return <CurrentRoadmap/>;
+ if(search.get('plan')||search.get('workflow')==='legacy'||isActiveStudentField(search.get('interest')))return <CurrentRoadmap/>;
+ return <RoadmapEntry/>;
+}
+function RoadmapEntry(){
+ const {token}=useAuth(),[search]=useSearchParams(),[retry,setRetry]=useState(0);
+ const [language,setLanguage]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
+ const capability=useCoursePreviewCapability(token,retry);
+ if(capability.loading)return <p role="status">{t('Memuatkan…','Loading…')}</p>;
+ if(capability.error)return <div role="alert" className="form-error">
+  {t('Pilihan roadmap tidak dapat dimuatkan.','Unable to load roadmap options.')}
+  <button className="button outline" onClick={()=>setRetry(n=>n+1)}>{t('Cuba lagi','Retry')}</button>
+ </div>;
+ if(!capability.enabled)return <CurrentRoadmap/>;
+ const preview=search.get('workflow')==='course'&&['CUSTOM','ASSESSMENT'].includes(search.get('mode'));
+ return <div className="career-module education-roadmap academic-journey" lang={language==='bm'?'ms':'en'}>
+  {preview?<CoursePreview capability={capability} onRetry={()=>setRetry(n=>n+1)}/>:<>
+   <header className="career-header"><h1>{t('Peta Laluan Pendidikan','Education Roadmap')}</h1>
+    <div className="career-language"><Languages size={18}/>{['bm','en'].map(l=>
+     <button key={l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l.toUpperCase()}</button>)}</div>
+   </header>
+   <CourseChoices t={t}/>
+   <div className="career-actions">
+    <Link to="/student/history">{t('Sejarah Cadangan','Recommendation History')}</Link>
+    <Link to="/student/roadmap?workflow=legacy">{t('Bandingkan bidang (paparan klasik)','Compare fields (classic view)')}</Link>
+   </div>
+  </>}
+ </div>;
 }

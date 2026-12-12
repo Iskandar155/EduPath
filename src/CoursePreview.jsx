@@ -114,12 +114,12 @@ export function CoursePreviewView({ state, capability, language, setLanguage, on
     <header className="cp-header"><div><h1>{t('Teroka Pilihan Kursus', 'Explore Course Options')}</h1><p>{t('Pilih kursus, jana roadmap dan simpan apabila bersedia. Sejarah lama tidak berubah.', 'Choose a course, generate a roadmap and save when ready. Existing history stays unchanged.')}</p></div>
       <div className="cp-languages">{['bm', 'en'].map(l => <button type="button" key={l} aria-pressed={l === language} onClick={() => setLanguage(l)}>{l === 'bm' ? 'Bahasa Melayu' : 'English'}</button>)}</div>
     </header>
-    <Link to="/student/roadmap">{t('Kembali ke Education Roadmap sedia ada', 'Back to existing Education Roadmap')}</Link>
+    <Link to="/student/roadmap">{t('Kembali ke Peta Laluan Pendidikan', 'Back to Education Roadmap')}</Link>
     {capability.loading ? <p role="status">{t('Menyemak ketersediaan…', 'Checking availability…')}</p> : disabled ? <section className="cp-notice"><h2>{t('Pratonton belum diaktifkan', 'Preview is not enabled')}</h2><p>{t('Gunakan Education Roadmap sedia ada. Tiada pilihan baharu disimpan.', 'Use the existing Education Roadmap. No new selections have been saved.')}</p><button type="button" onClick={onRetry}>{t('Semak semula', 'Check again')}</button></section> : capability.error ? <div role="alert"><p>{t('Ketersediaan tidak dapat disemak.', 'Unable to check availability.')}</p><button type="button" onClick={onRetry}>{t('Cuba semula', 'Retry')}</button></div> : <>
       <section className="cp-controls">
         {capability.experimentalRankingAvailable && <label className="cp-experiment-toggle"><input type="checkbox" checked={state.experimentalRanking === true} onChange={e=>onChange({experimentalRanking:e.target.checked})}/>{t('Cuba ranking Decision Tree eksperimen (label sintetik, belum disahkan)', 'Try experimental Decision Tree ranking (synthetic labels, not validated)')}</label>}
         <fieldset><legend>{t('Cara memilih bidang', 'How to choose a field')}</legend><div className="cp-modes">
-          {['ASSESSMENT', 'CUSTOM'].map(mode => <button type="button" key={mode} aria-pressed={state.mode === mode} onClick={() => onMode(mode)}>{mode === 'ASSESSMENT' ? t('Daripada Penilaian Kerjaya', 'From Career Assessment') : t('Pilihan Saya', 'My Custom Choice')}</button>)}
+          {['ASSESSMENT', 'CUSTOM'].map(mode => <button type="button" key={mode} aria-pressed={state.mode === mode} onClick={() => onMode(mode)}>{mode === 'ASSESSMENT' ? t('Daripada Penilaian Kerjaya', 'From Career Assessment') : t('Bina Roadmap Sendiri', 'Create Custom Roadmap')}</button>)}
         </div></fieldset>
         <div className="cp-fields">{state.mode === 'CUSTOM' ? <label>{t('Bidang pilihan', 'Chosen field')}<select value={state.field} onChange={e => onChange({ field: e.target.value })}><option value="">{t('Pilih bidang', 'Choose a field')}</option>{ACTIVE_STUDENT_FIELDS.map(f => <option key={f} value={f}>{scopeName(f, language)}</option>)}</select></label>
           : <p>{t('Menggunakan penilaian 15 soalan terkini yang lengkap. Bidang minat ditentukan oleh pelayan, bukan skor akademik hybrid.', 'Uses your latest completed 15-question assessment. The server resolves your interest field, without hybrid academic scoring.')}</p>}
@@ -154,10 +154,9 @@ export function CoursePreviewView({ state, capability, language, setLanguage, on
   </div>;
 }
 
-function CoursePreviewController({ mode, onMode }) {
+function CoursePreviewController({ mode, onMode, capability, onRetry }) {
   const { token } = useAuth(), [language, setLanguage] = useEducationLanguage();
-  const [retry, setRetry] = useState(0), [refresh, setRefresh] = useState(0);
-  const capability = useCoursePreviewCapability(token, retry);
+  const [refresh, setRefresh] = useState(0);
   const [state, dispatch] = useReducer(coursePreviewReducer, mode, initialCoursePreview);
   const sequence = useRef(0);
   useEffect(() => {
@@ -180,7 +179,7 @@ function CoursePreviewController({ mode, onMode }) {
   return <CoursePreviewView state={state} capability={capability} language={language} setLanguage={setLanguage} onMode={onMode}
     onChange={values => { sequence.current++; dispatch({ type: 'CHANGE', values }); }}
     onSelect={(programmeId, offeringId) => dispatch({ type: 'SELECT', programmeId, offeringId })}
-    onRetry={() => setRetry(n => n + 1)} onRefresh={() => {
+    onRetry={onRetry} onRefresh={() => {
       // An assessment can change in another tab while a tied-field preview is
       // open. Retry must resolve the latest top fields, not resend a stale tie.
       if (state.error?.code === 'COURSE_PREVIEW_FIELD_NOT_TOP_INTEREST') {
@@ -189,7 +188,15 @@ function CoursePreviewController({ mode, onMode }) {
       setRefresh(n => n + 1);
     }} />;
 }
-export default function CoursePreview() {
+export function CoursePreview({capability, onRetry}) {
   const [search, setSearch] = useSearchParams(), mode = search.get('mode') === 'ASSESSMENT' ? 'ASSESSMENT' : 'CUSTOM';
-  return <CoursePreviewController key={mode} mode={mode} onMode={next => setSearch(coursePreviewPath(next).split('?')[1])} />;
+  return <CoursePreviewController key={mode} mode={mode} capability={capability} onRetry={onRetry} onMode={next => setSearch(coursePreviewPath(next).split('?')[1])} />;
+}
+
+// Direct /student/course-preview links still perform their own capability check.
+export default function StandalonePreview() {
+  const {token}=useAuth();
+  const [retry,setRetry]=useState(0);
+  const capability=useCoursePreviewCapability(token,retry);
+  return <CoursePreview capability={capability} onRetry={()=>setRetry(n=>n+1)}/>;
 }

@@ -1,7 +1,9 @@
 import {reportType,reportT,reportDate} from '../shared/reports.js';
 import {CATEGORY_NAMES} from '../shared/assessment.js';
 import {V2_VERSION,V2_FIELDS} from '../shared/assessmentV2.js';
-import {scopeName} from '../shared/studentScope.js';
+import {scopeName,savedCourseDestination,isActiveStudentField} from '../shared/studentScope.js';
+import {sourceBackedRequirements,qualificationRouteName} from '../shared/courseRoadmapPresentation.js';
+import {completedAssessmentWhere} from './studentDashboard.js';
 import {programmeCompleteness} from '../shared/catalogueCompleteness.js';
 
 const uniq=xs=>[...new Set(xs.filter(v=>typeof v==='string'&&v.trim()))];
@@ -9,6 +11,20 @@ const arr=x=>Array.isArray(x)?x:[];
 const latest=rows=>{const by=new Map();for(const r of [...rows].sort((a,b)=>new Date(b.completedAt||b.createdAt)-new Date(a.completedAt||a.createdAt)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true})))if(!by.has(r.userId))by.set(r.userId,r);return [...by.values()];};
 export function recommendationFacts(r){
  const trace=r.decisionTrace||{},snapshot=trace.roadmapSnapshot,plan=snapshot?.recommended,catalogue=trace.catalogueSnapshot||{};
+ if(trace.courseRoadmap){
+  const destination=savedCourseDestination(trace.courseRoadmap);
+  const p=destination?.programme,o=destination?.offering,provider=p?.university?.code;
+  // Qualification routes are alternatives, not evidence of a progression link.
+  const routes=o?sourceBackedRequirements(o,provider,p.officialCode).map(req=>req.qualificationRoute):[];
+  return {
+   userId:r.userId,id:r.id,createdAt:r.createdAt,field:destination?.field??null,
+   programmeId:p?.programmeId,programmeName:p?.name,offeringId:o?.offeringId,level:p?.level,
+   universities:uniq([provider]),campus:o?.facts?.campus??null,qualificationRoutes:uniq(routes),
+   degrees:p?.level==='BACHELOR_DEGREE'?uniq([p.name]):[],
+   diplomas:p?.level==='DIPLOMA'?uniq([p.name]):[],
+   packages:[],pathways:destination?uniq(arr(trace.courseRoadmap.pathways).map(path=>path.name)):[]
+  };
+ }
  if(plan)return {userId:r.userId,id:r.id,createdAt:r.createdAt,field:snapshot.prediction?.field||plan.field||null,
    packages:uniq(arr(plan.packages).map(p=>p.name)),pathways:uniq(arr(plan.postSpm).map(p=>p.name)),
    degrees:uniq(arr(plan.degrees).map(p=>p.name)),universities:uniq([...arr(plan.postSpm),...arr(plan.degrees)].map(p=>p.provider).filter(p=>['UiTM','UTM','UTHM','UPSI'].includes(p)))};
@@ -28,7 +44,7 @@ export async function readReportData(db,type,filters){
  if(['programmes','universities'].includes(type))data.programmes=await db.degreeProgramme.findMany({where:{...(filters.university?{university:{universityCode:filters.university}}:{})},select:{id:true,name:true,officialCode:true,level:true,status:true,verificationStatus:true,universityId:true,university:{select:{name:true,universityCode:true,status:true}},provider:{select:{code:true,name:true}},duration:true,catalogueMetadata:true,offerings:{include:{requirements:true}}}});
  if(type==='packages')data.packages=await db.subjectPackage.findMany({select:{id:true,name:true,packageId:true,formLevel:true,status:true,subjects:true},orderBy:{id:'asc'}});
  if(type==='pathways')data.pathways=await db.educationPathway.findMany({select:{id:true,name:true,type:true,status:true,_count:{select:{programmes:true}}},orderBy:{id:'asc'}});
- if(type==='system')data.counts=await Promise.all([db.academicResult.count(),db.assessmentAttempt.count({where:{completedAt:{not:null}}}),db.recommendation.count(),db.degreeProgramme.count(),db.subjectPackage.count(),db.educationPathway.count()]);
+ if(type==='system')data.counts=await Promise.all([db.academicResult.count(),db.assessmentAttempt.count({where:completedAssessmentWhere()}),db.recommendation.count(),db.degreeProgramme.count(),db.subjectPackage.count(),db.educationPathway.count()]);
  return data;
 }
 export function buildReportModel(report,filters,data,asOf=new Date().toISOString()){
@@ -74,9 +90,20 @@ export function buildReportModel(report,filters,data,asOf=new Date().toISOString
   const history=(data.recommendations||[]).map(recommendationFacts).filter(r=>!filters.university||r.universities.includes(filters.university)),recent=latest(history),scopedStudents=filters.university?students.filter(s=>recent.some(r=>r.userId===s.id)):students;
   metric('Jumlah pelajar','Total students',scopedStudents.length);metric('Jumlah cadangan tersimpan','Total saved recommendations',history.length);metric('Universiti diwakili','Universities represented',uniq(recent.flatMap(r=>r.universities)).length);metric('Laluan berkaitan','Relevant pathways',uniq(recent.flatMap(r=>r.pathways)).length);
   model.scope.push(t('Butiran dan taburan: satu cadangan tersimpan terkini yang sepadan dengan penapis bagi setiap pelajar (tarikh, kemudian ID). Jumlah sejarah dikira berasingan. Pilihan alternatif dikira sekali setiap pelajar dan boleh melebihi jumlah pelajar.','Details and distributions: one latest saved recommendation matching the filters per student (date, then ID). Historical totals are separate. Alternative options count once per student and may exceed student totals.'));
-  distribution('fields','Bidang pokok keputusan','Decision Tree fields',recent.map(r=>field(r.field)));
+  const fieldLabel=r=>isActiveStudentField(r.field)?scopeName(r.field,language):field(r.field);
+  distribution('fields','Bidang roadmap','Roadmap fields',recent.map(fieldLabel));
   for(const [id,bm,en] of [['packages','Pakej subjek Tingkatan 4','Form 4 subject packages'],['pathways','Laluan selepas SPM','Post-SPM pathways'],['degrees','Program Sarjana Muda','Bachelor’s Degree programmes'],['universities','Universiti','Universities']])distribution(id,bm,en,recent.flatMap(r=>uniq(r[id])));
-  table('recommendations','Cadangan terkini mengikut pelajar','Latest recommendations by student',[['Pelajar','Student'],['Bidang','Field'],['Pakej subjek','Subject packages'],['Laluan pendidikan','Education pathways'],['Program ijazah','Degree programmes']],recent.map(r=>[name(r.userId),field(r.field),r.packages.join('; '),r.pathways.join('; '),r.degrees.join('; ')]));
+  table('recommendations','Cadangan terkini mengikut pelajar','Latest recommendations by student',[['Pelajar','Student'],['Bidang','Field'],['Pakej subjek','Subject packages'],['Laluan pendidikan','Education pathways'],['Program ijazah','Degree programmes']],recent.map(r=>[name(r.userId),fieldLabel(r),r.packages.join('; '),r.pathways.join('; '),r.degrees.join('; ')]));
+  const destinations=recent.filter(r=>r.offeringId);
+  if(destinations.length){
+   const diplomas=destinations.flatMap(r=>r.diplomas);
+   if(diplomas.length)distribution('diplomas','Program diploma','Diploma programmes',diplomas);
+   table('destinations','Destinasi kursus tersimpan','Saved course destinations',
+    [['Pelajar','Student'],['Program / Penawaran','Programme / Offering'],['Peringkat','Level'],['Universiti / Kampus','University / Campus'],['Laluan kelayakan','Qualification routes']],
+    destinations.map(r=>[name(r.userId),`${r.programmeName||missing} (#${r.programmeId} / #${r.offeringId})`,level(r.level),
+     [...r.universities,r.campus].filter(Boolean).join(' / '),r.qualificationRoutes.map(route=>qualificationRouteName(route,t)).join(' / ')]),
+    t('Laluan ialah pilihan rujukan, bukan jaminan kemasukan.','Routes are reference options, not guaranteed admission.'));
+  }
   model.findings.push(t(`${scopedStudents.length-recent.length} pelajar dalam skop tiada cadangan tersimpan yang sepadan.`,`${scopedStudents.length-recent.length} students in scope have no matching saved recommendation.`));
  }
  if(['programmes','universities'].includes(type.id)){

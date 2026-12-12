@@ -48,8 +48,12 @@ test('demo CMD launchers isolate UI/API/uploads; actual login and Custom without
   await page.getByLabel('Password', { exact: true }).fill(owner.password);
   await page.getByRole('button', { name: 'Login', exact: true }).click();
   await page.waitForURL('**/student/dashboard');
-  await page.goto('http://127.0.0.1:5174/student/roadmap');
-  await page.getByRole('link', { name: 'Explore custom course options', exact: true }).click();
+  await page.getByRole('link', { name: 'Explore Education Roadmap', exact: true }).click();
+  await page.getByRole('link', { name: 'From Career Assessment', exact: true }).click();
+  await page.getByText('Complete your Career Assessment for this mode.', { exact: false }).waitFor();
+  await page.getByRole('link', {name: 'Back to Education Roadmap'}).click();
+  await page.getByRole('link', { name: 'Create Custom Roadmap', exact: true }).click();
+  assert.equal(await page.getByRole('checkbox', { name: /Try experimental/ }).isChecked(), false);
   await page.getByRole('checkbox', { name: /Try experimental/ }).check();
   const response = page.waitForResponse(r => r.url().endsWith('/preview') && r.status() === 200);
   await page.getByLabel('Chosen field').selectOption('BUSINESS_STUDIES');

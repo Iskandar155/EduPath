@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from './api';
-import { useAuth } from './auth';
 import { coursePreviewPath } from './coursePreviewModel.js';
 
 export function useCoursePreviewCapability(token, retry = 0) {
@@ -19,12 +18,18 @@ export function useCoursePreviewCapability(token, retry = 0) {
 }
 export function CoursePreviewLink({ enabled, mode, t }) {
   if (!enabled) return null;
-  return <Link className="button outline" to={coursePreviewPath(mode)}>{mode === 'ASSESSMENT'
-    ? t('Teroka kursus mengikut penilaian terkini', 'Explore courses from latest assessment')
-    : t('Teroka pilihan kursus sendiri', 'Explore custom course options')}</Link>;
+  return <Link className={mode === 'ASSESSMENT' ? 'button primary' : 'button outline'} to={coursePreviewPath(mode)}>{mode === 'ASSESSMENT'
+    ? t('Daripada Penilaian Kerjaya', 'From Career Assessment')
+    : t('Bina Roadmap Sendiri', 'Create Custom Roadmap')}</Link>;
 }
-export default function CoursePreviewEntry({ mode, t }) {
-  const { token } = useAuth() || {};
-  const capability = useCoursePreviewCapability(token);
-  return <CoursePreviewLink enabled={capability.enabled && !capability.loading} mode={mode} t={t} />;
+export function CourseChoices({ t }) {
+  return <section className="panel career-panel">
+    <h2>{t('Bagaimana anda ingin memilih bidang?', 'How would you like to choose your field?')}</h2>
+    <p>{t('Gunakan minat tertinggi daripada penilaian lengkap terkini. Jika seri, pilih satu bidang. Anda juga boleh memilih bidang sendiri tanpa penilaian.',
+      'Use your latest completed assessment and choose between any tied top interests. Or pick a field yourself without an assessment.')}</p>
+    <div className="career-actions">
+      <CoursePreviewLink enabled mode="ASSESSMENT" t={t}/>
+      <CoursePreviewLink enabled mode="CUSTOM" t={t}/>
+    </div>
+  </section>;
 }

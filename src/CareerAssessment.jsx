@@ -7,11 +7,13 @@ import {V2_VERSION,V2_QUESTIONS,LIKERT_OPTIONS,V2_THEMES,validLikert} from '../s
 import {scopeName} from '../shared/studentScope.js';
 import {CATEGORY_NAMES} from '../shared/assessment.js';
 import AssessmentHistoryResult from './AssessmentHistoryResult';
-import CoursePreviewEntry from './CoursePreviewEntry';
+import {CourseChoices,useCoursePreviewCapability} from './CoursePreviewEntry';
 import './assessment.css';
 import './interest-v2.css';
 
 export function InterestV2Results({result,language,onRetake,busy=false}){
+ const {token}=useAuth()||{};
+ const capability=useCoursePreviewCapability(token);
  const t=(bm,en)=>language==='bm'?bm:en,a=result.analysis,top=a?.primaryTies||[];
  return <section className="interest-v2-result" data-interest-results>
   <section className="panel career-panel"><h2>{t('Keputusan Minat Kerjaya','Career Interest Results')}</h2><p>{new Date(result.assessmentDate).toLocaleString(language==='bm'?'ms-MY':'en-MY')}</p>
@@ -25,10 +27,10 @@ export function InterestV2Results({result,language,onRetake,busy=false}){
     <p>{V2_THEMES[row.category]?.[language]}</p>
    </div>)}</div>
   </section>
-  <section className="panel career-panel"><h2>{t('Bidang untuk diterokai seterusnya','Fields to explore next')}</h2><p>{t('Anda boleh meneroka mana-mana bidang. Pilihan ini tidak mengubah arah akademik anda.','You can explore any field. Your choice does not change your academic direction.')}</p>
+  {capability.loading?null:capability.error?<Link to="/student/roadmap">{t('Buka Roadmap','Open Roadmap')}</Link>:
+   capability.enabled?<CourseChoices t={t}/>:<section className="panel career-panel"><h2>{t('Bidang untuk diterokai seterusnya','Fields to explore next')}</h2><p>{t('Anda boleh meneroka mana-mana bidang. Pilihan ini tidak mengubah arah akademik anda.','You can explore any field. Your choice does not change your academic direction.')}</p>
    <div className="career-actions">{top.map(f=><Link className="button outline" key={f} to={'/student/roadmap?interest='+f}>{scopeName(f,language)}</Link>)}<Link className="button primary" to="/student/roadmap">{t('Buka Roadmap','Open Roadmap')}</Link></div>
-  </section>
-  <CoursePreviewEntry mode="ASSESSMENT" t={t}/>
+  </section>}
   <details className="panel career-panel"><summary>{t('15 jawapan yang disimpan — baca sahaja','15 saved answers — read only')}</summary>{(result.questions||[]).map((q,i)=><article className="career-review" key={q.id}><h3>{i+1}. {q.text?.[language]||t('Teks tidak tersedia','Text unavailable')}</h3><p>{q.value} · {q.answer?.[language]||t('Jawapan tidak tersedia','Answer unavailable')}</p></article>)}</details>
   <div className="career-actions"><Link className="button outline" to="/student/career-assessment#assessment-history">{t('Sejarah Penilaian','Assessment History')}</Link>{onRetake&&<button className="button" disabled={busy} onClick={onRetake}>{t('Ambil Penilaian Semula','Retake Assessment')}</button>}</div>
  </section>;

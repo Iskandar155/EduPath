@@ -26,7 +26,7 @@ import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './cour
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
-import {studentDashboard} from './studentDashboard.js';
+import {studentDashboard, completedAssessmentWhere} from './studentDashboard.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp(prisma, { jwtSecret = process.env.JWT_SECRET, uploadsDir = path.join(__dirname, 'uploads'), courseRecommendationPreviewEnabled = coursePreviewEnabled() } = {}) {
@@ -240,7 +240,7 @@ const adminModels = {
 };
 function adminRepo(resource) { const config = adminModels[resource]; if (!config) throw Object.assign(new Error('Unknown administration resource.'), { status: 404 }); return { config, db: prisma[config.model] }; }
 app.get('/api/admin/dashboard', authenticate, allow('ADMIN'), asyncRoute(async (_req, res) => {
-  const [totalStudents, activeStudents, inactiveStudents, newRegistrations, academicRecords, assessments, recommendationCount, universityCount, latest] = await Promise.all([prisma.user.count({ where: { role: 'STUDENT' } }), prisma.user.count({ where: { role: 'STUDENT', status: 'ACTIVE' } }), prisma.user.count({ where: { role: 'STUDENT', status: 'INACTIVE' } }), prisma.user.count({ where: { role: 'STUDENT', createdAt: { gte: new Date(Date.now() - 30 * 86400000) } } }), prisma.academicResult.count(), prisma.careerAnswer.count(), prisma.recommendation.count(), prisma.university.count(), prisma.user.findMany({ where: { role: 'STUDENT' }, take: 5, orderBy: { createdAt: 'desc' }, include: { studentProfile: true } })]);
+  const [totalStudents, activeStudents, inactiveStudents, newRegistrations, academicRecords, assessments, recommendationCount, universityCount, latest] = await Promise.all([prisma.user.count({ where: { role: 'STUDENT' } }), prisma.user.count({ where: { role: 'STUDENT', status: 'ACTIVE' } }), prisma.user.count({ where: { role: 'STUDENT', status: 'INACTIVE' } }), prisma.user.count({ where: { role: 'STUDENT', createdAt: { gte: new Date(Date.now() - 30 * 86400000) } } }), prisma.academicResult.count(), prisma.assessmentAttempt.count({ where: completedAssessmentWhere() }), prisma.recommendation.count(), prisma.university.count(), prisma.user.findMany({ where: { role: 'STUDENT' }, take: 5, orderBy: { createdAt: 'desc' }, include: { studentProfile: true } })]);
   const registrations = await prisma.user.findMany({ where: { role: 'STUDENT', createdAt: { gte: new Date(Date.now() - 7 * 86400000) } }, select: { createdAt: true, status: true } });
   const dayKey = (date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(date);
   const trends = Array.from({ length: 7 }, (_, i) => { const date = dayKey(new Date(Date.now() - (6 - i) * 86400000)); const rows = registrations.filter((r) => dayKey(r.createdAt) === date); return { date, students: rows.length, active: rows.filter((r) => r.status === 'ACTIVE').length }; });

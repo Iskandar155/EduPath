@@ -11,7 +11,7 @@ export function dashboardRecommendation(item) {
   const plan=snapshot?.recommended?.degrees?.length||snapshot?.recommended?.postSpm?.length?snapshot.recommended:snapshot?.interest||snapshot?.recommended;
   // New roadmaps contain their own immutable programme choices; do not substitute
   // an edited live catalogue row for a historical snapshot.
-  const p=snapshot?(plan?.degrees?.[0]||plan?.postSpm?.[0]):(item.decisionTrace?.catalogueSnapshot?.programme||item.programme);
+  const p=item.decisionTrace?.courseRoadmap?.programme||(snapshot?(plan?.degrees?.[0]||plan?.postSpm?.[0]):(item.decisionTrace?.catalogueSnapshot?.programme||item.programme));
   return {id:item.id,outsideCurrentScope:historyOutsideScope(item),title:dashboardProgrammeTitle(p?.name||''),university:p?.providerName||p?.university?.name||'',createdAt:item.createdAt,
     href:snapshot?`/student/roadmap?plan=${item.id}`:`/student/roadmap/${item.id}`};
 }

@@ -4,6 +4,9 @@ import {orderedRecommendations} from './recommendationQueries.js';
 
 // Completion is a submitted attempt, not the answer count of a newer draft.
 // Historical attempts remain in history, not in current questionnaire progress.
+export const completedAssessmentWhere = () => ({
+  questionnaireVersion: V2_VERSION, completedAt: { not: null }, user: { role: 'STUDENT' }
+});
 export function dashboardProgress({user, attempts=[]}) {
   const current=attempts.filter(a=>a.questionnaireVersion===V2_VERSION);
   const assessmentCompleted=current.filter(a=>a.completedAt).length;

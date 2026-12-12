@@ -4,7 +4,7 @@ Existing React/Vite frontend, Express API, Prisma/MySQL database, JWT authentica
 
 ## Public repository notice
 
-Read [publication safety and excluded assets](docs/PUBLIC-REPOSITORY.txt) before setup or publishing changes. Private local data and researcher-adoption evidence are intentionally excluded. The five-field model binary is included, but its private integrity-checked evidence bundle is not; a fresh public clone does not reproduce that experimental run without authorized local artifacts. ML remains off by default. See [synchronization tests](docs/GITHUB-SYNC-TESTS.txt) for known legacy failures.
+Read [publication safety and excluded assets](docs/PUBLIC-REPOSITORY.txt) before setup or publishing changes. Private student data and research evidence are intentionally excluded. A public clone can build the frontend but needs a configured MySQL schema, reference catalogue and accounts for the full local workflow. ML is off by default and requires additional authorized evidence.
 
 ## Run the existing project
 
@@ -50,36 +50,47 @@ npm run prisma:seed -- --approved
 
 Do not run that command without approval. It inserts missing reference records only, skips existing keys, and never creates/replaces accounts, passwords, grades, answers, recommendations, favorites or reports. Programme records are deliberately not seeded: verified programme/university mappings are required. Existing records are never silently corrected. Existing questions keep their original options.
 
-## Recommendation method and limitations
+## Course recommendations and Education Roadmap
 
-server/decisionTree.js is an explicit predefined classification tree, not a trained ML model. There is no labelled training dataset. Its labels are STEM_TECH_HIGH, TECHNICAL, CREATIVE_ARTS, BUSINESS, PEOPLE_EDUCATION and GENERAL_EXPLORATION.
+React routes the sidebar and dashboard to `/student/roadmap`. The authenticated Express capability endpoint controls the choices; there is no independent Vite switch. With the course workflow enabled:
 
-Features are observed Form 3 grades, per-question choice.area frequencies (split equally when multiple answers are selected), and one extra signal per matching interest in the student's profile bio. Missing grades are not treated as failing grades. Additional Mathematics is preserved in the database but excluded from the Form 3 classifier. Academic grades are a proxy for strengths; the current questions are not a validated aptitude instrument.
+- **From Career Assessment** uses the latest completed current questionnaire (15 Likert items, three per field). Choose explicitly between equally high fields. Reopening an older result does not make it current.
+- **Create Custom Roadmap** uses the student's own choice, even without a completed assessment. Both modes support Computing, ICT, Business Studies (`BUSINESS_STUDIES`), Accounting and Engineering. Grades never override this choice.
+- Both use `server/courseRecommendation.js` and the authenticated POST endpoints under `/api/student/course-recommendations/`: `preview`, `generate`, then explicit `save`. Choose a degree or diploma and an exact programme/campus offering. The default preview is a reference list, not an academic ranking.
+- The six stages show saved Form 3 grades, preparation, future SPM conditions, post-SPM options, the destination and sourced career information where available. UiTM, UTM, UTHM and UPSI are the university scope. Alternative routes are not guaranteed progression. Form 3 grades do not establish admission eligibility.
+- Save checks evidence and ownership, preserving the selected offering in `decisionTrace.courseRoadmap`. History and student PDFs remain accessible with either flag off. Classic comparison and older snapshots use separate formats; the classic academic rules and hybrid field guidance are **not** the fitted course model.
 
-The tree tests arts with lower STEM scores, business, people/education, technical interest with lower STEM scores, and STEM interest with stronger STEM scores, then returns general exploration when none matches. The original thresholds of 65/75 and subject/pathway codes are documented project rules, not experimentally trained thresholds. The alignment index is 60% dominant-interest share plus 40% academic grade index; it is neither classifier accuracy nor admission probability.
+### Local flags (Windows CMD)
 
-Every generated recommendation requires at least three grades and a complete assessment. It stores the branch trace, input snapshot, selected catalogue snapshot, warnings and eligibility explanation in the existing decisionTrace JSON column. GET endpoints never create recommendations. Historical records are retained and clearly identified.
+For the new workflow **without** ML, set these in the same terminal **before** starting the server. Defaults remain off. Restart your own dev process if already running; do not launch a second copy on the same ports.
 
-Active database programmes are matched by field, diploma/degree level, active partner university and active linked pathway. The tree's preferred pathway takes priority where a matching programme exists; otherwise the selected programme's stored pathway is shown with an explanation. No matching catalogue record produces an explicit missing-data message. Careers come from the selected programme, not a fixed global list. The only supported universities are UiTM, UTM, UTHM and UPSI.
-
-### Catalogue verification required
-
-The old seed assigned programmes by alphabetical university index. Existing mappings (for example Computing & IT to UPSI and TESL to UTM) need an administrator to verify and correct using approved official data. No such records were overwritten during repairs.
-
-Generic entryRequirements strings are unverified catalogue notes. Form 3 data can never establish current university eligibility. Optional structured rules can be entered in the university admin form using the existing JSON field:
-
-```json
-{
-  "programmes": [{
-    "programmeCode": "YOUR_EXISTING_PROGRAMME_CODE",
-    "verified": true,
-    "sourceUrl": "https://OFFICIAL_SOURCE",
-    "subjects": [{"code": "EXISTING_SUBJECT_CODE", "minimumGrade": "B"}]
-  }]
-}
+```cmd
+cd /d C:\laragon\www\EduPath
+set "COURSE_RECOMMENDATION_PREVIEW_ENABLED=true"
+set "COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED=false"
+npm run dev
 ```
 
-This illustrates structure only, not any university's official requirements. An administrator must supply verified evidence. Even then, comparable Form 3 grades produce a projection only; SPM, pre-university qualifications, interviews and other conditions must be checked later. Future pathways remain suggestions when data is missing.
+For the optional five-field pilot, use the following instead, only with a trusted Python environment and matching private research evidence:
+
+```cmd
+cd /d C:\laragon\www\EduPath
+set "COURSE_RECOMMENDATION_PREVIEW_ENABLED=true"
+set "COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED=true"
+set "COURSE_RECOMMENDATION_MODEL=five-field-v1"
+set "COURSE_RECOMMENDATION_PYTHON=%CD%\machine_learning\.venv\Scripts\python.exe"
+npm run dev
+```
+
+The student must still tick the experimental ranking checkbox. Setting both booleans to `false` and restarting restores classic navigation. The older `phase4c` selector is not the five-field pilot.
+
+### What the model can and cannot do
+
+`server/fiveFieldCourseModel.js` checks identity and evidence hashes. The local Python bridge invokes the fitted scikit-learn DecisionTreeClassifier in `machine_learning/five_field_experiment_v1/run-v1/combined.joblib` using recorded grades and course-specific subject emphasis. Its matching `run-v1/source.json` is intentionally private. Do not bypass integrity checks or substitute unrelated files.
+
+The pilot covers **13 exact degree offerings**: Computing 3, ICT 2, Business 3, Accounting 2, Engineering 3. No diplomas are predicted. It can show up to three distinct programmes, preserving ties and abstaining where evidence is insufficient. Non-pilot options remain reference choices, not invented predictions. Only Computing and Business showed different within-field tiers in the [Phase 5A audit](docs/phase5a/audit-report.txt).
+
+Training labels were generated by a synthetic simulation policy. Subject emphasis is a research assumption, not an official university requirement. Agreement with simulated labels is not evidence of real educational success or an admission probability. See [Phase 5B](docs/phase5b/README.txt) for the navigation, reporting and regression checks.
 
 ## Functions
 
@@ -96,14 +107,13 @@ This illustrates structure only, not any university's official requirements. An 
 ## Verification
 
 ```powershell
-npm test
-npm run test:integration
+node --test --test-concurrency=2 tests/node/*.test.js
 npm run build
 npm run db:check
 ```
 
-Unit tests exercise tree branches and eligibility boundaries. Integration tests use real MySQL inside one rollback-only transaction, including temporary users/admins and reference records. They verify HTTP responses, bcrypt, JWT/ownership, validation, grades, assessments, recommendation history, PDFs, uploads, favorites, admin CRUD and password changes. All fixtures roll back; a fingerprint confirms existing records are unchanged after disconnect/reconnect. MySQL auto-increment counters may advance during rolled-back inserts, but no test records remain.
+The full local test suite assumes authorized research artifacts. For focused checks without the private five-field bundle, run `node --test tests/node/workflowConsistency.test.js tests/node/reports.test.js tests/node/studentScope.test.js`. Browser tests require a local Playwright installation and Edge. Do not run database-writing integration scripts against student records; use a separate disposable synthetic database.
 
 No JavaScript lint or TypeScript setup exists; do not describe those checks as passed. The Laravel PHPUnit example tests do not test the active React/Express application.
 
-See docs/IMPLEMENTATION-REPORT.md for repair details, tests and outstanding data limitations.
+Earlier phase reports describe their original implementations, not the current navigation or coverage.

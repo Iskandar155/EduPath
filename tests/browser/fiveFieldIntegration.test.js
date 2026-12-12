@@ -42,9 +42,11 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   await page.addInitScript(token => { sessionStorage.setItem('edupath-token', token); if (!localStorage.getItem('edupath-assessment-language')) localStorage.setItem('edupath-assessment-language', 'en'); }, jwt.sign({ sub: 101 }, secret));
   const base = `http://127.0.0.1:${web.address().port}`;
   await page.goto(base + '/student/roadmap');
-  await page.getByRole('link', { name: 'Explore custom course options', exact: true }).click();
+  await page.getByRole('link', { name: 'Create Custom Roadmap', exact: true }).click();
   assert.match(page.url(), /workflow=course&mode=CUSTOM/);
-  await page.getByRole('checkbox', { name: /Try experimental/ }).check();
+  const optIn = page.getByRole('checkbox', { name: /Try experimental/ });
+  assert.equal(await optIn.isChecked(), false);
+  await optIn.check();
   const waitPreview = () => page.waitForResponse(r => r.url().endsWith('/preview') && r.status() === 200).then(r => r.json()).then(r => r.preview);
   for (const field of fields) {
     const [p] = await Promise.all([waitPreview(), page.getByLabel('Chosen field').selectOption(field)]);

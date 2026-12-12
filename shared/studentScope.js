@@ -26,7 +26,23 @@ export function programmeSubfield(programme) {
  return match.field;
 }
 export const studentProgrammeAllowed=p=>Boolean(programmeSubfield(p));
+// A course snapshot uses programmeId and university.code, unlike a Prisma row.
+// Never repair a mismatched campus with a live or summary catalogue record.
+export function savedCourseDestination(snapshot) {
+ const {programme:p,offering:o}=snapshot||{};
+ if(!Number.isSafeInteger(p?.programmeId)||p.programmeId<=0||
+    !Number.isSafeInteger(o?.offeringId)||o.offeringId<=0||o.programmeId!==p.programmeId)return null;
+ return {programme:p,offering:o,field:snapshot.selection?.field??null};
+}
 export function historyOutsideScope(record) {
+ const course=record?.decisionTrace?.courseRoadmap;
+ if(course){
+  const destination=savedCourseDestination(course);
+  if(!destination)return true;
+  const {programme:p,field}=destination;
+  const mapped=programmeSubfield({...p,id:p.programmeId,university:{universityCode:p.university?.code}});
+  return !mapped||mapped!==field||(p.field!=null&&p.field!==mapped);
+ }
  const snapshot=record?.decisionTrace?.roadmapSnapshot||record;
  if(snapshot?.recommended){
   return [snapshot.recommended,snapshot.interest].filter(Boolean).some(plan=>

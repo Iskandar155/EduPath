@@ -9,6 +9,8 @@ import { once } from 'node:events';
 import { createServer as createViteServer } from 'vite';
 import { previewCourseRecommendations } from '../../server/courseRecommendation.js';
 import { generateCourseRoadmap, saveCourseRoadmap } from '../../server/courseRoadmap.js';
+import { generateRoadmaps } from '../../server/roadmapEngine.js';
+import { scoreVersion } from '../../server/assessmentVersions.js';
 import { mockRepository, mockOffering, mappedRecords, mockAttempt, mockContrastingOfferings } from '../fixtures/courseRecommendation.js';
 
 test('browser: navigation, modes, ties, course/offering selection, mobile and feature-off', { timeout: 120000 }, async t => {
@@ -28,11 +30,22 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => { sessionStorage.setItem('edupath-token', 'SYNTHETIC-NOT-A-REAL-JWT'); localStorage.setItem('edupath-assessment-language', 'en'); });
   const offerings = [...mappedRecords('COMPUTING').slice(0, 4).flatMap(r => mockContrastingOfferings(r)), mockOffering(mappedRecords('ICT')[0])];
+  const oldAttempt = mockAttempt('ENGINEERING');
+  oldAttempt.analysis = scoreVersion(oldAttempt.questionnaireVersion, oldAttempt.answers);
+  const empty = async () => [];
+  const classic = await generateRoadmaps({academicResult:{findMany:empty},subjectPackage:{findMany:empty},programmeOffering:{findMany:empty}},101);
   await page.route('**/api/**', async route => {
     const req = route.request(), url = new URL(req.url()); requests.push({ method: req.method(), path: url.pathname });
     const reply = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
     if (url.pathname === '/api/auth/me') return reply({ user: { id: 101, name: 'Synthetic Student', role: 'STUDENT', email: 'fixture@example.invalid', studentProfile: { formClass: 'Form 3' } } });
     if (url.pathname.endsWith('/capabilities')) return reply({ enabled });
+    if (url.pathname.endsWith('/assessments')) return reply({ attempts: [oldAttempt] });
+    if (url.pathname.endsWith('/assessments/SYNTHETIC-ATTEMPT')) return reply({ attempt: oldAttempt });
+    if (url.pathname.endsWith('/academic-results')) return reply({subjects:[]});
+    if (url.pathname.endsWith('/recommendations')) return reply({recommendations:saved});
+    if (url.pathname.endsWith('/recommendations/1')) return reply({recommendation:saved[0]});
+    if (url.pathname.endsWith('/roadmaps')) return reply({ snapshots: [] });
+    if (/roadmaps\/(current|42)$/.test(url.pathname)) return reply({ roadmaps:classic });
     if (/course-recommendations\/(generate|save)$/.test(url.pathname)) {
       const base = mockRepository({ attempts: [mockAttempt('COMPUTING')], offerings }).db;
       const db = { academicResult: base.academicResult, assessmentAttempt: base.assessmentAttempt, programmeOffering: base.programmeOffering,
@@ -51,7 +64,23 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
     return reply({ message: 'Unexpected API request in mock test' }, 404);
   });
   const base = `http://127.0.0.1:${server.address().port}`;
-  await page.goto(base + '/student/roadmap?workflow=course&mode=CUSTOM');
+  // An older result must not force its field over the latest assessment's tie.
+  const resultUrl=base+'/student/career-assessment?attempt=SYNTHETIC-ATTEMPT';
+  await page.goto(resultUrl);
+  await page.getByRole('link',{name:'From Career Assessment'}).click();
+  await page.getByRole('radio',{name:'ICT',exact:true}).waitFor();
+  assert.equal(await page.locator('.cp-ties input:checked').count(),0);
+  assert.equal(await page.locator('.cp-card').count(),0);
+  await page.getByRole('link',{name:'Education Roadmap',exact:true}).click();
+  await page.getByRole('link',{name:'Create Custom Roadmap'}).waitFor();
+  assert.equal(requests.some(r=>r.path.startsWith('/api/student/roadmaps')),false);
+  await page.getByRole('button',{name:'BM',exact:true}).click();
+  await page.getByRole('link',{name:'Bina Roadmap Sendiri'}).waitFor();
+  await page.setViewportSize({width:390,height:900});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  await page.setViewportSize({width:1440,height:1000});
+  await page.getByRole('button',{name:'EN',exact:true}).click();
+  await page.getByRole('link',{name:'Create Custom Roadmap'}).click();
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
   await page.locator('.cp-card').nth(2).waitFor();
   assert.equal(await page.locator('.cp-card').count(), 3);
@@ -143,8 +172,22 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await page.locator('.cp-card').nth(2).waitFor();
   assert.equal(await page.locator('.cp-ties').count(), 0);
+  await page.goto(base+'/student/roadmap?plan=42');
+  await page.getByText('Saved snapshot #42',{exact:false}).waitFor();
   enabled = false;
   const postsBefore = requests.filter(r => r.method === 'POST').length;
+  await page.goto(base+'/student/history');
+  await page.locator('.history-row').waitFor();
+  assert.equal(await page.locator('.history-row [data-student-scope]').count(),0);
+  await page.getByRole('link',{name:'View',exact:true}).click();
+  await page.locator('[data-course-roadmap]').waitFor();
+  assert.equal(await page.locator('.journey-stage').count(),6);
+  assert.match(await page.locator('[data-course-roadmap]').innerText(),/Campus A/);
+  await page.goto(resultUrl);
+  await page.getByRole('link',{name:'Open Roadmap',exact:true}).click();
+  await page.getByRole('button',{name:'Explore My Interest'}).waitFor();
+  assert.ok(requests.some(r=>r.path.endsWith('/roadmaps/current')));
+  assert.equal(await page.getByRole('link',{name:'Create Custom Roadmap'}).count(),0);
   await page.goto(base + '/student/course-preview?mode=CUSTOM');
   await page.getByRole('heading', { name: 'Preview is not enabled' }).waitFor();
   assert.equal(requests.filter(r => r.method === 'POST').length, postsBefore);
