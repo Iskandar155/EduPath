@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "origin": "ISOLATED_COMMITTED_SYNTHETIC_DATABASE_AFTER_API_RESTART",
+  "pages": 5,
+  "requiredContentPresent": true,
+  "textWithinPageBounds": true,
+  "visualInspection": "Separate rendered-page review required."
+}

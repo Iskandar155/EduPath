@@ -1,0 +1,139 @@
+EDUPATH FYP - SYNTHETIC-ONLY DEMO GUIDE (PHASE 4G)
+================================================
+Use this isolated demo, NOT an actual student's account/database.
+The main EduPath website, production .env and model files are unchanged.
+
+PRE-FLIGHT / WINDOWS CMD
+------------------------
+1. Open Laragon and start MySQL on port 3306. Do not start XAMPP MySQL on that
+   port. The existing local .env supplies connection credentials privately.
+2. Open CMD:
+   cd /d C:\laragon\www\EduPath
+   node --version
+   machine_learning\.venv\Scripts\python.exe -c "import sklearn, joblib; print('ML dependencies available')"
+3. Use your existing ready Phase 4G private marker in tmp, or create a NEW demo:
+   node scripts\phase4g-isolation.mjs --create
+   It prints the private marker path, NOT passwords. It creates a fresh random
+   edupath_phase4g_<hex> MySQL database and applies the unchanged Prisma schema
+   there only. It copies the frozen catalogue (no real users/history) and creates
+   three synthetic accounts. Repeated setup creates another DB, never resets one.
+   Do not run prisma seed/migrate reset or modify production DATABASE_URL.
+4. Set your printed marker path (substitute the actual path, not the placeholder):
+   set "DEMO_ENV=C:\laragon\www\EduPath\tmp\edupath_phase4g_<hex>\environment.json"
+   notepad "%DEMO_ENV%"
+   Keep this file private. accounts[0] = demo student 1; accounts[1] = demo student
+   2 for Custom without assessment; accounts[2] = isolated admin. Use the generated
+   emails/passwords, never paste them into GitHub, slides or this guide. Close the
+   editor before screen sharing. Credentials and connection settings stay ignored.
+5. CMD window A (backend; local experimental flags explicitly enabled):
+   set EDUPATH_DEMO_ML=true
+   set COURSE_RECOMMENDATION_PYTHON=C:\laragon\www\EduPath\machine_learning\.venv\Scripts\python.exe
+   set PORT=4001
+   node scripts\phase4g-server.mjs "%DEMO_ENV%"
+   The wrapper enables COURSE_RECOMMENDATION_PREVIEW_ENABLED and selects
+   COURSE_RECOMMENDATION_MODEL=five-field-v1, with ML opt-in from EDUPATH_DEMO_ML.
+   It validates the isolated database and serves only on 127.0.0.1. Uploads, if any,
+   also stay in the private demo folder, not the production uploads directory.
+6. CMD window B:
+   cd /d C:\laragon\www\EduPath
+   set "DEMO_ENV=<the same actual private marker path>"
+   node scripts\phase4g-demo.mjs "%DEMO_ENV%"
+   Open http://127.0.0.1:5174/login
+   The frontend verifies that port 4001 is the matching isolated backend before
+   starting. API/uploads are proxied to 4001, not the normal production API 4000.
+   Do not use npm run dev for this isolated demo; it uses the normal environment.
+
+PREREQUISITES FOR THE TRAINED MODEL
+----------------------------------
+The local original combined.joblib AND its integrity-checked private source.json
+must already be present, along with the matching manifest and Python dependencies.
+Public GitHub clones intentionally omit some private researcher evidence. Do not
+disable hashes, fabricate approval, or copy a random source file to make ML run.
+Use the authorized local workstation; show reference browsing if ML is unavailable.
+No training command is needed for the demo.
+
+DEMO CHECKLIST / EXPECTED OUTPUT
+--------------------------------
+[ ] Login as synthetic student 1. Header shows Synthetic Demo 1, not a real user.
+[ ] Education pages default to Bahasa Melayu. Choose English if following the
+    English button labels below; switch back to demonstrate both languages.
+[ ] Academic Results: five saved subjects MATH, SCI, BI, BM, HIST initially A.
+    Review or edit through the existing page and Save; refresh verifies retrieval.
+[ ] Career Assessment: exactly 15 questions, 3 per field, ratings 1-5. For a quick
+    Computing example choose 5 for Computing questions and 2 for the other fields.
+    Expected: Computing 15/15 (100% interest); others 6/15 (40% interest).
+    These percentages describe responses, not admission or employment probability.
+[ ] Open the Career Assessment course workflow in Education Roadmap, not the
+    retained legacy hybrid preview. Select 'From Career Assessment' if needed.
+    Expected: server-selected Computing. Equal highest fields require a choice;
+    no field should be silently selected on a tie.
+[ ] Tick 'Try experimental Decision Tree ranking'. Expected: experimental course
+    cards, no admission percentage, model limited to exact pilot offerings.
+[ ] Select UTM Data Engineering UT6481002, programme 414 / offering 376, Johor
+    Bahru. Check campus, duration and study mode belong to that exact offering.
+[ ] Generate Roadmap. Expected: six stages from Form 3 to future careers.
+    Stage 3 has concise structured conditions and expandable full sources.
+    Stage 4 separates recorded STPM/Matriculation/Foundation alternatives from
+    documented programme-to-programme links. Routes are not guaranteed admission.
+    Stage 6 honestly says unavailable when sourced career information is absent.
+[ ] Switch English/BM, inspect mobile/tablet viewport, then return to desktop.
+[ ] Save Roadmap explicitly. Open View history and Recommendation History.
+    Expected: the same exact selected course/campus; no automatic history overwrite.
+[ ] Download PDF. Expected: synthetic student, course/code/campus, six stage
+    headings and full requirements appendix. Keep PDF local.
+[ ] Logout. Login as synthetic student 2; do not complete an assessment.
+    Open Education Roadmap -> Explore custom course options -> Business Studies.
+    Tick experimental ranking. Expected: Finance BA272, Marketing BA270 and
+    Operations BA274 pilot choices, with legitimate shared ranks where applicable.
+[ ] Demonstrate grade sensitivity only on this synthetic account:
+    Case A MATH=A, SCI=E, BI=C, BM=C, HIST=B.
+    Case B MATH=C, SCI=C, BI=A, BM=A, HIST=B.
+    Save grades, return and Refresh latest data. Field remains Business Studies;
+    the trained model's course classes/order can change. Do not promise unique
+    first/second/third classes; preserve genuine ties.
+[ ] Explore Courses remains available outside the ML pilot. No prediction is
+    assigned to an uncovered programme/campus. Diploma is a separate level and
+    has no five-field pilot predictions; never mix degree/diploma to fill Top 3.
+[ ] Explain methodology and limitations using presentation-script.txt.
+
+PERSISTENCE REHEARSAL (ONLY THIS ISOLATED DATABASE)
+-------------------------------------------------
+After Save, close backend CMD A with Ctrl+C, then run the same backend command
+with the SAME marker. Leave MySQL running. Refresh History and download PDF.
+Automated Phase 4G verification covers this with real committed records and two
+separate API processes. This is an API/process restart, not a MySQL service or
+laptop power-loss test. Do not restart the shared MySQL service during a demo.
+
+STOP / ROLLBACK
+---------------
+Ctrl+C each demo window. To run the isolated reference workflow without ML:
+   set EDUPATH_DEMO_ML=false
+   node scripts\phase4g-server.mjs "%DEMO_ENV%"
+Previously saved History/PDF remain readable. Main production flags were never
+enabled by these scripts. Do not delete the private marker if you need to reopen
+this demo. Databases are retained for inspection, not automatically dropped.
+
+TROUBLESHOOTING
+---------------
+- Connection/setup failure: start Laragon MySQL; verify local .env privately.
+  CREATE DATABASE permission is needed. Stop if the isolation guard rejects a
+  target. Never point setup/db push at the real student database as a workaround.
+- Port 4001/5174 busy: close only your previous demo window; never kill unrelated
+  processes or start a second normal Vite server on 5173. Frontend strictPort
+  prevents silently moving to an unexpected origin.
+- Backend mismatch: use the identical private marker in both windows. Start
+  backend first. Do not bypass the marker check or redirect API to production.
+- No ML checkbox: set EDUPATH_DEMO_ML=true in backend CMD and restart that process.
+- Model unavailable: verify Python executable, dependencies and original local
+  manifest/source/model hashes. ML fails closed; catalogue browsing remains valid.
+- No assessment: use CUSTOM, or complete the current 15 questions. Do not select
+  an old completed score format as five-field evidence.
+- Changed evidence (409): Refresh latest data and Generate again before saving.
+  A retry of an already-saved snapshot returns its existing ID, not a new record.
+- Missing course facts/careers/progression: show honest unavailable states. Never
+  fill gaps by guessing official requirements or curriculum relevance.
+- Unclear ties: explain equivalent model classes, not fabricated probabilities.
+- PDF blocked: allow downloads from the local demo origin; verify the student is
+  the owner. Another student's PDF should return 404, not be made public.
+- npm launcher cannot locate Node: use npm.cmd run build in CMD or repair the Node
+  PATH; no application code change is required for that local shell issue.

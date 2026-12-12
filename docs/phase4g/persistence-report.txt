@@ -1,0 +1,56 @@
+PERSISTENT SAVE VERIFICATION - PHASE 4G
+======================================
+Result: PASS (real committed synthetic MySQL records in a NEW isolated database).
+Production student database writes: ZERO. Not a rollback-only persistence claim.
+
+Environment
+-----------
+Unique edupath_phase4g_<random hex> schema created on local MySQL. Existing Prisma
+schema applied only to this empty schema. Frozen course catalogue copied without
+users, assessments or history. Generated synthetic accounts and grades committed.
+Private marker and random passwords retained under ignored tmp/. No existing
+schema/table was dropped or reset. Existing main DATABASE_URL was not edited.
+
+Executed verification
+---------------------
+1. Real JWT login on the synthetic owner; password hash absent from login user.
+2. Real HTTP -> Python/sklearn preview across all 13 pilot programme/offerings.
+   Exact identities matched, maximum three distinct programmes per selected field.
+3. Generate selected UTM Data Engineering 414/376, then issue simultaneous Save
+   requests from two actual separate Express processes/connections.
+4. Responses were 201 and 200; precisely ONE recommendation row committed.
+5. Repeat Save reused the same ID and preserved the exact generated snapshot.
+6. Stop BOTH API processes, disconnect the independent Prisma client, then start
+   a NEW API process (different PID). MySQL continues running.
+7. Original JWT can retrieve the committed saved recommendation after restart;
+   snapshot deep equality passes. Repeated Save still returns the same ID.
+8. Different student's token receives 404 for both saved recommendation and PDF.
+9. PDF downloaded after restart: valid PDF; synthetic student DEMO-1, exact course,
+   Johor Bahru offering, six stages, original requirements and sources retained.
+10. Change synthetic grades: real Computing/Business predictions/order change,
+    selected field unchanged. A real submitted current assessment selects Business
+    independently even after grades become weak. Original saved row stays identical.
+11. Restart with ML disabled: saved history remains readable; new experimental
+    preview correctly returns 404 COURSE_PREVIEW_ML_DISABLED (not a fake result).
+
+The first complete attempt reached the final disable check but the test incorrectly
+expected 422. Inspected the existing service: intentional feature-disabled status
+is 404. Updated the test to assert BOTH that status and the precise error code;
+no production response or validation was changed. Final test: 1/1 passed, 61.04s
+including runner overhead. Failed-attempt synthetic database retained, not deleted.
+
+PDF verification
+-----------------
+Five pages rendered with Poppler; all visually inspected. Text assertions and
+page-boundary checks passed. No clipping, overlap or unreadable glyphs observed.
+Original Malay reference excerpts retained under English PDF stage headings.
+Poppler fallback-font warnings occurred without a visible defect in this sample.
+The renderer itself was unchanged in Phase 4G. PDF remains local/ignored by Git.
+
+Not tested / do not claim
+------------------------
+MySQL SERVICE restart, laptop restart, crash recovery, power-loss durability,
+arbitrary long-running load or real-student records. This verifies committed data
+across API process restart and two concurrent writers, not every possible race.
+The shared MySQL service was deliberately not restarted because real applications
+may be using it. No destructive cleanup is performed.

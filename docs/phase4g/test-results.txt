@@ -1,0 +1,88 @@
+PHASE 4G - EXECUTED TEST RESULTS (11 DECEMBER 2026)
+================================================
+Environment: existing authorized local workstation; private model evidence present.
+These results do NOT claim that an evidence-incomplete public clone passes ML tests.
+
+Node and Python
+---------------
+node --test tests/node/studentScope.test.js tests/node/courseRecommendation.test.js
+  PASS 40/40. Includes all four previously failing legacy assertions, rewritten
+  against inspected contracts; see legacy-test-resolution.txt for each decision.
+node --test tests/node/phase4gIsolation.test.js tests/node/studentScope.test.js
+  PASS 14/14.
+node --test --test-concurrency=2 tests/node/*.test.js
+  PASS 338/338, zero failures/skips, 182.59 seconds.
+machine_learning/.venv/Scripts/python.exe machine_learning/five_field_experiment_v1/test_expanded.py
+  PASS 18/18, 4.07 seconds.
+machine_learning/.venv/Scripts/python.exe machine_learning/course_ranking_v1/test_model.py
+  PASS 10/10, 0.09 seconds.
+No training or model modification was performed.
+
+Committed persistence
+---------------------
+RUN_EDUPATH_PHASE4G=true node --test tests/integration/phase4gPersistence.test.js
+  PASS 1/1. Final rerun after demo wrapper fix: 46.95 seconds.
+  Fresh separate MySQL schema, real Express/Prisma and Python model, all 13 exact
+  pilot offerings, two-process concurrent Save (201/200, one record), new API PID
+  after restart, same snapshot/ID, idempotent retry, other-owner History/PDF 404,
+  actual downloaded PDF, grade-sensitive predictions, current assessment field
+  unchanged by weak grades, saved row unchanged, ML-off History readable.
+  No actual student database test inserts; synthetic schema retained privately.
+  MySQL SERVICE/OS restart and power-loss durability were NOT tested.
+
+Browser
+-------
+Executed headless Microsoft Edge through Playwright, real React/Vite:
+- coursePreview.test.js: PASS; mock API, modes/ties/selectors/offerings/errors/off.
+- courseRanking.test.js: PASS; real catalogue read-only, synthetic student rows,
+  actual model, uncovered-course browsing and exact offering selection.
+- courseRoadmapPresentation.test.js: PASS; frozen catalogue, in-memory Save,
+  actual UTM Data Engineering content, mixed routes, BM/EN, expanded conditions.
+- fiveFieldIntegration.test.js: PASS; real Express/JWT/Python, in-memory student
+  fixtures/Save, five fields, grade changes, ties, six stages and flag rollback.
+- phase4gDemo.test.js: PASS; actual CMD wrappers, isolated MySQL synthetic login,
+  normal Roadmap entry to Custom without assessment, real model invocation,
+  three Business cards, unchanged assessment/recommendation counts, no JS errors,
+  viewport widths 390/768/1440 with no horizontal overflow. Standalone: 38.15s.
+  Desktop screenshot visually checked; physical phones/tablets were NOT tested.
+Final combined run: node --test --test-concurrency=1 tests/browser/*.test.js
+  PASS 5/5, zero failures/skips, 208.19 seconds. All five tests above executed
+  together after the demo wrapper, language preference and teardown fixes.
+
+PDF
+---
+scripts/verify-phase4g-pdf.py PASS on actual post-restart synthetic PDF: 5 pages,
+student identity, 414/376 UTM Data Engineering, campus, all six stages, complete
+route requirements, text within page boundaries. All five final Poppler-rendered
+pages inspected visually: readable text, no overlap/clipping. Existing wide
+whitespace and narrow original raw-text line breaks were preserved, not redesigned.
+Poppler reported missing Symbol/ArialUnicode display-font fallbacks; inspection
+did not show missing content in this sample. PDF renderer unchanged.
+
+Build
+-----
+npm.cmd run build PASS (final rerun 9.42s, 2349 modules).
+Existing warning: main JS chunk exceeds 500 kB (about 1,062 kB, gzip 307 kB).
+No bundle optimization or unrelated UI change was introduced.
+
+Initial failures and resolution (not concealed)
+-----------------------------------------------
+1. Four legacy studentScope assertions used obsolete academic-parent/subfield
+   contracts. Replaced expectations and strengthened current field independence,
+   legacy no-assessment rejection, stale revision and owned snapshot checks.
+2. Cold Vite startup exceeded one browser test's default 30s navigation limit.
+   Allow 60s for navigation; assertions and error checks remain unchanged.
+3. First persistence run expected ML-disabled HTTP 422; inspected current service
+   intentionally returns 404 / COURSE_PREVIEW_ML_DISABLED. Test now checks both.
+4. New demo identity endpoint was initially mounted behind application's API 404.
+   Fixed only the demo wrapper: outer router before the unchanged app. Capture
+   default demo port before app .env load, preventing accidental port 4000 default.
+5. New demo browser test expected English while app correctly defaults to BM.
+   Test explicitly selects English preference, preserving BM default. Also close
+   browser HMR sockets before graceful Vite shutdown to avoid teardown hanging.
+6. Initial local npm shell launcher failed to locate Node; npm.cmd succeeds.
+
+No production application defect requiring source/model/schema changes remained
+from this phase. Testing uses frozen catalogue/synthetic data where stated; it is
+not proof of real educational validity, all-catalogue ML coverage or public-clone
+reproducibility. No real-student Save/PDF persistence is claimed.

@@ -1,0 +1,84 @@
+EDUPATH - APPROXIMATELY SIX-MINUTE FYP DEMONSTRATION
+===================================================
+Use only the isolated synthetic demo. Rehearse login and data entry beforehand.
+Do not screen-share credentials or private research provenance files.
+
+0:00-0:40 - Problem and scope
+"EduPath helps Form 3 students explore an education pathway. It is a planning
+prototype, not an admission eligibility or career prediction system. The student
+chooses a field through an interest assessment or manually. Academic evidence is
+then used to compare supported courses within that field. The student decides."
+Show Synthetic Demo 1 and the five academic grades.
+
+0:40-1:30 - Interest assessment
+"There is one active assessment: 15 Likert questions, three each for Computing,
+ICT, Business Studies, Accounting and Engineering. Each field total is 3 to 15;
+the displayed interest percentage is total divided by 15. A highest-score tie
+requires explicit student selection. It is not an admission probability."
+Show saved answers/results, or submit the final question of a prepared draft.
+"Here Computing is highest. Grades cannot silently change this selected field."
+
+1:30-2:25 - Actual Decision Tree predictions
+Open the course workflow and tick the experimental option.
+"The Express API reads the authenticated student's saved Form 3 grades. Python
+loads the existing fitted scikit-learn DecisionTreeClassifier. Its inputs combine
+grades with course-specific academic profile features. Course IDs, names,
+university prestige, interest scores and workflow mode are not suitability input
+features. Field selection constrains candidates; it is separate from ranking."
+Point to the experimental notice and exact campus offering.
+"The model predicts provisional foundation categories. Equivalent predicted
+classes stay tied. Stable display ordering within a tie is not academic evidence."
+
+2:25-3:30 - Six-stage roadmap
+Select UTM Data Engineering / Johor Bahru and Generate.
+"This roadmap is anchored to an exact programme and offering. It shows recorded
+Form 3 grades, school-subject preparation, future SPM targets, post-SPM options,
+the selected course and sourced future careers where available."
+Expand full requirements and point out an alternative group.
+"AND, OR and at-least conditions are preserved. STPM, Matriculation and Foundation
+are alternatives, not compulsory successive steps. Form 3 grades are not treated
+as actual SPM qualifications. Missing links or careers are honestly marked absent."
+
+3:30-4:15 - Save, history and PDF
+Save; open History; download the PDF.
+"Save records the exact course, campus and evidence snapshot. Repeated Save is
+idempotent. Later edits do not overwrite this history. In an isolated MySQL test,
+the same committed snapshot and PDF were retrieved after restarting API processes.
+Another student could not access it. We did not test power loss or real students."
+Show PDF stage headings and source appendix. Switch UI language briefly.
+
+4:15-5:10 - Custom path and academic changes
+Switch to Synthetic Demo 2 (prepared separately, no assessment). Choose Business
+Studies manually and use the same experimental course workflow.
+"CUSTOM does not require Career Assessment. It uses the same course engine. These
+two prepared grade patterns change Computing/Business model outputs where course
+profiles differ, without changing the selected field. No ranking is hard-coded."
+If live entry takes too long, use saved synthetic grade examples and Refresh.
+"Other catalogue courses remain browseable. The student is free to choose them."
+
+5:10-6:10 - Method and honest limitations
+"Training uses synthetic student-course pairs and an explicitly documented
+simulation policy. Three Business course profiles were researcher-adopted research
+assumptions; other pilot profiles remain proposed assumptions. Labels were generated
+by policy, not independently expert-reviewed educational outcomes."
+"Students are grouped across train/test splits and training-only cross-validation
+to reduce leakage across pairs. Evaluation includes grade-only, course-only and
+Dummy baselines. Accuracy measures agreement with simulation labels, not actual
+educational suitability. A high synthetic score does not establish real validity."
+"Coverage is 13 exact degree offerings: 3 Computing, 2 ICT, 3 Business, 2 Accounting
+and 3 Engineering. It is not all 120 catalogue programmes. ICT, Accounting and
+Engineering have identical within-field profiles in this pilot, so their course
+classes legitimately tie. More differentiated course evidence and genuine reviewed
+outcomes would be needed before broader validation. The model remains opt-in."
+
+6:10-6:30 - Close
+"EduPath demonstrates an end-to-end data analytics pipeline: recorded evidence,
+field selection, actual trained-model inference, explainable planning, and an
+owned persistent roadmap. Its purpose is to support student exploration, not
+replace counsellors or official university admission decisions."
+
+If asked about public reproducibility
+------------------------------------
+"The source and model artifact are on GitHub, but some original integrity-checked
+research evidence is private. The public clone is not the complete authorized
+evidence archive. We preserve privacy and never bypass validation to fake a demo."

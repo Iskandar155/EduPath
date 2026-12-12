@@ -1,0 +1,57 @@
+PHASE 4G - LEGACY CONTRACT RESOLUTION
+====================================
+Decision: update four obsolete expectations; do not change production ranking,
+academicTree, authentication, ownership, assessment scoring or saved snapshots.
+
+There are TWO contracts, deliberately tested separately:
+1. Retained legacy roadmapEngine/roadmapRoutes: predefined academic evidence plus
+   the historical hybrid workflow. It requires current assessment and academic
+   evidence before saving a READY plan. Its fourth academicField argument is a
+   deprecated compatibility input, not an active override.
+2. Current courseRecommendation/courseRoadmap: ASSESSMENT follows the highest
+   current interest (explicit choice for ties); CUSTOM follows manual selection
+   without assessment. Both call the shared within-field engine. Academic grades
+   affect course predictions, not field selection. This is the intended FYP demo.
+
+The four original test cases were retained and rewritten with meaningful checks:
+
+A. Earlier assertion academicOptions.length===2:
+   Obsolete parent-to-subfield selection UI. The retained engine intentionally
+   returns [] and NEEDS_ASSESSMENT for grade-only evidence. Now checks unchanged
+   original academic prediction, null hybrid primary, no invented degree options,
+   no mutation, and that ALL five deprecated override values cannot create a plan.
+
+B. Earlier rejection of generateRoadmaps(db,id,null,'ICT'):
+   Obsolete fourth-argument contract. Now checks that the compatibility argument
+   cannot set either roadmap field or change the academic prediction. The active
+   unsupported interest HEALTH_SCIENCE must still reject with 422. All five valid
+   manual explorations and empty/missing academic evidence remain covered.
+
+C. Earlier grade-only Engineering primary expectation:
+   Conflated original academic prediction with hybrid readiness. Now preserves
+   the Engineering prediction and manual interest, but requires no invented
+   primary without assessment. Added explicit CURRENT engine checks across all
+   five fields: scored completed assessment chooses that field; CUSTOM preserves
+   the selected field even if assessment access would throw. Grades never rewrite
+   either selected current field. No synthetic course ranking was substituted.
+
+D. Earlier grade-only successful legacy Save:
+   Contradicted the established READY guard. Now first verifies 422 with no write,
+   then supplies an actually scored synthetic current assessment and tests a
+   stale revision rejection (409) with no write. A fresh READY preview saves the
+   exact owner, original prediction and assessment evidence into a snapshot.
+   This is a deliberate negative + positive compatibility test, not simply
+   inserting an assessment to hide the old failure.
+
+No tests were deleted or skipped. Legacy snapshot/source preservation, strict
+scope identities, invalid fields, broad historical score interpretation and
+engineering mapping checks remain. Existing courseRecommendation tests additionally
+cover ties, latest owned current assessment, invalid attempts, strict bodies and
+equivalent ASSESSMENT/CUSTOM course selection. Phase 4G isolated SQL tests cover
+real persistence, ownership and concurrent saves in the CURRENT workflow.
+
+Targeted result: studentScope + courseRecommendation = 40/40 passed.
+Full results and known limitations are in test-results.txt.
+
+Historical Phase 4F reports accurately retain the failures observed at that time.
+They are not retroactively edited to claim the old run passed.

@@ -1,0 +1,79 @@
+{
+  "isolation": "FRESH_SEPARATE_MYSQL_DATABASE",
+  "productionStudentDatabaseWrites": 0,
+  "coverage": {
+    "COMPUTING": [
+      {
+        "programmeId": 414,
+        "offeringId": 376
+      },
+      {
+        "programmeId": 417,
+        "offeringId": 379
+      },
+      {
+        "programmeId": 413,
+        "offeringId": 375
+      }
+    ],
+    "ICT": [
+      {
+        "programmeId": 187,
+        "offeringId": 1873
+      },
+      {
+        "programmeId": 363,
+        "offeringId": 325
+      }
+    ],
+    "BUSINESS_STUDIES": [
+      {
+        "programmeId": 165,
+        "offeringId": 1812
+      },
+      {
+        "programmeId": 167,
+        "offeringId": 1822
+      },
+      {
+        "programmeId": 169,
+        "offeringId": 1836
+      }
+    ],
+    "ACCOUNTING": [
+      {
+        "programmeId": 115,
+        "offeringId": 1729
+      },
+      {
+        "programmeId": 449,
+        "offeringId": 411
+      }
+    ],
+    "ENGINEERING": [
+      {
+        "programmeId": 404,
+        "offeringId": 366
+      },
+      {
+        "programmeId": 400,
+        "offeringId": 362
+      },
+      {
+        "programmeId": 399,
+        "offeringId": 361
+      }
+    ]
+  },
+  "checks": [
+    "Two actual Express processes/connections save concurrently; one committed record; restart both processes; identical snapshot/ID on retry; other owner denied; PDF downloaded after restart",
+    "All 13 pilot identities; CUSTOM requires no assessment; real Computing/Business grade-sensitive ranks; submitted assessment selects field independently; stored history unchanged; ML-off history readable"
+  ],
+  "status": "PASS",
+  "backendProcessRestartVerified": true,
+  "mysqlServiceRestartTested": false,
+  "concurrentStatuses": [
+    201,
+    200
+  ]
+}

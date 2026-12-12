@@ -9,8 +9,15 @@ import {QUESTIONS} from '../../shared/assessment.js';
 import {scoreAssessment} from '../../server/assessmentScoring.js';
 import {verifiedOptions} from '../../server/catalogue.js';
 import {registerRoadmapRoutes} from '../../server/roadmapRoutes.js';
+import {previewCourseRecommendations} from '../../server/courseRecommendation.js';
+import {V2_VERSION,V2_QUESTIONS} from '../../shared/assessmentV2.js';
+import {scoreVersion} from '../../server/assessmentVersions.js';
 const academics=(values)=>Object.entries(values).map(([code,grade],i)=>({id:i+1,grade,subject:{id:i+1,code,name:code==='MATH'?'Mathematics':code==='SCI'?'Science':code}}));
 const mock=grades=>({academicResult:{findMany:async()=>grades},subjectPackage:{findMany:async()=>[]},programmeOffering:{findMany:async()=>[]}});
+const completed=(field,userId=42)=>{
+ const answers=Object.fromEntries(V2_QUESTIONS.map(q=>[q.id,q.field===field?5:1]));
+ return {id:'SYNTHETIC-CURRENT-ATTEMPT',userId,completedAt:new Date('2026-12-01'),questionnaireVersion:V2_VERSION,answers,analysis:scoreVersion(V2_VERSION,answers)};
+};
 test('five reversible display keys do not redefine the six-category classifier',()=>{
  assert.deepEqual(ACTIVE_STUDENT_FIELDS,['COMPUTING','ICT','BUSINESS_STUDIES','ACCOUNTING','ENGINEERING']);
  assert.deepEqual(supportedSubfields('TECHNOLOGY'),['COMPUTING','ICT']);assert.deepEqual(supportedSubfields('BUSINESS'),['BUSINESS_STUDIES','ACCOUNTING']);assert.deepEqual(supportedSubfields('ENGINEERING'),['ENGINEERING']);
@@ -21,11 +28,12 @@ test('reviewed identity is required; broad labels and ambiguous awards never inf
  for(const id of [80,81,82,188,189,192,193,194,195,196,197,299,175,524,472,473,489])assert.equal(programmeSubfield({id,name:'Business Computing',categories:['TECHNOLOGY','BUSINESS']}),null);
  assert.equal(programmeSubfield(null),null);
 });
-test('academic parents require explicit exploration, never an invented subfield prediction',async()=>{
+test('legacy grade-only preview retains academic evidence but does not invent a hybrid primary or deprecated subfield override',async()=>{
  for(const grades of [academics({MATH:'A',SCI:'A',CS:'A'}),academics({MATH:'B',SCI:'D',BM:'B'})]){
   const db=mock(grades),before=JSON.stringify(grades),original=predictAcademicDirection(grades),r=await generateRoadmaps(db,1);
-  assert.deepEqual(r.prediction,original);assert.equal(r.recommended.field,null);assert.equal(r.recommended.degrees.length,0);assert.equal(r.academicOptions.length,2);
-  for(const field of r.academicOptions){const chosen=await generateRoadmaps(db,1,null,field);assert.deepEqual(chosen.prediction,original);assert.equal(chosen.recommended.field,field);assert.equal(chosen.recommended.scopeSelection,true);}
+  assert.deepEqual(r.prediction,original);assert.equal(r.recommended.field,null);assert.equal(r.recommended.degrees.length,0);assert.deepEqual(r.academicOptions,[]);
+  assert.equal(r.hybrid.status,'NEEDS_ASSESSMENT');
+  for(const field of ACTIVE_STUDENT_FIELDS){const chosen=await generateRoadmaps(db,1,null,field);assert.deepEqual(chosen.prediction,original);assert.equal(chosen.recommended.field,null);assert.equal(chosen.recommended.scopeSelection,false);assert.equal(chosen.interest,null);}
   assert.equal(JSON.stringify(grades),before);
  }
 });
@@ -33,7 +41,8 @@ test('outside-scope or missing academic result remains intact; all five interest
  for(const grades of [[],academics({PSV:'A',MATH:'C',BM:'C'})]){
   const db=mock(grades),original=predictAcademicDirection(grades);
   for(const field of ACTIVE_STUDENT_FIELDS){const r=await generateRoadmaps(db,1,field);assert.deepEqual(r.prediction,original);assert.deepEqual(r.academicOptions,[]);assert.equal(r.recommended.field,null);assert.equal(r.interest.field,field);assert.deepEqual(r.interest.degrees,[]);}
-  await assert.rejects(generateRoadmaps(db,1,'HEALTH_SCIENCE'),{status:422});await assert.rejects(generateRoadmaps(db,1,null,'ICT'),{status:422});
+  await assert.rejects(generateRoadmaps(db,1,'HEALTH_SCIENCE'),{status:422});
+  const ignored=await generateRoadmaps(db,1,null,'ICT');assert.equal(ignored.recommended.field,null);assert.equal(ignored.interest,null);assert.deepEqual(ignored.prediction,original);
  }
 });
 test('original history is labelled, not mutated or silently reclassified',()=>{
@@ -54,12 +63,20 @@ test('cross-parent interest explanations name the observed broad area, not a pre
  const guidance=[d.recommended,d.interest].map(p=>pathwayGuidance(d,p,null,t)),insight=pathwayInsight(d,guidance,t);assert.match(insight,/stronger interest in Business/);assert.doesNotMatch(insight,/stronger interest in Accounting/);
  d.recommended.field=null;const missing=pathwayInsight(d,[pathwayGuidance(d,d.recommended,null,t),guidance[1]],t);assert.match(missing,/unavailable until both pathways/);assert.doesNotMatch(missing,/stronger interest/);
 });
-test('existing Engineering prediction directly produces an Engineering roadmap, never rewrites grades or other outcomes',async()=>{
+test('Engineering academic evidence stays independent from manual exploration and current assessment-selected course fields',async()=>{
  const grades=academics({MATH:'A',SCI:'A',DT:'A'}),before=JSON.stringify(grades),prediction=predictAcademicDirection(grades);
  assert.equal(prediction.field,'ENGINEERING');
- for(const field of ACTIVE_STUDENT_FIELDS){const r=await generateRoadmaps(mock(grades),42,field);assert.deepEqual(r.prediction,prediction);assert.equal(r.academicField,'ENGINEERING');assert.deepEqual(r.academicOptions,['ENGINEERING']);assert.equal(r.recommended.scopeSelection,false);assert.equal(r.interest.field,field);}
+ for(const field of ACTIVE_STUDENT_FIELDS){
+  const db=mock(grades),r=await generateRoadmaps(db,42,field);assert.deepEqual(r.prediction,prediction);assert.equal(r.academicField,null);assert.deepEqual(r.academicOptions,[]);assert.equal(r.recommended.scopeSelection,false);assert.equal(r.interest.field,field);
+  // Current shared engine, not the retained hybrid compatibility workflow.
+  const attempt=completed(field);db.assessmentAttempt={findFirst:async()=>attempt};
+  const assessed=await previewCourseRecommendations(db,42,{mode:'ASSESSMENT'});
+  assert.equal(assessed.selection.field,field);
+  db.assessmentAttempt={findFirst:async()=>{throw Error('CUSTOM must not require assessment');}};
+  assert.equal((await previewCourseRecommendations(db,42,{mode:'CUSTOM',selectedField:field})).selection.field,field);
+ }
  assert.equal(JSON.stringify(grades),before);
- await assert.rejects(generateRoadmaps(mock(academics({MATH:'A',SCI:'A',CS:'A'})),42,null,'ENGINEERING'),{status:422});
+ const ignored=await generateRoadmaps(mock(academics({MATH:'A',SCI:'A',CS:'A'})),42,null,'ENGINEERING');assert.equal(ignored.academicField,null);
 });
 test('Engineering comparisons reuse only actual completed assessment findings in both languages',()=>{
  const grades=academics({MATH:'A',SCI:'D',DT:'B'}),plan=field=>({field,packages:[],postSpm:[],degrees:[],careers:[]});
@@ -84,12 +101,20 @@ test('Engineering recommendation creation uses reviewed pending-field catalogue 
  assert.deepEqual(await verifiedOptions(db,{programmeFields:['Engineering']},{primary:'TECHNOLOGY'}),[]);
  row.requirements=[];assert.deepEqual(await verifiedOptions(db,{programmeFields:[]},{primary:'ENGINEERING'}),[]);
 });
-test('save handler accepts an exact Engineering preview without inventing an interest choice (mock database only)',async()=>{
+test('legacy Save rejects grade-only and stale evidence, then preserves a READY owned Engineering snapshot (mock database)',async()=>{
  const db=mock(academics({MATH:'A',SCI:'A',DT:'A'})),routes=new Map();let stored,response;
  db.$transaction=async f=>f(db);db.recommendation={create:async({data})=>{stored=data;return {...data,id:999};}};
  const app={get:()=>{},post:(path,...handlers)=>routes.set(path,handlers.at(-1))};
  registerRoadmapRoutes(app,db,()=>{},()=>()=>{},f=>f);
- const preview=await generateRoadmaps(db,42),res={status(code){assert.equal(code,201);return this;},json(value){response=value;}};
- await routes.get('/api/student/roadmaps')({user:{id:42},body:{revision:preview.revision}},res);
+ const res={status(code){assert.equal(code,201);return this;},json(value){response=value;}};
+ const save=revision=>routes.get('/api/student/roadmaps')({user:{id:42},body:{revision}},res);
+ const gradeOnly=await generateRoadmaps(db,42);
+ await assert.rejects(save(gradeOnly.revision),{status:422});assert.equal(stored,undefined);
+ const attempt=completed('ENGINEERING');
+ db.assessmentAttempt={findFirst:async({where})=>{assert.equal(where.userId,42);return attempt;}};
+ const preview=await generateRoadmaps(db,42);assert.equal(preview.hybrid.status,'READY');
+ await assert.rejects(save(gradeOnly.revision),{status:409});assert.equal(stored,undefined);
+ await save(preview.revision);
  assert.equal(response.id,999);assert.equal(stored.decisionTrace.roadmapSnapshot.academicField,'ENGINEERING');assert.deepEqual(stored.decisionTrace.roadmapSnapshot.prediction,preview.prediction);assert.deepEqual(stored.interestAreas,[]);assert.equal(stored.programmeId,null);
+ assert.equal(stored.userId,42);assert.deepEqual(stored.decisionTrace.roadmapSnapshot.careerAssessment.ranking,preview.careerAssessment.ranking);
 });

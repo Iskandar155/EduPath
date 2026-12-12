@@ -21,6 +21,9 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   t.after(async () => { await browser.close(); await vite.close(); await new Promise(resolve => server.close(resolve)); });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  // Cold Vite compilation can exceed Playwright's 30s navigation default on
+  // this local workstation. Keep all UI and runtime-error assertions intact.
+  page.setDefaultNavigationTimeout(60000);
   const errors = [], requests = [], saved = []; let enabled = true, fail = false, changedAssessment = false;
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => { sessionStorage.setItem('edupath-token', 'SYNTHETIC-NOT-A-REAL-JWT'); localStorage.setItem('edupath-assessment-language', 'en'); });
