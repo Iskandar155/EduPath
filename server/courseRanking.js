@@ -98,7 +98,7 @@ export async function rankCourseOptions(courses, academicEvidence, options = {})
         new Set(prediction.predictions.map(p=>p.key)).size !== pending.length) throw Error('MODEL_CONTRACT');
     for (const p of prediction.predictions) if (!lookup.has(p.key) || !predictionLabels.includes(p.label) || p.priority !== predictionLabels.indexOf(p.label) || p.status !== 'PREDICTED') throw Error('MODEL_CONTRACT');
   } catch { for (const c of browsing) if ([...lookup.values()].some(v=>v.course===c)) c.experimental.status='MODEL_UNAVAILABLE'; return result([], 'MODEL_UNAVAILABLE'); }
-  const grouped = new Map();
+  const grouped = new Map(), exact = new Map();
   for (const p of prediction.predictions) {
     const {course,offering,mapping} = lookup.get(p.key);
     const candidate = { ...course, experimental: { status:'PREDICTED', ranked:true, label:p.label,
@@ -106,6 +106,10 @@ export async function rankCourseOptions(courses, academicEvidence, options = {})
       relevantRecordedGrades:mapping.subjects.map(subject=>({subject,grade:grades[subject]})),
       sources:mapping.sources, limitations:mapping.limitations, mappingStatus: mapping.profileReviewStatus || 'DRAFT_PENDING_HUMAN_REVIEW',
       ...(mapping.profileRevision ? { profileRevision:mapping.profileRevision, profileId:mapping.profileId, assumptionStatus:'RESEARCH_ASSUMPTION' } : {}) } };
+    if(options.protocol==='catalogue-tree-v1'){
+      if(mapping.topic)candidate.experimental.topic=mapping.topic;
+      exact.set(offering.offeringId,candidate.experimental);
+    }
     const prev = grouped.get(course.programmeId);
     if (!prev || prev.experimental.provisionalPriority < p.priority || prev.experimental.provisionalPriority === p.priority && offering.offeringId < prev.experimental.recommendedOfferingId) grouped.set(course.programmeId,candidate);
   }
@@ -115,6 +119,14 @@ export async function rankCourseOptions(courses, academicEvidence, options = {})
     course.experimental.modelTierRank=priorities.indexOf(course.experimental.provisionalPriority)+1;
     course.experimental.equalPredictionCount=ranked.filter(c=>c.experimental.label===course.experimental.label).length;
     course.experimental.orderWithinTier='DISPLAY_ONLY_NOT_ACADEMIC';
+    if(exact.size){
+      course.offerings=course.offerings.map(o=>{
+        const prediction=exact.get(o.offeringId);
+        if(!prediction)return o;
+        return {...o,prediction:{...prediction,
+          equalPredictionCount:ranked.filter(c=>c.experimental.label===prediction.label).length}};
+      });
+    }
   }
   // Non-top-3 predictions remain selectable. Never label other campuses with this prediction.
   for (let i=0;i<browsing.length;i++) if (grouped.has(browsing[i].programmeId)) browsing[i]=grouped.get(browsing[i].programmeId);

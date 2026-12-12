@@ -1,0 +1,15 @@
+{
+  "version": "catalogue-tree-v1",
+  "features": [
+    "central_mean",
+    "supporting_mean_if_mapped",
+    "central_count",
+    "support_count",
+    "degree"
+  ],
+  "sklearn": "1.9.1",
+  "model": "14cf556dffb799d697173c52b9c9ee6ed5cac2a87455b503499ad87d32d8f3bc",
+  "additional": "804b8e5bf4037a257fe84ad76738d9829b02eee597197bae0859b447dea3c2fe",
+  "pilot": "79bb008eb46b426f01f3287e68a02f132f511fdac95cf452641afdc795f9789b",
+  "bridges": "7ae9638fef694dce3e2bb2d8ce8633d1b4f503f8af91f4ef7814e10f755b2d9f"
+}

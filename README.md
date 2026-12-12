@@ -56,7 +56,7 @@ React routes the sidebar and dashboard to `/student/roadmap`. The authenticated 
 
 - **From Career Assessment** uses the latest completed current questionnaire (15 Likert items, three per field). Choose explicitly between equally high fields. Reopening an older result does not make it current.
 - **Create Custom Roadmap** uses the student's own choice, even without a completed assessment. Both modes support Computing, ICT, Business Studies (`BUSINESS_STUDIES`), Accounting and Engineering. Grades never override this choice.
-- Both entries generate **one plan without requiring a course choice**: Form 3 grades → Form 4 & 5 preparation → up to three post-SPM alternatives → up to three degrees → sourced careers. Named offerings and qualification routes are distinct. The post-SPM list is unranked. Requirements are planning references, not SPM assessments or guaranteed progression.
+- Both entries generate **one plan without requiring a course choice**: Form 3 grades → Form 4 & 5 preparation → up to three post-SPM alternatives → up to three degrees → sourced careers. Named offerings and qualification routes are distinct. [Phase 5D](docs/phase5d/README.txt) considers the full eligible field catalogue in each group; use Next options or Explore to go beyond three. Missing academic profiles yield unranked references. Incomplete offerings appear separately for browsing only. Requirements are planning references, not SPM assessments or guaranteed progression.
 - Open an offering for its own requirements, explore other courses, or mark an optional campus preference. The server rechecks ownership and evidence on explicit Save. History, dashboard and PDF use the frozen `decisionTrace.unifiedRoadmap`, including both groups. [Phase 5C](docs/phase5c/README.txt) describes API contracts, reproducible checks and limitations.
 - Existing six-stage plans (`decisionTrace.courseRoadmap`), classic snapshots and PDFs remain readable without the new flags. The direct `/student/course-preview` route retains the prior course-first flow. Classic academic rules and hybrid field guidance are **not** the fitted course model.
 
@@ -80,17 +80,20 @@ cd /d C:\laragon\www\EduPath
 set "COURSE_RECOMMENDATION_PREVIEW_ENABLED=true"
 set "COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED=true"
 set "COURSE_RECOMMENDATION_MODEL=five-field-v1"
+set "COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED=true"
 set "COURSE_RECOMMENDATION_PYTHON=%CD%\machine_learning\.venv\Scripts\python.exe"
 npm run dev
 ```
 
-The student must still tick the experimental ranking checkbox. Setting both booleans to `false` and restarting restores classic navigation. The older `phase4c` selector is not the five-field pilot.
+The student must still tick the experimental ranking checkbox. Set the catalogue flag to false for the original degree-only experiment. Setting the preview and experiment booleans to `false` and restarting restores classic navigation. The older `phase4c` selector is not the five-field pilot.
 
 ### What the model can and cannot do
 
-`server/fiveFieldCourseModel.js` checks identity and evidence hashes. The local Python bridge invokes the fitted scikit-learn DecisionTreeClassifier in `machine_learning/five_field_experiment_v1/run-v1/combined.joblib` using recorded grades and course-specific subject emphasis. Its matching `run-v1/source.json` is intentionally private. Do not bypass integrity checks or substitute unrelated files.
+`server/fiveFieldCourseModel.js` checks identity and evidence hashes. For the original pilot, the local Python bridge invokes the fitted scikit-learn DecisionTreeClassifier in `machine_learning/five_field_experiment_v1/run-v1/combined.joblib` using recorded grades and course-specific subject emphasis. Its matching `run-v1/source.json` is intentionally private. Do not bypass integrity checks or substitute unrelated files.
 
-The pilot covers **13 exact degree offerings**: Computing 3, ICT 2, Business 3, Accounting 2, Engineering 3. No diplomas are predicted. It can show up to three distinct programmes, preserving ties and abstaining where evidence is insufficient. Non-pilot options remain reference choices, not invented predictions. Only Computing and Business showed different within-field tiers in the [Phase 5A audit](docs/phase5a/audit-report.txt).
+The original pilot covers **13 exact degree offerings**: Computing 3, ICT 2, Business 3, Accounting 2, Engineering 3. No diplomas are predicted. It can show up to three distinct programmes, preserving ties and abstaining where evidence is insufficient. Non-pilot options remain reference choices, not invented predictions. Only Computing and Business showed different within-field tiers in the [Phase 5A audit](docs/phase5a/audit-report.txt).
+
+The unified roadmap can instead use `catalogue-tree-v1` (local launcher checks assets, student opt-in still required). As of the 13 December 2026 audit, the candidate pool has **125 programmes / 237 offerings**, plus two general KPM STPM streams. The expanded tree has profiles for **20 programmes / 28 offerings**, including six diploma programmes. These are partial research assumptions, not assessments of every course. It requires the original private source and the frozen catalogue evidence. [Coverage, evaluation and reproduction](docs/phase5d/README.txt).
 
 Training labels were generated by a synthetic simulation policy. Subject emphasis is a research assumption, not an official university requirement. Agreement with simulated labels is not evidence of real educational success or an admission probability. See [Phase 5B](docs/phase5b/README.txt) for the navigation, reporting and regression checks.
 

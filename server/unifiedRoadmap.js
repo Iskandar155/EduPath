@@ -1,19 +1,19 @@
 import { z } from 'zod';
-import { ACTIVE_STUDENT_FIELDS, programmeSubfield } from '../shared/studentScope.js';
+import { ACTIVE_STUDENT_FIELDS } from '../shared/studentScope.js';
 import { recordedCareerExamples, recordedQualificationRoutes } from '../shared/courseRoadmapPresentation.js';
 import { preparationEvidence } from '../src/coursePreparation.js';
-import { academicEvidence, resolveSelection, courseCandidateCatalogue, offeringReference } from './courseRecommendation.js';
-import { courseRankingEnabled, rankCourseOptions } from './courseRanking.js';
+import { academicEvidence, resolveSelection } from './courseRecommendation.js';
+import { collectCandidates, rankGroups, types, levels } from './roadmapCandidates.js';
 import { courseCareers, withCourseSave } from './courseRoadmap.js';
 import { hash, offeringInclude } from './catalogue.js';
-import { referenceOfferingWhere, isReferenceVisible } from './catalogueVisibility.js';
-import { roadmapOfferingVisible } from './roadmapEngine.js';
+import { referenceOfferingWhere, referenceProgrammeWhere } from './catalogueVisibility.js';
 
 const version = 'unified-v1';
-const types = ['DIPLOMA','STPM','MATRICULATION','FOUNDATION'];
 const requestSchema = z.object({
   mode:z.enum(['CUSTOM','ASSESSMENT']), selectedField:z.enum(ACTIVE_STUDENT_FIELDS).optional(),
-  experimentalRanking:z.boolean().default(false)
+  experimentalRanking:z.boolean().default(false),
+  degreePage:z.number().int().min(0).max(10000).optional(),
+  postPage:z.number().int().min(0).max(10000).optional()
 }).strict().refine(r=>r.mode!=='CUSTOM'||r.selectedField, 'Choose a field.');
 const generateInput = z.object({format:z.literal(version), request:requestSchema}).strict();
 const id = z.number().int().positive();
@@ -23,25 +23,12 @@ const saveInput = generateInput.extend({
 });
 const stale = () => Object.assign(new Error('Evidence changed. Generate the roadmap again.'),{status:409});
 
-// Use the same reviewed field identities as degrees. National routes have a
-// provider, not a university campus. Broad category tags alone are insufficient.
-function postProgrammes(rows,field) {
-  const groups=new Map();
-  for(const row of rows) {
-    const p=row.programme;
-    if(!types.includes(p.level)||row.programmeId!==p.id||!isReferenceVisible(row)||
-       programmeSubfield(p)!==field||!roadmapOfferingVisible(row))continue;
-    if(!groups.has(p.id))groups.set(p.id,{
-      programmeId:p.id,level:p.level,field,name:p.name,officialCode:p.officialCode,
-      university:p.university?{code:p.university.universityCode,name:p.university.name}:null,
-      provider:p.provider?{code:p.provider.code,name:p.provider.name}:null,offerings:[]
-    });
-    groups.get(p.id).offerings.push(offeringReference(row));
-  }
-  return [...groups.values()];
+function pageOf(items,page=0){
+  if(page && page*3>=items.length)throw stale();
+  return items.slice(page*3,page*3+3);
 }
 
-function alternatives(programmes,degrees) {
+function alternatives(programmes,degrees,national) {
   const routes=new Map();
   for(const p of degrees)for(const o of p.offerings){
     for(const evidence of recordedQualificationRoutes(o,p.university.code,p.officialCode)){
@@ -52,33 +39,40 @@ function alternatives(programmes,degrees) {
       }});
     }
   }
-  // Prefer different documented programme types, then a qualification mentioned
-  // by a displayed degree, then distinct additional programmes. Not a score.
-  const choices=types.map(type=>programmes.find(p=>p.level===type)).filter(Boolean);
-  for(const [type,route] of routes)if(!choices.some(c=>c.level===type))choices.push(route);
-  return [...choices,...programmes.filter(p=>!choices.includes(p))].slice(0,3);
+  // Broad KPM streams are context, not reviewed field-specific programmes.
+  if(national.length)routes.set('STPM',{level:'STPM',routeOnly:true,...routes.get('STPM'),national});
+  // Predictions first, then unranked options across pathway types. References
+  // never receive an academic rank, including on subsequent catalogue pages.
+  const choices=programmes.filter(p=>p.experimental?.ranked);
+  for(const type of types){
+    const option=programmes.find(p=>p.level===type)||routes.get(type);
+    if(option&&!choices.some(p=>p.level===type))choices.push(option);
+  }
+  return [...choices,...programmes.filter(p=>!choices.includes(p))];
 }
 
 export async function generateUnifiedRoadmap(db,userId,input) {
   const {request}=generateInput.parse(input);
   const selection=await resolveSelection(db,userId,request);
   if(!selection.field)return {status:selection.status,selection};
-  const [grades,rows]=await Promise.all([
+  const [grades,rows,withoutOffers]=await Promise.all([
     db.academicResult.findMany({where:{userId},orderBy:{id:'asc'},include:{subject:true}}),
     db.programmeOffering.findMany({where:{...referenceOfferingWhere,programme:{
-      ...referenceOfferingWhere.programme,level:{in:['BACHELOR_DEGREE',...types]}}},
-      include:{source:offeringInclude.source,requirements:offeringInclude.requirements,programme:offeringInclude.programme},orderBy:{id:'asc'}})
+      ...referenceProgrammeWhere,level:{in:levels}}},
+      include:{source:offeringInclude.source,requirements:offeringInclude.requirements,programme:offeringInclude.programme},orderBy:{id:'asc'}}),
+    'degreeProgramme' in db ? db.degreeProgramme.findMany({where:{...referenceProgrammeWhere,offerings:{none:{}}},
+      include:offeringInclude.programme.include,orderBy:{id:'asc'}}) : []
   ]);
   const academic=academicEvidence(grades);
-  const {courses}=courseCandidateCatalogue(rows,{targetQualificationLevel:'BACHELOR_DEGREE'},selection.field,true);
-  const post=postProgrammes(rows,selection.field);
-  const enabled=courseRankingEnabled()&&process.env.COURSE_RECOMMENDATION_MODEL==='five-field-v1';
-  const ranked=request.experimentalRanking&&enabled?await rankCourseOptions(courses,academic):null;
-  const ranking=ranked?.ranking??(request.experimentalRanking?{modelInvoked:false,status:'MODEL_UNAVAILABLE'}:null);
-  const degrees=ranked?.courses.length?ranked.courses:courses.slice(0,3);
-  const postSpm=alternatives(post,degrees);
+  const pool=collectCandidates(rows,selection.field,withoutOffers);
+  const groups=await rankGroups(pool,academic,request.experimentalRanking);
+  const {ranking,postRanking}=groups;
+  const degrees=pageOf(groups.degrees,request.degreePage);
+  const options=alternatives(groups.post,degrees,pool.national);
+  const postSpm=pageOf(options,request.postPage);
   const shown=[...postSpm.filter(p=>!p.routeOnly),...degrees];
-  const explore=[...post,...courses].filter(p=>!shown.some(s=>s.programmeId===p.programmeId));
+  const explore=[...groups.post,...groups.degrees].filter(p=>!shown.some(s=>s.programmeId===p.programmeId));
+  const coverage={degrees:groups.degrees.length,postProgrammes:groups.post.length,postOptions:options.length};
   const preparation=[],careers=[];
   for(const p of shown){
     const provider=p.university?.code||p.provider?.code;
@@ -96,9 +90,9 @@ export async function generateUnifiedRoadmap(db,userId,input) {
   }
   // Use the same JSON representation for API, hashing and Prisma JSON fields.
   const snapshot=JSON.parse(JSON.stringify({version,request,selection,academicEvidence:academic,preparation,postSpm,degrees,
-    ranking,careers,preference:null,explorerRevision:hash(explore)}));
+    ranking,postRanking,coverage,careers,preference:null,explorerRevision:hash(explore)}));
   snapshot.revision=hash(snapshot);
-  return {status:'READY',snapshot,explore};
+  return {status:'READY',snapshot,explore,browseOnly:pool.browseOnly};
 }
 
 export function saveUnifiedRoadmap(db,userId,input) {
@@ -117,7 +111,11 @@ export function saveUnifiedRoadmap(db,userId,input) {
       if(!o)throw stale();
       snapshot.preference={...preference};
       // The explorer is not a recommendation layer. Freeze only the chosen extra.
-      if(explore.includes(p))snapshot.preferredExtra={...p,offerings:[o]};
+      if(explore.includes(p)){
+        const {experimental,...rest}=p;
+        const match=experimental?.recommendedOfferingId===o.offeringId?experimental:o.prediction;
+        snapshot.preferredExtra={...rest,offerings:[o],...(match?{experimental:match}:{})};
+      }
     }
     const saved=await tx.recommendation.create({data:{userId,programmeId:preference?.programmeId??null,
       matchPercentage:0,academicPerformance:'Recorded Form 3 evidence; not admission eligibility',

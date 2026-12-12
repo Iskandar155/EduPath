@@ -23,6 +23,15 @@ export async function configureLocal(env,check=available) {
   let ready=false;
   try{ready=await check(env);}catch{ /* Private evidence is deliberately absent on public clones. */ }
   env.COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED=ready?'true':'false';
+  if(ready && env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED!=='false'){
+    try{
+      const {catalogueConfiguration}=await import('../server/catalogueTree.js');
+      await catalogueConfiguration();
+      env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED='true';
+      console.log('Catalogue Tree available by opt-in.');
+      return;
+    }catch{env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED='false';}
+  }
   console.log(ready?'Five-field degree pilot available by opt-in.':'Degree pilot unavailable. Using unranked catalogue references.');
 }
 

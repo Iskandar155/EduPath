@@ -1,0 +1,96 @@
+import {programmeSubfield,scopeParent,ACTIVE_STUDENT_FIELDS} from '../shared/studentScope.js';
+import {programmeCompleteness,catalogueFacts} from '../shared/catalogueCompleteness.js';
+import {isReferenceVisible} from './catalogueVisibility.js';
+import {hasProgrammeEvidence} from './recommendationEvidence.js';
+import {roadmapOfferingVisible} from './roadmapEngine.js';
+import {courseCandidateCatalogue,offeringReference} from './courseRecommendation.js';
+import {rankCourseOptions,courseRankingEnabled} from './courseRanking.js';
+import {catalogueConfiguration} from './catalogueTree.js';
+
+export const types=['DIPLOMA','STPM','MATRICULATION','FOUNDATION'];
+export const levels=['BACHELOR_DEGREE',...types];
+
+export function candidateDecision(o){
+  const p=o.programme, field=programmeSubfield(p);
+  const state=programmeCompleteness(o);
+  const reasons=[];
+  if(!isReferenceVisible(o)||['HIDDEN','ARCHIVED'].includes(state.visibility))reasons.push('WITHDRAWN');
+  const general=!field && p.level==='STPM' && p.provider?.code==='KPM' && p.universityId==null && Array.isArray(p.categories);
+  const routeFields=general?ACTIVE_STUDENT_FIELDS.filter(f=>p.categories.includes(scopeParent(f))):[];
+  if(!field&&!routeFields.length)reasons.push('NO_REVIEWED_FIELD');
+  if(!levels.includes(p.level))reasons.push('LEVEL_NOT_SUPPORTED');
+  if(o.programmeId!==p.id||!Number.isSafeInteger(o.id))reasons.push('INVALID_IDENTITY');
+  if(reasons.length)return {status:'EXCLUDED',field,reasons};
+  if(!hasProgrammeEvidence(o))reasons.push('IDENTITY_EVIDENCE');
+  if(!roadmapOfferingVisible(o))reasons.push(...state.missing);
+  if(general)return {status:reasons.length?'EXCLUDED':'GENERAL_ROUTE',field,routeFields,reasons};
+  return {status:reasons.length?'BROWSE_ONLY':'CANDIDATE',field,reasons};
+}
+
+export function collectCandidates(rows,field,withoutOffers=[]){
+  const eligible=[],browseOnly=[],national=[];
+  for(const row of rows){
+    if(row.programme.level==='STPM'){
+      const decision=candidateDecision(row);
+      if(decision.status==='GENERAL_ROUTE'&&decision.routeFields.includes(field)){
+        const p=row.programme;
+        national.push({programmeId:p.id,name:p.name,provider:{code:p.provider.code,name:p.provider.name},
+          level:p.level,offerings:[offeringReference(row)]});
+      }
+    }
+    if(programmeSubfield(row.programme)!==field)continue;
+    const {status,reasons}=candidateDecision(row),p=row.programme;
+    if(status==='CANDIDATE')eligible.push(row);
+    if(status==='BROWSE_ONLY')browseOnly.push({programmeId:p.id,offeringId:row.id,level:p.level,
+      name:p.name,provider:p.provider?.code||p.university?.universityCode,campus:catalogueFacts(row).campus,reasons});
+  }
+  for(const p of withoutOffers){
+    if(programmeSubfield(p)===field&&isReferenceVisible({programme:p})&&
+      !['ARCHIVED','HIDDEN'].includes(p.catalogueMetadata?.studentVisibility?.state))
+      browseOnly.push({programmeId:p.id,name:p.name,level:p.level,provider:p.university?.universityCode,reasons:['NO_OFFERING']});
+  }
+  // Keep the frozen public-course shape intact until fingerprint validation.
+  const at=targetQualificationLevel=>courseCandidateCatalogue(eligible,{targetQualificationLevel},field,true).courses;
+  const other=new Map();
+  for(const row of eligible){
+    const p=row.programme;
+    if(['DIPLOMA','BACHELOR_DEGREE'].includes(p.level))continue;
+    if(!other.has(p.id))other.set(p.id,{programmeId:p.id,level:p.level,field,name:p.name,officialCode:p.officialCode,
+      university:p.university?{code:p.university.universityCode,name:p.university.name}:null,
+      provider:p.provider?{code:p.provider.code,name:p.provider.name}:null,offerings:[]});
+    other.get(p.id).offerings.push(offeringReference(row));
+  }
+  return {national,degrees:at('BACHELOR_DEGREE'),post:[...at('DIPLOMA'),...other.values()],browseOnly};
+}
+
+export function expandedEnabled(env=process.env){
+  return courseRankingEnabled(env)&&env.COURSE_RECOMMENDATION_MODEL==='five-field-v1'&&
+    env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED==='true';
+}
+
+export async function rankGroups({degrees,post},academic,optIn){
+  if(!optIn)return {degrees,post,ranking:null,postRanking:null};
+  const enabled=courseRankingEnabled()&&process.env.COURSE_RECOMMENDATION_MODEL==='five-field-v1';
+  const unavailable={modelInvoked:false,status:'MODEL_UNAVAILABLE'};
+  if(!enabled)return {degrees,post,ranking:unavailable,postRanking:null};
+  const expanded=expandedEnabled();
+  let config;
+  if(expanded){
+    try{config=await catalogueConfiguration();}
+    catch{return {degrees,post,ranking:unavailable,postRanking:unavailable};}
+  }
+  async function run(items){
+    const {courses,browseCourses,ranking}=await rankCourseOptions(items,academic,config);
+    const all=[...courses,...browseCourses];
+    const ordered=[...all.filter(p=>p.experimental?.ranked).sort((a,b)=>b.experimental.provisionalPriority-a.experimental.provisionalPriority),
+      ...all.filter(p=>!p.experimental?.ranked)].map(p=>{
+      if(p.experimental?.ranked)return p;
+      const {experimental,...reference}=p;
+      return {...reference,abstention:experimental?.status||ranking.status};
+    });
+    return {ordered,ranking};
+  }
+  const d=await run(degrees);
+  const a=expanded?await run(post):{ordered:post,ranking:null};
+  return {degrees:d.ordered,post:a.ordered,ranking:d.ranking,postRanking:a.ranking};
+}

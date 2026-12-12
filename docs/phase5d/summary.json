@@ -1,0 +1,259 @@
+{
+  "programmes": 473,
+  "offerings": 1043,
+  "relations": 0,
+  "legacyPathwayIds": 8,
+  "providers": {
+    "UiTM": 259,
+    "UPSI": 67,
+    "UTHM": 65,
+    "UTM": 75,
+    "KPM": 7
+  },
+  "levels": {
+    "Foundation": 1,
+    "Diploma": 2,
+    "Degree": 5,
+    "FOUNDATION": 6,
+    "DIPLOMA": 118,
+    "BACHELOR_DEGREE": 334,
+    "MATRICULATION": 5,
+    "STPM": 2
+  },
+  "offeringLevels": {
+    "FOUNDATION": 8,
+    "DIPLOMA": 334,
+    "BACHELOR_DEGREE": 694,
+    "MATRICULATION": 5,
+    "STPM": 2
+  },
+  "fields": {
+    "NO_EXACT_FIELD": 338,
+    "ICT": 4,
+    "BUSINESS_STUDIES": 29,
+    "COMPUTING": 22,
+    "ACCOUNTING": 7,
+    "ENGINEERING": 73
+  },
+  "missingCodes": 37,
+  "programmeStatus": {
+    "EXCLUDED": 337,
+    "BROWSE_ONLY": 9,
+    "CANDIDATE": 125,
+    "GENERAL_ROUTE": 2
+  },
+  "offeringStatus": {
+    "EXCLUDED": 687,
+    "BROWSE_ONLY": 117,
+    "CANDIDATE": 237,
+    "GENERAL_ROUTE": 2
+  },
+  "missing": {
+    "campus": 341,
+    "duration": 34,
+    "requirements": 97
+  },
+  "campusEvidence": {
+    "VERIFIED_REFERENCE": 64,
+    "REFERENCE_NOT_FULLY_VERIFIED": 169,
+    "MISSING": 4
+  },
+  "requirements": 7118,
+  "applicable": 3942,
+  "verification": {
+    "VERIFIED": 295,
+    "PENDING_VERIFICATION": 748
+  },
+  "hashedSources": 1043,
+  "duplicateCodeGroups": [],
+  "duplicateNameGroups": [],
+  "repeatedOfferingFacts": [],
+  "matchedProgrammes": 20,
+  "ml": {
+    "NO_EXACT_ACADEMIC_PROFILE": 209,
+    "PROFILE_MATCH": 28
+  },
+  "columns": [
+    "candidate programmes",
+    "candidate offerings",
+    "matched programmes",
+    "matched offerings"
+  ],
+  "byField": {
+    "COMPUTING": {
+      "nationalRoutes": [
+        472
+      ],
+      "BACHELOR_DEGREE": [
+        14,
+        22,
+        3,
+        3
+      ],
+      "DIPLOMA": [
+        4,
+        14,
+        0,
+        0
+      ],
+      "STPM": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MATRICULATION": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "FOUNDATION": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ICT": {
+      "nationalRoutes": [
+        472
+      ],
+      "BACHELOR_DEGREE": [
+        2,
+        4,
+        2,
+        2
+      ],
+      "DIPLOMA": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "STPM": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MATRICULATION": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "FOUNDATION": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "BUSINESS_STUDIES": {
+      "nationalRoutes": [
+        473
+      ],
+      "BACHELOR_DEGREE": [
+        20,
+        59,
+        3,
+        3
+      ],
+      "DIPLOMA": [
+        7,
+        28,
+        1,
+        1
+      ],
+      "STPM": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MATRICULATION": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "FOUNDATION": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ACCOUNTING": {
+      "nationalRoutes": [
+        473
+      ],
+      "BACHELOR_DEGREE": [
+        2,
+        9,
+        2,
+        2
+      ],
+      "DIPLOMA": [
+        3,
+        13,
+        1,
+        9
+      ],
+      "STPM": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MATRICULATION": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "FOUNDATION": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ENGINEERING": {
+      "nationalRoutes": [
+        472
+      ],
+      "BACHELOR_DEGREE": [
+        55,
+        55,
+        4,
+        4
+      ],
+      "DIPLOMA": [
+        12,
+        27,
+        4,
+        4
+      ],
+      "STPM": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MATRICULATION": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "FOUNDATION": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

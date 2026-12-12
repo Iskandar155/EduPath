@@ -15,7 +15,7 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   assert.ok(config.ready);
   const db=await connectIsolation(config);
   t.after(()=>db.$disconnect());
-  const base='http://127.0.0.1:5173';
+  const base=process.env.EDUPATH_ISOLATED_PORTS==='true'?'http://127.0.0.1:5275':'http://127.0.0.1:5173';
   const tokens=[];
   for(const {id,email,password} of config.accounts.slice(0,2)){
     assert.ok(email.endsWith('@example.invalid'));
@@ -105,5 +105,38 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   await page.getByRole('link',{name:/Saved · Open/}).click();
   await page.locator('[data-offer="'+offeringId+'"]').waitFor();
   assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
+  if(process.env.EDUPATH_TEST_CATALOGUE_TREE==='true'){
+    await page.goto(base+'/student/roadmap?workflow=course&mode=CUSTOM');
+    await checkbox.check();
+    const action=async fn=>{
+      const response=page.waitForResponse(r=>r.url().endsWith('/generate'));
+      await fn();
+      return (await (await response).json()).snapshot;
+    };
+    const plan=await action(()=>page.getByLabel('Chosen field').selectOption('ENGINEERING'));
+    assert.equal(plan.ranking.modelVersion,'catalogue-tree-v1');
+    assert.equal(plan.postRanking.modelInvoked,true);
+    const post=page.locator('[data-layer=postSpm]');
+    await post.locator('[data-prediction]').nth(2).waitFor();
+    assert.equal(plan.postSpm.every(p=>p.level==='DIPLOMA'&&p.experimental?.ranked),true);
+    await page.locator('.ur-incomplete summary').click();
+    assert.ok(await page.locator('.ur-incomplete li').count()>0);
+    await page.setViewportSize({width:360,height:800});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    const next=await action(()=>post.getByRole('button',{name:'Next options'}).click());
+    assert.equal(next.request.postPage,1);
+    assert.ok(next.postSpm.some(p=>p.experimental?.ranked&&!plan.postSpm.some(q=>p.programmeId===q.programmeId)));
+    const savedPage=page.waitForResponse(r=>r.url().endsWith('/save'));
+    await page.getByRole('button',{name:'Save Roadmap'}).click();
+    const result=await (await savedPage).json();
+    assert.deepEqual(result.snapshot,next);
+    await page.getByRole('link',{name:/Saved · Open/}).click();
+    await post.getByText('Page 2/').waitFor();
+    const pdf=await call('recommendations/'+result.id+'/download');
+    assert.equal(pdf.status,200);
+    const bytes=Buffer.from(await pdf.arrayBuffer());
+    assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+    writeFileSync(join(dirname(marker),'synthetic-roadmap-expanded.pdf'),bytes);
+  }
   assert.deepEqual(errors,[]);
 });

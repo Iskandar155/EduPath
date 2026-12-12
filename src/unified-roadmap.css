@@ -4,6 +4,10 @@
 .unified-plan h4 {margin:0;font-size:.98rem;line-height:1.45;color:#183b65}
 .unified-plan .ur-offer {display:grid;gap:.45rem;border-top:1px solid #dce7ee;padding-top:.7rem}
 .unified-plan .ur-offer summary {cursor:pointer;color:#155783}
+.ur-incomplete {margin:1rem 0;padding:.9rem;background:#f4f8fc;border-radius:.85rem;color:#405c72}
+.ur-incomplete summary {cursor:pointer;font-weight:600}
+.ur-incomplete ul {max-height:18rem;overflow:auto;padding:.6rem;font-size:.88rem}
+.ur-incomplete li {padding:.5rem 0;border-top:1px solid #dce7ee}
 .unified-plan .ur-offer small:empty {display:none}
 .unified-plan .ur-offer {scroll-margin-top:6rem}
 .unified-plan .ur-offer:target {outline:2px solid #23899b;outline-offset:4px}

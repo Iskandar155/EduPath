@@ -1,12 +1,16 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// An isolated rehearsal can run alongside the normal Laragon site.
+const isolated = process.env.EDUPATH_ISOLATED_PORTS === 'true';
+const target = isolated ? 'http://127.0.0.1:4105' : 'http://127.0.0.1:4000';
+
 export default defineConfig({
   plugins: [react()],
 
   server: {
     host: '0.0.0.0',
-    port: 5173,
+    port: isolated ? 5275 : 5173,
     strictPort: true,
     allowedHosts: ['edupath.test'],
     hmr: {
@@ -14,11 +18,11 @@ export default defineConfig({
     },
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:4000',
+        target,
         changeOrigin: true
       },
       '/uploads': {
-        target: 'http://127.0.0.1:4000',
+        target,
         changeOrigin: true
       }
     }

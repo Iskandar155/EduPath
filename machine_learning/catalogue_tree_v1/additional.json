@@ -1,0 +1,137 @@
+[
+  {
+    "key": "64:1608",
+    "field": "BUSINESS_STUDIES",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "1540e90f65db770aa2742a7a6cafdae4c8b9d1c9af796c4f95ebe4daeb05e90e"
+  },
+  {
+    "key": "40:619",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "3d3cea8a966776af762da03301a0b370682f237cf3d72b8b9211d60efb0769b1"
+  },
+  {
+    "key": "40:633",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "226e0d69c5db52b49ad257e51d5a354e7e92b3438cbbe6ded655755b131911a5"
+  },
+  {
+    "key": "40:634",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "8d8d64ab4f7df7bafe0a27463a8c07572b3d1113af78ad86a1ed55e6680deca3"
+  },
+  {
+    "key": "40:635",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "2223530e7065ddcc429450c93b5c26f5b2f9ad21c28d945d7948de073d58ac95"
+  },
+  {
+    "key": "40:636",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "8afc3e9c586d32cef55844792fb4c259b3fbecf06b2d9650c44b1a68348109da"
+  },
+  {
+    "key": "40:637",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "437f82810273cd64b49117daca3534135767ea8c078a5225d580e4711ad9b7e0"
+  },
+  {
+    "key": "40:638",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "fae38a04e14b71bd88aa1dc54cdd0dda7dfe29330fb36bbae63ebcae8a34d6af"
+  },
+  {
+    "key": "40:639",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "e6a32738f4ec31e0b543e454b96cefa0b6188325611462f79d6a084f373e462e"
+  },
+  {
+    "key": "40:640",
+    "field": "ACCOUNTING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "b56c6dcea0eb3cc7aa12c31288d9f08c56125843d05cf2503ccbdefc8cc2ba9e"
+  },
+  {
+    "key": "319:281",
+    "field": "ENGINEERING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "4ec8c084542b11152f31295376c319f4d24f8c57b182f8297f6fb6bde7c7fffb"
+  },
+  {
+    "key": "320:282",
+    "field": "ENGINEERING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "SCI"
+    ],
+    "fingerprint": "8815d30895791ef2935ea6fb45c64f3124f48b5ad21a0812f8a5e197b83551db"
+  },
+  {
+    "key": "321:283",
+    "field": "ENGINEERING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "SCI"
+    ],
+    "fingerprint": "2714fd78cef17fd7c2ff9796e8073070cd75b5786d073e7d2d4c047e6f877b43"
+  },
+  {
+    "key": "324:286",
+    "field": "ENGINEERING",
+    "level": "DIPLOMA",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "c748d8165db367d8c6817291db0df9e00495ba2ce9d1f9a5eb0bb235c6264bcc"
+  },
+  {
+    "key": "406:368",
+    "field": "ENGINEERING",
+    "level": "BACHELOR_DEGREE",
+    "subjects": [
+      "MATH"
+    ],
+    "fingerprint": "2229b95c360b1d6328a52539d3aaafd0d9b3c91123d9439cf980d935057ef9d6"
+  }
+]

@@ -1,0 +1,732 @@
+{
+  "labelOrigin": "SYNTHETIC_POLICY_GENERATED",
+  "labels": [
+    "PREPARATION_PRIORITY",
+    "DEVELOPING_FOUNDATION",
+    "STRONG_FOUNDATION"
+  ],
+  "trainingStudents": 800,
+  "holdoutStudents": 200,
+  "distinctSignatures": 7,
+  "treeDepth": 5,
+  "leaves": 8,
+  "importance": {
+    "central_mean": 0.7425043271978159,
+    "supporting_mean_if_mapped": 0.15362173451887465,
+    "central_count": 0.0,
+    "support_count": 0.1038739382833095,
+    "degree": 0.0
+  },
+  "train": {
+    "n": 5600,
+    "distribution": [
+      2254,
+      1818,
+      1528
+    ],
+    "confusion": [
+      [
+        2254,
+        0,
+        0
+      ],
+      [
+        0,
+        1818,
+        0
+      ],
+      [
+        0,
+        0,
+        1528
+      ]
+    ],
+    "accuracy": 1.0,
+    "macroF1": 1.0
+  },
+  "holdout": {
+    "n": 1400,
+    "distribution": [
+      567,
+      446,
+      387
+    ],
+    "confusion": [
+      [
+        567,
+        0,
+        0
+      ],
+      [
+        0,
+        446,
+        0
+      ],
+      [
+        0,
+        0,
+        387
+      ]
+    ],
+    "accuracy": 1.0,
+    "macroF1": 1.0
+  },
+  "dummy": {
+    "n": 1400,
+    "distribution": [
+      567,
+      446,
+      387
+    ],
+    "confusion": [
+      [
+        567,
+        0,
+        0
+      ],
+      [
+        446,
+        0,
+        0
+      ],
+      [
+        387,
+        0,
+        0
+      ]
+    ],
+    "accuracy": 0.405,
+    "macroF1": 0.1921708185053381
+  },
+  "byFieldLevel": {
+    "ACCOUNTING/BACHELOR_DEGREE": {
+      "programmes": 2,
+      "n": 400,
+      "distribution": [
+        154,
+        156,
+        90
+      ],
+      "confusion": [
+        [
+          154,
+          0,
+          0
+        ],
+        [
+          0,
+          156,
+          0
+        ],
+        [
+          0,
+          0,
+          90
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "ACCOUNTING/DIPLOMA": {
+      "programmes": 1,
+      "n": 200,
+      "distribution": [
+        60,
+        60,
+        80
+      ],
+      "confusion": [
+        [
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "BUSINESS_STUDIES/BACHELOR_DEGREE": {
+      "programmes": 3,
+      "n": 600,
+      "distribution": [
+        288,
+        198,
+        114
+      ],
+      "confusion": [
+        [
+          288,
+          0,
+          0
+        ],
+        [
+          0,
+          198,
+          0
+        ],
+        [
+          0,
+          0,
+          114
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "BUSINESS_STUDIES/DIPLOMA": {
+      "programmes": 1,
+      "n": 200,
+      "distribution": [
+        60,
+        60,
+        80
+      ],
+      "confusion": [
+        [
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "COMPUTING/BACHELOR_DEGREE": {
+      "programmes": 3,
+      "n": 600,
+      "distribution": [
+        248,
+        227,
+        125
+      ],
+      "confusion": [
+        [
+          248,
+          0,
+          0
+        ],
+        [
+          0,
+          227,
+          0
+        ],
+        [
+          0,
+          0,
+          125
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "ENGINEERING/BACHELOR_DEGREE": {
+      "programmes": 4,
+      "n": 800,
+      "distribution": [
+        342,
+        273,
+        185
+      ],
+      "confusion": [
+        [
+          342,
+          0,
+          0
+        ],
+        [
+          0,
+          273,
+          0
+        ],
+        [
+          0,
+          0,
+          185
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "ENGINEERING/DIPLOMA": {
+      "programmes": 4,
+      "n": 800,
+      "distribution": [
+        250,
+        234,
+        316
+      ],
+      "confusion": [
+        [
+          250,
+          0,
+          0
+        ],
+        [
+          0,
+          234,
+          0
+        ],
+        [
+          0,
+          0,
+          316
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    "ICT/BACHELOR_DEGREE": {
+      "programmes": 2,
+      "n": 400,
+      "distribution": [
+        154,
+        156,
+        90
+      ],
+      "confusion": [
+        [
+          154,
+          0,
+          0
+        ],
+        [
+          0,
+          156,
+          0
+        ],
+        [
+          0,
+          0,
+          90
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    }
+  },
+  "unseenProfiles": [
+    {
+      "signature": [
+        "BACHELOR_DEGREE",
+        [
+          "MATH"
+        ],
+        [
+          "BI",
+          "BM"
+        ]
+      ],
+      "n": 200,
+      "distribution": [
+        77,
+        78,
+        45
+      ],
+      "confusion": [
+        [
+          77,
+          0,
+          0
+        ],
+        [
+          0,
+          78,
+          0
+        ],
+        [
+          0,
+          0,
+          45
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    {
+      "signature": [
+        "BACHELOR_DEGREE",
+        [
+          "BI",
+          "BM"
+        ],
+        [
+          "MATH"
+        ]
+      ],
+      "n": 200,
+      "distribution": [
+        103,
+        65,
+        32
+      ],
+      "confusion": [
+        [
+          103,
+          0,
+          0
+        ],
+        [
+          0,
+          65,
+          0
+        ],
+        [
+          0,
+          0,
+          32
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    {
+      "signature": [
+        "BACHELOR_DEGREE",
+        [
+          "MATH",
+          "BI"
+        ],
+        [
+          "BM"
+        ]
+      ],
+      "n": 200,
+      "distribution": [
+        108,
+        55,
+        37
+      ],
+      "confusion": [
+        [
+          108,
+          0,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          37
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    {
+      "signature": [
+        "BACHELOR_DEGREE",
+        [
+          "MATH",
+          "SCI"
+        ],
+        [
+          "BI",
+          "BM"
+        ]
+      ],
+      "n": 200,
+      "distribution": [
+        94,
+        71,
+        35
+      ],
+      "confusion": [
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          0,
+          71,
+          0
+        ],
+        [
+          0,
+          0,
+          35
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    {
+      "signature": [
+        "DIPLOMA",
+        [
+          "MATH"
+        ],
+        []
+      ],
+      "n": 200,
+      "distribution": [
+        60,
+        60,
+        80
+      ],
+      "confusion": [
+        [
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    {
+      "signature": [
+        "DIPLOMA",
+        [
+          "SCI"
+        ],
+        []
+      ],
+      "n": 200,
+      "distribution": [
+        65,
+        57,
+        78
+      ],
+      "confusion": [
+        [
+          65,
+          0,
+          0
+        ],
+        [
+          0,
+          57,
+          0
+        ],
+        [
+          0,
+          0,
+          78
+        ]
+      ],
+      "accuracy": 1.0,
+      "macroF1": 1.0
+    },
+    {
+      "signature": [
+        "BACHELOR_DEGREE",
+        [
+          "MATH"
+        ],
+        []
+      ],
+      "n": 200,
+      "distribution": [
+        60,
+        60,
+        80
+      ],
+      "confusion": [
+        [
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0
+        ],
+        [
+          80,
+          0,
+          0
+        ]
+      ],
+      "accuracy": 0.6,
+      "macroF1": 0.5333333333333333
+    }
+  ],
+  "examples": {
+    "AAAAA": {
+      "167:1822": "STRONG_FOUNDATION",
+      "165:1812": "STRONG_FOUNDATION",
+      "169:1836": "STRONG_FOUNDATION",
+      "413:375": "STRONG_FOUNDATION",
+      "414:376": "STRONG_FOUNDATION",
+      "417:379": "STRONG_FOUNDATION",
+      "187:1873": "STRONG_FOUNDATION",
+      "363:325": "STRONG_FOUNDATION",
+      "115:1729": "STRONG_FOUNDATION",
+      "449:411": "STRONG_FOUNDATION",
+      "399:361": "STRONG_FOUNDATION",
+      "400:362": "STRONG_FOUNDATION",
+      "404:366": "STRONG_FOUNDATION",
+      "64:1608": "STRONG_FOUNDATION",
+      "40:619": "STRONG_FOUNDATION",
+      "40:633": "STRONG_FOUNDATION",
+      "40:634": "STRONG_FOUNDATION",
+      "40:635": "STRONG_FOUNDATION",
+      "40:636": "STRONG_FOUNDATION",
+      "40:637": "STRONG_FOUNDATION",
+      "40:638": "STRONG_FOUNDATION",
+      "40:639": "STRONG_FOUNDATION",
+      "40:640": "STRONG_FOUNDATION",
+      "319:281": "STRONG_FOUNDATION",
+      "320:282": "STRONG_FOUNDATION",
+      "321:283": "STRONG_FOUNDATION",
+      "324:286": "STRONG_FOUNDATION",
+      "406:368": "STRONG_FOUNDATION"
+    },
+    "AECCB": {
+      "167:1822": "STRONG_FOUNDATION",
+      "165:1812": "DEVELOPING_FOUNDATION",
+      "169:1836": "STRONG_FOUNDATION",
+      "413:375": "STRONG_FOUNDATION",
+      "414:376": "STRONG_FOUNDATION",
+      "417:379": "DEVELOPING_FOUNDATION",
+      "187:1873": "STRONG_FOUNDATION",
+      "363:325": "STRONG_FOUNDATION",
+      "115:1729": "STRONG_FOUNDATION",
+      "449:411": "STRONG_FOUNDATION",
+      "399:361": "DEVELOPING_FOUNDATION",
+      "400:362": "DEVELOPING_FOUNDATION",
+      "404:366": "DEVELOPING_FOUNDATION",
+      "64:1608": "STRONG_FOUNDATION",
+      "40:619": "STRONG_FOUNDATION",
+      "40:633": "STRONG_FOUNDATION",
+      "40:634": "STRONG_FOUNDATION",
+      "40:635": "STRONG_FOUNDATION",
+      "40:636": "STRONG_FOUNDATION",
+      "40:637": "STRONG_FOUNDATION",
+      "40:638": "STRONG_FOUNDATION",
+      "40:639": "STRONG_FOUNDATION",
+      "40:640": "STRONG_FOUNDATION",
+      "319:281": "STRONG_FOUNDATION",
+      "320:282": "PREPARATION_PRIORITY",
+      "321:283": "PREPARATION_PRIORITY",
+      "324:286": "STRONG_FOUNDATION",
+      "406:368": "STRONG_FOUNDATION"
+    },
+    "EACCB": {
+      "167:1822": "PREPARATION_PRIORITY",
+      "165:1812": "PREPARATION_PRIORITY",
+      "169:1836": "PREPARATION_PRIORITY",
+      "413:375": "PREPARATION_PRIORITY",
+      "414:376": "PREPARATION_PRIORITY",
+      "417:379": "DEVELOPING_FOUNDATION",
+      "187:1873": "PREPARATION_PRIORITY",
+      "363:325": "PREPARATION_PRIORITY",
+      "115:1729": "PREPARATION_PRIORITY",
+      "449:411": "PREPARATION_PRIORITY",
+      "399:361": "DEVELOPING_FOUNDATION",
+      "400:362": "DEVELOPING_FOUNDATION",
+      "404:366": "DEVELOPING_FOUNDATION",
+      "64:1608": "PREPARATION_PRIORITY",
+      "40:619": "PREPARATION_PRIORITY",
+      "40:633": "PREPARATION_PRIORITY",
+      "40:634": "PREPARATION_PRIORITY",
+      "40:635": "PREPARATION_PRIORITY",
+      "40:636": "PREPARATION_PRIORITY",
+      "40:637": "PREPARATION_PRIORITY",
+      "40:638": "PREPARATION_PRIORITY",
+      "40:639": "PREPARATION_PRIORITY",
+      "40:640": "PREPARATION_PRIORITY",
+      "319:281": "PREPARATION_PRIORITY",
+      "320:282": "STRONG_FOUNDATION",
+      "321:283": "STRONG_FOUNDATION",
+      "324:286": "PREPARATION_PRIORITY",
+      "406:368": "PREPARATION_PRIORITY"
+    },
+    "CCAAB": {
+      "167:1822": "DEVELOPING_FOUNDATION",
+      "165:1812": "STRONG_FOUNDATION",
+      "169:1836": "STRONG_FOUNDATION",
+      "413:375": "DEVELOPING_FOUNDATION",
+      "414:376": "DEVELOPING_FOUNDATION",
+      "417:379": "DEVELOPING_FOUNDATION",
+      "187:1873": "DEVELOPING_FOUNDATION",
+      "363:325": "DEVELOPING_FOUNDATION",
+      "115:1729": "DEVELOPING_FOUNDATION",
+      "449:411": "DEVELOPING_FOUNDATION",
+      "399:361": "DEVELOPING_FOUNDATION",
+      "400:362": "DEVELOPING_FOUNDATION",
+      "404:366": "DEVELOPING_FOUNDATION",
+      "64:1608": "DEVELOPING_FOUNDATION",
+      "40:619": "DEVELOPING_FOUNDATION",
+      "40:633": "DEVELOPING_FOUNDATION",
+      "40:634": "DEVELOPING_FOUNDATION",
+      "40:635": "DEVELOPING_FOUNDATION",
+      "40:636": "DEVELOPING_FOUNDATION",
+      "40:637": "DEVELOPING_FOUNDATION",
+      "40:638": "DEVELOPING_FOUNDATION",
+      "40:639": "DEVELOPING_FOUNDATION",
+      "40:640": "DEVELOPING_FOUNDATION",
+      "319:281": "DEVELOPING_FOUNDATION",
+      "320:282": "DEVELOPING_FOUNDATION",
+      "321:283": "DEVELOPING_FOUNDATION",
+      "324:286": "DEVELOPING_FOUNDATION",
+      "406:368": "DEVELOPING_FOUNDATION"
+    },
+    "FFFFF": {
+      "167:1822": "PREPARATION_PRIORITY",
+      "165:1812": "PREPARATION_PRIORITY",
+      "169:1836": "PREPARATION_PRIORITY",
+      "413:375": "PREPARATION_PRIORITY",
+      "414:376": "PREPARATION_PRIORITY",
+      "417:379": "PREPARATION_PRIORITY",
+      "187:1873": "PREPARATION_PRIORITY",
+      "363:325": "PREPARATION_PRIORITY",
+      "115:1729": "PREPARATION_PRIORITY",
+      "449:411": "PREPARATION_PRIORITY",
+      "399:361": "PREPARATION_PRIORITY",
+      "400:362": "PREPARATION_PRIORITY",
+      "404:366": "PREPARATION_PRIORITY",
+      "64:1608": "PREPARATION_PRIORITY",
+      "40:619": "PREPARATION_PRIORITY",
+      "40:633": "PREPARATION_PRIORITY",
+      "40:634": "PREPARATION_PRIORITY",
+      "40:635": "PREPARATION_PRIORITY",
+      "40:636": "PREPARATION_PRIORITY",
+      "40:637": "PREPARATION_PRIORITY",
+      "40:638": "PREPARATION_PRIORITY",
+      "40:639": "PREPARATION_PRIORITY",
+      "40:640": "PREPARATION_PRIORITY",
+      "319:281": "PREPARATION_PRIORITY",
+      "320:282": "PREPARATION_PRIORITY",
+      "321:283": "PREPARATION_PRIORITY",
+      "324:286": "PREPARATION_PRIORITY",
+      "406:368": "PREPARATION_PRIORITY"
+    }
+  }
+}
