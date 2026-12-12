@@ -1,0 +1,83 @@
+import {scopeName} from '../shared/studentScope.js';
+import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
+
+// Print the saved evidence, never a live catalogue lookup or a second prediction.
+export function writeUnifiedReport(doc,s,language='en'){
+  const t=(bm,en)=>language==='bm'?bm:en;
+  const text=(value,style='body',url=null)=>{
+    const [size,color,bold]={
+      heading:[14,'#154b80',true],title:[11,'#105f69',true],
+      body:[10,'#263f56',false],note:[9,'#405c72',false]
+    }[style];
+    doc.font(bold?'Helvetica-Bold':'Helvetica').fontSize(size).fillColor(color);
+    const options={lineGap:2,...(url?{link:url,underline:true}:{})};
+    const reserve=style==='heading'?64:style==='title'?36:0;
+    if(doc.y+doc.heightOfString(value,options)+reserve>doc.page.height-doc.page.margins.bottom)doc.addPage();
+    doc.text(value,options).moveDown(style==='body' ? .3 : .4);
+  };
+  const level=p=>qualificationRouteName(p.level,t);
+  const programme=p=>{
+    if(p.routeOnly){
+      const r=p.reference;
+      text(level(p)+' · '+t('Laluan kelayakan sahaja','Qualification route only'),'title');
+      text(t('Lihat syarat ijazah bagi penawaran #','See degree conditions for offering #')+r.offeringId+
+        (r.verified?t(' (disahkan)',' (verified)'):t(' (rujukan)',' (reference)')),'note',r.sources[0]);
+      return;
+    }
+    const provider=p.university?.code||p.provider?.code;
+    text([p.level==='BACHELOR_DEGREE'?null:level(p),provider,p.officialCode,p.name].filter(Boolean).join(' · '),'title');
+    for(const o of p.offerings){
+      const routes=[...new Set(o.requirements.map(r=>qualificationRouteName(r.qualificationRoute,t)))];
+      const chosen=s.preference?.programmeId===p.programmeId&&s.preference?.offeringId===o.offeringId;
+      const ml=p.experimental?.recommendedOfferingId===o.offeringId?p.experimental:null;
+      const prediction=ml?.ranked?({
+        STRONG_FOUNDATION:t('Asas kukuh','Strong foundation'),
+        DEVELOPING_FOUNDATION:t('Asas sedang berkembang','Developing foundation'),
+        PREPARATION_PRIORITY:t('Keutamaan persediaan','Preparation priority')
+      }[ml.label]+(ml.equalPredictionCount>1?t(' (seri)',' (tie)'):'')):null;
+      text([chosen?t('Pilihan saya','Preferred'):null,p.programmeId+'/'+o.offeringId,
+        o.facts.campus||t('Kampus tidak dinyatakan','Campus unspecified'),o.facts.studyMode,o.academicSession,o.facts.duration,
+        prediction].filter(Boolean).join(' · '));
+      text((o.verificationStatus==='VERIFIED'?t('Disahkan','Verified'):t('Rujukan','Reference'))+' | '+
+        (routes.length?t('Syarat mengikut laluan: ','Conditions by route: ')+routes.join(' / '):t('Syarat tidak tersedia','Requirements unavailable')),
+        'note',officialCourseSource(o.source?.url,provider));
+    }
+  };
+  doc.moveDown();
+  text('1   '+t('Tingkatan 3','Form 3')+' · '+scopeName(s.selection.field,language)+' · '+
+    (s.request.mode==='CUSTOM'?t('Pilihan sendiri','Custom'):t('Penilaian Kerjaya','Career Assessment')),'heading');
+  text(s.academicEvidence.results.map(g=>(g.subjectName||g.subjectCode||'-')+': '+(g.grade||'-')).join('  /  ')||t('Tiada gred','No recorded grades'));
+  text('2   '+t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation'),'heading');
+  const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
+  text(subjects.length?t('Subjek disebut termasuk alternatif: ','Subjects mentioned including alternatives: ')+subjects.join(', '):
+    t('Tiada maklumat subjek berstruktur. Semak syarat bersama guru.','No structured subject guidance. Check conditions with a teacher.'));
+  text(t('Bukan pakej wajib atau keputusan kelayakan SPM. Syarat penuh tersedia dalam Sejarah Cadangan.',
+    'Not a compulsory package or SPM eligibility decision. See Recommendation History for full conditions.'),'note');
+  text('3   '+t('Selepas SPM · Sehingga 3 pilihan','Post-SPM · Up to 3 options'),'heading');
+  text(t('Alternatif tanpa ranking. Tiada jaminan kemasukan atau pemindahan kredit.',
+    'Unranked alternatives. No guaranteed progression, admission or credit transfer.'));
+  if(s.postSpm.length<3)text(t('Bukti terhad untuk pilihan lain.','Insufficient evidence for three options.'),'note');
+  s.postSpm.forEach(programme);
+  text('4   '+t('Sarjana Muda · Sehingga 3 program','Degree · Up to 3 programmes'),'heading');
+  text(s.ranking?.modelInvoked?t('Eksperimen FYP: label sintetik, 13 penawaran sahaja. Ramalan sama bermakna seri.',
+    'FYP experiment: synthetic labels, 13 pilot offerings only. Equal predictions are tied.'):
+    t('Rujukan tanpa ranking atau ramalan.','Unranked references, no predictions.'));
+  if(!s.degrees.length)text(t('Tiada ijazah bersumber.','No supported degrees.'));
+  s.degrees.forEach(programme);
+  text('5   '+t('Kerjaya Masa Hadapan','Future Career'),'heading');
+  if(!s.careers.length)text(t('Tiada contoh kerjaya bersumber.','No sourced examples available.'));
+  else{
+    text(t('Contoh sahaja, bukan jaminan pekerjaan.','Examples only, not guaranteed employment.'));
+    const groups=new Map();
+    for(const c of s.careers){
+      const key=JSON.stringify([c.programmeId,c.sourceUrl]);
+      if(!groups.has(key))groups.set(key,{...c,names:[]});
+      groups.get(key).names.push(c.name);
+    }
+    for(const c of groups.values())text(c.names.join(', ')+' · '+c.programmeName,'note',c.sourceUrl);
+  }
+  if(s.preferredExtra){
+    text(t('Pilihan sendiri di luar cadangan','Other preference outside recommendations'),'heading');
+    programme(s.preferredExtra);
+  }
+}

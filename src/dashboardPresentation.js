@@ -1,4 +1,4 @@
-import {historyOutsideScope} from '../shared/studentScope.js';
+import {historyOutsideScope,scopeName} from '../shared/studentScope.js';
 // Display formatting only. Official database values and history are never changed.
 export function dashboardProgrammeTitle(value='') {
   if(value!==value.toUpperCase())return value;
@@ -6,7 +6,12 @@ export function dashboardProgrammeTitle(value='') {
   return value.replace(/[\p{L}\p{N}]+/gu,word=>word==='UITM'?'UiTM':acronyms.has(word)||/\d/.test(word)?word:word[0]+word.slice(1).toLowerCase());
 }
 
-export function dashboardRecommendation(item) {
+export function unifiedTitle(snapshot,language='en'){
+  return (language==='bm'?'Peta Laluan Pendidikan':'Education Roadmap')+' · '+scopeName(snapshot.selection.field,language);
+}
+export function dashboardRecommendation(item,language='en') {
+  if(item.decisionTrace?.unifiedRoadmap)return {id:item.id,createdAt:item.createdAt,href:'/student/roadmap/'+item.id,
+    outsideCurrentScope:historyOutsideScope(item),title:unifiedTitle(item.decisionTrace.unifiedRoadmap,language)};
   const snapshot=item.decisionTrace?.roadmapSnapshot;
   const plan=snapshot?.recommended?.degrees?.length||snapshot?.recommended?.postSpm?.length?snapshot.recommended:snapshot?.interest||snapshot?.recommended;
   // New roadmaps contain their own immutable programme choices; do not substitute

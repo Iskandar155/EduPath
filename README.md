@@ -56,13 +56,15 @@ React routes the sidebar and dashboard to `/student/roadmap`. The authenticated 
 
 - **From Career Assessment** uses the latest completed current questionnaire (15 Likert items, three per field). Choose explicitly between equally high fields. Reopening an older result does not make it current.
 - **Create Custom Roadmap** uses the student's own choice, even without a completed assessment. Both modes support Computing, ICT, Business Studies (`BUSINESS_STUDIES`), Accounting and Engineering. Grades never override this choice.
-- Both use `server/courseRecommendation.js` and the authenticated POST endpoints under `/api/student/course-recommendations/`: `preview`, `generate`, then explicit `save`. Choose a degree or diploma and an exact programme/campus offering. The default preview is a reference list, not an academic ranking.
-- The six stages show saved Form 3 grades, preparation, future SPM conditions, post-SPM options, the destination and sourced career information where available. UiTM, UTM, UTHM and UPSI are the university scope. Alternative routes are not guaranteed progression. Form 3 grades do not establish admission eligibility.
-- Save checks evidence and ownership, preserving the selected offering in `decisionTrace.courseRoadmap`. History and student PDFs remain accessible with either flag off. Classic comparison and older snapshots use separate formats; the classic academic rules and hybrid field guidance are **not** the fitted course model.
+- Both entries generate **one plan without requiring a course choice**: Form 3 grades → Form 4 & 5 preparation → up to three post-SPM alternatives → up to three degrees → sourced careers. Named offerings and qualification routes are distinct. The post-SPM list is unranked. Requirements are planning references, not SPM assessments or guaranteed progression.
+- Open an offering for its own requirements, explore other courses, or mark an optional campus preference. The server rechecks ownership and evidence on explicit Save. History, dashboard and PDF use the frozen `decisionTrace.unifiedRoadmap`, including both groups. [Phase 5C](docs/phase5c/README.txt) describes API contracts, reproducible checks and limitations.
+- Existing six-stage plans (`decisionTrace.courseRoadmap`), classic snapshots and PDFs remain readable without the new flags. The direct `/student/course-preview` route retains the prior course-first flow. Classic academic rules and hybrid field guidance are **not** the fitted course model.
 
 ### Local flags (Windows CMD)
 
-For the new workflow **without** ML, set these in the same terminal **before** starting the server. Defaults remain off. Restart your own dev process if already running; do not launch a second copy on the same ports.
+On an already configured local installation, start Laragon MySQL, then run `npm run dev` once. The loopback-only development launcher enables the unified workflow and checks the trusted local five-field assets and Python imports. No manual flags are needed. The checkbox starts unchecked. Missing assets leave unranked browsing and planning available. Direct API and production starts do not get these defaults.
+
+For the workflow **without** ML capability, set these in the same terminal **before** starting the server. Do not launch a second copy on the same ports.
 
 ```cmd
 cd /d C:\laragon\www\EduPath
@@ -71,7 +73,7 @@ set "COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED=false"
 npm run dev
 ```
 
-For the optional five-field pilot, use the following instead, only with a trusted Python environment and matching private research evidence:
+Optional explicit overrides for an existing installation with old flags or a custom Python location (only with a trusted Python environment and matching private research evidence):
 
 ```cmd
 cd /d C:\laragon\www\EduPath

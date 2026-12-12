@@ -8,6 +8,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import PDFDocument from 'pdfkit';
+import {writeUnifiedReport} from './unifiedReport.js';
 import { writeCourseRoadmapReport } from './roadmapReport.js';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
@@ -183,6 +184,10 @@ app.get('/api/student/recommendations/:id/download', authenticate, allow('STUDEN
   const doc = new PDFDocument({ margin: 50 }); doc.pipe(res);
   doc.fontSize(22).text('EduPath Recommendation'); doc.moveDown();
   doc.fontSize(11).text('Student: ' + req.user.name).text('Student ID: ' + (req.user.studentProfile?.studentId || 'Not recorded')).text('Generated: ' + recommendation.createdAt.toISOString());
+  if (recommendation.decisionTrace?.unifiedRoadmap) {
+    writeUnifiedReport(doc,recommendation.decisionTrace.unifiedRoadmap,req.query.lang==='bm'?'bm':'en');
+    doc.end(); return;
+  }
   if (recommendation.decisionTrace?.courseRoadmap) {
     writeCourseRoadmapReport(doc, recommendation.decisionTrace.courseRoadmap); doc.end(); return;
   }
@@ -327,10 +332,13 @@ app.use((err, _req, res, _next) => {
 });
 return app;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+export function startApi(host) {
   const prisma = new PrismaClient();
   const app = createApp(prisma);
-  const server = app.listen(Number(process.env.PORT || 4000), () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
+  const server = app.listen(Number(process.env.PORT || 4000), host, () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
   const close = () => server.close(() => prisma.$disconnect().finally(() => process.exit(0)));
   process.once('SIGTERM', close); process.once('SIGINT', close);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  startApi();
 }

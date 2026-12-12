@@ -1,6 +1,7 @@
 import { previewCourseRecommendations } from './courseRecommendation.js';
 import { generateCourseRoadmap, saveCourseRoadmap } from './courseRoadmap.js';
 import { courseRankingEnabled } from './courseRanking.js';
+import { generateUnifiedRoadmap,saveUnifiedRoadmap } from './unifiedRoadmap.js';
 
 export const coursePreviewEnabled = (env = process.env) => env.COURSE_RECOMMENDATION_PREVIEW_ENABLED === 'true';
 
@@ -10,10 +11,14 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
       res.set('Cache-Control', 'private, no-store');
       if (enabled !== true) return res.status(404).json({ code: 'COURSE_PREVIEW_DISABLED', message: 'Course workflow is not enabled.' });
       try {
-        const result = await operation(db, req.user.id, req.body);
+        const run = req.body?.format==='unified-v1'
+          ? (path==='save'?saveUnifiedRoadmap:generateUnifiedRoadmap) : operation;
+        const result = await run(db, req.user.id, req.body);
+        if(req.body?.format==='unified-v1')return res.status(path==='save'&&!result.reused?201:200).json(result);
         res.status(path === 'save' && !result.reused ? 201 : 200).json(path === 'generate' ? { snapshot: result } : result);
       } catch (error) {
         if (error.code === 'P2034') return res.status(409).json({ message: 'Concurrent changes detected. Refresh and try again.' });
+        if(error.code?.startsWith('COURSE_PREVIEW_'))return res.status(error.status).json({code:error.code,message:error.message});
         throw error;
       }
     }));
@@ -22,7 +27,7 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
   // No second Vite flag and no academic/catalogue queries are needed.
   app.get('/api/student/course-recommendations/capabilities', authenticate, allow('STUDENT'), (_req, res) => {
     res.set('Cache-Control', 'private, no-store');
-    res.json({ enabled: enabled === true, ...(enabled === true && courseRankingEnabled() ? { experimentalRankingAvailable: true } : {}) });
+    res.json({ enabled: enabled === true, ...(enabled === true && courseRankingEnabled() ? { experimentalRankingAvailable: true, fiveFieldAvailable: process.env.COURSE_RECOMMENDATION_MODEL==='five-field-v1' } : {}) });
   });
   app.post('/api/student/course-recommendations/preview', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
     res.set('Cache-Control', 'private, no-store');

@@ -33,7 +33,7 @@ const limitations = [
   notice('COURSE_ACADEMIC_MAPPING_UNAVAILABLE', 'Course-specific academic preparation evidence has not yet been reviewed. No readiness category or suitability score is calculated.', 'Bukti persediaan akademik khusus kursus belum disemak. Tiada kategori kesediaan atau skor kesesuaian dikira.')
 ];
 
-async function resolveSelection(db, userId, input) {
+export async function resolveSelection(db, userId, input) {
   if (input.mode === 'CUSTOM') return { status: 'RESOLVED', field: input.selectedField, source: 'MANUAL', topFields: [], assessment: null };
   const attempt = await db.assessmentAttempt.findFirst({
     where: { userId, completedAt: { not: null }, questionnaireVersion: V2_VERSION },
@@ -61,7 +61,7 @@ async function resolveSelection(db, userId, input) {
     assessment: { attemptId: attempt.id, completedAt: attempt.completedAt, questionnaireVersion: V2_VERSION } };
 }
 
-function academicEvidence(rows) {
+export function academicEvidence(rows) {
   const issues = [], seen = new Set();
   const results = rows.map(row => {
     const validGrade = GRADES.includes(row.grade), code = row.subject?.code ?? null;
@@ -76,7 +76,7 @@ function academicEvidence(rows) {
     results, issues, interpretation: 'RECORDED_VALUES_ONLY', courseRelevance: 'NOT_YET_REVIEWED' };
 }
 
-function offeringReference(offering) {
+export function offeringReference(offering) {
   // Reuse catalogue fact resolution and applicable reference requirements, but
   // deliberately do not return flattened preparation targets or inferred links.
   const course = publicCourse(offering);

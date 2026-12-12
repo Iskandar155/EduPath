@@ -35,6 +35,13 @@ export function savedCourseDestination(snapshot) {
  return {programme:p,offering:o,field:snapshot.selection?.field??null};
 }
 export function historyOutsideScope(record) {
+ const unified=record?.decisionTrace?.unifiedRoadmap;
+ if(unified){
+  const field=unified.selection?.field;
+  return !isActiveStudentField(field)||unifiedProgrammes(unified).some(p=>
+   programmeSubfield({...p,id:p.programmeId,university:{universityCode:p.university?.code}})!==field||
+   !p.offerings?.length||p.offerings.some(o=>o.programmeId!==p.programmeId||!o.offeringId));
+ }
  const course=record?.decisionTrace?.courseRoadmap;
  if(course){
   const destination=savedCourseDestination(course);
@@ -54,3 +61,6 @@ export function historyOutsideScope(record) {
  return p?!studentProgrammeAllowed(p):Boolean(parent&&!supportedSubfields(parent).length);
 }
 export {reviewed as REVIEWED_PROGRAMME_SCOPE};
+export function unifiedProgrammes(s){
+ return [...s.postSpm.filter(p=>!p.routeOnly),...s.degrees,...(s.preferredExtra?[s.preferredExtra]:[])];
+}

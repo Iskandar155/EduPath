@@ -18,6 +18,7 @@ import { useAuth } from './auth';
 import { GRADES, subjectNameKey } from '../shared/academics.js';
 import CareerAssessment from './CareerAssessment.jsx';
 import EducationRoadmap from './EducationRoadmap.jsx';
+import {unifiedTitle} from './dashboardPresentation.js';
 import CoursePreview from './CoursePreview.jsx';
 import ProgrammeCatalogue from './ProgrammeCatalogue.jsx';
 import AdminRequirementManager from './AdminRequirementManager';
@@ -246,9 +247,10 @@ async function downloadPdf(path, token, name, show) {
   try { const blob = await api(path, { token }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name + '.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); } catch (error) { show(error.message, 'error'); }
 }
 function HistoryPage() {
+  const [language]=useEducationLanguage();
   const { token } = useAuth(); const [items, setItems] = useState(null); const [flash, show] = useFlash();
   useEffect(() => { api('/student/recommendations', { token }).then((d) => setItems(d.recommendations)).catch((e) => show(e.message, 'error')); }, [token]);
-  return <Shell role="STUDENT"><PageHeader title="Recommendation History" subtitle="Your previously generated plans and reports." /><Flash flash={flash} />{items === null ? <p>Loading history…</p> : items.length ? <section className="panel">{items.map((r) => <div className="list-row history-row" key={r.id}><div><strong>{r.decisionTrace?.courseRoadmap?.programme?.name || r.decisionTrace?.catalogueSnapshot?.programme?.name || r.programme?.name || 'Education plan'}</strong><small>{new Date(r.createdAt).toLocaleString('en-MY')}</small>{historyOutsideScope(r)&&<StudentScopeNotice historical/>}</div><NavLink to={'/student/roadmap/' + r.id}><Button variant="outline">View</Button></NavLink><Button variant="outline" onClick={() => downloadPdf('/student/recommendations/' + r.id + '/download', token, 'EduPath-' + r.id, show)}><Download />PDF</Button></div>)}</section> : <EmptyState title="No saved recommendations" text="Explore your options and save your first plan." action={<NavLink to="/student/roadmap"><Button>Open Education Roadmap</Button></NavLink>} />}</Shell>;
+  return <Shell role="STUDENT"><PageHeader title="Recommendation History" subtitle="Your previously generated plans and reports." /><Flash flash={flash} />{items === null ? <p>Loading history…</p> : items.length ? <section className="panel">{items.map((r) => <div className="list-row history-row" key={r.id}><div><strong>{r.decisionTrace?.unifiedRoadmap ? unifiedTitle(r.decisionTrace.unifiedRoadmap,language) : r.decisionTrace?.courseRoadmap?.programme?.name || r.decisionTrace?.catalogueSnapshot?.programme?.name || r.programme?.name || 'Education plan'}</strong><small>{new Date(r.createdAt).toLocaleString('en-MY')}</small>{historyOutsideScope(r)&&<StudentScopeNotice historical/>}</div><NavLink to={'/student/roadmap/' + r.id}><Button variant="outline">View</Button></NavLink><Button variant="outline" onClick={() => downloadPdf('/student/recommendations/' + r.id + '/download', token, 'EduPath-' + r.id, show)}><Download />PDF</Button></div>)}</section> : <EmptyState title="No saved recommendations" text="Explore your options and save your first plan." action={<NavLink to="/student/roadmap"><Button>Open Education Roadmap</Button></NavLink>} />}</Shell>;
 }
 function UniversitiesPage() {
   const location=useLocation(),code=new URLSearchParams(location.search).get('code');

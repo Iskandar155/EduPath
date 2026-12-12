@@ -21,7 +21,7 @@ import {historyOutsideScope,isActiveStudentField} from '../shared/studentScope.j
 import './assessment.css';
 import './roadmap.css';
 import { CourseChoices, useCoursePreviewCapability } from './CoursePreviewEntry';
-import { CoursePreview } from './CoursePreview';
+import UnifiedRoadmap from './UnifiedRoadmap';
 
 const featureNames={count:['Bilangan subjek','Subject count'],math:['Matematik','Mathematics'],science:['Sains','Science'],computing:['Asas Sains Komputer','Computing'],technical:['RBT','Design & Technology'],humanities:['Bahasa dan kemanusiaan','Languages & humanities'],creative:['Seni dan muzik','Arts & music'],stemMinimum:['Indeks terendah Matematik/Sains','Lower Mathematics/Science index'],scienceAboveMath:['Perbezaan indeks Sains − Matematik','Science − Mathematics index']};
 const levelNames={CERTIFICATE:['Sijil','Certificate'],PRE_DIPLOMA:['Pra-Diploma','Pre-Diploma'],DIPLOMA:['Diploma','Diploma'],FOUNDATION:['Asasi','Foundation'],MATRICULATION:['Matrikulasi','Matriculation'],STPM:['STPM / Tingkatan 6','STPM / Form 6']};
@@ -160,7 +160,7 @@ function RoadmapEntry(){
  if(!capability.enabled)return <CurrentRoadmap/>;
  const preview=search.get('workflow')==='course'&&['CUSTOM','ASSESSMENT'].includes(search.get('mode'));
  return <div className="career-module education-roadmap academic-journey" lang={language==='bm'?'ms':'en'}>
-  {preview?<CoursePreview capability={capability} onRetry={()=>setRetry(n=>n+1)}/>:<>
+  {preview?<UnifiedRoadmap key={search.get('mode')} mode={search.get('mode')} capability={capability}/>:<>
    <header className="career-header"><h1>{t('Peta Laluan Pendidikan','Education Roadmap')}</h1>
     <div className="career-language"><Languages size={18}/>{['bm','en'].map(l=>
      <button key={l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l.toUpperCase()}</button>)}</div>

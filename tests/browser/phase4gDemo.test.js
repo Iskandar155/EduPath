@@ -55,11 +55,14 @@ test('demo CMD launchers isolate UI/API/uploads; actual login and Custom without
   await page.getByRole('link', { name: 'Create Custom Roadmap', exact: true }).click();
   assert.equal(await page.getByRole('checkbox', { name: /Try experimental/ }).isChecked(), false);
   await page.getByRole('checkbox', { name: /Try experimental/ }).check();
-  const response = page.waitForResponse(r => r.url().endsWith('/preview') && r.status() === 200);
+  const response = page.waitForResponse(r => r.url().endsWith('/generate') && r.status() === 200);
   await page.getByLabel('Chosen field').selectOption('BUSINESS_STUDIES');
-  const { preview } = await (await response).json();
+  const { snapshot:preview } = await (await response).json();
   assert.equal(preview.selection.field, 'BUSINESS_STUDIES'); assert.equal(preview.ranking.modelInvoked, true);
-  await page.getByRole('heading', { name: 'Experimental recommendations (3/3)', exact: true }).waitFor();
+  await page.locator('[data-prediction]').nth(2).waitFor();
+  assert.equal(await page.locator('.journey-stage').count(),5);
+  assert.equal(preview.degrees.length,3);
+  assert.equal(preview.preference,null);
   mkdirSync('docs/phase4g', { recursive: true });
   await page.screenshot({ path: 'docs/phase4g/demo-custom.png', fullPage: true });
   for (const width of [390, 768, 1440]) {

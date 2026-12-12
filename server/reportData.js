@@ -1,7 +1,7 @@
 import {reportType,reportT,reportDate} from '../shared/reports.js';
 import {CATEGORY_NAMES} from '../shared/assessment.js';
 import {V2_VERSION,V2_FIELDS} from '../shared/assessmentV2.js';
-import {scopeName,savedCourseDestination,isActiveStudentField} from '../shared/studentScope.js';
+import {scopeName,savedCourseDestination,isActiveStudentField,unifiedProgrammes} from '../shared/studentScope.js';
 import {sourceBackedRequirements,qualificationRouteName} from '../shared/courseRoadmapPresentation.js';
 import {completedAssessmentWhere} from './studentDashboard.js';
 import {programmeCompleteness} from '../shared/catalogueCompleteness.js';
@@ -11,6 +11,17 @@ const arr=x=>Array.isArray(x)?x:[];
 const latest=rows=>{const by=new Map();for(const r of [...rows].sort((a,b)=>new Date(b.completedAt||b.createdAt)-new Date(a.completedAt||a.createdAt)||String(b.id).localeCompare(String(a.id),undefined,{numeric:true})))if(!by.has(r.userId))by.set(r.userId,r);return [...by.values()];};
 export function recommendationFacts(r){
  const trace=r.decisionTrace||{},snapshot=trace.roadmapSnapshot,plan=snapshot?.recommended,catalogue=trace.catalogueSnapshot||{};
+ if(trace.unifiedRoadmap){
+  const s=trace.unifiedRoadmap,programmes=unifiedProgrammes(s);
+  const destinations=programmes.flatMap(p=>p.offerings.filter(o=>o.programmeId===p.programmeId).map(o=>({
+   programmeId:p.programmeId,programmeName:p.name,level:p.level,offeringId:o.offeringId,campus:o.facts.campus,
+   universities:uniq([p.university?.code||p.provider?.code]),
+   qualificationRoutes:uniq(sourceBackedRequirements(o,p.university?.code||p.provider?.code,p.officialCode).map(r=>r.qualificationRoute))
+  })));
+  return {userId:r.userId,id:r.id,createdAt:r.createdAt,field:s.selection.field,packages:[],destinations,
+   degrees:uniq(s.degrees.map(p=>p.name)),diplomas:uniq(s.postSpm.filter(p=>p.level==='DIPLOMA').map(p=>p.name)),
+   pathways:uniq(s.postSpm.map(p=>p.name||p.level)),universities:uniq(programmes.map(p=>p.university?.code))};
+ }
  if(trace.courseRoadmap){
   const destination=savedCourseDestination(trace.courseRoadmap);
   const p=destination?.programme,o=destination?.offering,provider=p?.university?.code;
@@ -94,9 +105,9 @@ export function buildReportModel(report,filters,data,asOf=new Date().toISOString
   distribution('fields','Bidang roadmap','Roadmap fields',recent.map(fieldLabel));
   for(const [id,bm,en] of [['packages','Pakej subjek Tingkatan 4','Form 4 subject packages'],['pathways','Laluan selepas SPM','Post-SPM pathways'],['degrees','Program Sarjana Muda','Bachelor’s Degree programmes'],['universities','Universiti','Universities']])distribution(id,bm,en,recent.flatMap(r=>uniq(r[id])));
   table('recommendations','Cadangan terkini mengikut pelajar','Latest recommendations by student',[['Pelajar','Student'],['Bidang','Field'],['Pakej subjek','Subject packages'],['Laluan pendidikan','Education pathways'],['Program ijazah','Degree programmes']],recent.map(r=>[name(r.userId),fieldLabel(r),r.packages.join('; '),r.pathways.join('; '),r.degrees.join('; ')]));
-  const destinations=recent.filter(r=>r.offeringId);
+  const destinations=recent.flatMap(r=>r.destinations?.map(d=>({...d,userId:r.userId}))||(r.offeringId?[r]:[]));
   if(destinations.length){
-   const diplomas=destinations.flatMap(r=>r.diplomas);
+   const diplomas=recent.flatMap(r=>r.diplomas||[]);
    if(diplomas.length)distribution('diplomas','Program diploma','Diploma programmes',diplomas);
    table('destinations','Destinasi kursus tersimpan','Saved course destinations',
     [['Pelajar','Student'],['Program / Penawaran','Programme / Offering'],['Peringkat','Level'],['Universiti / Kampus','University / Campus'],['Laluan kelayakan','Qualification routes']],

@@ -47,6 +47,22 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   const optIn = page.getByRole('checkbox', { name: /Try experimental/ });
   assert.equal(await optIn.isChecked(), false);
   await optIn.check();
+  const generatedPlan = page.waitForResponse(r=>r.url().endsWith('/generate'));
+  await page.getByLabel('Chosen field').selectOption('COMPUTING');
+  const {snapshot:plan}=await (await generatedPlan).json();
+  assert.equal(plan.ranking.modelInvoked,true);
+  await page.locator('[data-prediction]').nth(2).waitFor();
+  assert.equal(await page.locator('.journey-stage').count(),5);
+  for(const width of [390,768,1440]){
+    await page.setViewportSize({width,height:1000});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
+  await page.getByRole('button',{name:'Bahasa Melayu'}).click();
+  await page.getByText('Kerjaya Masa Hadapan',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'English'}).click();
+  // Keep exercising the previous six-stage format through its compatibility URL.
+  await page.goto(base+'/student/course-preview?mode=CUSTOM');
+  await optIn.check();
   const waitPreview = () => page.waitForResponse(r => r.url().endsWith('/preview') && r.status() === 200).then(r => r.json()).then(r => r.preview);
   for (const field of fields) {
     const [p] = await Promise.all([waitPreview(), page.getByLabel('Chosen field').selectOption(field)]);

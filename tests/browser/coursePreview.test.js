@@ -8,6 +8,7 @@ import { createServer as createHttpServer } from 'node:http';
 import { once } from 'node:events';
 import { createServer as createViteServer } from 'vite';
 import { previewCourseRecommendations } from '../../server/courseRecommendation.js';
+import { generateUnifiedRoadmap } from '../../server/unifiedRoadmap.js';
 import { generateCourseRoadmap, saveCourseRoadmap } from '../../server/courseRoadmap.js';
 import { generateRoadmaps } from '../../server/roadmapEngine.js';
 import { scoreVersion } from '../../server/assessmentVersions.js';
@@ -47,6 +48,10 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
     if (url.pathname.endsWith('/roadmaps')) return reply({ snapshots: [] });
     if (/roadmaps\/(current|42)$/.test(url.pathname)) return reply({ roadmaps:classic });
     if (/course-recommendations\/(generate|save)$/.test(url.pathname)) {
+      if(req.postDataJSON().format==='unified-v1'){
+        const {db}=mockRepository({attempts:[mockAttempt('COMPUTING',['ICT'])],offerings});
+        return reply(await generateUnifiedRoadmap(db,101,req.postDataJSON()));
+      }
       const base = mockRepository({ attempts: [mockAttempt('COMPUTING')], offerings }).db;
       const db = { academicResult: base.academicResult, assessmentAttempt: base.assessmentAttempt, programmeOffering: base.programmeOffering,
         $queryRaw: async () => [{id:101}], recommendation: {findFirst: async ({where}) => saved.find(r=>r.decisionTrace.courseSaveKey===where.decisionTrace.equals), create: async ({data}) => {const row={id:1,...data};saved.push(row);return row;} } };
@@ -71,6 +76,10 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   await page.getByRole('radio',{name:'ICT',exact:true}).waitFor();
   assert.equal(await page.locator('.cp-ties input:checked').count(),0);
   assert.equal(await page.locator('.cp-card').count(),0);
+  await page.getByRole('radio',{name:'ICT',exact:true}).check();
+  await page.locator('.unified-plan').waitFor();
+  assert.equal(await page.locator('.journey-stage').count(),5);
+  assert.match(await page.locator('[data-layer=form3]').innerText(),/ICT/);
   await page.getByRole('link',{name:'Education Roadmap',exact:true}).click();
   await page.getByRole('link',{name:'Create Custom Roadmap'}).waitFor();
   assert.equal(requests.some(r=>r.path.startsWith('/api/student/roadmaps')),false);
@@ -81,6 +90,10 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   await page.setViewportSize({width:1440,height:1000});
   await page.getByRole('button',{name:'EN',exact:true}).click();
   await page.getByRole('link',{name:'Create Custom Roadmap'}).click();
+  await page.getByLabel('Chosen field').selectOption('COMPUTING');
+  await page.locator('.unified-plan').waitFor();
+  assert.equal(await page.locator('[data-layer=degrees] .cp-card').count(),3);
+  await page.goto(base+'/student/course-preview?mode=CUSTOM');
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
   await page.locator('.cp-card').nth(2).waitFor();
   assert.equal(await page.locator('.cp-card').count(), 3);

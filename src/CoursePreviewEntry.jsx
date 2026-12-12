@@ -10,7 +10,7 @@ export function useCoursePreviewCapability(token, retry = 0) {
     if (!token) { setValue({ loading: false, enabled: false, error: null }); return; }
     setValue({ loading: true, enabled: false, error: null });
     api('/student/course-recommendations/capabilities', { token })
-      .then(data => { if (active) setValue({ loading: false, enabled: data.enabled === true, experimentalRankingAvailable: data.experimentalRankingAvailable === true, error: null }); })
+      .then(data => { if (active) setValue({ loading: false, enabled: data.enabled === true, fiveFieldAvailable: data.fiveFieldAvailable === true, experimentalRankingAvailable: data.experimentalRankingAvailable === true, error: null }); })
       .catch(error => { if (active) setValue({ loading: false, enabled: false, error }); });
     return () => { active = false; };
   }, [token, retry]);

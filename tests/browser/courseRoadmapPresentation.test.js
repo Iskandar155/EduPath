@@ -43,7 +43,7 @@ test('Phase 4E.1: real Data Engineering content, route links, disclosures, EN/BM
       return reply({ message: 'Unexpected fixture request' }, 404);
     } catch (e) { return reply({ message: e.message }, e.status || 500); }
   });
-  await page.goto(`http://127.0.0.1:${server.address().port}/student/roadmap?workflow=course&mode=CUSTOM`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/student/course-preview?mode=CUSTOM`);
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
   await page.getByRole('button', { name: 'Select this course', exact: true }).click();
   await page.getByLabel('Select campus offering').selectOption('376');

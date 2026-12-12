@@ -1,0 +1,187 @@
+import {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
+import {ArrowDown} from 'lucide-react';
+import {api} from './api';
+import {useAuth} from './auth';
+import {useEducationLanguage} from './useEducationLanguage';
+import {ACTIVE_STUDENT_FIELDS, scopeName} from '../shared/studentScope.js';
+import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
+import {OfferingDetails, experimentLabel, evidenceName} from './CoursePreview';
+import JourneyStage from './JourneyStage';
+import './unified-roadmap.css';
+
+function Offering({p,o,t,preference,onPrefer}) {
+  const [open,setOpen]=useState(false);
+  const preferred=preference?.programmeId===p.programmeId && preference.offeringId===o.offeringId;
+  const ml=p.experimental?.recommendedOfferingId===o.offeringId ? p.experimental : null;
+  const source=officialCourseSource(o.source?.url,p.university?.code||p.provider?.code);
+  return <section className="ur-offer" data-offer={o.offeringId} id={'offer-'+o.offeringId}>
+    <strong>{o.facts.campus || t('Kampus tidak dinyatakan','Campus unspecified')} · #{o.offeringId}</strong>
+    <small>{[o.facts.studyMode,o.academicSession].filter(Boolean).join(' · ')}</small>
+    <small>{evidenceName(o.verificationStatus,t)} {source && <a href={source} target="_blank" rel="noreferrer">{t('Sumber','Source')}</a>}</small>
+    {ml?.ranked && <div className="cp-notice" data-prediction={ml.label}>
+      <strong>{experimentLabel(ml.label,t)}</strong>
+      {ml.equalPredictionCount>1 && <p>{t('Seri dengan program lain. Susunan bukan kelebihan.','Tied with another programme. Display order is not a preference.')}</p>}
+      <small>{ml.relevantRecordedGrades.map(g=>g.subject+': '+g.grade).join(' · ')}</small>
+    </div>}
+    <details onToggle={e=>setOpen(e.currentTarget.open)}>
+      <summary>{t('Butiran dan syarat','Details and requirements')} ({o.requirements.length})</summary>
+      {open && <OfferingDetails course={p} offering={o} t={t}/>}
+    </details>
+    {onPrefer ? <button type="button" className="cp-button" aria-pressed={preferred}
+      onClick={()=>onPrefer(preferred?null:{programmeId:p.programmeId,offeringId:o.offeringId})}>
+      {preferred?t('Buang pilihan','Remove preference'):t('Jadikan pilihan','Mark as preferred')}</button>
+      : preferred && <strong>{t('Pilihan saya','My preference')}</strong>}
+  </section>;
+}
+
+function revealOffering(id){
+  const item=document.getElementById('offer-'+id);
+  const group=item?.closest('.ur-others');
+  if(group)group.open=true;
+  if(item)item.querySelector('details').open=true;
+}
+
+function Options({items,degrees,t,preference,onPrefer}) {
+  return <div className="cp-courses">{items.map(p=>{
+    const level=p.level==='BACHELOR_DEGREE'?t('Sarjana muda','Bachelor degree'):qualificationRouteName(p.level,t);
+    if(p.routeOnly){
+      const r=p.reference, degree=degrees.find(d=>d.programmeId===r.programmeId);
+      return <article className="cp-card" key={p.level}>
+        <h4>{level}</h4>
+        <p>{t('Laluan kelayakan sahaja. Lihat syarat ijazah di bawah:','Qualification route only. See the degree requirements below:')} <a href={'#offer-'+r.offeringId} onClick={()=>revealOffering(r.offeringId)}>{degree.name} · #{r.offeringId}</a></p>
+        <small>{t('Tiada institusi atau syarat masuk tersendiri disahkan untuk laluan ini.','No separate provider or entry conditions confirmed for this route.')}</small>
+        <small>{evidenceName(r.verified?'VERIFIED':'PENDING',t)}</small>
+        {r.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{t('Sumber','Source')} {i+1}</a>)}
+      </article>;
+    }
+    const main=p.offerings.find(o=>p.experimental?.recommendedOfferingId===o.offeringId)||p.offerings[0];
+    const others=p.offerings.filter(o=>o!==main);
+    const offer=o=><Offering key={o.offeringId} {...{p,o,t,preference,onPrefer}}/>;
+    return <article key={p.programmeId} data-course-id={p.programmeId} className={'cp-card'+(preference?.programmeId===p.programmeId?' cp-selected':'')}>
+      <small className="cp-university">{level} · {p.university?.code||p.provider?.name} {p.officialCode}</small>
+      <h4>{p.name}</h4>
+      {offer(main)}
+      {others.length>0 && <details className="ur-others" open={others.some(o=>o.offeringId===preference?.offeringId)}>
+        <summary>{t('Penawaran lain','Other offerings')} ({others.length})</summary>
+        {others.map(offer)}
+      </details>}
+    </article>;
+  })}</div>;
+}
+
+export function UnifiedJourney({snapshot:s,t,explore=[],preference=s.preference,onPrefer}) {
+  const props={t,preference,onPrefer,degrees:s.degrees};
+  const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
+  const chosen=[...s.postSpm,...s.degrees,...explore,s.preferredExtra].find(p=>preference && p?.programmeId===preference.programmeId);
+  const ranked=s.degrees.some(p=>p.experimental?.ranked);
+  return <article className="journey-plan unified-plan">
+    <JourneyStage step={1} title={t('Tingkatan 3','Form 3')} layer="form3">
+      <h4>{scopeName(s.selection.field,t('bm','en'))} · {s.request.mode==='CUSTOM'?t('Pilihan sendiri','Custom selection'):t('Penilaian Kerjaya','Career Assessment')}</h4>
+      <p>{s.academicEvidence.results.map(g=>(g.subjectName||g.subjectCode||'—')+': '+(g.grade||'—')).join('  ·  ')||t('Belum ada gred.','No grades recorded.')}</p>
+      <small>{t('Ini bukan keputusan SPM atau penilaian kelayakan.','These are not SPM results or an admission assessment.')}</small>
+    </JourneyStage>
+    <ArrowDown className="journey-arrow" aria-hidden/>
+    <JourneyStage step={2} title={t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation')} layer="preparation">
+      {subjects.length?<><strong>{subjects.join(' · ')}</strong>
+        <p>{t('Subjek ini disebut dalam syarat SPM, termasuk pilihan alternatif. Bincang pilihan sekolah dengan guru dan semak syarat setiap program.','These subjects appear in SPM conditions, including alternatives. Ask your teacher about school options and check each programme separately.')}</p></>
+        :<p>{t('Maklumat subjek berstruktur belum tersedia. Semak syarat di bawah bersama guru.','Structured subject guidance is unavailable. Review the conditions below with a teacher.')}</p>}
+    </JourneyStage>
+    <ArrowDown className="journey-arrow" aria-hidden/>
+    <JourneyStage step={3} title={t('Selepas SPM · Sehingga 3 pilihan','Post-SPM · Up to 3 options')} layer="postSpm">
+      <p>{t('Pilihan alternatif tanpa ranking, bukan langkah wajib. Tiada jaminan laluan ke mana-mana ijazah atau pemindahan kredit.','Unranked planning alternatives, not compulsory steps. Progression to a particular degree and credit transfer are not guaranteed.')}</p>
+      {s.postSpm.length<3 && <small>{t('Bukti katalog tidak mencukupi untuk tiga pilihan.','Insufficient catalogue evidence for three options.')}</small>}
+      <Options items={s.postSpm} {...props}/>
+    </JourneyStage>
+    <ArrowDown className="journey-arrow" aria-hidden/>
+    <JourneyStage step={4} title={t('Sarjana Muda · Sehingga 3 program','Degree · Up to 3 programmes')} layer="degrees">
+      {ranked?<p>{t('Eksperimen FYP: andaian subjek dan label sintetik bagi 13 penawaran sahaja. Ramalan khusus untuk kampus bertanda, bukan syarat rasmi atau keputusan kemasukan.','FYP experiment: subject assumptions and synthetic labels for only 13 offerings. Predictions apply only to marked offerings, not official requirements or admission decisions.')}</p>
+        :<p>{s.ranking && t('Tiada ramalan: semak gred, liputan dan ketersediaan model. ','No predictions: check grades, coverage and model availability. ')}{t('Rujukan katalog tanpa ranking akademik.','Catalogue references without academic ranking.')}</p>}
+      {s.degrees.length<3 && <small>{t('Kurang daripada tiga program mempunyai bukti atau ramalan untuk paparan ini.','Fewer than three programmes have evidence or predictions for this view.')}</small>}
+      <Options items={s.degrees} {...props}/>
+    </JourneyStage>
+    <ArrowDown className="journey-arrow" aria-hidden/>
+    <JourneyStage step={5} title={t('Kerjaya Masa Hadapan','Future Career')} layer="careers">
+      {s.careers.length?<><p>{t('Contoh sahaja, bukan jaminan pekerjaan.','Examples only, not guaranteed employment.')}</p>
+        <ul>{s.careers.map((c,i)=><li key={i}><a href={c.sourceUrl} target="_blank" rel="noreferrer">{c.name}</a> · {c.programmeName}</li>)}</ul></>
+        :<p>{t('Contoh kerjaya bersumber belum tersedia untuk ijazah ini.','Sourced career examples are unavailable for these degrees.')}</p>}
+    </JourneyStage>
+    {!!explore.length && <details className="cp-browse"><summary>{t('Teroka pilihan lain tanpa ranking','Explore other unranked options')} ({explore.length})</summary>
+      <Options items={explore} {...props}/>
+    </details>}
+    {s.preferredExtra && <Options items={[s.preferredExtra]} {...props}/>}
+    {chosen && <p className="cp-notice">{t('Pilihan saya','My preference')}: {chosen.name} · {chosen.offerings.find(o=>o.offeringId===preference.offeringId)?.facts.campus} #{preference.offeringId}</p>}
+  </article>;
+}
+
+function SavePlan({snapshot,explore,t,token}) {
+  const [preference,prefer]=useState(null),[saving,setSaving]=useState(false);
+  const [saved,setSaved]=useState(null),[error,setError]=useState(null);
+  async function save() {
+    if(saving||saved)return;
+    setSaving(true);setError(null);
+    try{
+      const result=await api('/student/course-recommendations/save',{token,method:'POST',
+        body:{format:snapshot.version,request:snapshot.request,revision:snapshot.revision,preference}});
+      setSaved(result.id);
+    }catch(e){setError(e.status||500);}
+    finally{setSaving(false);}
+  }
+  return <>
+    <UnifiedJourney {...{snapshot,explore,t,preference}} onPrefer={saving?null:p=>{prefer(p);setSaved(null);setError(null);}}/>
+    <div className="career-actions">
+      <button className="cp-button" disabled={saving||!!saved} onClick={save}>{saving?t('Menyimpan…','Saving…'):t('Simpan Roadmap','Save Roadmap')}</button>
+      {saved?<Link to={'/student/roadmap/'+saved}>{t('Disimpan · Buka pelan dan PDF','Saved · Open plan and PDF')}</Link>
+        :<small>{t('Pilihan program tidak wajib.','A preferred programme is optional.')}</small>}
+    </div>
+    {error && <p role="alert">{error===409?t('Bukti berubah. Jana semula.','Evidence changed. Generate again.'):t('Gagal menyimpan. Cuba lagi.','Could not save. Please retry.')}</p>}
+  </>;
+}
+
+export default function UnifiedRoadmap({mode,capability}){
+  const {token}=useAuth(),[language,setLanguage]=useEducationLanguage();
+  const t=(bm,en)=>language==='bm'?bm:en,custom=mode==='CUSTOM';
+  const [field,setField]=useState(''),[opt,setOpt]=useState(false),[reload,refresh]=useState(0);
+  const [result,setResult]=useState(null);
+  const key=JSON.stringify([mode,field,opt,reload]);
+  useEffect(()=>{
+    if(custom&&!field)return;
+    let active=true;
+    const request={mode,experimentalRanking:opt,...(field?{selectedField:field}:{})};
+    api('/student/course-recommendations/generate',{token,method:'POST',body:{format:'unified-v1',request}})
+      .then(data=>{if(active)setResult({key,...data});})
+      .catch(()=>{if(active)setResult({key,status:'ERROR'});});
+    return ()=>{active=false;};
+  },[key,token,custom,mode,field,opt,reload]);
+  const data=result?.key===key?result:null;
+  const selection=data?.snapshot?.selection||data?.selection;
+  return <div className="course-preview" lang={t('ms','en')}>
+    <header className="cp-header"><h1>{t('Peta Laluan Pendidikan','Education Roadmap')}</h1>
+      <div className="cp-languages">{['bm','en'].map(l=><button key={l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l==='bm'?'Bahasa Melayu':'English'}</button>)}</div>
+    </header>
+    <Link to="/student/roadmap">{t('Kembali ke Peta Laluan Pendidikan','Back to Education Roadmap')}</Link>
+    <section className="cp-controls">
+      <h2>{custom?t('Bina Roadmap Sendiri','Create Custom Roadmap'):t('Daripada Penilaian Kerjaya','From Career Assessment')}</h2>
+      {custom && <label>{t('Bidang pilihan','Chosen field')}
+        <select value={field} onChange={e=>setField(e.target.value)}>
+          <option value="">{t('Pilih bidang','Choose a field')}</option>
+          {ACTIVE_STUDENT_FIELDS.map(f=><option key={f} value={f}>{scopeName(f,language)}</option>)}
+        </select>
+      </label>}
+      {!custom && selection?.topFields.length>1 && <fieldset className="cp-ties">
+        <legend>{t('Minat tertinggi seri. Pilih satu bidang.','Equally highest-interest fields. Choose one.')}</legend>
+        {selection.topFields.map(f=><label key={f}><input type="radio" name="interest-tie" checked={field===f} onChange={()=>setField(f)}/>{scopeName(f,language)}</label>)}
+      </fieldset>}
+      {capability.fiveFieldAvailable && <label className="ur-check"><input type="checkbox" checked={opt} onChange={e=>setOpt(e.target.checked)}/>
+        {t('Cuba ranking Decision Tree eksperimen untuk ijazah sahaja','Try experimental Decision Tree ranking for degrees only')}</label>}
+      <button className="cp-button" disabled={custom&&!field} onClick={()=>{if(!custom&&data?.status==='ERROR')setField('');refresh(n=>n+1);}}>
+        {t('Jana Roadmap','Generate Roadmap')}</button>
+    </section>
+    {!data && (!custom||field) && <p role="status">{t('Menjana…','Generating…')}</p>}
+    {data?.status==='ERROR' && <p role="alert">{t('Tidak dapat menjana pelan. Cuba jana semula.','Unable to generate a plan. Please try again.')}</p>}
+    {['ASSESSMENT_REQUIRED','ASSESSMENT_UNAVAILABLE'].includes(data?.status) && <p className="cp-notice">
+      {data.status==='ASSESSMENT_REQUIRED'?t('Lengkapkan Penilaian Kerjaya untuk mod ini. Anda masih boleh menggunakan mod pilihan sendiri.','Complete your Career Assessment for this mode. You can still use Custom mode.'):t('Keputusan tidak lengkap atau tidak sah. Ambil penilaian semula.','Incomplete or invalid result. Retake your assessment.')}
+      {' '}<Link to="/student/career-assessment">{t('Penilaian Kerjaya','Career Assessment')}</Link></p>}
+    {data?.snapshot && <SavePlan key={key} snapshot={data.snapshot} explore={data.explore} t={t} token={token}/>}
+  </div>;
+}

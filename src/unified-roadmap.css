@@ -1,0 +1,15 @@
+.unified-plan,.unified-plan * {min-width:0;overflow-wrap:anywhere}
+.unified-plan .cp-courses {margin-top:.85rem;gap:.75rem}
+.unified-plan .cp-card {padding:.85rem;gap:.4rem;grid-template-columns:minmax(0,1fr)}
+.unified-plan h4 {margin:0;font-size:.98rem;line-height:1.45;color:#183b65}
+.unified-plan .ur-offer {display:grid;gap:.45rem;border-top:1px solid #dce7ee;padding-top:.7rem}
+.unified-plan .ur-offer summary {cursor:pointer;color:#155783}
+.unified-plan .ur-offer small:empty {display:none}
+.unified-plan .ur-offer {scroll-margin-top:6rem}
+.unified-plan .ur-offer:target {outline:2px solid #23899b;outline-offset:4px}
+.unified-plan .ur-others > summary {cursor:pointer;font-weight:600}
+.unified-plan .ur-offer .cp-button {font-size:.85rem;padding:.55rem}
+.unified-plan .cp-card:has(.ur-offer>details[open]) {grid-column:1/-1}
+.course-preview .cp-controls .ur-check {display:flex;align-items:center;gap:.6rem;margin:1rem 0}
+.course-preview .ur-check input {width:1.1rem;height:1.1rem;flex:none}
+@media(max-width:800px){.unified-plan .cp-courses {grid-template-columns:minmax(0,1fr)}}

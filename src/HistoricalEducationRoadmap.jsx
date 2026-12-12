@@ -15,6 +15,7 @@ import StudentScopeNotice from './StudentScopeNotice';
 import {catalogueFacts} from '../shared/catalogueCompleteness.js';
 import {historyOutsideScope,supportedSubfields,scopeName,studentProgrammeAllowed} from '../shared/studentScope.js';
 import StudentProgrammeCard from './StudentProgrammeCard';
+import {UnifiedJourney} from './UnifiedRoadmap';
 import CourseAnchoredJourney from './CourseAnchoredJourney';
 
 export default function EducationRoadmap() {
@@ -51,7 +52,7 @@ export default function EducationRoadmap() {
   function generate() { navigate('/student/roadmap'); }
   async function download() {
     try {
-      const blob = await api('/student/recommendations/' + saved.id + '/download', { token });
+      const blob = await api('/student/recommendations/' + saved.id + '/download' + (saved.decisionTrace?.unifiedRoadmap?'?lang='+language:''), { token });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `EduPath-${saved.id}.pdf`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -67,6 +68,15 @@ export default function EducationRoadmap() {
     ['roadmap-programmes', t('Sarjana Muda', "Bachelor's Degree")],
     ...(model.careers.length ? [['roadmap-careers', t('Pilihan kerjaya', 'Career options')]] : [])
   ];
+  if (saved?.decisionTrace?.unifiedRoadmap) return <div className="career-module education-roadmap academic-journey course-preview" lang={language==='bm'?'ms':'en'}>
+    <header className="cp-header"><h1>{t('Peta Laluan Pendidikan','Education Roadmap')} · {date(saved.createdAt)}</h1>
+      <div className="cp-languages">{['bm','en'].map(l=><button key={l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l.toUpperCase()}</button>)}</div>
+      <button className="button outline" onClick={download}>PDF</button>
+      <Link to="/student/history">{t('Sejarah Cadangan','Recommendation History')}</Link>
+    </header>
+    {error && <p role="alert">{t('PDF tidak dapat dimuat turun.','PDF download failed.')}</p>}
+    <UnifiedJourney snapshot={saved.decisionTrace.unifiedRoadmap} t={t}/>
+  </div>;
   if (saved?.decisionTrace?.courseRoadmap) return <div className="career-module education-roadmap academic-journey"><div className="career-language"><button onClick={()=>setLanguage('bm')}>BM</button><button onClick={()=>setLanguage('en')}>EN</button></div><button className="button outline" onClick={download}>PDF</button><CourseAnchoredJourney snapshot={saved.decisionTrace.courseRoadmap} t={t} saved/></div>;
   if (saved?.decisionTrace?.roadmapSnapshot) return <Navigate to={'/student/roadmap?plan='+saved.id} replace/>;
   return <div className="career-module education-roadmap" lang={language === 'bm' ? 'ms' : 'en'}>

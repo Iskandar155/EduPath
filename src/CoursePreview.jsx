@@ -17,7 +17,7 @@ const fieldLabels = { campus: ['Kampus', 'Campus'], duration: ['Tempoh', 'Durati
   applicationUrl: ['Pautan permohonan', 'Application link'], applicationMethod: ['Cara permohonan', 'Application method'],
   applicationPeriod: ['Tempoh permohonan', 'Application period'], applicationInstructions: ['Panduan permohonan', 'Application instructions'] };
 const levelName = (level, t) => level === 'DIPLOMA' ? 'Diploma' : t('Sarjana muda', 'Bachelor degree');
-const experimentLabel = (value, t) => ({
+export const experimentLabel = (value, t) => ({
   HIGHER_RECORDED_FOUNDATION: t('Asas direkodkan lebih tinggi — eksperimen', 'Higher recorded foundation — experimental'),
   MIXED_FOUNDATION: t('Asas bercampur — eksperimen', 'Mixed foundation — experimental'),
   PREPARATION_FOCUS: t('Fokus persediaan — eksperimen', 'Preparation focus — experimental'),
@@ -25,7 +25,7 @@ const experimentLabel = (value, t) => ({
   DEVELOPING_FOUNDATION: t('Asas sedang berkembang — eksperimen FYP', 'Developing foundation — FYP experiment'),
   PREPARATION_PRIORITY: t('Keutamaan persediaan — eksperimen FYP', 'Preparation priority — FYP experiment')
 }[value] || t('Belum boleh diranking', 'Not currently rankable'));
-function evidenceName(status, t) {
+export function evidenceName(status, t) {
   return status === 'VERIFIED_REFERENCE' || status === 'VERIFIED' ? t('Rujukan disahkan dalam katalog', 'Reference verified in catalogue')
     : status === 'MISSING' ? t('Belum tersedia', 'Not available') : t('Rujukan — belum disahkan sepenuhnya', 'Reference — not fully verified');
 }
@@ -86,7 +86,7 @@ function OfferingFacts({ offering: o, t }) {
     <p>{t('Sesi rujukan', 'Reference session')}: {o.academicSession || t('Tidak dinyatakan — bukan pengesahan pengambilan semasa', 'Unspecified — not current-intake confirmation')}</p>
   </div>;
 }
-function OfferingDetails({ offering: o, course, t }) {
+export function OfferingDetails({ offering: o, course, t }) {
   return <section className="cp-offering" data-offering-id={o.offeringId}>
       <OfferingFacts offering={o} t={t}/>
       <p className="cp-status">{evidenceName(o.verificationStatus, t)}</p>
@@ -95,7 +95,7 @@ function OfferingDetails({ offering: o, course, t }) {
         <p>{t('Laluan kelayakan berikut ialah alternatif, bukan syarat yang perlu digabungkan. Ini bukan keputusan kelayakan masuk anda.', 'The following qualification routes are alternatives, not conditions to combine. This is not your admission eligibility decision.')}</p>
         {o.requirements?.length ? o.requirements.map(r => <div key={r.id} data-requirement-route={r.qualificationRoute}>
           <h4>{r.qualificationRoute} · {evidenceName(r.verificationStatus, t)}</h4>
-          <RequirementRecord requirement={r} provider={course.university?.code} t={t} />
+          <RequirementRecord requirement={r} provider={course.university?.code || course.provider?.code} t={t} />
         </div>) : <p>{t('Syarat kemasukan belum tersedia.', 'Entry requirements are not available.')}</p>}
       </details>
     </section>;

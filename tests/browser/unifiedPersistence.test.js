@@ -1,0 +1,109 @@
+// Requires a dedicated disposable database and a dev server using that marker.
+// Refuse writes unless the random fixture login and marker-specific JWT match.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import { dirname,join } from 'node:path';
+import jwt from 'jsonwebtoken';
+import { readIsolation,connectIsolation } from '../../scripts/phase4g-isolation.mjs';
+
+const marker=process.env.EDUPATH_5C_ISOLATION;
+test('unified: isolated local dev, authenticated save, retry, read, history, PDF and ownership',
+  {skip:!marker,timeout:150000},async t=>{
+  const config=readIsolation(marker);
+  assert.ok(config.ready);
+  const db=await connectIsolation(config);
+  t.after(()=>db.$disconnect());
+  const base='http://127.0.0.1:5173';
+  const tokens=[];
+  for(const {id,email,password} of config.accounts.slice(0,2)){
+    assert.ok(email.endsWith('@example.invalid'));
+    const response=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    assert.equal(response.status,200);
+    const {token}=await response.json();
+    assert.equal(Number(jwt.verify(token,config.jwtSecret).sub),id);
+    tokens.push(token);
+  }
+  const call=(path,body,i=0)=>fetch(base+'/api/student/'+path,{
+    headers:{Authorization:'Bearer '+tokens[i],'Content-Type':'application/json'},
+    ...(body?{method:'POST',body:JSON.stringify(body)}:{})
+  });
+  const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');
+  const browser=await chromium.launch({headless:true,channel:'msedge'});
+  t.after(()=>browser.close());
+  const page=await browser.newPage();
+  page.setDefaultTimeout(60000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(token=>{
+    sessionStorage.setItem('edupath-token',token);
+    localStorage.setItem('edupath-assessment-language','en');
+  },tokens[0]);
+  await page.goto(base+'/student/roadmap');
+  await page.getByRole('link',{name:'Create Custom Roadmap'}).click();
+  const checkbox=page.getByRole('checkbox',{name:/Try experimental/});
+  assert.equal(await checkbox.isChecked(),false);
+  await checkbox.check();
+  const generated=page.waitForResponse(r=>r.url().endsWith('/generate'));
+  await page.getByLabel('Chosen field').selectOption('COMPUTING');
+  const {snapshot}=await (await generated).json();
+  assert.equal(snapshot.ranking.modelInvoked,true);
+  assert.equal(snapshot.degrees.length,3);
+  await page.locator('[data-prediction]').nth(2).waitFor();
+  await page.locator('[data-layer=postSpm] a[href^="#offer-"]').first().click();
+  const conditions=page.locator('.ur-offer:target .cp-requirements');
+  await conditions.locator('summary').first().click();
+  await conditions.locator('[data-requirement-route]').first().waitFor();
+  for(const width of [390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
+  const saving=page.waitForResponse(r=>r.url().endsWith('/save'));
+  await page.getByRole('button',{name:'Save Roadmap'}).click();
+  const savedResponse=await saving;
+  assert.ok(savedResponse.ok(),'save status '+savedResponse.status());
+  const {id}=await savedResponse.json();
+  const original=await db.recommendation.findUnique({where:{id}});
+  assert.equal(original.programmeId,null);
+  assert.equal(original.userId,config.accounts[0].id);
+  assert.deepEqual(original.decisionTrace.unifiedRoadmap,snapshot);
+  const body={format:snapshot.version,request:snapshot.request,revision:snapshot.revision,preference:null};
+  const repeated=await (await call('course-recommendations/save',body)).json();
+  assert.equal(repeated.reused,true);
+  assert.equal(repeated.id,id);
+  const path='recommendations/'+id;
+  for(const suffix of ['','/download'])assert.equal((await call(path+suffix,null,1)).status,404);
+  await page.getByRole('link',{name:/Saved · Open/}).click();
+  await page.locator('.unified-plan').waitFor();
+  assert.equal(await page.locator('.journey-stage').count(),5);
+  assert.equal(await page.locator('.ur-offer button').count(),0);
+  await page.goto(base+'/student/history');
+  await page.locator('.history-row').first().waitFor();
+  await page.locator('.history-row a[href="/student/roadmap/'+id+'"]').click();
+  await page.locator('.unified-plan').waitFor();
+  for(const lang of ['en','bm']){
+    const pdf=await call(path+'/download?lang='+lang);
+    assert.equal(pdf.status,200);
+    const bytes=Buffer.from(await pdf.arrayBuffer());
+    assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+    writeFileSync(join(dirname(marker),'synthetic-roadmap-'+lang+'.pdf'),bytes);
+  }
+  assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
+  await page.goto(base+'/student/roadmap?workflow=course&mode=CUSTOM');
+  await page.getByLabel('Chosen field').selectOption('COMPUTING');
+  await page.locator('.cp-browse > summary').click();
+  const option=page.locator('.cp-browse .ur-offer').first();
+  const offeringId=Number(await option.getAttribute('data-offer'));
+  await option.getByRole('button',{name:'Mark as preferred'}).click();
+  const saveExtra=page.waitForResponse(r=>r.url().endsWith('/save'));
+  await page.getByRole('button',{name:'Save Roadmap'}).click();
+  const extra=await (await saveExtra).json();
+  assert.equal(extra.snapshot.preferredExtra.offerings[0].offeringId,offeringId);
+  assert.equal(extra.snapshot.preference.offeringId,offeringId);
+  assert.notEqual(extra.id,id);
+  await page.getByRole('link',{name:/Saved · Open/}).click();
+  await page.locator('[data-offer="'+offeringId+'"]').waitFor();
+  assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
+  assert.deepEqual(errors,[]);
+});

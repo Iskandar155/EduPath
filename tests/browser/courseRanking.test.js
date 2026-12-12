@@ -37,7 +37,7 @@ test('experimental browser: real model, opt-in, exact offering, exploration, BM/
   if(url.pathname.endsWith('/generate'))return reply({snapshot:await generateCourseRoadmap(db,101,req.postDataJSON())});
   return reply({message:'Unexpected mock request'},404);
  });
- await page.goto(`http://127.0.0.1:${server.address().port}/student/roadmap?workflow=course&mode=CUSTOM`);
+ await page.goto(`http://127.0.0.1:${server.address().port}/student/course-preview?mode=CUSTOM`);
  const toggle=page.getByRole('checkbox',{name:/Try experimental/});await toggle.waitFor();assert.equal(await toggle.isChecked(),false);
  await page.getByLabel('Chosen field').selectOption('BUSINESS_STUDIES');await page.getByLabel('Destination level').selectOption('DIPLOMA');
  await page.locator('.cp-card').first().waitFor();await toggle.check();
