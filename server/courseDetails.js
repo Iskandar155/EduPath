@@ -1,3 +1,4 @@
+import {campusReference} from '../shared/coverageEvidence.js';
 import { z } from 'zod';
 import { QUALIFICATION_ROUTES } from '../shared/qualificationRoutes.js';
 import { hash, offeringInclude, PROVIDERS, LEVELS } from './catalogue.js';
@@ -62,6 +63,8 @@ export function publicCourse(o,academics=[]) {
     facts[key]=entry ? entry.value : value;
     if(entry?.provenance)provenance[key]=entry.provenance;
   }
+  const campus=campusReference(o);
+  if(campus){facts.campus=campus.value;provenance.campus=campus.provenance;}
   const routeOrder=QUALIFICATION_ROUTES;
   const requirements=displayRequirements(o).sort((a,b)=>
     routeOrder.indexOf(a.qualificationRoute)-routeOrder.indexOf(b.qualificationRoute)||

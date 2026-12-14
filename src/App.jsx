@@ -1,3 +1,4 @@
+import CoveragePanel from './CoveragePanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -330,7 +331,7 @@ function AdminResourcePage({resource}) {
   return <Shell role="ADMIN"><PageHeader title={tr(config.title)} subtitle={section?t(...section.description):t('Lihat dan urus akaun pelajar.','View and manage student accounts.')} action={<Button onClick={()=>setModal({})}><Plus/>{tr('Add New')} {tr(config.label)}</Button>}/>
     <Flash flash={flash}/>{error&&<div role="alert" className="form-error">{error} <Button variant="outline" onClick={refresh}>{tr('Retry')}</Button></div>}
     <section className="four-stats">{config.stats.map(([label,,Icon,tone],i)=><StatCard key={label} icon={Icon} label={tr(label)} value={statistics[i]??'—'} tone={tone}/>)}</section>
-    {resource==='programmes'&&<ProgrammeTools/>}
+    {resource==='programmes'&&<><ProgrammeTools/><CoveragePanel key={reload}/></>}
     <section className="admin-table-card panel"><div className="filters">
       <label className="search-input"><Search/><input type="search" aria-label={tr('Search')} value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}} placeholder={t('Cari nama atau kod…','Search name or code…')}/></label>
       <select aria-label={tr('Status')} value={status} onChange={e=>{setStatus(e.target.value);setPage(1);}}><option value="">{tr('All Statuses')}</option><option value="ACTIVE">{tr('Active')}</option><option value="INACTIVE">{tr('Inactive')}</option></select>

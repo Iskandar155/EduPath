@@ -23,7 +23,9 @@ test('five reversible display keys do not redefine the six-category classifier',
  assert.deepEqual(supportedSubfields('TECHNOLOGY'),['COMPUTING','ICT']);assert.deepEqual(supportedSubfields('BUSINESS'),['BUSINESS_STUDIES','ACCOUNTING']);assert.deepEqual(supportedSubfields('ENGINEERING'),['ENGINEERING']);
 });
 test('reviewed identity is required; broad labels and ambiguous awards never infer a mapping',()=>{
- assert.equal(new Set(REVIEWED_PROGRAMME_SCOPE.map(p=>p.id)).size,135);assert.equal(REVIEWED_PROGRAMME_SCOPE.filter(p=>p.field!=='ENGINEERING').length,62);
+ const original=REVIEWED_PROGRAMME_SCOPE.filter(p=>!p.sources);
+ assert.equal(original.length,135);assert.equal(original.filter(p=>p.field!=='ENGINEERING').length,62);
+ assert.equal(new Set(REVIEWED_PROGRAMME_SCOPE.map(p=>p.id)).size,158);
  for(const row of REVIEWED_PROGRAMME_SCOPE){const p={...row,provider:{code:row.provider}};assert.equal(programmeSubfield(p),row.field);assert.equal(programmeSubfield({...p,name:p.name+' changed'}),null);assert.equal(programmeSubfield({...p,officialCode:'UNREVIEWED'}),null);assert.equal(programmeSubfield({...p,provider:{code:'OTHER'}}),null);assert.equal(programmeSubfield({...p,fieldOfStudy:'Other'}),null);}
  for(const id of [80,81,82,188,189,192,193,194,195,196,197,299,175,524,472,473,489])assert.equal(programmeSubfield({id,name:'Business Computing',categories:['TECHNOLOGY','BUSINESS']}),null);
  assert.equal(programmeSubfield(null),null);
@@ -88,7 +90,10 @@ test('Engineering comparisons reuse only actual completed assessment findings in
 });
 test('Engineering catalogue identity uses award, provider and level; software stays Computing',()=>{
  for(const id of [21,361,413,414]){const p=REVIEWED_PROGRAMME_SCOPE.find(p=>p.id===id);assert.equal(programmeSubfield(p),'COMPUTING');}
- for(const id of [76,142,185,192,196,289,335,435,436,437,472,489])assert.ok(!REVIEWED_PROGRAMME_SCOPE.some(p=>p.id===id&&p.field==='ENGINEERING'));
+ for(const id of [76,142,185,192,196,289,435,436,437,472,489])assert.ok(!REVIEWED_PROGRAMME_SCOPE.some(p=>p.id===id&&p.field==='ENGINEERING'));
+ // BDC is a dual engineering technology / professional licensing award, not title inference.
+ const bdc=REVIEWED_PROGRAMME_SCOPE.find(p=>p.id===335);
+ assert.equal(bdc.field,'ENGINEERING');assert.match(bdc.sources[0],/^https:\/\/fkmp\.uthm\.edu\.my\//);
  const p=REVIEWED_PROGRAMME_SCOPE.find(p=>p.id===376);assert.equal(programmeSubfield(p),'ENGINEERING');assert.equal(programmeSubfield({...p,level:'EDUCATION'}),null);
  assert.equal(REVIEWED_PROGRAMME_SCOPE.filter(p=>p.field==='ENGINEERING'&&p.provider==='UPSI').length,0);
 });

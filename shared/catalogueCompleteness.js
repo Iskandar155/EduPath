@@ -1,3 +1,4 @@
+import {campusReference} from './coverageEvidence.js';
 import {QUALIFICATION_ROUTES} from './qualificationRoutes.js';
 import {flattenRules, GRADE_SCALES} from './entryRequirements.js';
 
@@ -8,7 +9,7 @@ export function catalogueFacts(o){
  if(o?.facts)return o.facts;
  const saved=o?.programme?.catalogueMetadata?.offeringDetails?.[o?.identityKey]||{};
  const field=(k,base)=>Object.hasOwn(saved,k)?saved[k]?.value:base;
- return {campus:field('campus',o?.campus),duration:field('duration',o?.programme?.duration),studyMode:field('studyMode',o?.studyMode)};
+ return {campus:field('campus',o?.campus??campusReference(o)?.value??null),duration:field('duration',o?.programme?.duration),studyMode:field('studyMode',o?.studyMode)};
 }
 function officialRequirementSource(url,p){
  const code=p?.provider?.code||p?.university?.universityCode,domain={UiTM:'uitm.edu.my',UPSI:'upsi.edu.my',UTHM:'uthm.edu.my',UTM:'utm.my',KPM:'moe.gov.my'}[code];

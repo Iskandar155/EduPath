@@ -1,3 +1,4 @@
+import {readCoverage} from './coverageReview.js';
 import { z } from 'zod';
 import { idSchema } from './validation.js';
 import { CATEGORIES, LEVELS, PROVIDERS, officialUrl, previewImport, applyImport, offeringInclude, requirementSchema, hash } from './catalogue.js';
@@ -16,6 +17,10 @@ export function registerCatalogueRoutes(app, db, authenticate, allow, asyncRoute
   registerRequirementRoutes(app, db, authenticate, allow, asyncRoute);
   registerCourseRoutes(app, db, authenticate, allow, asyncRoute);
   const admin = [authenticate, allow('ADMIN')];
+  app.get('/api/admin/catalogue/coverage',...admin,asyncRoute(async (_req,res)=>{
+    res.set('Cache-Control','private, no-store');
+    res.json(await readCoverage(db));
+  }));
   async function list(req, res, student = false) {
     const q = z.object({ search: z.string().trim().max(200).default(''), provider: z.enum(Object.keys(PROVIDERS)).optional(),
       level: z.enum(LEVELS).optional(), category: z.enum(student?ACTIVE_STUDENT_FIELDS:CATEGORIES).optional(), faculty: z.string().max(200).optional(),

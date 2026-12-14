@@ -1,7 +1,7 @@
 {
   "preview": {
     "version": "course-reference-preview-v1",
-    "scopeVersion": "five-field-reference-v2",
+    "scopeVersion": "five-field-reference-v3",
     "mode": "CUSTOM",
     "targetQualificationLevel": "BACHELOR_DEGREE",
     "selection": {
@@ -335,6 +335,6 @@
       "field": "COMPUTING",
       "level": "BACHELOR_DEGREE"
     },
-    "revision": "9bf7d7c83cf541c3caad63709c4511e9af004675b4286aabd13b22bd89fca19f"
+    "revision": "0a3069adb90e856fe7f679b80e4b93c38cda75ea04bdd3148c24249bc805c40d"
   }
 }

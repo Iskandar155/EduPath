@@ -1,0 +1,144 @@
+EduPath 5E | Programme coverage & evidence review | 14 December 2026
+====================================================================
+
+Scope and counts
+----------------
+Read-only Prisma inventory, not an admissions or current intake list. Rechecked
+the Phase 5D baseline on this catalogue before changes. No live DB edits,
+migration, import, model changes, score changes or rewrite of saved plans.
+
+                                  Programme IDs      Offering IDs
+                                   5D -> 5E           5D -> 5E
+Named roadmap candidates          125 -> 148         237 -> 270
+General route context               2 ->   5           2 ->   6
+Browse only                         9 ->   9         117 -> 133
+Excluded                          337 -> 311         687 -> 634
+Total                             473 -> 473        1043 -> 1043
+Exact experimental profiles*       20 ->  20          28 ->  28
+*Subset of candidates; a matching profile does not guarantee a prediction.
+
+Field               Diploma  Matric  Asasi  Named post  Degree  ML post/degree
+Computing                 4       1      0           5      18       0/3
+ICT                       1       0      0           1       5       0/2
+Business Studies         12       0      0          12      30       1/3
+Accounting                3       2      0           5       2       1/2
+Engineering              12       1      1          14      56       4/4
+Totals                   32       4      1          37     111       6/14
+
+summary.json records promotions, losses (none) and exact general route offering
+IDs by field. programmes.json covers every record, including no-offer cases.
+Join offerings.json by programmeId to see exact status, missing fields, campus,
+source ID, publication/verification, ML result and reasons. One eligible campus
+does not validate another. A programme with one candidate campus can also have
+browse-only offerings. No duplicate nonblank official codes or exact names
+(trimmed, case-insensitive, same provider and level) found. This is not proof
+that differently named historical awards are distinct. No records merged.
+
+Evidence and boundaries
+-----------------------
+shared/coverageEvidence.json holds the reviewed source URLs, document sections
+or course topics and rationales for 23 additional named records and three broad
+routes. These are project field interpretations, not official approval, Form 3
+subject weights or changes to the source provider's classification. Sources
+were targeted where there was a plausible link; not all excluded programmes
+have independently confirmed curriculum. Examples: UTM AI (454), UiTM AT113
+(60), UPSI AC10 (289), UTHM BDC (335). The last has specific aeronautical
+engineering content alongside professional piloting, superseding its earlier
+negative test. Legacy 135 mappings tested separately. Ambiguous awards may
+span several fields; inclusion here is a guidance link, not exclusivity.
+
+Identity must match before using new guidance. CS291 #524:475 alone gets an
+undated UiTM Machang campus reference (joint programme with UMK) from its
+faculty page. Bound to source hash and exact offering, never applied to another
+session, stored campus or explicit override. Not intake confirmation. All
+corrections are reversible application references, not new publication status
+or database edits. No unrelated campus, duration, code or requirement copied.
+
+The general STPM streams remain separate. UTM Foundation #398 (two sites),
+KPM Science #455 and UiTM PI080 #489 are context only, not additional named
+matches. Check which stream applies. General routes are grouped by level, can
+appear on later pages even if a specific programme exists, and have no ML
+prediction or preference button. They do not assert progression to any degree.
+Both modes share the same pool. Reference order is not academic rank. Explore
+or page through further choices; do not use Form 3 grades as SPM eligibility.
+Generated plans keep guidance links, exact offerings and requirements; old
+snapshots without these optional fields remain readable.
+
+Review queue
+------------
+311 excluded: 183 outside current scope in the reviewed inventory, 124 needing
+field evidence (including mixed awards), 2 historical/inactive (#22, #24),
+2 requiring identity review (#332, #341). Outside vs uncertain is conservative
+internal triage using prior identity, award and faculty; not a source-backed
+classification for admission or a mechanism for adding candidates. Changed or
+new unknown records require review. See each offering, not only the primary
+programme reason. Across all statuses, overlapping gaps are 340 campus, 97
+applicable requirements and 34 duration. Do not interpret as unique programmes.
+
+Nine exclusively browse-only: #18-21 need actual offerings; #218/219 need
+applicable campus evidence; #361 needs conditions for the exact award (title
+discrepancy); #394/395 need a campus for the relevant offering, not a transfer
+from an older listing. Additional incomplete campuses stay browse-only.
+
+Only 28 of 270 eligible offerings have exact experimental profile matches.
+For the 128 named programmes with none: 104 have no reviewed curriculum link
+in this evidence set, 23 have source leads but need a reviewed curriculum to
+Form 3 subject bridge, and #322:284 needs computer science vs ASK clarification.
+See readiness and missingProfile per programme including siblings of covered
+courses. None of these gaps justifies automatic emphasis, labels or retraining.
+For future versions check exact delivery, course/module description and school
+topic, resolve ambiguity, document emphasis and independent review, fingerprint
+each offering, then evaluate on disjoint students and unseen profiles. Existing
+synthetic labels measure policy agreement only. Flags and integrity checks
+unchanged. Private evidence missing => NOT_CHECKED, not zero actual coverage.
+
+Admin and review procedure
+--------------------------
+Manage Degree Programmes > Recommendation coverage / Liputan cadangan.
+Refresh, filter by status or missing facts, search ID, code or campus, expand
+an award, inspect individual offers. ADMIN only, GET /api/admin/catalogue/coverage
+(no-store). Propose mapping downloads an unpublished draft. Keep it outside
+Git in tmp; do not enter personal data. Example Windows CMD from project root:
+  node scripts\check-coverage-draft.mjs tmp\mapping-draft-454.json
+The read-only validator checks current revision, identity, field, rationale
+and official host, not the truth of the URL or its contents. No import button.
+A separate reviewer must verify the actual curriculum, provider, code, level,
+session and offering facts and document a decision. For approved mappings only,
+review a versioned patch to shared/coverageEvidence.json, bump scope version,
+refresh tests and audit into a fresh directory, compare added/lost records,
+and require maintainer review before release. Do not use this to bypass
+separate publication/requirement review or to activate ML.
+
+Validation (Windows CMD, configured local environment)
+-----------------------------------------------------
+  node scripts\audit-phase5e.mjs
+  node scripts\audit-phase5e.mjs tmp\fresh-coverage
+  node scripts\check-phase5d.mjs
+  node --test tests\node\phase5e.test.js
+  node --test --test-concurrency=2 tests/node/*.test.js
+  machine_learning\.venv\Scripts\python.exe machine_learning\catalogue_tree_v1\test_catalogue.py
+  machine_learning\.venv\Scripts\python.exe machine_learning\five_field_experiment_v1\test_expanded.py
+  machine_learning\.venv\Scripts\python.exe machine_learning\course_ranking_v1\test_model.py
+  node --test --test-concurrency=1 tests/browser/*.test.js
+  npm run build
+
+Audit output uses exclusive creation. Live verification requires local MySQL
+catalogue and authorized private evidence; see Phase 5D for model setup. Browser
+suite requires Playwright, browser and local demo fixtures. Only run persistence
+with the isolated Phase 4G/5C marker and corresponding isolated dev process,
+never the student DB. Set EDUPATH_TEST_CATALOGUE_TREE=true for the expanded test.
+Do not publish markers, credentials, browser output or research files.
+
+Executed locally:
+- All ten live field/mode checks passed, synthetic student inputs, exact campus
+  sets, ML matches, five qualification levels and paged route references.
+- Full Node 354/354 after refreshing two scope identifiers in the synthetic
+  Phase 1 example. Then 5/5 targeted including the new draft validation test.
+- Python 4 + 18 + 10 passed. No new training.
+- Browser initial 4 passed, one cold-start navigation timeout, one isolated
+  test skipped. Navigation allowance aligned to 60s with coursePreview; rerun
+  passed unchanged assertions. New admin test passed (mock HTTP); isolated
+  npm run dev and unified persistence passed separately, including save/retry,
+  ownership, history, PDF response and mobile. Seven distinct browser cases
+  passed across runs, not one green combined invocation. No real student Save.
+- Vite production build passed, existing large JS bundle warning (>500 kB).

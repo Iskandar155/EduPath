@@ -1,0 +1,7 @@
+.coverage-panel {font-size:.9rem;overflow-wrap:anywhere;color:#234260}
+.coverage-panel details {margin:.5rem 0;border-top:1px solid #dfeaf1;padding:.55rem}
+.coverage-panel summary {cursor:pointer;line-height:1.55}
+.coverage-panel form,.coverage-panel label {display:grid;gap:.5rem}
+.coverage-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.65rem 0}
+.coverage-panel :is(input,textarea,select) {min-width:0;max-width:100%;border:1px solid #c7d8e6;background:white;color:#183b65;border-radius:.55rem;padding:.55rem}
+.coverage-panel a {color:#1267a5;text-decoration:underline}

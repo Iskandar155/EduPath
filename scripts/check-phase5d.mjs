@@ -8,7 +8,8 @@ import {ACTIVE_STUDENT_FIELDS,historyOutsideScope} from '../shared/studentScope.
 import {mockRepository,mockAttempt} from '../tests/fixtures/courseRecommendation.js';
 import {readFileSync} from 'node:fs';
 
-const audit=name=>JSON.parse(readFileSync(new URL('../docs/phase5d/'+name+'.json',import.meta.url)));
+const version=process.argv.includes('--phase5d')?'phase5d':'phase5e';
+const audit=name=>JSON.parse(readFileSync(new URL('../docs/'+version+'/'+name+'.json',import.meta.url)));
 const programmes=audit('programmes'),offerings=audit('offerings');
 Object.assign(process.env,{COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED:'true',
   COURSE_RECOMMENDATION_MODEL:'five-field-v1',COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED:'true'});
@@ -45,6 +46,21 @@ try{
           assert.equal(row.campus,o.facts.campus);
           assert.equal(!!o.prediction,row.ml==='PROFILE_MATCH');
         }
+      }
+      if(version==='phase5e'){
+        // Check every general route including pages beyond the first three.
+        const contexts=[];
+        for(let n=0;n*3<s.coverage.postOptions;n++){
+          const page=n?(await go({experimentalRanking:false,postPage:n})).snapshot:
+            (await go({experimentalRanking:false})).snapshot;
+          for(const p of page.postSpm)for(const r of p.national||p.general||[]){
+            assert.equal(p.routeOnly,true);
+            assert.ok(r.offerings.every(o=>!o.prediction));
+            contexts.push(...r.offerings.map(o=>o.offeringId));
+            levels.add(r.level);
+          }
+        }
+        assert.deepEqual(contexts.sort(),offerings.filter(o=>o.status==='GENERAL_ROUTE'&&o.routes.includes(field)).map(o=>o.id).sort());
       }
       let route=s.postSpm.find(p=>p.national);
       for(let i=1;!route&&i*3<s.coverage.postOptions;i++)

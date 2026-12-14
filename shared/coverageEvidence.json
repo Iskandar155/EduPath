@@ -1,0 +1,357 @@
+{
+  "revision": "5E-2026-12-14",
+  "basis": "EDUCATIONAL_REFERENCE_NOT_APPROVAL",
+  "mappings": [
+    {
+      "id": 51,
+      "provider": "UiTM",
+      "officialCode": "AM120",
+      "level": "DIPLOMA",
+      "name": "DIPLOMA PENTADBIRAN KORPORAT",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "AM120 brochure p.2: corporate strategy, financial accounting and HR management are core subjects.",
+      "sources": [
+        "https://fsppp.uitm.edu.my/images/Programmes/Brochure/AM120.pdf#page=2"
+      ]
+    },
+    {
+      "id": 60,
+      "provider": "UiTM",
+      "officialCode": "AT113",
+      "level": "DIPLOMA",
+      "name": "DIPLOMA KEUSAHAWANAN TANI",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "AT113 plan: MGT340, AGR313 and ENT300 cover people, marketing and entrepreneurship in agriculture.",
+      "sources": [
+        "https://fpa.uitm.edu.my/index.php/en/diploma/at113-diploma-in-agropreneurship"
+      ]
+    },
+    {
+      "id": 104,
+      "provider": "UiTM",
+      "officialCode": "IC110",
+      "level": "DIPLOMA",
+      "name": "DIPLOMA MUAMALAT",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "IC110 plan: entrepreneurship, consumer behaviour, Islamic marketing and wealth management; not a professional accounting award.",
+      "sources": [
+        "https://acis.uitm.edu.my/Admin%202020/PDF/programmes/Study%20Plan/Pelan%20Pengajian%20IC110.pdf#page=1"
+      ]
+    },
+    {
+      "id": 105,
+      "provider": "UiTM",
+      "officialCode": "IC120",
+      "level": "DIPLOMA",
+      "name": "DIPLOMA PENGURUSAN HALAL",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "IC120 plan: CTU263, IMU202 and ISH202 integrate management, economics and halal business marketing.",
+      "sources": [
+        "https://acis.uitm.edu.my/Admin%202020/PDF/programmes/Study%20Plan/Pelan%20Pengajian%20IC120.pdf#page=1"
+      ]
+    },
+    {
+      "id": 125,
+      "provider": "UiTM",
+      "officialCode": "AM235",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA PENTADBIRAN KORPORAT (KEPUJIAN)",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "AM235 programme structure: management principles, financial and management accounting, corporate finance. Use the page code, not the URL slug.",
+      "sources": [
+        "https://fsppp.uitm.edu.my/index.php/bachelor-of-corporate-administration-hons-am225"
+      ]
+    },
+    {
+      "id": 156,
+      "provider": "UiTM",
+      "officialCode": "AT243",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SAINS PERNIAGAANTANI (KEPUJIAN)",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "AT243 overview and AGR423: applied agribusiness management, finance and marketing.",
+      "sources": [
+        "https://fpa.uitm.edu.my/index.php/en/bachelor-degree/at243-bachelor-of-science-in-agribusiness-honours"
+      ]
+    },
+    {
+      "id": 175,
+      "provider": "UiTM",
+      "officialCode": "BA290",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) MATEMATIK PENGURUSAN DAN SARJANA MUDA PENTADBIRAN PERNIAGAAN (KEPUJIAN) EKONOMI PERNIAGAAN",
+      "fieldOfStudy": "Business & Management",
+      "field": "BUSINESS_STUDIES",
+      "reason": "BA290 double award includes business economics, corporate law and financial accounting alongside mathematics.",
+      "sources": [
+        "https://fbm.uitm.edu.my/index.php/ba290-double-degree?print=1&tmpl=component"
+      ]
+    },
+    {
+      "id": 192,
+      "provider": "UiTM",
+      "officialCode": "CS259",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM PINTAR",
+      "fieldOfStudy": "Computing & IT",
+      "field": "COMPUTING",
+      "reason": "CS259 specialisations: intelligent computing, AI programming and intelligent systems development, not physical engineering.",
+      "sources": [
+        "https://fskm.uitm.edu.my/v5/ms/component/content/article/573-cs259-bachelor-of-information-systems-hons-intelligent-systems-engineering-sarjana-muda-sistem-maklumat-kepujian-kejuruteraan-sistem-pintar-my"
+      ]
+    },
+    {
+      "id": 195,
+      "provider": "UiTM",
+      "officialCode": "CS264",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) PENGKOMPUTERAN PERNIAGAAN",
+      "fieldOfStudy": "Computing & IT",
+      "field": "ICT",
+      "reason": "CS264 curriculum: application of databases, information systems and process management to digital business.",
+      "sources": [
+        "https://fskm.uitm.edu.my/v5/en/component/content/article/41-cs264-bachelor-of-information-systems-hons-business-computing-sarjana-muda-sistem-maklumat-kepujian-pengkomputeran-perniagaan?Itemid=154&catid=11"
+      ]
+    },
+    {
+      "id": 196,
+      "provider": "UiTM",
+      "officialCode": "CS266",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SISTEM MAKLUMAT (KEPUJIAN) KEJURUTERAAN SISTEM MAKLUMAT",
+      "fieldOfStudy": "Computing & IT",
+      "field": "ICT",
+      "reason": "UiTM programme register row 198 links CS266 and CS246 titles. The faculty plan includes systems analysis, database engineering and application implementation.",
+      "sources": [
+        "https://hea.uitm.edu.my/index.php/academic/program-pelaksana-pu",
+        "https://fskm.uitm.edu.my/v5/ms/component/content/article/577-cs246-bachelor-of-information-technology-hons-information-systems-engineering-sarjana-muda-teknologi-maklumat-kepujian-kejuruteraan-sistem-maklumat?catid=28"
+      ]
+    },
+    {
+      "id": 236,
+      "provider": "UiTM",
+      "officialCode": "IC210",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA MUAMALAT (KEPUJIAN)",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "IC210 plan: IMU453, ENT530 and IMU656 cover economics, enterprise and financial risk.",
+      "sources": [
+        "https://acis.uitm.edu.my/Admin%202020/PDF/programmes/Study%20Plan/Pelan%20Pengajian%20IC210.pdf#page=1"
+      ]
+    },
+    {
+      "id": 237,
+      "provider": "UiTM",
+      "officialCode": "IC220",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA PENGURUSAN INDUSTRI HALAL (KEPUJIAN)",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "IC220 study plan combines entrepreneurship, risk management, supply chain and corporate governance in the halal industry.",
+      "sources": [
+        "https://acis.uitm.edu.my/Admin%202020/PDF/programmes/Study%20Plan/Pelan%20Pengajian%20IC220.pdf#page=1"
+      ]
+    },
+    {
+      "id": 251,
+      "provider": "UiTM",
+      "officialCode": "SI262",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN SISTEM MAKLUMAT",
+      "fieldOfStudy": "Pending classification",
+      "field": "ICT",
+      "reason": "SI262 course outline and study plan: advanced databases and information systems project management.",
+      "sources": [
+        "https://fis.uitm.edu.my/component/sppagebuilder/page/232",
+        "https://iceps.uitm.edu.my/images/iceps/akademik/prog_structure/degree/2026/pelan_SI262_16102026.pdf#page=1"
+      ]
+    },
+    {
+      "id": 289,
+      "provider": "UPSI",
+      "officialCode": "UA6481001",
+      "level": "BACHELOR_DEGREE",
+      "name": "Ijazah Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) Dengan Kepujian",
+      "fieldOfStudy": "Education",
+      "field": "COMPUTING",
+      "reason": "AC10 programme structure p.121 covers software engineering principles for educational applications, not a generic teaching award.",
+      "sources": [
+        "https://fskik.upsi.edu.my/wp-content/uploads/2022/10/Buku-Panduan-ISM-Sesi-2022.2023-BM-BI-1.pdf#page=121"
+      ]
+    },
+    {
+      "id": 335,
+      "provider": "UTHM",
+      "officialCode": "UB6525002",
+      "level": "BACHELOR_DEGREE",
+      "name": "Bachelor of Aeronautical Engineering Technology (Professional Piloting) with Honours",
+      "fieldOfStudy": "Pending classification",
+      "field": "ENGINEERING",
+      "reason": "BDC programme overview requires aeronautical engineering components including aircraft design and propulsion alongside professional flight licensing. Not a pilot qualification decision.",
+      "sources": [
+        "https://fkmp.uthm.edu.my/index.php/programme-study/academic-programmes/bachelor-of-aeronautical-engineering-technology-professional-piloting-honours-bdc"
+      ]
+    },
+    {
+      "id": 340,
+      "provider": "UTHM",
+      "officialCode": "UB6345002",
+      "level": "BACHELOR_DEGREE",
+      "name": "Bachelor of Technology Management (Construction) with Honours",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "Construction management programme focus: management fundamentals, technology management and organisation of construction projects; not a civil engineering degree.",
+      "sources": [
+        "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?catid=30&id=169%3Aconstruction&view=article"
+      ]
+    },
+    {
+      "id": 342,
+      "provider": "UTHM",
+      "officialCode": "UB6345001",
+      "level": "BACHELOR_DEGREE",
+      "name": "Bachelor of Technology Management (Production and Operation) with Honours",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "Production and operation programme: technology and operations management for production organisations.",
+      "sources": [
+        "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?catid=30&id=87%3Abachelor-of-technology-management-production-and-operation-with-honours&view=article"
+      ]
+    },
+    {
+      "id": 343,
+      "provider": "UTHM",
+      "officialCode": "UB6345004",
+      "level": "BACHELOR_DEGREE",
+      "name": "Bachelor of Technology Management with Honours",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "BPA programme aims: managing human resources, technology and processes across service and manufacturing value chains.",
+      "sources": [
+        "https://study.uthm.edu.my/en/programmes-and-courses/list-of-diploma?catid=30&id=83%3Abachelor-of-technology-management-with-honours&view=article"
+      ]
+    },
+    {
+      "id": 364,
+      "provider": "UTHM",
+      "officialCode": "UB6462002",
+      "level": "BACHELOR_DEGREE",
+      "name": "Bachelor of Science (Computational Data Analytics) with Honours",
+      "fieldOfStudy": "Pending classification",
+      "field": "COMPUTING",
+      "reason": "BWS Semester II 2025/26 course list: Data Programming II and Machine Learning; applied computing in analytics.",
+      "sources": [
+        "https://fast.uthm.edu.my/wp-content/uploads/2026/03/BWS-Course-List-Sem-II-2526.pdf#page=1"
+      ]
+    },
+    {
+      "id": 396,
+      "provider": "UTM",
+      "officialCode": null,
+      "level": "DIPLOMA",
+      "name": "Diploma in Technology Management",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "SPACE diploma, Technology Management section: management, marketing, microeconomics and supply chains. Reference curriculum, not a claim about each mode.",
+      "sources": [
+        "https://space.utm.my/diploma/"
+      ]
+    },
+    {
+      "id": 445,
+      "provider": "UTM",
+      "officialCode": "UT6345001",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA PEMBANGUNAN SUMBER MANUSIA DENGAN KEPUJIAN",
+      "fieldOfStudy": "Education",
+      "field": "BUSINESS_STUDIES",
+      "reason": "HR development core: performance management, HR finance and organisational development.",
+      "sources": [
+        "https://humanities.utm.my/wp-content/uploads/2026/10/UG-ACADEMIC-GUIDEBOOK.pdf#page=44"
+      ]
+    },
+    {
+      "id": 454,
+      "provider": "UTM",
+      "officialCode": "UT6481007",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA KECERDASAN BUATAN DENGAN KEPUJIAN",
+      "fieldOfStudy": "Pending classification",
+      "field": "COMPUTING",
+      "reason": "Faculty overview: computer science foundations, machine learning, NLP and computer vision.",
+      "sources": [
+        "https://fai.utm.my/bachelor-in-artificial-intelligence-with-honours/"
+      ]
+    },
+    {
+      "id": 524,
+      "provider": "UiTM",
+      "officialCode": "CS291",
+      "level": "BACHELOR_DEGREE",
+      "name": "SARJANA MUDA SAINS (KEPUJIAN) STATISTIK DAN SARJANA MUDA KEUSAHAWANAN (LOGISTIK DAN PERNIAGAAN PENGEDARAN) DENGAN KEPUJIAN",
+      "fieldOfStudy": "Pending classification",
+      "field": "BUSINESS_STUDIES",
+      "reason": "CS291 dual award includes entrepreneurship, logistics and supply chain management alongside statistics. Joint delivery with UMK; UiTM is the recorded provider.",
+      "sources": [
+        "https://fskm.uitm.edu.my/v5/en/component/content/article/667-cs291-bachelor-of-science-hons-statistics-bachelor-of-entrepreneurship-logistics-and-distributive-trade-with-honours?Itemid=154&catid=71"
+      ]
+    },
+    {
+      "id": 398,
+      "provider": "UTM",
+      "officialCode": null,
+      "level": "FOUNDATION",
+      "name": "Foundation Programme",
+      "fieldOfStudy": "Pending classification",
+      "routes": [
+        "ENGINEERING",
+        "BUSINESS_STUDIES",
+        "ACCOUNTING"
+      ],
+      "reason": "Broad UTM foundation: engineering preparation and a separate Social Science stream with management, marketing, business mathematics and introductory accounting. Not all streams apply.",
+      "sources": [
+        "https://space.utm.my/foundation/"
+      ]
+    },
+    {
+      "id": 455,
+      "provider": "KPM",
+      "officialCode": null,
+      "level": "MATRICULATION",
+      "name": "Jurusan Sains",
+      "fieldOfStudy": "Pending classification",
+      "routes": [
+        "COMPUTING",
+        "ICT",
+        "ENGINEERING"
+      ],
+      "reason": "KPM FAQ p.18: science streams list future possibilities in IT, AI and engineering. Not a guarantee or a specific degree link.",
+      "sources": [
+        "https://www.moe.gov.my/storage/files/shares/Bahagian%20dan%20Unit/Bahagian%20Matrikulasi/FAQ%20BM%202024.pdf#page=18"
+      ]
+    },
+    {
+      "id": 489,
+      "provider": "UiTM",
+      "officialCode": "PI080",
+      "level": "FOUNDATION",
+      "name": "ASASI SAINS",
+      "fieldOfStudy": "Pending classification",
+      "routes": [
+        "COMPUTING",
+        "ENGINEERING"
+      ],
+      "reason": "PI080 lists computer science/mathematics and engineering faculties as possible further study. No specific degree link.",
+      "sources": [
+        "https://asasi.uitm.edu.my/index.php/about-us/science-foundation"
+      ]
+    }
+  ]
+}

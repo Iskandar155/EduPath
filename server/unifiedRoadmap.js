@@ -28,7 +28,7 @@ function pageOf(items,page=0){
   return items.slice(page*3,page*3+3);
 }
 
-function alternatives(programmes,degrees,national) {
+function alternatives(programmes,degrees,national,general) {
   const routes=new Map();
   for(const p of degrees)for(const o of p.offerings){
     for(const evidence of recordedQualificationRoutes(o,p.university.code,p.officialCode)){
@@ -41,6 +41,12 @@ function alternatives(programmes,degrees,national) {
   }
   // Broad KPM streams are context, not reviewed field-specific programmes.
   if(national.length)routes.set('STPM',{level:'STPM',routeOnly:true,...routes.get('STPM'),national});
+  for(const item of general){
+    const level=item.level;
+    const route=routes.get(level)||{level,routeOnly:true};
+    (route.general??=[]).push(item);
+    routes.set(level,route);
+  }
   // Predictions first, then unranked options across pathway types. References
   // never receive an academic rank, including on subsequent catalogue pages.
   const choices=programmes.filter(p=>p.experimental?.ranked);
@@ -48,7 +54,10 @@ function alternatives(programmes,degrees,national) {
     const option=programmes.find(p=>p.level===type)||routes.get(type);
     if(option&&!choices.some(p=>p.level===type))choices.push(option);
   }
-  return [...choices,...programmes.filter(p=>!choices.includes(p))];
+  // A broad stream is never promoted to a named programme. Keep it
+  // reachable even when a specific programme already represents the level.
+  const context=[...routes.values()].filter(p=>(p.general||p.national)&&!choices.includes(p));
+  return [...choices,...context,...programmes.filter(p=>!choices.includes(p))];
 }
 
 export async function generateUnifiedRoadmap(db,userId,input) {
@@ -67,8 +76,12 @@ export async function generateUnifiedRoadmap(db,userId,input) {
   const pool=collectCandidates(rows,selection.field,withoutOffers);
   const groups=await rankGroups(pool,academic,request.experimentalRanking);
   const {ranking,postRanking}=groups;
+  // Preserve the original exact ML fingerprint; add guidance only after inference.
+  for(const p of [...groups.post,...groups.degrees]){
+    if(pool.references[p.programmeId])p.guidance=pool.references[p.programmeId];
+  }
   const degrees=pageOf(groups.degrees,request.degreePage);
-  const options=alternatives(groups.post,degrees,pool.national);
+  const options=alternatives(groups.post,degrees,pool.national,pool.general);
   const postSpm=pageOf(options,request.postPage);
   const shown=[...postSpm.filter(p=>!p.routeOnly),...degrees];
   const explore=[...groups.post,...groups.degrees].filter(p=>!shown.some(s=>s.programmeId===p.programmeId));

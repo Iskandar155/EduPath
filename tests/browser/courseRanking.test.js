@@ -26,6 +26,7 @@ test('experimental browser: real model, opt-in, exact offering, exploration, BM/
  const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');
  const browser=await chromium.launch({headless:true,channel:'msedge'});t.after(()=>browser.close());
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];let lastPreview,requests=[];
+ page.setDefaultNavigationTimeout(60000); // Allow the same cold Vite start as coursePreview.
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{sessionStorage.setItem('edupath-token','SYNTHETIC-TEST');localStorage.setItem('edupath-assessment-language','en');});
  await page.route('**/api/**',async route=>{

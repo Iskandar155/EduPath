@@ -1,0 +1,163 @@
+{
+  "revision": "5E-2026-12-14",
+  "programmes": 473,
+  "offerings": 1043,
+  "priorProgrammes": {
+    "EXCLUDED": 337,
+    "BROWSE_ONLY": 9,
+    "CANDIDATE": 125,
+    "GENERAL_ROUTE": 2
+  },
+  "priorOfferings": {
+    "EXCLUDED": 687,
+    "BROWSE_ONLY": 117,
+    "CANDIDATE": 237,
+    "GENERAL_ROUTE": 2
+  },
+  "programmeStatus": {
+    "EXCLUDED": 311,
+    "BROWSE_ONLY": 9,
+    "CANDIDATE": 148,
+    "GENERAL_ROUTE": 5
+  },
+  "offeringStatus": {
+    "EXCLUDED": 634,
+    "BROWSE_ONLY": 133,
+    "CANDIDATE": 270,
+    "GENERAL_ROUTE": 6
+  },
+  "excluded": {
+    "REVIEW_FIELD": 124,
+    "INACTIVE_OR_HISTORICAL": 2,
+    "OUTSIDE_SCOPE": 183,
+    "IDENTITY_REVIEW": 2
+  },
+  "browseOnly": {
+    "NO_OFFERING": 4,
+    "INCOMPLETE": 5
+  },
+  "readiness": {
+    "PROFILE_MATCH": 20,
+    "NEED_CURRICULUM": 104,
+    "REVIEW_CURRICULUM_BRIDGE": 23,
+    "CHECK_ASK_IDENTITY": 1
+  },
+  "modelOfferings": 28,
+  "promotion": [
+    51,
+    60,
+    104,
+    105,
+    125,
+    156,
+    175,
+    192,
+    195,
+    196,
+    236,
+    237,
+    251,
+    289,
+    335,
+    340,
+    342,
+    343,
+    364,
+    396,
+    445,
+    454,
+    524
+  ],
+  "movedOut": [],
+  "byField": {
+    "COMPUTING": {
+      "named": {
+        "DIPLOMA": 4,
+        "BACHELOR_DEGREE": 18,
+        "MATRICULATION": 1,
+        "STPM": 0,
+        "FOUNDATION": 0
+      },
+      "profiled": {
+        "BACHELOR_DEGREE": 3
+      },
+      "general": [
+        418,
+        429,
+        440
+      ]
+    },
+    "ICT": {
+      "named": {
+        "BACHELOR_DEGREE": 5,
+        "DIPLOMA": 1,
+        "STPM": 0,
+        "MATRICULATION": 0,
+        "FOUNDATION": 0
+      },
+      "profiled": {
+        "BACHELOR_DEGREE": 2
+      },
+      "general": [
+        418,
+        429
+      ]
+    },
+    "BUSINESS_STUDIES": {
+      "named": {
+        "DIPLOMA": 12,
+        "BACHELOR_DEGREE": 30,
+        "STPM": 0,
+        "MATRICULATION": 0,
+        "FOUNDATION": 0
+      },
+      "profiled": {
+        "DIPLOMA": 1,
+        "BACHELOR_DEGREE": 3
+      },
+      "general": [
+        670,
+        671,
+        430
+      ]
+    },
+    "ACCOUNTING": {
+      "named": {
+        "DIPLOMA": 3,
+        "BACHELOR_DEGREE": 2,
+        "MATRICULATION": 2,
+        "STPM": 0,
+        "FOUNDATION": 0
+      },
+      "profiled": {
+        "DIPLOMA": 1,
+        "BACHELOR_DEGREE": 2
+      },
+      "general": [
+        670,
+        671,
+        430
+      ]
+    },
+    "ENGINEERING": {
+      "named": {
+        "DIPLOMA": 12,
+        "BACHELOR_DEGREE": 56,
+        "MATRICULATION": 1,
+        "FOUNDATION": 1,
+        "STPM": 0
+      },
+      "profiled": {
+        "DIPLOMA": 4,
+        "BACHELOR_DEGREE": 4
+      },
+      "general": [
+        670,
+        671,
+        418,
+        429,
+        440
+      ]
+    }
+  }
+}

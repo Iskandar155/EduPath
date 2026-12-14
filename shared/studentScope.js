@@ -1,6 +1,8 @@
-import reviewed from './studentProgrammeScope.json' with {type:'json'};
+import {additions,evidenceFor} from './coverageEvidence.js';
+import original from './studentProgrammeScope.json' with {type:'json'};
+const reviewed=[...original,...additions];
 // Reversible display policy, NOT database categories or new prediction labels.
-export const STUDENT_SCOPE_VERSION='five-field-reference-v2';
+export const STUDENT_SCOPE_VERSION='five-field-reference-v3';
 export const STUDENT_FIELDS={
  COMPUTING:{enabled:true,parent:'TECHNOLOGY',bm:'Pengkomputeran',en:'Computing'},
  ICT:{enabled:true,parent:'TECHNOLOGY',bm:'ICT',en:'ICT'},
@@ -19,6 +21,7 @@ const normalize=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').to
 export function programmeSubfield(programme) {
  const p=programme?.programme||programme;if(!p)return null;
  const match=reviewed.find(r=>r.id===p.id);if(!match||!isActiveStudentField(match.field))return null;
+ if(match.sources)return evidenceFor(p)?.field||null;
  const provider=p.provider?.code||p.university?.universityCode;
  if(match.level&&p.level&&match.level!==p.level)return null;
  if(p.university?.universityCode&&normalize(p.university.universityCode)!==normalize(match.provider))return null;

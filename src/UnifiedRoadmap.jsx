@@ -49,6 +49,17 @@ function revealOffering(id){
   if(item)item.querySelector('details').open=true;
 }
 
+function Guidance({p,t}){
+  if(!p.guidance)return null;
+  const provider=p.university?.code||p.provider?.code;
+  return <details><summary>{t('Asas rujukan bidang','Field guidance evidence')}</summary>
+    <small>{t('Panduan berdasarkan kurikulum, bukan jaminan kemasukan. Nota sumber dalam bahasa Inggeris.','Curriculum guidance, not guaranteed admission.')}</small>
+    <p lang="en">{p.guidance.reason}</p>
+    {p.guidance.sources.map((url,i)=>officialCourseSource(url,provider)&&
+      <p key={url}><a href={url} target="_blank" rel="noreferrer">{t('Rujukan','Reference')} {i+1}</a></p>)}
+  </details>;
+}
+
 function Options({items,degrees,t,preference,onPrefer}) {
   return <div className="cp-courses">{items.map(p=>{
     const level=p.level==='BACHELOR_DEGREE'?t('Sarjana muda','Bachelor degree'):qualificationRouteName(p.level,t);
@@ -56,13 +67,21 @@ function Options({items,degrees,t,preference,onPrefer}) {
       const r=p.reference, degree=r&&degrees.find(d=>d.programmeId===r.programmeId);
       return <article className="cp-card" key={p.level}>
         <h4>{level}</h4>
+        {p.general && <>
+          <p>{t('Laluan umum sahaja. Semak aliran yang berkaitan.','General pathway only. Check which stream applies.')}</p>
+          {p.general.map(n=><div key={n.offerings[0].offeringId}>
+            <strong>{n.provider.code} · {n.name}</strong>
+            <Guidance p={n} t={t}/>
+            <Offering p={n} o={n.offerings[0]} t={t}/>
+          </div>)}
+        </>}
         {p.national && <>
           <p>{t('Aliran umum KPM, bukan padanan program khusus.','General KPM stream, not a specific programme match.')}</p>
           {p.national.map(n=><div key={n.offerings[0].offeringId}><strong>{n.name}</strong>
             <Offering p={n} o={n.offerings[0]} t={t}/></div>)}
         </>}
         {r && <><p>{t('Laluan kelayakan sahaja. Lihat syarat ijazah di bawah:','Qualification route only. See the degree requirements below:')} <a href={'#offer-'+r.offeringId} onClick={()=>revealOffering(r.offeringId)}>{degree.name} · #{r.offeringId}</a></p>
-        {!p.national && <small>{t('Tiada institusi atau syarat masuk tersendiri disahkan untuk laluan ini.','No separate provider or entry conditions confirmed for this route.')}</small>}
+        {!p.national && !p.general && <small>{t('Tiada institusi atau syarat masuk tersendiri disahkan untuk laluan ini.','No separate provider or entry conditions confirmed for this route.')}</small>}
         <small>{evidenceName(r.verified?'VERIFIED':'PENDING',t)}</small>
         {r.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{t('Sumber','Source')} {i+1}</a>)}</>}
       </article>;
@@ -74,6 +93,7 @@ function Options({items,degrees,t,preference,onPrefer}) {
       <small className="cp-university">{level} · {p.university?.code||p.provider?.name} {p.officialCode}</small>
       <h4>{p.name}</h4>
       <small>{t('Bidang sepadan · Penawaran bersumber','Field match · Documented offering')}</small>
+      <Guidance p={p} t={t}/>
       {offer(main)}
       {others.length>0 && <details className="ur-others" open={others.some(o=>o.offeringId===preference?.offeringId)}>
         <summary>{t('Penawaran lain','Other offerings')} ({others.length})</summary>

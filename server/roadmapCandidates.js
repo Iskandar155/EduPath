@@ -1,3 +1,4 @@
+import {evidenceFor} from '../shared/coverageEvidence.js';
 import {programmeSubfield,scopeParent,ACTIVE_STUDENT_FIELDS} from '../shared/studentScope.js';
 import {programmeCompleteness,catalogueFacts} from '../shared/catalogueCompleteness.js';
 import {isReferenceVisible} from './catalogueVisibility.js';
@@ -16,31 +17,34 @@ export function candidateDecision(o){
   const reasons=[];
   if(!isReferenceVisible(o)||['HIDDEN','ARCHIVED'].includes(state.visibility))reasons.push('WITHDRAWN');
   const general=!field && p.level==='STPM' && p.provider?.code==='KPM' && p.universityId==null && Array.isArray(p.categories);
-  const routeFields=general?ACTIVE_STUDENT_FIELDS.filter(f=>p.categories.includes(scopeParent(f))):[];
+  const routeFields=general?ACTIVE_STUDENT_FIELDS.filter(f=>p.categories.includes(scopeParent(f))):(evidenceFor(p)?.routes||[]);
   if(!field&&!routeFields.length)reasons.push('NO_REVIEWED_FIELD');
   if(!levels.includes(p.level))reasons.push('LEVEL_NOT_SUPPORTED');
   if(o.programmeId!==p.id||!Number.isSafeInteger(o.id))reasons.push('INVALID_IDENTITY');
   if(reasons.length)return {status:'EXCLUDED',field,reasons};
   if(!hasProgrammeEvidence(o))reasons.push('IDENTITY_EVIDENCE');
   if(!roadmapOfferingVisible(o))reasons.push(...state.missing);
-  if(general)return {status:reasons.length?'EXCLUDED':'GENERAL_ROUTE',field,routeFields,reasons};
+  if(routeFields.length)return {status:reasons.length?'BROWSE_ONLY':'GENERAL_ROUTE',field,routeFields,reasons};
   return {status:reasons.length?'BROWSE_ONLY':'CANDIDATE',field,reasons};
 }
 
 export function collectCandidates(rows,field,withoutOffers=[]){
-  const eligible=[],browseOnly=[],national=[];
+  const eligible=[],browseOnly=[],national=[],general=[],references={};
   for(const row of rows){
-    if(row.programme.level==='STPM'){
+    const ref=evidenceFor(row.programme);
+    if(row.programme.level==='STPM'||ref?.routes){
       const decision=candidateDecision(row);
       if(decision.status==='GENERAL_ROUTE'&&decision.routeFields.includes(field)){
         const p=row.programme;
-        national.push({programmeId:p.id,name:p.name,provider:{code:p.provider.code,name:p.provider.name},
+        const context=ref?.routes?general:national;
+        context.push({programmeId:p.id,name:p.name,provider:{code:p.provider.code,name:p.provider.name},
+          ...(ref?{guidance:ref,officialCode:p.officialCode}:{}),
           level:p.level,offerings:[offeringReference(row)]});
       }
     }
-    if(programmeSubfield(row.programme)!==field)continue;
+    if(programmeSubfield(row.programme)!==field&&!ref?.routes?.includes(field))continue;
     const {status,reasons}=candidateDecision(row),p=row.programme;
-    if(status==='CANDIDATE')eligible.push(row);
+    if(status==='CANDIDATE'){eligible.push(row);if(ref)references[p.id]=ref;}
     if(status==='BROWSE_ONLY')browseOnly.push({programmeId:p.id,offeringId:row.id,level:p.level,
       name:p.name,provider:p.provider?.code||p.university?.universityCode,campus:catalogueFacts(row).campus,reasons});
   }
@@ -60,7 +64,7 @@ export function collectCandidates(rows,field,withoutOffers=[]){
       provider:p.provider?{code:p.provider.code,name:p.provider.name}:null,offerings:[]});
     other.get(p.id).offerings.push(offeringReference(row));
   }
-  return {national,degrees:at('BACHELOR_DEGREE'),post:[...at('DIPLOMA'),...other.values()],browseOnly};
+  return {national,general,references,degrees:at('BACHELOR_DEGREE'),post:[...at('DIPLOMA'),...other.values()],browseOnly};
 }
 
 export function expandedEnabled(env=process.env){

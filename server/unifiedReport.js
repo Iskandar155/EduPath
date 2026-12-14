@@ -20,6 +20,10 @@ export function writeUnifiedReport(doc,s,language='en'){
     if(p.routeOnly){
       const r=p.reference;
       text(level(p)+' · '+t('Laluan kelayakan sahaja','Qualification route only'),'title');
+      if(p.general){
+        text(t('Laluan umum, semak aliran berkaitan.','General pathway, check the relevant stream.'),'note');
+        p.general.forEach(programme);
+      }
       if(p.national){
         text(t('Aliran umum KPM, bukan padanan program khusus.','General KPM stream, not a specific programme match.'),'note');
         p.national.forEach(programme);
@@ -30,6 +34,7 @@ export function writeUnifiedReport(doc,s,language='en'){
     }
     const provider=p.university?.code||p.provider?.code;
     text([p.level==='BACHELOR_DEGREE'?null:level(p),provider,p.officialCode,p.name].filter(Boolean).join(' · '),'title');
+    if(p.guidance)text(t('Sumber panduan bidang','Field guidance source'),'note',officialCourseSource(p.guidance.sources[0],provider));
     for(const o of p.offerings){
       const routes=[...new Set(o.requirements.map(r=>qualificationRouteName(r.qualificationRoute,t)))];
       const chosen=s.preference?.programmeId===p.programmeId&&s.preference?.offeringId===o.offeringId;
