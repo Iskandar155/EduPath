@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "version": "catalogue-tree-v2",
+    "features": [
+      "central_mean",
+      "supporting_mean_if_mapped",
+      "central_count",
+      "support_count",
+      "degree"
+    ],
+    "sklearn": "1.9.1",
+    "baseline": "d2900a369276c852e605f7e65b8d66a4af51c6b03220eaa8515aa1df58a15b3c",
+    "profiles": "681f425e2cc402fdb85f4e1d512a4311e99d66dccf481a0f81aedbfbdb062085",
+    "evidence": "42227a037ed8e8d16813eab2a9d90d6a8a0c0dbc3419f4269a375f13ab549b1e",
+    "adapter": "60164a54b4e36f38920b101ee68636ab602ec02a07356510308de8e247caa32b",
+    "featuresSource": "0b342209790e14b62d063e126905db672c2dc2a706efb96e9354a4bd60bcc546"
+  },
+  "model": "12d182570a49149d934c926737b81d03240305ff918fd3fccbe9466374ceeb23",
+  "policy": "9d6ed6c8477975f986a5fa7f24681b3b4d629abd1bed786466a8553549b56d34",
+  "trainer": "563962c9a3e72dc437ee880c23187cb2859662b7f93382ac33c0b873944d99c6"
+}

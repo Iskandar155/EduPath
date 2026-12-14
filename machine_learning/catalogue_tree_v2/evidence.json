@@ -1,0 +1,321 @@
+{
+  "revision": "5F-2026-12-14",
+  "groups": {
+    "interest": {
+      "AC120": [
+        1558,
+        1559
+      ],
+      "AT113": [
+        1598
+      ],
+      "BA114": [
+        1614
+      ],
+      "BA117": [
+        1615,
+        1616
+      ],
+      "BA119": [
+        1617,
+        1618,
+        1619,
+        1620,
+        1621,
+        1622,
+        1623,
+        1624
+      ],
+      "IC110": [
+        1703,
+        1704
+      ],
+      "IC120": [
+        1705,
+        1706
+      ]
+    },
+    "finance": {
+      "BA273": [
+        1832,
+        1833,
+        1834,
+        1835
+      ],
+      "BA275": [
+        1839
+      ],
+      "BA276": [
+        1840,
+        1841,
+        1842,
+        1843
+      ],
+      "BA277": [
+        1844
+      ]
+    },
+    "trig": {
+      "CS110": [
+        1648
+      ]
+    },
+    "mechanical": {
+      "EM110": [
+        1678
+      ]
+    },
+    "aero": {
+      "UT6525001": [
+        369
+      ]
+    },
+    "power": {
+      "EE112": [
+        1672,
+        1673
+      ]
+    },
+    "nuclear": {
+      "UT6522001": [
+        374
+      ]
+    }
+  },
+  "topics": {
+    "interest": {
+      "subjects": [
+        "MATH"
+      ],
+      "topic": "MAT112: simple and compound interest",
+      "refs": [
+        "uitm-mat112"
+      ],
+      "school": [
+        "Mathematics pp.52-53, 3.1.2: calculation of savings interest"
+      ]
+    },
+    "finance": {
+      "subjects": [
+        "MATH"
+      ],
+      "topic": "FIN420: time value of money",
+      "refs": [
+        "FIN420"
+      ],
+      "school": [
+        "Mathematics pp.52-53, 3.1.2: growth of savings with interest is an introductory example of value over time, not the full finance module"
+      ]
+    },
+    "trig": {
+      "subjects": [
+        "MATH"
+      ],
+      "topic": "MAT133: introductory trigonometry",
+      "refs": [
+        "MAT133"
+      ],
+      "school": [
+        "Mathematics p.62, 5.1: trigonometric ratios underpin later trigonometry"
+      ]
+    },
+    "mechanical": {
+      "subjects": [
+        "MATH",
+        "SCI"
+      ],
+      "topic": "MEC132: orthographic views; ELE291: transformers",
+      "refs": [],
+      "school": [
+        "Mathematics p.70, 7.1-7.2: orthographic projection",
+        "Science pp.82-83, 6.2: transformer operation"
+      ]
+    },
+    "aero": {
+      "subjects": [
+        "MATH",
+        "SCI"
+      ],
+      "topic": "SKMT 1503: orthographic views; SKMT 1213: work and energy",
+      "refs": [
+        "SKMTH"
+      ],
+      "school": [
+        "Mathematics p.70, 7.1-7.2: orthographic projection",
+        "Science pp.90-92, 7.1-7.2: work, power and mechanical energy"
+      ]
+    },
+    "power": {
+      "subjects": [
+        "SCI"
+      ],
+      "topic": "EPO243: single-phase transformer",
+      "refs": [],
+      "school": [
+        "Science pp.82-83, 6.2: transformer operation"
+      ]
+    },
+    "nuclear": {
+      "subjects": [
+        "SCI"
+      ],
+      "topic": "Radioactive decay",
+      "refs": [
+        "nuclear"
+      ],
+      "school": [
+        "Science p.95, 8.1.2: radioactivity and half-life provide introductory concepts for decay laws"
+      ]
+    }
+  },
+  "sources": {
+    "AC120": {
+      "id": "AC120",
+      "url": "https://accountancy.uitm.edu.my/index.php/en/programme/diploma/34-ac120-diploma-in-accounting-information-system",
+      "sha256": "ad4e5f877917e7bdd1224f8db81d4e7958830c12e2eb62201de070d64e8cdc14",
+      "locator": "Branch list (Tapah, Arau) and semester 1: MAT112"
+    },
+    "AT113": {
+      "id": "AT113",
+      "url": "https://fpa.uitm.edu.my/index.php/en/diploma/at113-diploma-in-agropreneurship",
+      "sha256": "aa03d30607ff7e4a234b2d65f665996bc689e823860bfbe4725a704bd567e855",
+      "locator": "Programme plan item 7 MAT112; Sabah campus list"
+    },
+    "BA114": {
+      "id": "BA114",
+      "url": "https://johor.uitm.edu.my/images/segamat/FAKULTI/FPDP/pdp/pelanpengajian/BA114.pdf",
+      "sha256": "fec7724fec8898d944cf752cb5f1778fa49f6b90a6d7eb3a10b8e84d63a6845a",
+      "locator": "Programme plan p.1, row 5: MAT112"
+    },
+    "BA117": {
+      "id": "BA117",
+      "url": "https://johor.uitm.edu.my/images/segamat/FAKULTI/FPDP/pdp/pelanpengajian/BA117.pdf",
+      "sha256": "cf34c323a20f4afce694ec4cb5983d57d271a037c8ac508917fe79cc911da701",
+      "locator": "Programme plan p.1, row 5: MAT112"
+    },
+    "BA119": {
+      "id": "BA119",
+      "url": "https://johor.uitm.edu.my/images/segamat/FAKULTI/FPDP/pdp/pelanpengajian/BA119.pdf",
+      "sha256": "800536625ef7cbc429fdb69efb62e01bc0b40d07bd569c9e781021d962d0dcfd",
+      "locator": "Programme plan p.1, row 5: MAT112"
+    },
+    "IC110": {
+      "id": "IC110",
+      "url": "https://acis.uitm.edu.my/Admin%202020/PDF/programmes/Study%20Plan/Pelan%20Pengajian%20IC110.pdf",
+      "sha256": "3a60ad4924da327ad47fba106ec6446cddad767bfae3f5aa253a161fc5a0771f",
+      "locator": "ACIS study plan p.1, row 7: MAT112"
+    },
+    "IC120": {
+      "id": "IC120",
+      "url": "https://acis.uitm.edu.my/Admin%202020/PDF/programmes/Study%20Plan/Pelan%20Pengajian%20IC120.pdf",
+      "sha256": "83c91201918eec3dcab22df683917504718350b64bf3f64a81b948005030b798",
+      "locator": "ACIS study plan p.1, row 7: MAT112"
+    },
+    "BA273": {
+      "id": "BA273",
+      "url": "https://fbm.uitm.edu.my/images/download/academic_affairs/BA273-9.10.2026.pdf",
+      "sha256": "d930b245dfc312e0363430d5b6570f2b86d4fc9285b1122f503c0c48045a0edc",
+      "locator": "Faculty programme plan p.1, common core FIN420"
+    },
+    "BA275": {
+      "id": "BA275",
+      "url": "https://fbm.uitm.edu.my/images/download/academic_affairs/BA275-28.9.2026.pdf",
+      "sha256": "9f0025a4ef1b3a608107f1586003c19cddb6e0ac1e9da687f2505001ce610052",
+      "locator": "Faculty programme plan p.1, common core FIN420"
+    },
+    "BA276": {
+      "id": "BA276",
+      "url": "https://fbm.uitm.edu.my/images/download/academic_affairs/BA276-29.09.2026.pdf",
+      "sha256": "4db94c17f24ed62fdc8a411bb7fc8baccd5c993bb84143cb2662dc463c92be5c",
+      "locator": "Faculty programme plan p.1, common core FIN420"
+    },
+    "BA277": {
+      "id": "BA277",
+      "url": "https://fbm.uitm.edu.my/images/download/academic_affairs/BA277-28.9.2026.pdf",
+      "sha256": "0680e6657238b5fbe31aafe1f8295ec19df5edb04bd2d16921e4b03cd5755571",
+      "locator": "Faculty programme plan p.1, common core FIN420"
+    },
+    "FIN420": {
+      "id": "FIN420",
+      "url": "https://aims.uitm.edu.my/index.cfm?action=downloadModule&moduleId=128872",
+      "sha256": "6431ff6eb7af7278348578e61171d60570178e4d19b5d750e2882eba5c85015b",
+      "locator": "FIN420 p.1, course description: time value of money"
+    },
+    "CS110": {
+      "id": "CS110",
+      "url": "https://johor.uitm.edu.my/images/segamat/FAKULTI/FSKM/doc/2023_PELANPENGAJIANCS110_CDCS110.pdf",
+      "sha256": "31cbf419858e28af6ff01f49cf94880a7eacaf9c311c9f2b92d6fdaa69ce2437",
+      "locator": "Segamat 2023 plan, p.1, MAT133"
+    },
+    "MAT133": {
+      "id": "MAT133",
+      "url": "https://aims.uitm.edu.my/index.cfm?action=downloadModule&moduleId=160693",
+      "sha256": "705c81c87360ca59dfc509b2811e496220fe9d0c286ff1a90d0cef7c274e60ab",
+      "locator": "MAT133 p.1, course description and CLO1: trigonometry"
+    },
+    "EM110": {
+      "id": "EM110",
+      "url": "https://penang.uitm.edu.my/images/fkm/dokumen/CEEM110%20HANDBOOK%20DESIGN%202_20260206_192252_0000.pdf",
+      "sha256": "c7a710b3f12c9d56fcdb735ea54cf0b0ad6fbe0d7754c4083d65b854c3109b15",
+      "locator": "Penang handbook pp.9,27,31,50,54: EM110, MEC132 projection and ELE291 transformers"
+    },
+    "UT6525001": {
+      "id": "UT6525001",
+      "url": "https://admission.utm.my/programmes/bachelor-of-aeronautical-engineering-with-honours/",
+      "sha256": "6c703b9b851f21f399883b33885d20cd4132be2ef0d40d3788f40c65be7fb500",
+      "locator": "Programme Codes: SKMTH = UT6525001 (identity only)"
+    },
+    "SKMTH": {
+      "id": "SKMTH",
+      "url": "https://mech.utm.my/wp-content/uploads/2026/10/Compiled-Finalized-Handbook-Undergraduate-20262027-V13.pdf",
+      "sha256": "f22aaf0ca46fcc38ca6fdb9c4ac137ee4e3409a578c97eab2a525bbdc1832aca",
+      "locator": "2026/27 handbook pp.84,90,98: Johor Bahru, SKMT 1503 projection, SKMT 1213 dynamics (energy and power)"
+    },
+    "EE112-1672": {
+      "id": "EE112-1672",
+      "url": "https://johor.uitm.edu.my/images/PasirGudang/FKE/muatturun/DiplomaEE112.pdf",
+      "sha256": "8f02856f94d7f080e77f1c83728e80a2e326a456f38dbc468fc07dfc4e9ebfbd",
+      "locator": "Pasir Gudang EE112 handbook pp.7,9 EPO243"
+    },
+    "EE112-1673": {
+      "id": "EE112-1673",
+      "url": "https://penang.uitm.edu.my/images/fke/dokumen/Student_Handbook_Diploma_CEE112_2023_FINAL_ver2.pdf",
+      "sha256": "57e57b6baff22210b4ed19efd8a327f4ed54a8402cc55c26cf7f100685350918",
+      "locator": "Penang EE112 handbook pp.9,11 EPO243"
+    },
+    "UT6522001": {
+      "id": "UT6522001",
+      "url": "https://admission.utm.my/programmes/bachelor-of-nuclear-engineering-with-honours/",
+      "sha256": "3a8a8add0341c5f25cc97315b6601c8be3f5d96d27b3e7bde432542394864f93",
+      "locator": "SKTNH programme codes and About: radioactivity"
+    },
+    "nuclear": {
+      "id": "nuclear",
+      "url": "https://fkt.utm.my/information-about/academic-programmes/undergraduate/b-nuclear-eng/subject-synopsis/",
+      "sha256": "18c47494b84158f67d6417fbb34e9da9ba2694e09018ff168e690e0c4fe27832",
+      "locator": "Nuclear engineering course synopses: radioactive decay law and series"
+    }
+  },
+  "limit": "Topic overlap only. A whole Form 3 subject grade is a provisional proxy, not mastery, admission eligibility or a human judgement. School copies not authenticated against the current master.",
+  "undated": "Undated campus reference. Common coded curriculum and listed location, not confirmed intake or delivery. Site-specific plans restricted to that site.",
+  "utm": "JB campus and award confirmed for 2026/27. Synopsis is not evidence of individual module delivery.",
+  "distributions": {
+    "UTM": "ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4",
+    "DIPLOMA": "0be4bcb016f1ea5649068308b5bcf77298ce72d9be9d37d6901a0d843e79e80d",
+    "BACHELOR_DEGREE": "32f34fad63d7cf778853de9fbe455279e4f609c7b34f900ce3cc192b82e03d7a"
+  },
+  "holds": {
+    "68": "BUSINESS_MATH_MODULE_CODE_AMBIGUOUS",
+    "69": "BUSINESS_MATH_MODULE_CODE_UNCONFIRMED",
+    "160": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "161": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "162": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "164": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "166": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "173": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "174": "ICEPS_FIN420_MODE_NOT_CONFIRMED_FOR_LISTED_SITE",
+    "322": "CS_ALIASES_ASK_BUT_ORIGINAL_GRADE_IDENTITY_LOST",
+    "405": "SKMOH_HANDBOOK_VS_SEMOH_PROVIDER_CODE_CONFIRM_CROSSWALK",
+    "487": "PI009_PHYSICS_MODULE_CODE_UNCONFIRMED"
+  }
+}

@@ -106,8 +106,9 @@ export async function rankCourseOptions(courses, academicEvidence, options = {})
       relevantRecordedGrades:mapping.subjects.map(subject=>({subject,grade:grades[subject]})),
       sources:mapping.sources, limitations:mapping.limitations, mappingStatus: mapping.profileReviewStatus || 'DRAFT_PENDING_HUMAN_REVIEW',
       ...(mapping.profileRevision ? { profileRevision:mapping.profileRevision, profileId:mapping.profileId, assumptionStatus:'RESEARCH_ASSUMPTION' } : {}) } };
-    if(options.protocol==='catalogue-tree-v1'){
+    if(['catalogue-tree-v1','catalogue-tree-v2'].includes(options.protocol)){
       if(mapping.topic)candidate.experimental.topic=mapping.topic;
+      if(mapping.assumptionStatus)candidate.experimental.assumptionStatus=mapping.assumptionStatus;
       exact.set(offering.offeringId,candidate.experimental);
     }
     const prev = grouped.get(course.programmeId);

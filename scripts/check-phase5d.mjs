@@ -8,9 +8,20 @@ import {ACTIVE_STUDENT_FIELDS,historyOutsideScope} from '../shared/studentScope.
 import {mockRepository,mockAttempt} from '../tests/fixtures/courseRecommendation.js';
 import {readFileSync} from 'node:fs';
 
+const v2=process.argv.includes('--phase5f');
+process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION=v2?'v2':'v1';
 const version=process.argv.includes('--phase5d')?'phase5d':'phase5e';
 const audit=name=>JSON.parse(readFileSync(new URL('../docs/'+version+'/'+name+'.json',import.meta.url)));
 const programmes=audit('programmes'),offerings=audit('offerings');
+if(v2){
+  const profiles=JSON.parse(readFileSync(new URL('../machine_learning/catalogue_tree_v2/profiles.json',import.meta.url)));
+  for(const p of profiles){
+    const o=offerings.find(row=>p.key===row.programmeId+':'+row.id);
+    assert.equal(o.ml,'NO_EXACT_PROFILE');
+    o.ml='PROFILE_MATCH';
+  }
+  assert.equal(offerings.filter(o=>o.ml==='PROFILE_MATCH').length,62);
+}
 Object.assign(process.env,{COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED:'true',
   COURSE_RECOMMENDATION_MODEL:'five-field-v1',COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED:'true'});
 const prisma=new PrismaClient();
@@ -33,6 +44,7 @@ try{
         mode,...(mode==='CUSTOM'?{selectedField:field}:{}),experimentalRanking:true,...extra}});
       const {snapshot:s,explore}=await go();
       assert.equal(s.selection.field,field);
+      if(v2)assert.equal(s.ranking.modelVersion,'catalogue-tree-v2');
       assert.equal(historyOutsideScope({decisionTrace:{unifiedRoadmap:s}}),false);
       const choices=[...s.degrees,...s.postSpm.filter(p=>!p.routeOnly),...explore];
       assert.deepEqual(choices.map(p=>p.programmeId).sort(),audited.map(p=>p.id).sort());

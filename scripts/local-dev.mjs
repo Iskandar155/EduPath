@@ -26,7 +26,8 @@ export async function configureLocal(env,check=available) {
   if(ready && env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED!=='false'){
     try{
       const {catalogueConfiguration}=await import('../server/catalogueTree.js');
-      await catalogueConfiguration();
+      env.COURSE_RECOMMENDATION_CATALOGUE_VERSION??='v2';
+      await catalogueConfiguration(env.COURSE_RECOMMENDATION_CATALOGUE_VERSION);
       env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED='true';
       console.log('Catalogue Tree available by opt-in.');
       return;

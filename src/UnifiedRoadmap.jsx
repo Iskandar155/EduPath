@@ -29,7 +29,7 @@ function Offering({p,o,t,preference,onPrefer}) {
     <details onToggle={e=>setOpen(e.currentTarget.open)}>
       <summary>{t('Butiran dan syarat','Details and requirements')} ({o.requirements.length})</summary>
       {open && ml?.topic && <><p>{t('Topik rujukan (andaian kajian)','Reference topic (research assumption)')}: {ml.topic}</p>
-        <small>{t('Satu topik sahaja. Pelaksanaan mengikut kampus dan sesi belum disahkan.','One topic only. Delivery by campus and session is not confirmed.')}</small>
+        <small>{t('Hanya sebahagian kurikulum. Pelaksanaan mengikut kampus dan sesi belum disahkan.','Partial curriculum only. Delivery by campus and session is not confirmed.')}</small>
         {ml.sources?.map(s=>officialCourseSource(s.url,p.university?.code||p.provider?.code) &&
           <p key={s.id}><a href={s.url} rel="noreferrer" target="_blank">{s.locator}</a></p>)}
       </>}

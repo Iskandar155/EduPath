@@ -50,6 +50,12 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   const {snapshot}=await (await generated).json();
   assert.equal(snapshot.ranking.modelInvoked,true);
   assert.equal(snapshot.degrees.length,3);
+  if(process.env.EDUPATH_TEST_CATALOGUE_TREE==='true'&&process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION!=='v1'){
+    assert.equal(snapshot.postRanking.modelVersion,'catalogue-tree-v2');
+    const cs=snapshot.postSpm.find(p=>p.programmeId===79);
+    assert.deepEqual(cs.offerings.filter(o=>o.prediction).map(o=>o.offeringId),[1648]);
+    await page.locator('[data-offer="1648"] [data-prediction]').waitFor();
+  }
   await page.locator('[data-prediction]').nth(2).waitFor();
   await page.locator('[data-layer=postSpm] a[href^="#offer-"]').first().click();
   const conditions=page.locator('.ur-offer:target .cp-requirements');
@@ -114,7 +120,7 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
       return (await (await response).json()).snapshot;
     };
     const plan=await action(()=>page.getByLabel('Chosen field').selectOption('ENGINEERING'));
-    assert.equal(plan.ranking.modelVersion,'catalogue-tree-v1');
+    assert.equal(plan.ranking.modelVersion,process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION==='v1'?'catalogue-tree-v1':'catalogue-tree-v2');
     assert.equal(plan.postRanking.modelInvoked,true);
     const post=page.locator('[data-layer=postSpm]');
     await post.locator('[data-prediction]').nth(2).waitFor();
