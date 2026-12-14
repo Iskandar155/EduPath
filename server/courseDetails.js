@@ -7,7 +7,9 @@ import { idSchema } from './validation.js';
 import { requirementSourceUrl } from './requirementSchema.js';
 import { approvalState } from './catalogueApproval.js';
 import { withRelatedCampuses } from './courseCampuses.js';
-import {ACTIVE_STUDENT_FIELDS,studentProgrammeAllowed,programmeSubfield} from '../shared/studentScope.js';
+import {admissionReview} from './planningEvidence.js';
+import {discoverable} from './recommendationEvidence.js';
+import {programmeFields,ACTIVE_STUDENT_FIELDS,studentProgrammeAllowed,programmeSubfield} from '../shared/studentScope.js';
 import { programmeCompleteness, studentVisibleOffering, displayRequirements } from '../shared/catalogueCompleteness.js';
 import { referenceProgrammeWhere, referenceOfferingWhere, isReferenceVisible, legacyReference } from './catalogueVisibility.js';
 
@@ -75,7 +77,7 @@ export function publicCourse(o,academics=[]) {
     academicSession:o.academicSession,verificationStatus:o.verificationStatus,approvalStatus:approvalState(o),verifiedAt:o.verifiedAt,updatedAt:o.updatedAt,
     applicationStatus:o.applicationStatus,source:o.source,
     identityEvidence:identityEvidence?{sourceUrl:identityEvidence.url,sourcePages:identityEvidence.pages??identityEvidence.page??null,verifiedAt:identityEvidence.verifiedAt??null}:null,
-    facts,provenance,requirements,completeness:programmeCompleteness(o),
+    facts,provenance,requirements,admission:admissionReview(o,requirements),completeness:programmeCompleteness(o),
     unverifiedRequirements:o.requirements.filter(r=>r.verificationStatus!=='VERIFIED').length,preparation:requirementPlanning(requirements,academics),
     nextSteps:(o.nextSteps||[]).filter(r=>studentVisibleOffering(r.toOffering))};
 }
@@ -132,10 +134,10 @@ export function registerCourseRoutes(app,db,authenticate,allow,asyncRoute) {
     const all=await db.programmeOffering.findMany({where:{...referenceOfferingWhere,programme:{...visibleProgramme,...(q.provider?{provider:{code:q.provider}}:{})}},include:offeringInclude,orderBy:{id:'asc'}});
     const legacy=await db.degreeProgramme.findMany({where:{...visibleProgramme,offerings:{none:{}},...(q.provider?{university:{status:'ACTIVE',universityCode:q.provider}}:{})},include:{provider:true,university:true},orderBy:{id:'asc'}});
     all.push(...legacy.map(legacyReference));
-    const current=await academics(req),mapped=withRelatedCampuses(all.filter(o=>studentVisibleOffering(o)&&(req.user.role!=='STUDENT'||studentProgrammeAllowed(o.programme))).map(o=>{const c=publicCourse(o,current);return {...c,scopeField:programmeSubfield(o.programme),nextSteps:c.nextSteps.filter(e=>req.user.role!=='STUDENT'||studentProgrammeAllowed(e.toOffering?.programme))};}));
+    const current=await academics(req),mapped=withRelatedCampuses(all.filter(o=>discoverable(o)&&(req.user.role!=='STUDENT'||studentProgrammeAllowed(o.programme))).map(o=>{const c=publicCourse(o,current);return {...c,scopeFields:programmeFields(o.programme),scopeField:programmeSubfield(o.programme),nextSteps:c.nextSteps.filter(e=>req.user.role!=='STUDENT'||studentProgrammeAllowed(e.toOffering?.programme))};}));
     const unique=fn=>[...new Set(mapped.map(fn).filter(Boolean))].sort();
     const facets={campuses:unique(o=>o.facts.campus),studyModes:unique(o=>o.facts.studyMode),faculties:unique(o=>o.programme.faculty),fields:req.user.role==='STUDENT'?ACTIVE_STUDENT_FIELDS:unique(o=>o.programme.fieldOfStudy),levels:unique(o=>o.programme.level)};
-    const rows=mapped.filter(o=>(!q.level||o.programme.level===q.level)&&(!q.campus||o.facts.campus===q.campus||!o.facts.campus&&o.campuses.some(c=>c.name===q.campus))&&(!q.studyMode||o.facts.studyMode===q.studyMode)&&(!q.faculty||o.programme.faculty===q.faculty)&&(!q.field||(req.user.role==='STUDENT'?o.scopeField:o.programme.fieldOfStudy)===q.field)&&
+    const rows=mapped.filter(o=>(!q.level||o.programme.level===q.level)&&(!q.campus||o.facts.campus===q.campus||!o.facts.campus&&o.campuses.some(c=>c.name===q.campus))&&(!q.studyMode||o.facts.studyMode===q.studyMode)&&(!q.faculty||o.programme.faculty===q.faculty)&&(!q.field||(req.user.role==='STUDENT'?o.scopeFields.includes(q.field):o.programme.fieldOfStudy===q.field))&&
       (!q.search||[o.programme.name,o.programme.nameBm,o.programme.nameEn,o.programme.officialCode,o.programme.fieldOfStudy].filter(Boolean).join(' ').toLowerCase().includes(q.search.toLowerCase())));
     res.json({courses:rows.slice((q.page-1)*12,q.page*12),total:rows.length,programmeTotal:new Set(rows.map(r=>r.programmeId)).size,pendingReview:all.length-mapped.length,page:q.page,pages:Math.ceil(rows.length/12),facets});
   }));
@@ -144,11 +146,11 @@ export function registerCourseRoutes(app,db,authenticate,allow,asyncRoute) {
     const legacyMatch=/^programme-([1-9]\d*)$/.exec(req.params.id);
     const p=legacyMatch?await db.degreeProgramme.findFirst({where:{id:idSchema.parse(legacyMatch[1]),...visibleProgramme,offerings:{none:{}}},include:{provider:true,university:true}}):null;
     const o=legacyMatch?(p?legacyReference(p):null):await db.programmeOffering.findFirst({where:{id:idSchema.parse(req.params.id),...referenceOfferingWhere},include:offeringInclude});
-    if(!o||!studentVisibleOffering(o)||(req.user.role==='STUDENT'&&!studentProgrammeAllowed(o.programme)))throw failure('This programme is outside the current student catalogue. Saved recommendation history is unchanged.',404);
+    if(!o||!discoverable(o)||(req.user.role==='STUDENT'&&!studentProgrammeAllowed(o.programme)))throw failure('This programme is outside the current student catalogue. Saved recommendation history is unchanged.',404);
     const current=await academics(req);
     const siblings=legacyMatch?[]:await db.programmeOffering.findMany({where:{...referenceOfferingWhere,programmeId:o.programmeId},include:offeringInclude,orderBy:{id:'asc'}});
     const safeCourse=row=>{const c=publicCourse(row,current);return {...c,scopeField:programmeSubfield(row.programme),nextSteps:c.nextSteps.filter(e=>req.user.role!=='STUDENT'||studentProgrammeAllowed(e.toOffering?.programme))};};
-    const courses=withRelatedCampuses([safeCourse(o),...siblings.filter(s=>s.id!==o.id&&studentVisibleOffering(s)).map(safeCourse)]);
+    const courses=withRelatedCampuses([safeCourse(o),...siblings.filter(s=>s.id!==o.id&&discoverable(s)).map(safeCourse)]);
     res.json({course:courses[0]});
   }));
   app.get('/api/admin/course-details/:id',...admin,asyncRoute(async(req,res)=>{

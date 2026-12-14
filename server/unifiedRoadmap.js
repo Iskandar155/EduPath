@@ -8,6 +8,8 @@ import { courseCareers, withCourseSave } from './courseRoadmap.js';
 import { hash, offeringInclude } from './catalogue.js';
 import { referenceOfferingWhere, referenceProgrammeWhere } from './catalogueVisibility.js';
 
+import {planOffering} from './planningEvidence.js';
+
 const version = 'unified-v1';
 const requestSchema = z.object({
   mode:z.enum(['CUSTOM','ASSESSMENT']), selectedField:z.enum(ACTIVE_STUDENT_FIELDS).optional(),
@@ -57,7 +59,8 @@ function alternatives(programmes,degrees,national,general) {
   // A broad stream is never promoted to a named programme. Keep it
   // reachable even when a specific programme already represents the level.
   const context=[...routes.values()].filter(p=>(p.general||p.national)&&!choices.includes(p));
-  return [...choices,...context,...programmes.filter(p=>!choices.includes(p))];
+  return [...choices,...context,...programmes.filter(p=>!choices.includes(p))]
+    .map(p=>p.routeOnly?{...p,routeId:'route:'+p.level}:p);
 }
 
 export async function generateUnifiedRoadmap(db,userId,input) {
@@ -77,7 +80,9 @@ export async function generateUnifiedRoadmap(db,userId,input) {
   const groups=await rankGroups(pool,academic,request.experimentalRanking);
   const {ranking,postRanking}=groups;
   // Preserve the original exact ML fingerprint; add guidance only after inference.
-  for(const p of [...groups.post,...groups.degrees]){
+  const byId=new Map(rows.map(r=>[r.id,r]));
+  for(const p of [...groups.post,...groups.degrees,...pool.general,...pool.national]){
+    for(const o of p.offerings)o.planning=planOffering(byId.get(o.offeringId),o,academic);
     if(pool.references[p.programmeId])p.guidance=pool.references[p.programmeId];
   }
   const degrees=pageOf(groups.degrees,request.degreePage);

@@ -7,7 +7,8 @@ import { registerCourseRoutes } from './courseDetails.js';
 import { registerApprovalRoutes, approvalState, approvalValidation } from './catalogueApproval.js';
 import { referenceProgrammeWhere, hiddenStates, isReferenceVisible } from './catalogueVisibility.js';
 import { registerReferenceAdmin } from './referenceAdmin.js';
-import {ACTIVE_STUDENT_FIELDS,studentProgrammeAllowed,programmeSubfield} from '../shared/studentScope.js';
+import {discoverable} from './recommendationEvidence.js';
+import {programmeFields,ACTIVE_STUDENT_FIELDS,studentProgrammeAllowed,programmeSubfield} from '../shared/studentScope.js';
 import {programmeCompleteness,studentVisibleOffering,displayRequirements} from '../shared/catalogueCompleteness.js';
 const error = (message, status = 422) => Object.assign(new Error(message), { status });
 const verification = z.enum(['VERIFIED', 'PENDING_VERIFICATION', 'INACTIVE', 'UNKNOWN']);
@@ -36,7 +37,7 @@ export function registerCatalogueRoutes(app, db, authenticate, allow, asyncRoute
       db.degreeProgramme.groupBy({ by: ['providerId', 'level', 'verificationStatus'], _count: { _all: true }, where: { catalogueKey: { not: null } } }),
       db.degreeProgramme.findMany({ where: { catalogueKey: { not: null }, faculty: { not: null } }, distinct: ['faculty'], select: { faculty: true } })
     ]);
-    const rows=all.map(o=>({...o,scopeField:programmeSubfield(o.programme),completeness:programmeCompleteness(o),nextSteps:(o.nextSteps||[]).filter(r=>!student||studentVisibleOffering(r.toOffering)&&studentProgrammeAllowed(r.toOffering?.programme)),approvalStatus:approvalState(o),approvalValidation:approvalValidation(o)})).filter(o=>(!student||studentVisibleOffering(o)&&studentProgrammeAllowed(o.programme)&&(!q.category||programmeSubfield(o.programme)===q.category))&&
+    const rows=all.map(o=>({...o,scopeField:programmeSubfield(o.programme),completeness:programmeCompleteness(o),nextSteps:(o.nextSteps||[]).filter(r=>!student||studentVisibleOffering(r.toOffering)&&studentProgrammeAllowed(r.toOffering?.programme)),approvalStatus:approvalState(o),approvalValidation:approvalValidation(o)})).filter(o=>(!student||discoverable(o)&&studentProgrammeAllowed(o.programme)&&(!q.category||programmeFields(o.programme).includes(q.category)))&&
       (!q.visibility||o.completeness.visibility===q.visibility)&&
       (student||!q.approval||(q.approval==='INCOMPLETE'?o.approvalValidation.missing.length>0:o.approvalStatus===q.approval)));
     const total=rows.length,offerings=rows.slice((q.page-1)*30,q.page*30).map(o=>student?{...o,requirements:displayRequirements(o)}:o);

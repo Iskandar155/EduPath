@@ -1,9 +1,9 @@
 import {evidenceFor} from '../shared/coverageEvidence.js';
-import {programmeSubfield,scopeParent,ACTIVE_STUDENT_FIELDS} from '../shared/studentScope.js';
+import {programmeFields,planningLink,programmeSubfield,scopeParent,ACTIVE_STUDENT_FIELDS} from '../shared/studentScope.js';
 import {programmeCompleteness,catalogueFacts} from '../shared/catalogueCompleteness.js';
 import {isReferenceVisible} from './catalogueVisibility.js';
 import {hasProgrammeEvidence} from './recommendationEvidence.js';
-import {roadmapOfferingVisible} from './roadmapEngine.js';
+
 import {courseCandidateCatalogue,offeringReference} from './courseRecommendation.js';
 import {rankCourseOptions,courseRankingEnabled} from './courseRanking.js';
 import {catalogueConfiguration} from './catalogueTree.js';
@@ -23,7 +23,9 @@ export function candidateDecision(o){
   if(o.programmeId!==p.id||!Number.isSafeInteger(o.id))reasons.push('INVALID_IDENTITY');
   if(reasons.length)return {status:'EXCLUDED',field,reasons};
   if(!hasProgrammeEvidence(o))reasons.push('IDENTITY_EVIDENCE');
-  if(!roadmapOfferingVisible(o))reasons.push(...state.missing);
+  // Missing intake facts are not admission decisions. Identity remains mandatory.
+
+  reasons.push(...state.missing.filter(k=>!['duration','campus','requirements'].includes(k)));
   if(routeFields.length)return {status:reasons.length?'BROWSE_ONLY':'GENERAL_ROUTE',field,routeFields,reasons};
   return {status:reasons.length?'BROWSE_ONLY':'CANDIDATE',field,reasons};
 }
@@ -31,7 +33,8 @@ export function candidateDecision(o){
 export function collectCandidates(rows,field,withoutOffers=[]){
   const eligible=[],browseOnly=[],national=[],general=[],references={};
   for(const row of rows){
-    const ref=evidenceFor(row.programme);
+    const link=planningLink(row.programme);
+    const ref=link?.field===field?link:evidenceFor(row.programme);
     if(row.programme.level==='STPM'||ref?.routes){
       const decision=candidateDecision(row);
       if(decision.status==='GENERAL_ROUTE'&&decision.routeFields.includes(field)){
@@ -42,19 +45,19 @@ export function collectCandidates(rows,field,withoutOffers=[]){
           level:p.level,offerings:[offeringReference(row)]});
       }
     }
-    if(programmeSubfield(row.programme)!==field&&!ref?.routes?.includes(field))continue;
+    if(!programmeFields(row.programme).includes(field)&&!ref?.routes?.includes(field))continue;
     const {status,reasons}=candidateDecision(row),p=row.programme;
     if(status==='CANDIDATE'){eligible.push(row);if(ref)references[p.id]=ref;}
     if(status==='BROWSE_ONLY')browseOnly.push({programmeId:p.id,offeringId:row.id,level:p.level,
       name:p.name,provider:p.provider?.code||p.university?.universityCode,campus:catalogueFacts(row).campus,reasons});
   }
   for(const p of withoutOffers){
-    if(programmeSubfield(p)===field&&isReferenceVisible({programme:p})&&
+    if(programmeFields(p).includes(field)&&isReferenceVisible({programme:p})&&
       !['ARCHIVED','HIDDEN'].includes(p.catalogueMetadata?.studentVisibility?.state))
       browseOnly.push({programmeId:p.id,name:p.name,level:p.level,provider:p.university?.universityCode,reasons:['NO_OFFERING']});
   }
   // Keep the frozen public-course shape intact until fingerprint validation.
-  const at=targetQualificationLevel=>courseCandidateCatalogue(eligible,{targetQualificationLevel},field,true).courses;
+  const at=targetQualificationLevel=>courseCandidateCatalogue(eligible,{targetQualificationLevel},field,true,true).courses;
   const other=new Map();
   for(const row of eligible){
     const p=row.programme;

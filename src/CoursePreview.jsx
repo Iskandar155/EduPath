@@ -94,7 +94,7 @@ export function OfferingDetails({ offering: o, course, t }) {
       <details className="cp-requirements"><summary>{t('Syarat rasmi / rujukan mengikut laluan', 'Official / reference requirements by route')}</summary>
         <p>{t('Laluan kelayakan berikut ialah alternatif, bukan syarat yang perlu digabungkan. Ini bukan keputusan kelayakan masuk anda.', 'The following qualification routes are alternatives, not conditions to combine. This is not your admission eligibility decision.')}</p>
         {o.requirements?.length ? o.requirements.map(r => <div key={r.id} data-requirement-route={r.qualificationRoute}>
-          <h4>{r.qualificationRoute} · {evidenceName(r.verificationStatus, t)}</h4>
+          <h4>{r.qualificationRoute} · {r.scope==='GENERAL'?t('Am','General'):r.scope==='PROGRAMME_SPECIFIC'?t('Khas program','Programme-specific'):t('Rujukan','Reference')} · {evidenceName(r.verificationStatus, t)}</h4>
           <RequirementRecord requirement={r} provider={course.university?.code || course.provider?.code} t={t} />
         </div>) : <p>{t('Syarat kemasukan belum tersedia.', 'Entry requirements are not available.')}</p>}
       </details>

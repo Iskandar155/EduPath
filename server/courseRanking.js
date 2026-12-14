@@ -72,7 +72,7 @@ export async function rankCourseOptions(courses, academicEvidence, options = {})
     course.experimental = { status:'NO_COURSE_ACADEMIC_FEATURES', ranked:false };
     for (const offering of course.offerings) {
       const key = `${course.programmeId}:${offering.offeringId}`, m = registry.mappings?.find(m => m.key === key);
-      if (!m) continue;
+      if (!m || (m.field && m.field !== course.field)) continue;
       if (m.fingerprint !== (options.fingerprint || rankingFingerprint)(courses.find(c => c.programmeId === course.programmeId), offering)) {
         course.experimental.status = 'COURSE_EVIDENCE_CHANGED'; continue;
       }

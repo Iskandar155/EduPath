@@ -7,6 +7,8 @@ import {useEducationLanguage} from './useEducationLanguage';
 import {ACTIVE_STUDENT_FIELDS, scopeName} from '../shared/studentScope.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 import {OfferingDetails, experimentLabel, evidenceName} from './CoursePreview';
+import {revisionAdvice,streamAdvice} from '../shared/planningText.js';
+import {AdmissionNote} from './AdmissionNote';
 import JourneyStage from './JourneyStage';
 import './unified-roadmap.css';
 
@@ -26,13 +28,15 @@ function Offering({p,o,t,preference,onPrefer}) {
       {ml.equalPredictionCount>1 && <p>{t('Seri dengan program lain. Susunan bukan kelebihan.','Tied with another programme. Display order is not a preference.')}</p>}
       <small>{ml.relevantRecordedGrades.map(g=>g.subject+': '+g.grade).join(' · ')}</small>
     </div>}
-    <details onToggle={e=>setOpen(e.currentTarget.open)}>
+    {o.planning&&<AdmissionNote review={o.planning.admission} t={t}/>}
+    <details className="ur-conditions" onToggle={e=>setOpen(e.currentTarget.open)}>
       <summary>{t('Butiran dan syarat','Details and requirements')} ({o.requirements.length})</summary>
       {open && ml?.topic && <><p>{t('Topik rujukan (andaian kajian)','Reference topic (research assumption)')}: {ml.topic}</p>
         <small>{t('Hanya sebahagian kurikulum. Pelaksanaan mengikut kampus dan sesi belum disahkan.','Partial curriculum only. Delivery by campus and session is not confirmed.')}</small>
         {ml.sources?.map(s=>officialCourseSource(s.url,p.university?.code||p.provider?.code) &&
           <p key={s.id}><a href={s.url} rel="noreferrer" target="_blank">{s.locator}</a></p>)}
       </>}
+      {open && o.planning && <p>{revisionAdvice(o.planning,t)}</p>}
       {open && <OfferingDetails course={p} offering={o} t={t}/>}
     </details>
     {onPrefer ? <button type="button" className="cp-button" aria-pressed={preferred}
@@ -46,7 +50,7 @@ function revealOffering(id){
   const item=document.getElementById('offer-'+id);
   const group=item?.closest('.ur-others');
   if(group)group.open=true;
-  if(item)item.querySelector('details').open=true;
+  if(item)item.querySelector('details.ur-conditions').open=true;
 }
 
 function Guidance({p,t}){
@@ -86,7 +90,7 @@ function Options({items,degrees,t,preference,onPrefer}) {
         {r.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{t('Sumber','Source')} {i+1}</a>)}</>}
       </article>;
     }
-    const main=p.offerings.find(o=>p.experimental?.recommendedOfferingId===o.offeringId)||p.offerings[0];
+    const main=p.offerings.find(o=>p.experimental?.recommendedOfferingId===o.offeringId)||p.offerings.find(o=>o.facts.campus&&o.requirements.length)||p.offerings[0];
     const others=p.offerings.filter(o=>o!==main);
     const offer=o=><Offering key={o.offeringId} {...{p,o,t,preference,onPrefer}}/>;
     return <article key={p.programmeId} data-course-id={p.programmeId} className={'cp-card'+(preference?.programmeId===p.programmeId?' cp-selected':'')}>
@@ -138,6 +142,16 @@ function GroupInfo({s,t,onPage,post=false}){
 }
 
 export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference=s.preference,onPrefer,onPage}) {
+  const [search,setSearch]=useState('');
+  const filtered=explore.filter(p=>[p.name,p.officialCode,p.university?.code,p.provider?.name,
+    ...p.offerings.map(o=>o.facts.campus)].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
+  const gaps=[...s.degrees,...s.postSpm.filter(p=>!p.routeOnly),...explore].flatMap(p=>p.offerings.flatMap(o=>{
+    if(!o.planning)return [];
+    const reasons=['campus','duration'].filter(k=>!o.facts[k]);
+    if(!o.requirements.length)reasons.push('requirements');
+    return reasons.length?[{programmeId:p.programmeId,offeringId:o.offeringId,provider:p.university?.code||p.provider?.code,
+      name:p.name,campus:o.facts.campus,reasons}]:[];
+  }));
   const props={t,preference,onPrefer,degrees:s.degrees};
   const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
   const chosen=[...s.postSpm,...s.degrees,...explore,s.preferredExtra].find(p=>preference && p?.programmeId===preference.programmeId);
@@ -150,6 +164,7 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
     </JourneyStage>
     <ArrowDown className="journey-arrow" aria-hidden/>
     <JourneyStage step={2} title={t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation')} layer="preparation">
+      <p>{streamAdvice(t)}</p>
       {subjects.length?<><strong>{subjects.join(' · ')}</strong>
         <p>{t('Subjek ini disebut dalam syarat SPM, termasuk pilihan alternatif. Bincang pilihan sekolah dengan guru dan semak syarat setiap program.','These subjects appear in SPM conditions, including alternatives. Ask your teacher about school options and check each programme separately.')}</p></>
         :<p>{t('Maklumat subjek berstruktur belum tersedia. Semak syarat di bawah bersama guru.','Structured subject guidance is unavailable. Review the conditions below with a teacher.')}</p>}
@@ -178,14 +193,17 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
         :<p>{t('Contoh kerjaya bersumber belum tersedia untuk ijazah ini.','Sourced career examples are unavailable for these degrees.')}</p>}
     </JourneyStage>
     {!!explore.length && <details className="cp-browse"><summary>{t('Teroka program lain','Explore other programmes')} ({explore.length})</summary>
-      <Options items={explore} {...props}/>
+      <label>{t('Cari program, kod atau kampus','Search programmes, codes or campuses')}
+        <input type="search" value={search} onChange={e=>setSearch(e.target.value)}/>
+      </label>
+      {filtered.length?<Options items={filtered} {...props}/>:<p>{t('Tiada hasil carian','No matches')}</p>}
     </details>}
-    {!!browseOnly.length && <details className="ur-incomplete">
-      <summary>{t('Rekod tidak lengkap · semakan sahaja','Incomplete records · browse only')} ({browseOnly.length})</summary>
-      <ul>{browseOnly.map(p=><li key={p.programmeId+':'+p.offeringId}>
+    {!!(browseOnly.length+gaps.length) && <details className="ur-incomplete">
+      <summary>{t('Maklumat belum lengkap','Information gaps')} ({browseOnly.length+gaps.length})</summary>
+      <ul>{[...browseOnly,...gaps].map(p=><li key={p.programmeId+':'+p.offeringId}>
         <strong>{p.provider} · {p.name}</strong> {p.offeringId && '#'+p.offeringId}
         {p.campus && ' · '+t('Rujukan','Reference')+': '+p.campus}
-        <p>{t('Belum lengkap','Missing')}: {p.reasons.map(r=>reason(r,t)).join(', ')}</p>
+        <p>{gaps.includes(p)?t('Masih boleh dipilih','Still selectable'):t('Semakan sahaja','Browse only')} · {t('Belum lengkap','Missing')}: {p.reasons.map(r=>reason(r,t)).join(', ')}</p>
       </li>)}</ul>
     </details>}
     {s.preferredExtra && <Options items={[s.preferredExtra]} {...props}/>}

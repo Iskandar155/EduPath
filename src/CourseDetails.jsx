@@ -13,6 +13,7 @@ export function CourseDetailsDisclosure({offeringId,t}) {
   const [open,setOpen]=useState(false);
   return <details onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t('Maklumat kursus dan syarat kemasukan','Course information and entry requirements')}</summary>{open&&<CourseDetails offeringId={offeringId} t={t}/>}</details>;
 }
+import {AdmissionNote} from './AdmissionNote';
 export default function CourseDetails({offeringId,t=(bm,en)=>en}) {
   const {token}=useAuth(),[course,setCourse]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0);
   useEffect(()=>{let active=true;setCourse(null);setError('');api(`/courses/${offeringId}`,{token}).then(r=>{if(active){setCourse(r.course);}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[offeringId,token,reload]);
@@ -42,6 +43,7 @@ export default function CourseDetails({offeringId,t=(bm,en)=>en}) {
         {f.applicationInstructions&&<p>{f.applicationInstructions}</p>}</section>
     </div>
     <section className="course-section course-requirements"><h4>{t('Syarat Kemasukan','Entry Requirements')}</h4>
+      {course.admission&&<AdmissionNote review={course.admission} t={t}/>}
       <ProgrammeRequirementsViewer course={course} t={t}/>
       <details><summary>{t('Persediaan akademik','Academic preparation')}</summary><Preparation value={course.preparation} t={t}/></details>
       {course.unverifiedRequirements>0&&<p>{t('Sebahagian rekod syarat masih belum disahkan dan tidak dipaparkan sebagai syarat rasmi.','Some requirement records remain unverified and are not displayed as official conditions.')}</p>}

@@ -1,4 +1,7 @@
-import {programmeSubfield,ACTIVE_STUDENT_FIELDS,REVIEWED_PROGRAMME_SCOPE} from '../shared/studentScope.js';
+import {admissionReview} from './planningEvidence.js';
+import {officialCourseSource} from '../shared/courseRoadmapPresentation.js';
+import {displayRequirements} from '../shared/catalogueCompleteness.js';
+import {programmeFields,planningLink,programmeSubfield,ACTIVE_STUDENT_FIELDS,REVIEWED_PROGRAMME_SCOPE} from '../shared/studentScope.js';
 import {campusReference,evidenceFor,revision} from '../shared/coverageEvidence.js';
 import {catalogueFacts,programmeCompleteness} from '../shared/catalogueCompleteness.js';
 import {candidateDecision,collectCandidates} from './roadmapCandidates.js';
@@ -35,6 +38,7 @@ export function coverageReview(ps,rows,config){
   for(const field of ACTIVE_STUDENT_FIELDS){
     const {post,degrees}=collectCandidates(rows,field);
     for(const p of [...post,...degrees])for(const o of p.offerings){
+      if(p.field!==programmeSubfield(rows.find(r=>r.id===o.offeringId).programme))continue;
       const mapping=config?.registry.mappings.find(m=>m.key===p.programmeId+':'+o.offeringId);
       predictions.set(o.offeringId,!config?'NOT_CHECKED':!mapping?'NO_EXACT_PROFILE':
         mapping.fingerprint===config.fingerprint(p,o)?'PROFILE_MATCH':'FINGERPRINT_CHANGED');
@@ -45,13 +49,17 @@ export function coverageReview(ps,rows,config){
     const reasons=d.reasons.map(r=>r==='NO_REVIEWED_FIELD'?exclusion(p):r);
     if(!hasProgrammeEvidence(o))reasons.push('IDENTITY_EVIDENCE');
     if(!groups.has(p.id))groups.set(p.id,[]);
-    groups.get(p.id).push({id:o.id,status:d.status,visibility:state.visibility,approval:approvalState(o),
+    const requirements=displayRequirements(o);
+    const admission=admissionReview(o,requirements);
+    groups.get(p.id).push({id:o.id,admission,session:o.academicSession,
+      sourceUrl:officialCourseSource(o.source?.url,provider(p)),
+      sources:[...new Set(requirements.map(r=>officialCourseSource(r.sourceUrl,provider(p))).filter(Boolean))],status:d.status,visibility:state.visibility,approval:approvalState(o),
       verification:o.verificationStatus,sourceId:o.sourceId,campus:catalogueFacts(o).campus,
       campusReference:campusReference(o)?.provenance.sourceUrl,missing:state.missing,
       reasons:[...new Set(reasons)],ml:predictions.get(o.id)||'NOT_CANDIDATE',routes:d.routeFields});
   }
   const programmes=ps.map(p=>{
-    const field=programmeSubfield(p),ref=evidenceFor(p);
+    const field=programmeSubfield(p),ref=planningLink(p)||evidenceFor(p);
     const offers=groups.get(p.id)||[];
     const status=['CANDIDATE','GENERAL_ROUTE','BROWSE_ONLY'].find(s=>offers.some(o=>o.status===s))||
       (!offers.length&&field&&isReferenceVisible({programme:p})&&!['HIDDEN','ARCHIVED'].includes(p.catalogueMetadata?.studentVisibility?.state)?'BROWSE_ONLY':'EXCLUDED');
@@ -63,7 +71,11 @@ export function coverageReview(ps,rows,config){
       eligible.some(o=>o.ml==='FINGERPRINT_CHANGED')?'FINGERPRINT_CHANGED':lead?'CHECK_ASK_IDENTITY':
       ref?'REVIEW_CURRICULUM_BRIDGE':'NEED_CURRICULUM';
     const identity={id:p.id,name:p.name,provider:provider(p),officialCode:p.officialCode,level:p.level,fieldOfStudy:p.fieldOfStudy};
-    return {...identity,faculty:p.faculty,publication:p.status,status,reason,field,matched,readiness,
+    const scope=status==='CANDIDATE'||status==='GENERAL_ROUTE'?'IN_SCOPE':
+      reason==='OUTSIDE_SCOPE'?'OUT_OF_SCOPE':'NEEDS_REVIEW';
+    const admission=offers.some(o=>['CANDIDATE','GENERAL_ROUTE'].includes(o.status)&&o.admission.status==='PARTIALLY_VERIFIED')?
+      'PARTIALLY_VERIFIED':'NOT_VERIFIED';
+    return {...identity,scope,admission,fields:programmeFields(p),faculty:p.faculty,publication:p.status,status,reason,field,matched,readiness,
       guidance:ref,offers,identityHash:hash(identity),
       missingProfile:status==='CANDIDATE'&&config?eligible.filter(o=>!matched.includes(o.id)).map(o=>o.id):[],
       missing:offers.length?[...new Set(offers.flatMap(o=>o.missing))]:['NO_OFFERING']};

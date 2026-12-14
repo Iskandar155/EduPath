@@ -1,8 +1,9 @@
 import {additions,evidenceFor} from './coverageEvidence.js';
 import original from './studentProgrammeScope.json' with {type:'json'};
+import extensions from './planningFields.json' with {type:'json'};
 const reviewed=[...original,...additions];
 // Reversible display policy, NOT database categories or new prediction labels.
-export const STUDENT_SCOPE_VERSION='five-field-reference-v3';
+export const STUDENT_SCOPE_VERSION='five-field-reference-v4';
 export const STUDENT_FIELDS={
  COMPUTING:{enabled:true,parent:'TECHNOLOGY',bm:'Pengkomputeran',en:'Computing'},
  ICT:{enabled:true,parent:'TECHNOLOGY',bm:'ICT',en:'ICT'},
@@ -18,9 +19,22 @@ export const isActiveStudentField=field=>ACTIVE_STUDENT_FIELDS.includes(field);
 const normalize=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 // IDs keep all relationships intact. Name, provider and code guards prevent a
 // changed/reused record from inheriting a reviewed mapping silently.
+// Supplementary curriculum links are independent of both publication and model support.
+export function planningLink(p){
+ const ref=extensions.find(r=>r.id===p?.id);
+ if(!ref||!isActiveStudentField(ref.field)||ref.level!==p.level||ref.name!==p.name||
+    ref.officialCode!==p.officialCode||ref.provider!==(p.provider?.code||p.university?.universityCode)||
+    (p.university?.universityCode&&p.university.universityCode!==ref.provider)||
+    (p.fieldOfStudy!==undefined&&p.fieldOfStudy!==ref.fieldOfStudy))return null;
+ return ref;
+}
+export function programmeFields(p){
+ return [...new Set([programmeSubfield(p),planningLink(p)?.field].filter(Boolean))];
+}
 export function programmeSubfield(programme) {
  const p=programme?.programme||programme;if(!p)return null;
- const match=reviewed.find(r=>r.id===p.id);if(!match||!isActiveStudentField(match.field))return null;
+ const match=reviewed.find(r=>r.id===p.id);if(!match)return planningLink(p)?.field||null;
+ if(!isActiveStudentField(match.field))return null;
  if(match.sources)return evidenceFor(p)?.field||null;
  const provider=p.provider?.code||p.university?.universityCode;
  if(match.level&&p.level&&match.level!==p.level)return null;
@@ -42,7 +56,7 @@ export function historyOutsideScope(record) {
  if(unified){
   const field=unified.selection?.field;
   return !isActiveStudentField(field)||unifiedProgrammes(unified).some(p=>
-   programmeSubfield({...p,id:p.programmeId,university:{universityCode:p.university?.code}})!==field||
+   !programmeFields({...p,id:p.programmeId,university:{universityCode:p.university?.code}}).includes(field)||
    !p.offerings?.length||p.offerings.some(o=>o.programmeId!==p.programmeId||!o.offeringId));
  }
  const course=record?.decisionTrace?.courseRoadmap;

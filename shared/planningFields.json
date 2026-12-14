@@ -1,0 +1,186 @@
+[
+  {
+    "id": 41,
+    "provider": "UiTM",
+    "officialCode": "AC120",
+    "name": "DIPLOMA SISTEM MAKLUMAT PERAKAUNAN",
+    "fieldOfStudy": "Business & Management",
+    "level": "DIPLOMA",
+    "field": "ICT",
+    "reason": "AC120 programme overview combines accounting with business programming, databases and information technology auditing. ICT is a secondary exploration field.",
+    "sources": [
+      "https://accountancy.uitm.edu.my/index.php/en/programme/diploma/34-ac120-diploma-in-accounting-information-system"
+    ]
+  },
+  {
+    "id": 95,
+    "provider": "UiTM",
+    "officialCode": "HM112",
+    "name": "DIPLOMA PENGURUSAN PERKHIDMATAN MAKANAN",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "field": "BUSINESS_STUDIES",
+    "reason": "HM112 programme description covers service operations, events and sales and marketing in the foodservice sector.",
+    "sources": [
+      "https://fhtm.uitm.edu.my/dev/index.php/en/academics/programmes/diploma/foodservice-management"
+    ]
+  },
+  {
+    "id": 111,
+    "provider": "UiTM",
+    "officialCode": "SI110",
+    "name": "DIPLOMA PENGURUSAN MAKLUMAT",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "field": "ICT",
+    "reason": "SI110 course outline includes operating computer systems, programming, database and web design.",
+    "sources": [
+      "https://fis.uitm.edu.my/academics/undergraduate/si-110"
+    ]
+  },
+  {
+    "id": 112,
+    "provider": "UiTM",
+    "officialCode": "SI144",
+    "name": "DIPLOMA INFORMATIK PERPUSTAKAAN",
+    "fieldOfStudy": "Pending classification",
+    "level": "DIPLOMA",
+    "field": "ICT",
+    "reason": "SI144 core courses cover digital preservation, information security, metadata and web development in libraries.",
+    "sources": [
+      "https://fis.uitm.edu.my/academics/undergraduate/si-144"
+    ]
+  },
+  {
+    "id": 231,
+    "provider": "UiTM",
+    "officialCode": "HM252",
+    "name": "SARJANA MUDA SAINS (KEPUJIAN) PENGURUSAN PERKHIDMATAN MAKANAN DENGAN KEUSAHAWANAN",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "BUSINESS_STUDIES",
+    "reason": "HM252 curriculum connects entrepreneurship to operations, marketing, revenue and human resources.",
+    "sources": [
+      "https://fhtm.uitm.edu.my/dev/index.php/en/academics/programmes/undergraduate/foodservice-management-with-entrepreneurship"
+    ]
+  },
+  {
+    "id": 232,
+    "provider": "UiTM",
+    "officialCode": "HM260",
+    "name": "SARJANA MUDA SAINS PENGURUSAN HOSPITALITI (KEPUJIAN)",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "BUSINESS_STUDIES",
+    "reason": "HM260 covers revenue management, marketing and human resources in hospitality.",
+    "sources": [
+      "https://fhtm.uitm.edu.my/dev/index.php/en/academics/programmes/undergraduate/hotel-management"
+    ]
+  },
+  {
+    "id": 233,
+    "provider": "UiTM",
+    "officialCode": "HM261",
+    "name": "SARJANA MUDA SAINS PENGURUSAN PELANCONGAN (KEPUJIAN)",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "BUSINESS_STUDIES",
+    "reason": "HM261 covers tourism operations, human resources, sales and marketing.",
+    "sources": [
+      "https://fhtm.uitm.edu.my/dev/index.php/en/academics/programmes/undergraduate/tourism-management"
+    ]
+  },
+  {
+    "id": 234,
+    "provider": "UiTM",
+    "officialCode": "HM262",
+    "name": "SARJANA MUDA SAINS PENGURUSAN PERKHIDMATAN MAKANAN (KEPUJIAN)",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "BUSINESS_STUDIES",
+    "reason": "HM262 covers operations, merchandising, revenue management, marketing and human resources.",
+    "sources": [
+      "https://fhtm.uitm.edu.my/dev/index.php/en/academics/programmes/undergraduate/foodservice-management"
+    ]
+  },
+  {
+    "id": 249,
+    "provider": "UiTM",
+    "officialCode": "SI260",
+    "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN PERPUSTAKAAN",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "ICT",
+    "reason": "SI260 core topics include digital libraries, digital publishing and library analytics. This is an applied ICT link, not a computing degree.",
+    "sources": [
+      "https://fis.uitm.edu.my/academics/undergraduate-degree/si260"
+    ]
+  },
+  {
+    "id": 250,
+    "provider": "UiTM",
+    "officialCode": "SI261",
+    "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN REKOD",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "ICT",
+    "reason": "SI261 covers electronic record management, digital forensics and information governance in archives.",
+    "sources": [
+      "https://fis.uitm.edu.my/academics/undergraduate-degree/si-261"
+    ]
+  },
+  {
+    "id": 252,
+    "provider": "UiTM",
+    "officialCode": "SI263",
+    "name": "SARJANA MUDA SAINS MAKLUMAT (KEPUJIAN) PENGURUSAN KANDUNGAN MAKLUMAT",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "ICT",
+    "reason": "SI263 includes web development, content management systems, web archiving and digital assets.",
+    "sources": [
+      "https://fis.uitm.edu.my/academics/undergraduate-degree/si-263"
+    ]
+  },
+  {
+    "id": 286,
+    "provider": "UPSI",
+    "officialCode": "UA6145015",
+    "name": "Ijazah Sarjana Muda Pendidikan (Teknologi Maklumat) Dengan Kepujian",
+    "fieldOfStudy": "Education",
+    "level": "BACHELOR_DEGREE",
+    "field": "ICT",
+    "reason": "UPSI AT20 links ICT education with programming, networks and operating systems. The 2025 handbook identifies the award, not current intake conditions.",
+    "sources": [
+      "https://meta.upsi.edu.my/wp-content/uploads/2023/10/SENARAI-KOD-KURSUS-BARU-ISM_ISMP.pdf",
+      "https://kemasukan.upsi.edu.my/wp-content/uploads/2025/02/FKMT_2025.pdf#page=3"
+    ]
+  },
+  {
+    "id": 287,
+    "provider": "UPSI",
+    "officialCode": "UA6145023",
+    "name": "Ijazah Sarjana Muda Pendidikan (Multimedia) Dengan Kepujian",
+    "fieldOfStudy": "Education",
+    "level": "BACHELOR_DEGREE",
+    "field": "ICT",
+    "reason": "UPSI AT46 connects multimedia education with human-computer interaction, databases and programming. The 2025 handbook is used for identity only.",
+    "sources": [
+      "https://meta.upsi.edu.my/wp-content/uploads/2023/10/SENARAI-KOD-KURSUS-BARU-ISM_ISMP.pdf",
+      "https://kemasukan.upsi.edu.my/wp-content/uploads/2025/02/FKMT_2025.pdf#page=4"
+    ]
+  },
+  {
+    "id": 361,
+    "provider": "UTHM",
+    "officialCode": null,
+    "name": "Bachelor of Computer Science (Software Engineering) with Honours",
+    "fieldOfStudy": "Pending classification",
+    "level": "BACHELOR_DEGREE",
+    "field": "COMPUTING",
+    "reason": "UTHM's award description covers software development and practical software engineering. Use this exact award only; no code or admission rules inferred from the differently titled listing.",
+    "sources": [
+      "https://study.uthm.edu.my/en/programmes-and-courses/list-of-bachelor-degree?view=article&id=89:bachelor-of-computer-science-software-engineering&catid=10"
+    ]
+  }
+]

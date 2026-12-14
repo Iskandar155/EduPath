@@ -108,16 +108,18 @@ export function offeringReference(offering) {
   };
 }
 
-export function courseCandidateCatalogue(rows, input, field, all = false) {
+import {programmeFields} from '../shared/studentScope.js';
+export function courseCandidateCatalogue(rows, input, field, all = false, planning = false) {
   const groups = new Map();
   const unavailable = { incompleteOfferingCount: 0, missingIdentityEvidenceCount: 0 };
   for (const row of rows) {
     const p = row.programme;
     if (!p || row.programmeId !== p.id || p.level !== input.targetQualificationLevel ||
       !['UiTM', 'UTM', 'UTHM', 'UPSI'].includes(p.university?.universityCode) ||
-      programmeSubfield(p) !== field || !isReferenceVisible(row)) continue;
+      (planning ? !programmeFields(p).includes(field) : programmeSubfield(p) !== field) || !isReferenceVisible(row)) continue;
     const completeness = programmeCompleteness(row);
-    if (completeness.visibility !== 'VISIBLE') {
+    if (completeness.visibility !== 'VISIBLE' && !(planning && completeness.visibility==='INCOMPLETE' &&
+        completeness.missing.every(key=>['duration','campus','requirements'].includes(key)))) {
       if (completeness.visibility === 'INCOMPLETE') unavailable.incompleteOfferingCount++;
       continue;
     }

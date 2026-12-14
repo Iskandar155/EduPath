@@ -6,6 +6,8 @@ import {ACTIVE_STUDENT_FIELDS,scopeName} from '../shared/studentScope.js';
 import './coverage.css';
 
 const labels={
+  IN_SCOPE:['Dalam skop','In scope'],OUT_OF_SCOPE:['Di luar skop','Outside scope'],NEEDS_REVIEW:['Perlu semakan','Needs review'],
+  NOT_VERIFIED:['Syarat belum disahkan','Requirements not yet verified'],PARTIALLY_VERIFIED:['Syarat disahkan sebahagian','Partially verified requirements'],
   CANDIDATE:['Calon','Eligible'],BROWSE_ONLY:['Paparan sahaja','Browse only'],EXCLUDED:['Dikecualikan','Excluded'],
   GENERAL_ROUTE:['Laluan umum','General route'],PROFILE_MATCH:['Profil ML sepadan','ML profile matched'],
   MISSING:['Maklumat tidak lengkap','Missing information'],OUTSIDE_SCOPE:['Di luar skop','Outside scope'],
@@ -31,7 +33,7 @@ export default function CoveragePanel(){
     return ()=>{alive=false;};
   },[open,refresh,token]);
   const rows=result?.programmes||[];
-  const match=(p,k)=>k==='PROFILE_MATCH'?p.matched.length>0:k==='MISSING'?p.missing.length>0:!k||p.status===k;
+  const match=(p,k)=>k==='PROFILE_MATCH'?p.matched.length>0:k==='MISSING'?p.missing.length>0:!k||p.status===k||p.scope===k||p.admission===k;
   const filtered=rows.filter(p=>match(p,status)&&[p.id,p.name,p.officialCode,p.provider,p.level,p.reason,p.field,p.readiness,
     ...p.offers.flatMap(o=>[o.campus,o.id])].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   return <details className="admin-programme-tools" onToggle={e=>{setOpen(e.currentTarget.open);go(0);}}>
@@ -43,7 +45,7 @@ export default function CoveragePanel(){
         {!result.modelChecked&&<p role="alert">{label('NOT_CHECKED')}</p>}
         <div className="coverage-controls">
           <select aria-label={t('Status liputan','Coverage status')} value={status} onChange={e=>{filter(e.target.value);go(0);}}>
-            {['','CANDIDATE','GENERAL_ROUTE','BROWSE_ONLY','EXCLUDED','PROFILE_MATCH','MISSING'].map(k=>
+            {['','IN_SCOPE','NEEDS_REVIEW','OUT_OF_SCOPE','NOT_VERIFIED','PARTIALLY_VERIFIED','CANDIDATE','GENERAL_ROUTE','BROWSE_ONLY','EXCLUDED','PROFILE_MATCH','MISSING'].map(k=>
               <option key={k} value={k}>{label(k)||t('Semua','All')} ({k==='PROFILE_MATCH'&&!result.modelChecked?'—':rows.filter(p=>match(p,k)).length})</option>)}
           </select>
           <input type="search" aria-label={t('Carian liputan','Search coverage')} placeholder={t('Nama, kod, kampus, ID','Name, code, campus, ID')} value={query} onChange={e=>{search(e.target.value);go(0);}}/>
@@ -51,9 +53,12 @@ export default function CoveragePanel(){
         </div>
         {filtered.slice(page*8,page*8+8).map(p=><details key={p.id}>
           <summary>#{p.id} · {p.provider} {p.officialCode} · {p.name} — {label(p.status)} {p.matched.length?'· ML':''}</summary>
-          <p>{[p.level,p.publication,p.field&&scopeName(p.field,language),label(p.reason),label(p.readiness)].filter(Boolean).join(' · ')}</p>
+          <p>{[p.level,p.publication,label(p.scope),label(p.admission),p.fields?.map(f=>scopeName(f,language)).join(' / '),label(p.reason),label(p.readiness)].filter(Boolean).join(' · ')}</p>
           {p.guidance&&<p lang="en">{p.guidance.reason} {p.guidance.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">[{i+1}] </a>)}</p>}
           {p.offers.map(o=><p key={o.id}>#{o.id} · {o.campus||'—'} · {label(o.status)} · {o.verification} · {o.approval}
+            {' · '+label(o.admission?.status)}
+            {[...new Set([o.sourceUrl,...(o.sources||[]),o.admission?.reference?.url].filter(Boolean))].map((url,i)=>
+              <a key={url} href={url} target="_blank" rel="noreferrer"> {t('Sumber','Source')} {i+1}</a>)}
             {o.ml!=='NOT_CANDIDATE'&&' · '+label(o.ml)}
             {!!o.missing.length&&' · '+label('MISSING')+': '+o.missing.map(label).join(', ')}
             {o.routes&&' · '+o.routes.map(k=>scopeName(k,language)).join(', ')}</p>)}

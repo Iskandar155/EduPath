@@ -1,5 +1,6 @@
 import { offeringInclude } from './catalogue.js';
-import {studentVisibleOffering,catalogueFacts,displayRequirements,programmeCompleteness} from '../shared/catalogueCompleteness.js';
+import {discoverable} from './recommendationEvidence.js';
+import {catalogueFacts,displayRequirements,programmeCompleteness} from '../shared/catalogueCompleteness.js';
 import { isReferenceVisible, referenceProgrammeWhere, legacyReference } from './catalogueVisibility.js';
 import {studentProgrammeAllowed,programmeSubfield} from '../shared/studentScope.js';
 
@@ -12,7 +13,7 @@ export async function publishedUniversities(db, universities) {
   const legacy=await db.degreeProgramme.findMany({where:{...referenceProgrammeWhere,universityId:{in:universities.map(u=>u.id)},offerings:{none:{}}},include:{university:true,provider:true}});
   rows.push(...legacy.map(legacyReference));
   return universities.map(university => {
-    const offerings = rows.filter(o=>o.programme.universityId===university.id && studentVisibleOffering(o)&&studentProgrammeAllowed(o.programme));
+    const offerings = rows.filter(o=>o.programme.universityId===university.id && discoverable(o)&&studentProgrammeAllowed(o.programme));
     const programmes = [...new Map(offerings.map(o=>{const p=o.programme,f=catalogueFacts(o);return [p.id, {
       id:p.id, name:p.name, scopeField:programmeSubfield(p), nameBm:p.nameBm, nameEn:p.nameEn, officialCode:p.officialCode,
       programmeCode:p.programmeCode, level:p.level, faculty:p.faculty, fieldOfStudy:p.fieldOfStudy,

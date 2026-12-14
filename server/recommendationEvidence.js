@@ -1,3 +1,13 @@
+import {programmeCompleteness} from '../shared/catalogueCompleteness.js';
+import {isReferenceVisible} from './catalogueVisibility.js';
+
+
+export function discoverable(o){
+  const state=programmeCompleteness(o);
+  return state.visibility==='VISIBLE'||(state.visibility==='INCOMPLETE'&&
+    isReferenceVisible(o)&&o.programmeId===o.programme.id&&Number.isSafeInteger(o.id)&&hasProgrammeEvidence(o)&&
+    state.missing.every(k=>['campus','duration','requirements'].includes(k)));
+}
 // Discovery may show incomplete educational references. Personalised suggestions
 // must not promote seed records or a university homepage as programme evidence.
 // This is identity evidence, NOT an intake-approval or admission-eligibility gate.

@@ -81,7 +81,8 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   const path='recommendations/'+id;
   for(const suffix of ['','/download'])assert.equal((await call(path+suffix,null,1)).status,404);
   await page.getByRole('link',{name:/Saved · Open/}).click();
-  await page.locator('.unified-plan').waitFor();
+  await page.waitForURL('**/student/roadmap/'+id);
+  await page.locator('.unified-plan .journey-stage').nth(4).waitFor();
   assert.equal(await page.locator('.journey-stage').count(),5);
   assert.equal(await page.locator('.ur-offer button').count(),0);
   await page.goto(base+'/student/history');
@@ -99,6 +100,10 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   await page.goto(base+'/student/roadmap?workflow=course&mode=CUSTOM');
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
   await page.locator('.cp-browse > summary').click();
+  const search=page.getByRole('searchbox',{name:'Search programmes, codes or campuses'});
+  await search.fill('no-such-test-programme');
+  await page.locator('.cp-browse').getByText('No matches').waitFor();
+  await search.fill('');
   const option=page.locator('.cp-browse .ur-offer').first();
   const offeringId=Number(await option.getAttribute('data-offer'));
   await option.getByRole('button',{name:'Mark as preferred'}).click();
@@ -109,6 +114,7 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   assert.equal(extra.snapshot.preference.offeringId,offeringId);
   assert.notEqual(extra.id,id);
   await page.getByRole('link',{name:/Saved · Open/}).click();
+  await page.waitForURL('**/student/roadmap/'+extra.id);
   await page.locator('[data-offer="'+offeringId+'"]').waitFor();
   assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
   if(process.env.EDUPATH_TEST_CATALOGUE_TREE==='true'){
@@ -125,6 +131,14 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     const post=page.locator('[data-layer=postSpm]');
     await post.locator('[data-prediction]').nth(2).waitFor();
     assert.equal(plan.postSpm.every(p=>p.level==='DIPLOMA'&&p.experimental?.ranked),true);
+    await page.locator('.cp-browse > summary').click();
+    await search.fill('UB6526001');
+    const reference=page.locator('[data-offer="288"]');
+    await page.locator('.cp-browse [data-course-id="326"] .ur-others > summary').click();
+    await reference.getByText('Entry notes and official sources').click();
+    await reference.locator('a[href$="#page=17"]').first().waitFor();
+    assert.equal(await reference.locator('[data-prediction]').count(),0);
+    await search.fill('');
     await page.locator('.ur-incomplete summary').click();
     assert.ok(await page.locator('.ur-incomplete li').count()>0);
     await page.setViewportSize({width:360,height:800});
@@ -137,6 +151,7 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     const result=await (await savedPage).json();
     assert.deepEqual(result.snapshot,next);
     await page.getByRole('link',{name:/Saved · Open/}).click();
+    await page.waitForURL('**/student/roadmap/'+result.id);
     await post.getByText('Page 2/').waitFor();
     const pdf=await call('recommendations/'+result.id+'/download');
     assert.equal(pdf.status,200);

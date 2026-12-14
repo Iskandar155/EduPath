@@ -1,6 +1,20 @@
 import {scopeName} from '../shared/studentScope.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 
+import {revisionAdvice,streamAdvice,admissionLabel,bookNotes} from '../shared/planningText.js';
+import {sourceBackedRequirements,requirementPresentationTree,identifiableConditions} from '../shared/courseRoadmapPresentation.js';
+
+function describe(n,t){
+  if(n.children){
+    const op=n.type==='ALL'?t('Semua','All'):n.type==='ANY'?t('Salah satu','Any'):t('Sekurang-kurangnya ','At least ')+n.count;
+    return op+' ('+n.children.map(c=>describe(c,t)).join('; ')+')';
+  }
+  if(n.type==='DETAIL')return t('lihat teks penuh','see full text');
+  if(n.type==='QUALIFICATION')return n.value;
+  const kind={GRADE:n.subject,CREDITS:t('kredit','credits'),SUBJECT_COUNT:t('subjek','subjects'),CGPA:'CGPA',MUET:'MUET '+n.scale};
+  return [n.qualification,n.count,kind[n.type],n.minimum].filter(x=>x!=null).join(' ');
+}
+
 // Print the saved evidence, never a live catalogue lookup or a second prediction.
 export function writeUnifiedReport(doc,s,language='en'){
   const t=(bm,en)=>language==='bm'?bm:en;
@@ -12,10 +26,13 @@ export function writeUnifiedReport(doc,s,language='en'){
     doc.font(bold?'Helvetica-Bold':'Helvetica').fontSize(size).fillColor(color);
     const options={lineGap:2,...(url?{link:url,underline:true}:{})};
     const reserve=style==='heading'?64:style==='title'?36:0;
-    if(doc.y+doc.heightOfString(value,options)+reserve>doc.page.height-doc.page.margins.bottom)doc.addPage();
+    const height=doc.heightOfString(value,options)+reserve;
+    if(height<=doc.page.height-doc.page.margins.top-doc.page.margins.bottom&&
+       doc.y+height>doc.page.height-doc.page.margins.bottom)doc.addPage();
     doc.text(value,options).moveDown(style==='body' ? .3 : .4);
   };
   const level=p=>qualificationRouteName(p.level,t);
+  const references=new Map();
   const programme=p=>{
     if(p.routeOnly){
       const r=p.reference;
@@ -51,6 +68,16 @@ export function writeUnifiedReport(doc,s,language='en'){
       text((o.verificationStatus==='VERIFIED'?t('Disahkan','Verified'):t('Rujukan','Reference'))+' | '+
         (routes.length?t('Syarat mengikut laluan: ','Conditions by route: ')+routes.join(' / '):t('Syarat tidak tersedia','Requirements unavailable')),
         'note',officialCourseSource(o.source?.url,provider));
+      if(!o.planning)continue;
+      text(admissionLabel(o.planning.admission,t)+' · '+revisionAdvice(o.planning,t),'note');
+      for(const {label,url} of bookNotes(o.planning.admission.reference,t))text(label,'note',url);
+      const numbers=[];
+      for(const r of sourceBackedRequirements(o,provider,p.officialCode)){
+        const key=JSON.stringify([p.programmeId,r.qualificationRoute,r.scope,r.sourceUrl,r.academicSession,r.verificationStatus,r.conditions]);
+        if(!references.has(key))references.set(key,{n:references.size+1,r,p});
+        numbers.push(references.get(key).n);
+      }
+      if(numbers.length)text(t('Lampiran syarat: ','Conditions appendix: ')+numbers.join(', '),'note');
     }
   };
   doc.moveDown();
@@ -58,6 +85,7 @@ export function writeUnifiedReport(doc,s,language='en'){
     (s.request.mode==='CUSTOM'?t('Pilihan sendiri','Custom'):t('Penilaian Kerjaya','Career Assessment')),'heading');
   text(s.academicEvidence.results.map(g=>(g.subjectName||g.subjectCode||'-')+': '+(g.grade||'-')).join('  /  ')||t('Tiada gred','No recorded grades'));
   text('2   '+t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation'),'heading');
+  if(s.degrees.some(p=>p.offerings.some(o=>o.planning)))text(streamAdvice(t),'note');
   const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
   text(subjects.length?t('Subjek disebut termasuk alternatif: ','Subjects mentioned including alternatives: ')+subjects.join(', '):
     t('Tiada maklumat subjek berstruktur. Semak syarat bersama guru.','No structured subject guidance. Check conditions with a teacher.'));
@@ -93,5 +121,18 @@ export function writeUnifiedReport(doc,s,language='en'){
   if(s.preferredExtra){
     text(t('Pilihan sendiri di luar cadangan','Other preference outside recommendations'),'heading');
     programme(s.preferredExtra);
+  }
+  if(references.size){
+    text(t('Lampiran syarat','Conditions appendix'),'heading');
+    text(t('Laluan berbeza ialah pilihan. Semak syarat am dan khas bagi laluan anda. Rujukan sahaja. Klik tajuk untuk sumber.','Routes are alternatives. Check both general and specific conditions for your route. Reference only. Click a heading for its source.'),'note');
+    for(const {n,r,p} of references.values()){
+      const scope=r.scope==='GENERAL'?t('Am','General'):t('Khas','Programme-specific');
+      text([n,p.officialCode||p.name,qualificationRouteName(r.qualificationRoute,t),scope,r.academicSession,
+        r.verificationStatus==='VERIFIED'?t('Disahkan','Verified'):t('Rujukan','Reference')].filter(Boolean).join(' · '),'title',r.sourceUrl);
+      const tree=requirementPresentationTree(r.conditions?.rules);
+      if(identifiableConditions(tree))text(describe(tree,t),'note');
+      const original=r.conditions?.officialText?.trim();
+      if(original)text(original.replace(/\s+/g,' '),'note');
+    }
   }
 }
