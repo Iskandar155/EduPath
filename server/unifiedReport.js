@@ -66,7 +66,8 @@ export function writeUnifiedReport(doc,s,language='en'){
         o.facts.campus&&o.factEvidence?.campus?.status!=='VERIFIED_REFERENCE'?t('Kampus rujukan','Campus reference'):null,o.facts.studyMode,o.academicSession,o.facts.duration,
         prediction?t('Eksperimen: ','Experimental: ')+prediction:t('Tanpa ranking','Unranked')].filter(Boolean).join(' · '));
       text((o.verificationStatus==='VERIFIED'?t('Disahkan','Verified'):t('Rujukan','Reference'))+' | '+
-        (routes.length?t('Syarat mengikut laluan: ','Conditions by route: ')+routes.join(' / '):t('Syarat tidak tersedia','Requirements unavailable')),
+        (routes.length?t('Syarat mengikut laluan: ','Conditions by route: ')+routes.join(' / '):
+          o.planning?.admission?.reference?.routes?.length?t('Lihat nota laluan','See route notes'):t('Syarat tidak tersedia','Requirements unavailable')),
         'note',officialCourseSource(o.source?.url,provider));
       if(!o.planning)continue;
       text(admissionLabel(o.planning.admission,t)+' · '+revisionAdvice(o.planning,t),'note');

@@ -6,7 +6,105 @@ export function admissionLabel(review,t){
     t('Syarat belum disahkan','Requirements not yet verified');
 }
 
+function guideNotes(ref,t){
+  const {url,kind,code,links}=ref;
+  const pdf=(n,label)=>({url:url+'#page='+n,label:label+' · PDF '+n});
+  if(!officialCourseSource(url,ref.provider))return [];
+  if(kind==='UITM_AC120')return [pdf(1,t('AC120 · PDF Januari 2026: syarat Matematik berbeza daripada rekod fakulti. Sahkan dengan UiTM; jangan gabungkan kedua-duanya.',
+    'AC120 · January 2026 PDF: Mathematics conditions differ from the faculty record. Check with UiTM; do not combine them.')),
+    {label:t('SPM: tiga kredit termasuk BM, lulus Sejarah mulai 2013. Khas PDF: kredit Matematik atau Matematik Tambahan, BI minimum B. Semak kumpulan pemohon.',
+      'SPM: three credits including BM, History pass from 2013. PDF specifics: Mathematics or Additional Mathematics credit, English B or above. Check applicant groups.')},
+    {label:t('Atau sijil perakaunan yang diiktiraf: HPNG 3.50, empat kredit SPM termasuk BI minimum B dan Matematik atau Matematik Tambahan. Semak nota dalam PDF.',
+      'Or recognised accounting certificate: CGPA 3.50, four SPM credits including English B or above and Mathematics or Additional Mathematics. See the PDF notes.')}];
+  if(kind==='UTM_FOUNDATION')return [{url,label:t('Asasi UTM · Laluan SPM tempatan: warganegara Malaysia, lima kredit termasuk BM, lulus Sejarah. Sahkan sesi dan kampus.',
+    'UTM Foundation · Local SPM route: Malaysian citizen, five credits including BM, History pass. Check intake and campus.')},
+    {label:t('Sains Fizikal: kredit Matematik, Kimia, Fizik dan Matematik Tambahan. Sains Hayat: Matematik, Kimia/Fizik, Biologi dan Matematik Tambahan. Sains Sosial: empat kredit termasuk Matematik dan BI. Semak alternatif O-Level secara berasingan.',
+      'Physical Science: credits in Mathematics, Chemistry, Physics and Additional Mathematics. Life Science: Mathematics, Chemistry/Physics, Biology and Additional Mathematics. Social Science: four credits including Mathematics and English. Check O-Level alternatives separately.')}];
+  if(kind==='UTHM_IOT')return [{url,label:t('Risalah IoT mengesahkan program, bukan syarat kemasukan. Sahkan laluan dengan FKEE.',
+    'The IoT brochure documents the programme, not its entry requirements. Confirm routes with FKEE.')}];
+  if(kind==='UTHM_FSKTM')return [{url,label:t('Rujukan FSKTM UB6481002/BIP · Tajuk sepadan, tetapi kod rekod dan sesi belum disahkan. Semak semua syarat am dan khas.',
+    'FSKTM UB6481002/BIP reference · Title matches but catalogue code and intake are unconfirmed. Check all general and specific conditions.')},
+    {label:t('STPM: kredit BM dan lulus Sejarah (SPM mulai 2013), C dalam Pengajian Am dan dua subjek lain. Sains: C dalam Matematik T serta satu daripada Fizik, Kimia, Biologi atau ICT. Sastera: syarat SPM tambahan.',
+      'STPM: BM credit, History pass (SPM from 2013), C in General Studies and two more subjects. Science: C in Mathematics T and one of Physics, Chemistry, Biology or ICT. Arts: additional SPM conditions.')},
+    {label:t('Atau Matrikulasi/Asasi PNGK 2.00; atau STAM Jayyid dalam dua subjek. Semak pilihan Matematik Tambahan atau gabungan Matematik dan sains di SPM.',
+      'Or Matriculation/Foundation CGPA 2.00; or STAM Jayyid in two subjects. Check the SPM Additional Mathematics or Mathematics plus science combinations.')},
+    {label:t('Atau Diploma Pengkomputeran diiktiraf PNGK 2.50. Semak pengecualian, penilaian dalaman, MUET Band 2, syarat amali serta nota pengukuhan Matematik mengikut laluan.',
+      'Or recognised Computing diploma CGPA 2.50. Check exceptions, internal assessment, MUET Band 2, practical conditions and mathematics reinforcement notes for your route.')}];
+  if(kind==='UTM_CONFLICT')return [
+    pdf(15,t('Senarai UTM: UT6481007.','UTM listing: UT6481007.')),
+    pdf(141,t('Kod bercanggah: UT6214001 pada halaman syarat AI. Sahkan dengan UTM sebelum menggunakan rekod ini.',
+      'Conflicting code: UT6214001 on the AI requirements page. Check with UTM before using these conditions.'))];
+  if(kind==='SPACE_BBA')return [{url,label:t('FAQ 3 UTMSPACE · Pemohon tempatan. Sahkan sesi dan mod. Semak syarat am serta satu laluan.',
+    'UTMSPACE FAQ 3 · Malaysian applicants. Check intake and mode. Review general conditions and one route.')},
+    {label:t('Khas: Matematik SPM C, lulus Bahasa Inggeris atau setara, MUET Band 2.0. Semak pilihan kursus pemulihan dan syarat APEL secara berasingan.',
+      'Programme: SPM Mathematics C, English pass or equivalent, MUET Band 2.0. Check remedial options and separate APEL conditions.')}];
+  if(kind==='KPM_GUIDE'){
+    const n=links.SPM[0];
+    const details={
+      2:t('Sains: bandingkan syarat dua atau empat semester secara berasingan.','Science: compare two- and four-semester requirements separately.'),
+      3:t('Sains Komputer: semak lima subjek gred C, lulus Sejarah dan satu lagi C daripada pilihan.','Computer Science: check five C subjects, History pass and one more C from the options.'),
+      4:t('Kejuruteraan: Matematik B, Fizik C. Semak juga subjek wajib dan pilihan lain.','Engineering: Mathematics B, Physics C. Check remaining compulsory and elective subjects.'),
+      5:t('Perakaunan Profesional: selain gred, lulus ujian aptitud dan temu duga.','Professional Accounting: pass the aptitude test and interview in addition to grade conditions.'),
+      6:t('Perakaunan: C dalam BM, BI, Matematik dan tiga pilihan tersenarai; lulus Sejarah.','Accounting: C in BM, English, Mathematics and three listed options; pass History.')
+    };
+    return [pdf(n,t('Risalah KPM 2025, bukan pengesahan sesi semasa. ','KPM 2025 brochure, not current intake confirmation. ')+details[n])];
+  }
+  if(kind==='UPSI_LOCAL')return [pdf(links.STPM[0],code+t(' · Salinan FKMT 2026. Pautan tidak lagi memberikan PDF semasa semakan. Sahkan tajuk, sesi dan syarat am.',
+    ' · Archived FKMT 2026. The link did not return a PDF when checked. Confirm title, intake and general conditions.')),
+    {label:t('Semak lajur laluan anda. Temu duga dan MUET minimum Band ','Check your pathway column. Interview and minimum MUET Band ')+(code==='UA6481001'?'2.5':'3.0')}];
+  const notes=[];
+  if(kind==='UTHM_LOCAL'){
+    notes.push(pdf(15,t('Am STPM: kredit BM, lulus Sejarah (SPM mulai 2013), C dalam Pengajian Am dan dua lagi subjek, MUET Band 2.0 yang sah. Semak pilihan setara.',
+      'General STPM: BM credit, History pass (SPM from 2013), C in General Studies and two further subjects, valid MUET Band 2.0. Check equivalents.')));
+    if(code==='UB6526001')notes.push({label:t('Contoh STPM Sains: C dalam Matematik (T) dan Fizik. Semak juga alternatif serta syarat seterusnya.',
+      'STPM Science example: C in Mathematics (T) and Physics. Check alternatives and continued conditions too.')});
+  }else if(kind==='UTM_LOCAL'){
+    notes.push(pdf(18,t('Syarat am UTM 2026/2027, hlm. 18–19.','UTM general conditions 2026/2027, pp. 18–19.')));
+    if(code==='UT6526002')notes.push({label:t('STPM atau Matrikulasi/Asasi: PNGK 3.00, dua B- daripada senarai laluan, Matematik SPM C dan MUET Band 2.0. Semak tempoh sah.',
+      'STPM or Matriculation/Foundation: CGPA 3.00, two B- from the route list, SPM Mathematics C and MUET Band 2.0. Check validity.')});
+    if(code==='UT6344001')notes.push({label:t('STPM atau Matrikulasi/Asasi: PNGK 2.80. Semak kombinasi B mengikut laluan, C dalam Matematik dan BI SPM, MUET Band 3.0 serta tempoh sah.',
+      'STPM or Matriculation/Foundation: CGPA 2.80. Check the route-specific B combination, C in SPM Mathematics and English, MUET Band 3.0 and validity.')});
+  }else return [];
+  notes.unshift({label:ref.provider+' '+code+t(' · Syarat am dan khas bagi satu laluan. Semak halaman sambungan, sesi, kampus dan mod.',
+    ' · General and specific conditions for one route. Check continuation pages, intake, campus and mode.')});
+  const labels={MATRICULATION:t('Matrikulasi','Matriculation'),FOUNDATION:t('Asasi','Foundation'),OTHER:t('Lain-lain','Other'),DIPLOMA:'Diploma'};
+  const groups=new Map();
+  for(const [route,pages] of Object.entries(links)){
+    const key=pages.join(', ');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(labels[route]||route);
+  }
+  for(const [pages,routes] of groups)notes.push(pdf(parseInt(pages),routes.join(' / ')+
+    (pages.includes(',')?' ('+pages+')':'')));
+  return notes;
+}
+
 export function bookNotes(ref,t){
+  if(ref?.links&&ref.kind!=='SPACE_DIPLOMA')return guideNotes(ref,t);
+  if(['UITM_PDF','UITM_OCTOBER'].includes(ref?.kind)&&officialCourseSource(ref.url,'UiTM')){
+    const route={MATRICULATION:t('Matrikulasi','Matriculation'),FOUNDATION:t('Asasi','Foundation'),
+      OTHER:t('Lain-lain','Other'),DIPLOMA:'Diploma'};
+    const notes=[{url:ref.url,label:'UiTM '+ref.code+' · '+ref.checked+' · '+ref.routes.map(r=>route[r]||r).join(' / ')+
+      t('. Semak syarat am dan khas bagi satu laluan. Sesi, kampus dan mod belum disahkan.',
+        '. Check general and specific conditions for one route. Intake, campus and mode not confirmed.')}];
+    if(ref.kind==='UITM_OCTOBER')notes.push(
+      {label:t('PDF Oktober 2026, hlm. 1–2: APEL dalam rekod lama tidak disenaraikan. Jangan bergantung pada syarat APEL lama.',
+        'October 2026 PDF, pp. 1–2: APEL in the older record is not listed. Do not rely on those older APEL terms.')},
+      {label:t('Am: semak kumpulan pemohon, kredit BM, lulus Sejarah (SPM mulai 2013) dan kelayakan dalam PDF. Khas: MUET Band 2 dan keupayaan kerja amali.',
+        'General: check applicant groups, BM credit, History pass (SPM from 2013) and qualifications in the PDF. Programme: MUET Band 2 and practical work capability.')},
+      {label:t('STPM: PNGK 2.75, B- dalam dua subjek tersenarai selain Pengajian Am. Lulus SPM/setara dan Bahasa Inggeris.',
+        'STPM: CGPA 2.75, B- in two listed subjects excluding General Studies. Pass SPM/equivalent and English.')},
+      {label:t('Atau Matrikulasi/Asasi: PNGK 2.75, dua B- dan satu C daripada senarai. Lulus SPM/setara dan Bahasa Inggeris. Semak nota Asasi IPTA/IPTS di hlm. 2.',
+        'Or Matriculation/Foundation: CGPA 2.75, two B- and one C from the list. Pass SPM/equivalent and English. See the IPTA/IPTS Foundation note on p. 2.')},
+      {label:t('Atau Diploma UiTM: Kejuruteraan Elektrik 2.50 atau Kejuruteraan/Sains 2.75. Laluan diploma IPT diiktiraf: Kejuruteraan/Sains 3.00 serta lulus SPM/setara dan Bahasa Inggeris.',
+        'Or UiTM diploma: Electrical Engineering 2.50 or Engineering/Science 2.75. Recognised institution diploma route: Engineering/Science 3.00 plus SPM/equivalent and English passes.')});
+    if(ref.code==='CS110'&&ref.routes.includes('SPM'))notes.push(
+      {label:t('Am SPM: tiga kredit termasuk BM, lulus Sejarah mulai 2013. Semak kumpulan pemohon dalam PDF.',
+        'General SPM: three credits including BM, History pass from 2013. Check applicant groups in the PDF.')},
+      {label:t('Khas SPM: kredit Matematik dan Bahasa Inggeris, satu subjek daripada senarai dan dua lagi subjek lain. Sijil UiTM ialah laluan berasingan.',
+        'SPM programme conditions: credits in Mathematics and English, one listed subject and two other subjects. UiTM certificate is a separate route.')});
+    return notes;
+  }
   if(ref?.kind&&officialCourseSource(ref.url,'UTM')){
     const url=ref.url;
     if(ref.kind==='ARCHIVE_ONLY')return [{url,label:t('Arkib SPACE 2023/2024 sahaja. Semak syarat separuh masa terkini.',

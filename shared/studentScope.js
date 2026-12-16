@@ -1,6 +1,8 @@
 import {additions,evidenceFor} from './coverageEvidence.js';
 import original from './studentProgrammeScope.json' with {type:'json'};
 import extensions from './planningFields.json' with {type:'json'};
+import decisions from './phase5hReview.json' with {type:'json'};
+const phase5h=new Map(decisions.map(d=>[d.id,d]));
 const reviewed=[...original,...additions];
 // Reversible display policy, NOT database categories or new prediction labels.
 export const STUDENT_SCOPE_VERSION='five-field-reference-v4';
@@ -20,13 +22,17 @@ const normalize=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').to
 // IDs keep all relationships intact. Name, provider and code guards prevent a
 // changed/reused record from inheriting a reviewed mapping silently.
 // Supplementary curriculum links are independent of both publication and model support.
-export function planningLink(p){
- const ref=extensions.find(r=>r.id===p?.id);
- if(!ref||!isActiveStudentField(ref.field)||ref.level!==p.level||ref.name!==p.name||
+function exactLink(p,ref){
+ if(!ref||ref.level!==p.level||ref.name!==p.name||
     ref.officialCode!==p.officialCode||ref.provider!==(p.provider?.code||p.university?.universityCode)||
     (p.university?.universityCode&&p.university.universityCode!==ref.provider)||
     (p.fieldOfStudy!==undefined&&p.fieldOfStudy!==ref.fieldOfStudy))return null;
  return ref;
+}
+export const review5h=p=>exactLink(p,phase5h.get(p?.id));
+export function planningLink(p){
+ const ref=exactLink(p,extensions.find(r=>r.id===p?.id))||review5h(p);
+ return ref&&(!ref.decision||ref.decision==='IN_SCOPE')&&isActiveStudentField(ref.field)?ref:null;
 }
 export function programmeFields(p){
  return [...new Set([programmeSubfield(p),planningLink(p)?.field].filter(Boolean))];

@@ -136,7 +136,9 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     const reference=page.locator('[data-offer="288"]');
     await page.locator('.cp-browse [data-course-id="326"] .ur-others > summary').click();
     await reference.getByText('Entry notes and official sources').click();
-    await reference.locator('a[href$="#page=17"]').first().waitFor();
+    // Current 111-page UTHM guide: STPM, Matriculation/Foundation, Diploma.
+    for(const pageNumber of [15,44,66])
+      await reference.locator(`a[href$="#page=${pageNumber}"]`).first().waitFor();
     assert.equal(await reference.locator('[data-prediction]').count(),0);
     await search.fill('');
     await page.locator('.ur-incomplete summary').click();
