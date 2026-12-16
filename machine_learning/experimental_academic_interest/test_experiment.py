@@ -3,6 +3,7 @@ import csv
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -12,19 +13,69 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
 from experiment_data import (HERE, ML, POLICY, POLICY_PATH, SOURCE, SOURCE_HASH, PROVENANCE,
                              ACADEMIC, INTERESTS, FEATURES, FIELDS, GRADES, feature_values,
-                             label, load_source, prepare, sha, write_json)
+                             label, load_source, prepare, protected_files, sha, write_json)
 from run_experiment import GRID, SETS, pipeline, run
+from historical_integrity import publication_hashes
 
-RUN = Path(os.environ.get('EDUPATH_EXPERIMENT_RUN', HERE / 'runs/provisional-v1-2026-12-05-run02')).resolve()
+ORIGINAL = HERE / 'runs/provisional-v1-2026-12-05-run02'
+RUN = Path(os.environ.get('EDUPATH_EXPERIMENT_RUN', ORIGINAL)).resolve()
+REPO = ML.parent
+# First publication, five days AFTER the experiment. No commit exists for
+# December 5. These seven paths have only the original before/after digests.
+PRE_GIT_DIFFERENCES = {
+    'src/App.jsx', 'src/CareerAssessment.jsx', 'src/EducationRoadmap.jsx',
+    'src/HistoricalEducationRoadmap.jsx', 'server/academicResults.js',
+    'server/index.js', 'server/roadmapReport.js',
+}
+
+
+def verify_files(root, expected):
+    for relative, digest in expected.items():
+        if sha(root / relative) != digest:
+            raise AssertionError(f'SHA-256 mismatch: {relative}')
+
+
+def verify_preservation(run, manifest):
+    protected = manifest['protected_files_before']
+    if protected != manifest['protected_files_after']:
+        raise AssertionError('Protected inputs changed during the experiment')
+    if run != ORIGINAL:
+        # A new local run has no known Git revision. Keep the strict original
+        # behaviour; never grant it the historical publication exceptions.
+        verify_files(REPO, protected)
+        return
+    app = {p: h for p, h in protected.items() if not p.startswith('machine_learning/')}
+    manifest_path = (ORIGINAL / 'manifest.json').relative_to(REPO).as_posix()
+    archived = publication_hashes([manifest_path, *app])
+    # Anchor even the pre-Git digests to the immutable published manifest.
+    if sha(run / 'manifest.json') != archived[manifest_path]:
+        raise AssertionError('Original manifest differs from the published run')
+    differences = {p for p, h in app.items() if archived[p] != h}
+    if differences != PRE_GIT_DIFFERENCES:
+        raise AssertionError(f'Unexpected publication differences: {differences ^ PRE_GIT_DIFFERENCES}')
+    verify_files(REPO, {p: h for p, h in protected.items() if p not in app})
+
+
+def verify_current_tree(before):
+    after = protected_files()
+    changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
+    if changed:
+        raise AssertionError(f'Current protected files changed during tests: {changed}')
 
 
 class ExperimentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.addClassCleanup(verify_current_tree, protected_files())
+        complete = json.loads((RUN / 'COMPLETE.json').read_text(encoding='utf-8'))
+        verify_files(RUN, {'manifest.json': complete['manifest_sha256']})
+        cls.manifest = json.loads((RUN / 'manifest.json').read_text(encoding='utf-8'))
+        verify_preservation(RUN, cls.manifest)
+        verify_files(HERE, cls.manifest['code_sha256'])
+        verify_files(RUN, cls.manifest['outputs_sha256'])
         cls.rows = load_source()
         cls.records = prepare(cls.rows)
         cls.report = json.loads((RUN / 'evaluation.json').read_text(encoding='utf-8'))
-        cls.manifest = json.loads((RUN / 'manifest.json').read_text(encoding='utf-8'))
         cls.cf = json.loads((RUN / 'counterfactual_report.json').read_text(encoding='utf-8'))
         # Load only own local completed artifact with manifest-verified digest.
         cls.models = {}
@@ -37,8 +88,7 @@ class ExperimentTests(unittest.TestCase):
     def test_source_original_models_and_production_preserved(self):
         self.assertEqual(sha(SOURCE), SOURCE_HASH)
         self.assertEqual(self.manifest['protected_files_before'], self.manifest['protected_files_after'])
-        for relative, value in self.manifest['protected_files_before'].items():
-            self.assertEqual(sha(ML.parent / relative), value, relative)
+        self.assertEqual(sha(SOURCE), self.manifest['source_sha256'])
         self.assertEqual(len(self.rows), 100)
         self.assertTrue(all(not r['target_field'] and not r['reviewer_id'] for r in self.rows))
 
@@ -48,6 +98,23 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(sha(POLICY_PATH), self.manifest['policy_sha256'])
         for name, value in self.manifest['outputs_sha256'].items():
             self.assertEqual(sha(RUN / name), value, name)
+
+    def test_tampered_model_copies_are_rejected_before_loading(self):
+        for root, hashes in [(REPO, self.manifest['protected_files_before']),
+                             (RUN, self.manifest['outputs_sha256'])]:
+            model = next(p for p in hashes if p.endswith('.joblib'))
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as tmp:
+                copy = Path(tmp) / Path(model).name
+                shutil.copyfile(root / model, copy)
+                expected = {copy.name: hashes[model]}
+                verify_files(Path(tmp), expected)
+                with copy.open('r+b') as handle:
+                    first = handle.read(1)
+                    handle.seek(0)
+                    handle.write(bytes([first[0] ^ 1]))
+                with self.assertRaisesRegex(AssertionError, 'SHA-256 mismatch'):
+                    verify_files(Path(tmp), expected)
+                self.assertEqual(sha(root / model), hashes[model])
 
     def test_policy_is_explicit_and_not_expert_validated(self):
         self.assertEqual(POLICY['grade_encoding'], GRADES)

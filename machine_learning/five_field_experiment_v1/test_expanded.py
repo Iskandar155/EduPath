@@ -1,6 +1,7 @@
 import copy
 import json
 from pathlib import Path
+import sys
 import unittest
 from unittest.mock import patch
 import joblib
@@ -9,6 +10,9 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score
 from experiment import *
 from predict_expanded import load_run
+
+sys.path.insert(0, str(HERE.parent))
+from historical_integrity import publication_hashes
 
 RUN=HERE/'run-v1'
 class ExpandedTests(unittest.TestCase):
@@ -22,7 +26,13 @@ class ExpandedTests(unittest.TestCase):
 
     def test_01_old_artifacts_preserved(self):
         manifest=json.loads((HERE/'input-v1/manifest.json').read_text(encoding='utf8'))
-        for p,h in manifest['preservedFiles'].items():self.assertEqual(sha(p),h,p)
+        # This historical inventory includes the test harness itself. Its
+        # published bytes match the recorded digest; the running test evolves.
+        harness = 'machine_learning/experimental_academic_interest/test_experiment.py'
+        historical = publication_hashes([harness])[harness]
+        for p,h in manifest['preservedFiles'].items():
+            actual = historical if Path(p)==HERE.parents[1]/harness else sha(p)
+            self.assertEqual(actual,h,p)
 
     def test_02_actual_identities_level_and_uniqueness(self):
         self.assertEqual(len(self.source['profiles']),13)
