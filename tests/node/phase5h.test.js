@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import old from '../../docs/final-roadmap/inventory.json' with {type:'json'};
 import decisions from '../../shared/phase5hReview.json' with {type:'json'};
+import updates from '../../shared/phase5iReview.json' with {type:'json'};
 import guides from '../../server/guidePins5h.json' with {type:'json'};
 import pins from '../../server/uitmPins5h.json' with {type:'json'};
 import {review5h,planningLink,programmeFields,ACTIVE_STUDENT_FIELDS} from '../../shared/studentScope.js';
@@ -22,7 +23,11 @@ test('every previously unresolved identity has one disposition; only supported l
     if(d.decision==='IN_SCOPE'){
       assert.ok(ACTIVE_STUDENT_FIELDS.includes(d.field));
       assert.ok(programmeFields(p).includes(d.field));
-    }else assert.equal(planningLink(p),null);
+    }else {
+      const revision=updates.find(r=>r.id===d.id&&r.decision==='IN_SCOPE');
+      assert.equal(planningLink(p),revision??null);
+      if(revision)assert.equal(d.decision,'NEEDS_REVIEW');
+    }
     if(d.decision==='OUT_OF_SCOPE')assert.deepEqual(programmeFields(p),[]);
     for(const k of ['id','provider','name','officialCode','level','fieldOfStudy'])
       assert.equal(review5h({...p,[k]:'other'}),null);

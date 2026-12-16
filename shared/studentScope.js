@@ -2,10 +2,12 @@ import {additions,evidenceFor} from './coverageEvidence.js';
 import original from './studentProgrammeScope.json' with {type:'json'};
 import extensions from './planningFields.json' with {type:'json'};
 import decisions from './phase5hReview.json' with {type:'json'};
+import revisions from './phase5iReview.json' with {type:'json'};
+const phase5i=new Map(revisions.map(d=>[d.id,d]));
 const phase5h=new Map(decisions.map(d=>[d.id,d]));
 const reviewed=[...original,...additions];
 // Reversible display policy, NOT database categories or new prediction labels.
-export const STUDENT_SCOPE_VERSION='five-field-reference-v4';
+export const STUDENT_SCOPE_VERSION='five-field-reference-v5';
 export const STUDENT_FIELDS={
  COMPUTING:{enabled:true,parent:'TECHNOLOGY',bm:'Pengkomputeran',en:'Computing'},
  ICT:{enabled:true,parent:'TECHNOLOGY',bm:'ICT',en:'ICT'},
@@ -30,8 +32,9 @@ function exactLink(p,ref){
  return ref;
 }
 export const review5h=p=>exactLink(p,phase5h.get(p?.id));
+export const currentReview=p=>exactLink(p,phase5i.get(p?.id))||review5h(p);
 export function planningLink(p){
- const ref=exactLink(p,extensions.find(r=>r.id===p?.id))||review5h(p);
+ const ref=exactLink(p,extensions.find(r=>r.id===p?.id))||currentReview(p);
  return ref&&(!ref.decision||ref.decision==='IN_SCOPE')&&isActiveStudentField(ref.field)?ref:null;
 }
 export function programmeFields(p){

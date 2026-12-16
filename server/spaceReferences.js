@@ -1,3 +1,6 @@
+import pins from './spacePins5i.json' with {type:'json'};
+import {siteDigest} from './uitmDigest.js';
+
 // Site bindings only. Never transfer full-time rules to part-time offerings.
 const rows=[
   [477,386,null,"f8bc41b57df3eb9d407c49cb575daac83a93bfdce2507d7b96463972d8f9cda2",12,null],
@@ -48,6 +51,30 @@ const sources={
   13:['degree-programme','bc3d6fa8fbb922c2f4bc444398205765a024365411ee26ce722373666244b14d'],
   14:['utmidp','11059cf7ae6f67c33683824c3472348a3539e0959c884357dd1a520e6d85a168']
 };
+export function reviewedDegree(o,requirements){
+  const p=o.programme, pin=pins.find(r=>r.site===o.id);
+  if(!pin||pin.id!==o.programmeId||pin.id!==p.id||pin.code!==p.officialCode||pin.name!==p.name||
+    p.level!=='BACHELOR_DEGREE'||p.university?.universityCode!=='UTM'||(p.provider&&p.provider.code!=='UTM')||
+    pin.hash!==siteDigest(o,requirements))return null;
+  const idp=!!pin.pages,source=idp?14:13;
+  const portal='https://space.utm.my/'+sources[source][0]+'/';
+  if(o.sourceId!==source||o.source?.url!==portal||o.source.contentHash!==sources[source][1])return null;
+  const base={provider:'UTM',checked:'2026-12-16',code:pin.code,portal,session:null,
+    routes:['STPM','MATRICULATION','FOUNDATION','DIPLOMA','STAM']};
+  if(!idp)return {...base,kind:'SPACE_PT_5I',scope:'GENERAL_ONLY',routes:[...base.routes,'DVM','APEL'],
+    url:'https://space.utm.my/wp-content/uploads/2026/09/Sarjana-Muda-PT-1_compressed.pdf',
+    sha256:'9b477dbbac12fb89719b1bd4e38907332c87a959e5767412fbbb1ca26975e864'};
+  const links={STPM:pin.pages,MATRICULATION:pin.pages,FOUNDATION:pin.pages};
+  if(pin.diploma.length)links.DIPLOMA=pin.diploma;
+  return {...base,kind:'SPACE_IDP_5I',scope:'GENERAL_AND_LINKED_GUIDE',
+    url:'https://space.utm.my/wp-content/uploads/2026/09/UTM-IDP-1_compressed.pdf',
+    sha256:'b027ba3f9c11549e9ae431c9409eb68937e112ff3c4a90edcc7bb6520a0edd9c',
+    guide:'https://admission.utm.my/wp-content/uploads/sites/461/2026/08/28072026-BUKU-SYARAT-KEMASUKAN-UG-LOCAL-20262027.pdf',
+    guideHash:'ceb56062f2fefa4200153e107e656cacf6af5601f86b8d2e701f1e527d086fc4',
+    links,routes:Object.keys(links),
+    ...(pin.code==='UT6522001'?{diplomaRestrictionPage:37}:{}),
+    cgpa:pin.cgpa,muet:pin.muet};
+}
 export function spaceReference(o){
   const p=o.programme;
   if(p.university?.universityCode!=='UTM'||o.academicSession!=null||

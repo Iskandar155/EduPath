@@ -1,7 +1,7 @@
 import {admissionReview} from './planningEvidence.js';
 import {officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 import {displayRequirements} from '../shared/catalogueCompleteness.js';
-import {review5h,programmeFields,planningLink,programmeSubfield,ACTIVE_STUDENT_FIELDS,REVIEWED_PROGRAMME_SCOPE} from '../shared/studentScope.js';
+import {currentReview,programmeFields,planningLink,programmeSubfield,ACTIVE_STUDENT_FIELDS,REVIEWED_PROGRAMME_SCOPE} from '../shared/studentScope.js';
 import {campusReference,evidenceFor,revision} from '../shared/coverageEvidence.js';
 import {catalogueFacts,programmeCompleteness} from '../shared/catalogueCompleteness.js';
 import {candidateDecision,collectCandidates} from './roadmapCandidates.js';
@@ -25,7 +25,7 @@ const provider=p=>p.provider?.code||p.university?.universityCode;
 function exclusion(p){
   if(!isReferenceVisible({programme:p}))return 'INACTIVE_OR_HISTORICAL';
   if(REVIEWED_PROGRAMME_SCOPE.some(m=>m.id===p.id))return 'MAPPING_MISMATCH';
-  const decision=review5h(p)?.decision;
+  const decision=currentReview(p)?.decision;
   if(decision==='OUT_OF_SCOPE')return 'OUTSIDE_SCOPE';
   if(decision==='NEEDS_REVIEW')return p.id===341?'IDENTITY_REVIEW':'REVIEW_FIELD';
   const old=prior.get(p.id);
@@ -79,7 +79,7 @@ export function coverageReview(ps,rows,config){
     const admission=offers.some(o=>['CANDIDATE','GENERAL_ROUTE'].includes(o.status)&&o.admission.status==='PARTIALLY_VERIFIED')?
       'PARTIALLY_VERIFIED':'NOT_VERIFIED';
     return {...identity,scope,admission,fields:programmeFields(p),faculty:p.faculty,publication:p.status,status,reason,field,matched,readiness,
-      guidance:ref||review5h(p),offers,identityHash:hash(identity),
+      guidance:ref||currentReview(p),offers,identityHash:hash(identity),
       missingProfile:status==='CANDIDATE'&&config?eligible.filter(o=>!matched.includes(o.id)).map(o=>o.id):[],
       missing:offers.length?[...new Set(offers.flatMap(o=>o.missing))]:['NO_OFFERING']};
   });

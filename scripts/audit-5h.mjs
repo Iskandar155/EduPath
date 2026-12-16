@@ -8,10 +8,16 @@ import {offeringInclude} from '../server/catalogue.js';
 import {readCoverage} from '../server/coverageReview.js';
 import {offeringReference} from '../server/courseRecommendation.js';
 import {admissionReview} from '../server/planningEvidence.js';
+import {reviewedDegree} from '../server/spaceReferences.js';
+import {bookNotes} from '../shared/planningText.js';
+import spaceSites from '../server/spacePins5i.json' with {type:'json'};
 import {officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 import {ACTIVE_STUDENT_FIELDS} from '../shared/studentScope.js';
 import previous from '../docs/final-roadmap/inventory.json' with {type:'json'};
-import decisions from '../shared/phase5hReview.json' with {type:'json'};
+import baseline from '../docs/phase5h/coverage.json' with {type:'json'};
+import original from '../shared/phase5hReview.json' with {type:'json'};
+import updates from '../shared/phase5iReview.json' with {type:'json'};
+const decisions=[...new Map([...original,...updates].map(d=>[d.id,d])).values()];
 
 process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION='v2';
 const db=new PrismaClient();
@@ -37,7 +43,7 @@ try {
       assert.deepEqual(admissionReview(row,view.requirements),o.admission);
       const routes=unique([...view.requirements.map(r=>r.qualificationRoute),...ref?.routes||[]]);
       const source=url=>officialCourseSource(url,p.provider);
-      const sources=unique([source(ref?.url),...view.requirements.map(r=>source(r.sourceUrl))]);
+      const sources=unique([source(ref?.url),source(ref?.guide),source(ref?.portal),...view.requirements.map(r=>source(r.sourceUrl))]);
       const conditions=routes.map(route=>{
         const rs=view.requirements.filter(r=>r.qualificationRoute===route);
         return {route,general:rs.filter(r=>r.scope==='GENERAL').map(r=>r.id),
@@ -70,6 +76,50 @@ try {
     console.log(field,counts(named,'level'),named.flatMap(p=>p.offers.filter(visible)).length,
       'general sites',offers.filter(o=>o.routes?.includes(field)).length);
   }
-  if(process.argv.includes('--export'))writeFileSync('tmp/5h-coverage.json',
+  if(process.argv.includes('--phase5i')){
+    const current=new Map(report.map(p=>[p.id,p]));
+    assert.equal(report.length,baseline.length);
+    const changed=[],gaps=[];
+    for(const p of baseline){
+      const after=current.get(p.id);
+      assert.deepEqual(after.offeringIds,p.offeringIds,'offering inventory drift: '+p.id);
+      assert.equal(after.publication,p.publication);
+      if(p.scope!==after.scope){
+        assert.equal(p.scope,'NEEDS_REVIEW');
+        assert.ok(updates.some(r=>r.id===p.id&&r.decision===after.scope));
+        changed.push({id:p.id,scope:after.scope,offers:after.offers?.map(o=>[o.id,o.status])});
+      }
+      for(const o of p.offers||[]){
+        const next=after.offers.find(a=>a.id===o.id);
+        assert.deepEqual([next.mode,next.campus,next.session],[o.mode,o.campus,o.session]);
+        if(o.status!=='NOT_VERIFIED')assert.equal(next.status,o.status);
+        else gaps.push({id:p.id,site:o.id,status:next.status,reference:next.reference});
+      }
+    }
+    assert.equal(gaps.length,47);
+    assert.deepEqual(gaps.filter(g=>g.status==='NOT_VERIFIED').map(g=>g.site).sort(),[294,416,417,546]);
+    for(const pin of spaceSites){
+      const o=rows.get(pin.site),req=offeringReference(o).requirements;
+      const ref=reviewedDegree(o,req);
+      assert.ok(ref&&ref.code===pin.code,'SPACE evidence drift: '+pin.site);
+      assert.equal(admissionReview(o,req).reference?.kind,ref.kind);
+      for(const patch of [{studyMode:'changed'},{campus:'changed'},{academicSession:'changed'},
+        {identityKey:'changed'},{source:{...o.source,contentHash:'changed'}}])
+        assert.equal(reviewedDegree({...o,...patch},req),null);
+      assert.equal(reviewedDegree(o,[...req,{id:-1}]),null);
+      for(const lang of [(bm,en)=>en,bm=>bm]){
+        const notes=bookNotes(ref,lang);
+        assert.ok(notes.length>=4&&notes.every(n=>n.label&&!/undefined|null/.test(n.label)));
+        for(const note of notes)if(note.url)assert.ok(officialCourseSource(note.url,'UTM'));
+      }
+    }
+    console.log('Scope transitions',JSON.stringify(changed));
+    console.log('Former gaps',counts(gaps,'status'),counts(gaps,'reference'),
+      'unresolved',gaps.filter(o=>o.status==='NOT_VERIFIED').map(o=>o.site));
+    console.log('Named and route sites',counts(offers,'status'));
+    console.log('5H programme statuses',counts(baseline.filter(p=>p.scope==='IN_SCOPE'),'admission'),
+      '5H offering statuses',counts(baseline.flatMap(p=>p.offers||[]),'status'));
+  }
+  if(process.argv.includes('--export'))writeFileSync(process.argv.includes('--phase5i')?'tmp/5i-coverage.json':'tmp/5h-coverage.json',
     '[\n'+report.map(p=>JSON.stringify(p)).join(',\n')+'\n]\n',{flag:'wx'});
 }finally{await db.$disconnect()}

@@ -1,4 +1,4 @@
-import {spaceReference} from './spaceReferences.js';
+import {spaceReference,reviewedDegree} from './spaceReferences.js';
 import {uitmReference} from './uitmReview.js';
 import {GRADE_POINTS,GRADES} from '../shared/academics.js';
 import {subjectKey} from '../shared/entryRequirements.js';
@@ -15,9 +15,9 @@ export function admissionReview(row,requirements){
     (r.academicSession==null||r.academicSession===row.academicSession));
   const uitm=provider==='UiTM'?uitmReference(row,requirements):null;
   const guide=guideReference(row,requirements);
-  const reference=uitm??guide??(supported.length?null:spaceReference(row));
+  const reference=uitm??guide??(supported.length?null:reviewedDegree(row,requirements)??spaceReference(row));
   const partial=uitm||['UITM_AC120','UTM_FOUNDATION','SPACE_BBA','UPSI_LOCAL','KPM_GUIDE',
-    'UTHM_FSKTM','UTHM_LOCAL','UTM_LOCAL','SPACE_DIPLOMA'].includes(reference?.kind)||
+    'UTHM_FSKTM','UTHM_LOCAL','UTM_LOCAL','SPACE_DIPLOMA','SPACE_PT_5I','SPACE_IDP_5I'].includes(reference?.kind)||
     supported.some(r=>r.verificationStatus==='VERIFIED');
   return {status:partial?'PARTIALLY_VERIFIED':'NOT_VERIFIED',
     complete:false,reference};

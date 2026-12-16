@@ -1,4 +1,5 @@
 import {officialCourseSource} from './courseRoadmapPresentation.js';
+import {spaceNotes} from './spaceNotes.js';
 
 export function admissionLabel(review,t){
   return review.status==='PARTIALLY_VERIFIED'?
@@ -60,7 +61,9 @@ function guideNotes(ref,t){
       'STPM Science example: C in Mathematics (T) and Physics. Check alternatives and continued conditions too.')});
   }else if(kind==='UTM_LOCAL'){
     notes.push(pdf(18,t('Syarat am UTM 2026/2027, hlm. 18–19.','UTM general conditions 2026/2027, pp. 18–19.')));
-    if(code==='UT6526002')notes.push({label:t('STPM atau Matrikulasi/Asasi: PNGK 3.00, dua B- daripada senarai laluan, Matematik SPM C dan MUET Band 2.0. Semak tempoh sah.',
+    if(code==='UT6341002')notes.push({label:t('STPM atau Matrikulasi/Asasi: PNGK 2.75, dua B- daripada senarai laluan, Matematik SPM C dan MUET Band 2.0. Semak tempoh sah.',
+      'STPM or Matriculation/Foundation: CGPA 2.75, two B- from the route list, SPM Mathematics C and MUET Band 2.0. Check validity.')});
+    if(['UT6526001','UT6526002'].includes(code))notes.push({label:t('STPM atau Matrikulasi/Asasi: PNGK 3.00, dua B- daripada senarai laluan, Matematik SPM C dan MUET Band 2.0. Semak tempoh sah.',
       'STPM or Matriculation/Foundation: CGPA 3.00, two B- from the route list, SPM Mathematics C and MUET Band 2.0. Check validity.')});
     if(code==='UT6344001')notes.push({label:t('STPM atau Matrikulasi/Asasi: PNGK 2.80. Semak kombinasi B mengikut laluan, C dalam Matematik dan BI SPM, MUET Band 3.0 serta tempoh sah.',
       'STPM or Matriculation/Foundation: CGPA 2.80. Check the route-specific B combination, C in SPM Mathematics and English, MUET Band 3.0 and validity.')});
@@ -80,6 +83,7 @@ function guideNotes(ref,t){
 }
 
 export function bookNotes(ref,t){
+  if(['SPACE_PT_5I','SPACE_IDP_5I'].includes(ref?.kind))return spaceNotes(ref,t);
   if(ref?.links&&ref.kind!=='SPACE_DIPLOMA')return guideNotes(ref,t);
   if(['UITM_PDF','UITM_OCTOBER'].includes(ref?.kind)&&officialCourseSource(ref.url,'UiTM')){
     const route={MATRICULATION:t('Matrikulasi','Matriculation'),FOUNDATION:t('Asasi','Foundation'),

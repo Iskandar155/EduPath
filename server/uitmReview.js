@@ -1,4 +1,5 @@
 import pins from './uitmPins5h.json' with {type:'json'};
+import additional from './uitmPins5i.json' with {type:'json'};
 import {siteDigest} from './uitmDigest.js';
 
 // Independently inspected both October PDFs, pages 1–2. The live PDF no
@@ -14,7 +15,7 @@ const revised=[
       [1907,null,'3a0f07b57a1ddb479e661f4a73138c5ec3aaded99629fed0fe7862613c244547']]}
 ].map(r=>({...r,level:'BACHELOR_DEGREE',url:'https://mediaserveroa.uitm.edu.my/prod/bpp_syarat/syarat/UITM-'+r.code+'.pdf'}));
 
-const records=new Map([...pins,...revised].map(p=>[p.id,p]));
+const records=new Map([...pins,...revised,...additional].map(p=>[p.id,p]));
 export function uitmReference(o,requirements){
   const p=o.programme, pin=records.get(p.id);
   if(!pin||o.programmeId!==p.id||p.officialCode!==pin.code||p.name!==pin.name||p.level!==pin.level||
@@ -24,5 +25,5 @@ export function uitmReference(o,requirements){
   if(!site||site[2]!==siteDigest(o,requirements))return null;
   const routes=site[1]?[...new Set(site[1].map(([r])=>r))]:['DIPLOMA','MATRICULATION','FOUNDATION','STPM'];
   return {kind:site[1]?'UITM_PDF':'UITM_OCTOBER',code:pin.code,url:pin.url,sha256:pin.sha256,
-    checked:site[1]?'2026-12-15':'2026-12-16',routes,scope:'PROGRAMME_ONLY'};
+    checked:pins.includes(pin)?'2026-12-15':'2026-12-16',routes,scope:'PROGRAMME_ONLY'};
 }

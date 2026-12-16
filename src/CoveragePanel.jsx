@@ -58,7 +58,7 @@ export default function CoveragePanel(){
           {p.offers.map(o=><p key={o.id}>#{o.id} · {o.campus||'—'} · {label(o.status)} · {o.verification} · {o.approval}
             {' · '+label(o.admission?.status)}
             {o.admission?.reference?.checked&&<span> · {t('Semakan program sahaja','Programme check only')} {o.admission.reference.checked} · {o.admission.reference.routes.join(' / ')}</span>}
-            {[...new Set([o.sourceUrl,...(o.sources||[]),o.admission?.reference?.url].filter(Boolean))].map((url,i)=>
+            {[...new Set([o.sourceUrl,...(o.sources||[]),o.admission?.reference?.url,o.admission?.reference?.guide].filter(Boolean))].map((url,i)=>
               <a key={url} href={url} target="_blank" rel="noreferrer"> {t('Sumber','Source')} {i+1}</a>)}
             {o.ml!=='NOT_CANDIDATE'&&' · '+label(o.ml)}
             {!!o.missing.length&&' · '+label('MISSING')+': '+o.missing.map(label).join(', ')}
