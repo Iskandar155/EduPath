@@ -20,15 +20,15 @@ set EDUPATH_ISOLATED_PORTS=true
 node --input-type=module -e "import {readIsolation,connectIsolation} from './scripts/phase4g-isolation.mjs'; import {spawnSync} from 'node:child_process'; const c=readIsolation(process.env.EDUPATH_5C_ISOLATION); if(!c.ready) throw Error('Incomplete fixture'); const db=await connectIsolation(c); await db.$disconnect(); Object.assign(process.env,{DATABASE_URL:c.databaseUrl,JWT_SECRET:c.jwtSecret,PORT:'4105',VITE_API_URL:'/api'}); process.exitCode=spawnSync('npm run dev',{shell:true,stdio:'inherit'}).status??1"
 ```
 
-Open http://127.0.0.1:5275. Check for “Catalogue Tree available by opt-in.” If absent, check the Python environment, private evidence and local flag overrides. Never bypass integrity checks. The disposable 8 December catalogue is frozen: use the read-only run above for exact Phase 5I counts and examples, not the fixture's inventory. Stop the rehearsal with Ctrl+C.
+Open http://127.0.0.1:5275. Check for “Trusted catalogue tree available for automatic local roadmaps.” If absent, check the Python environment, private evidence and local flag overrides. Never bypass integrity checks. The disposable 8 December catalogue is frozen: use the read-only run above for exact Phase 5I counts and examples, not the fixture's inventory. Stop the rehearsal with Ctrl+C.
 
 ## Five-minute walkthrough
 
 Grades below are in **Mathematics / Science / English / Bahasa Melayu / History** order. S = Strong foundation, D = Developing foundation, P = Preparation priority. Equal classes are ties. R = reference, not a prediction. Numbers after the slash are offering IDs, not scores.
 
-1. **A · Computing (90 seconds).** Register a synthetic student, enter **A A A B B** in Academic Results. Complete the 15 questions: 5 for each Computing item, 2 for the other twelve. Choose **From Career Assessment**, then opt into experimental ranking. Show the five stages, including Form 4/5 subject alternatives and the careers section.
-2. **B · Same interest (60 seconds).** Change only the grade record to **E A C C B**, save and reopen the assessment roadmap with ranking enabled. The interest is still Computing. Compare the real-catalogue runs below.
-3. **C · Custom (60 seconds).** Set **A E C C B**, choose **Create Custom Roadmap**, enable ranking and select Engineering. No assessment is required. Open **Next options** to show another page; return to page one before saving if that is the page you want.
+1. **A · Computing (90 seconds).** Register a synthetic student, enter **A A A B B** in Academic Results. Complete the 15 questions: 5 for each Computing item, 2 for the other twelve. Choose **From Career Assessment**, then check the automatically generated predictions. Show the five stages, including Form 4/5 subject alternatives and the careers section.
+2. **B · Same interest (60 seconds).** Change only the grade record to **E A C C B**, save and reopen the assessment roadmap on the trusted local installation. The interest is still Computing. Compare the real-catalogue runs below.
+3. **C · Custom (60 seconds).** Set **A E C C B**, choose **Create Custom Roadmap**, select Engineering and check the automatic results. No assessment is required. Open **Next options** to show another page; return to page one before saving if that is the page you want.
 4. **D · Explore (45 seconds).** Search by name, code, university or campus. For example, the Computing run includes Diploma in Computer Science 385/347 as a reference. Open its conditions: a missing campus or grade is not a rejection. Do not transfer another site's prediction. STPM is a route, not a made-up college.
 5. **E · Save (45 seconds).** Save, open Recommendation History and reopen the plan. Use EN → PDF, then BM → PDF. Show the saved grades, campus, verification notes, alternative routes and linked conditions appendix.
 

@@ -117,7 +117,6 @@ export function CoursePreviewView({ state, capability, language, setLanguage, on
     <Link to="/student/roadmap">{t('Kembali ke Peta Laluan Pendidikan', 'Back to Education Roadmap')}</Link>
     {capability.loading ? <p role="status">{t('Menyemak ketersediaan…', 'Checking availability…')}</p> : disabled ? <section className="cp-notice"><h2>{t('Pratonton belum diaktifkan', 'Preview is not enabled')}</h2><p>{t('Gunakan Education Roadmap sedia ada. Tiada pilihan baharu disimpan.', 'Use the existing Education Roadmap. No new selections have been saved.')}</p><button type="button" onClick={onRetry}>{t('Semak semula', 'Check again')}</button></section> : capability.error ? <div role="alert"><p>{t('Ketersediaan tidak dapat disemak.', 'Unable to check availability.')}</p><button type="button" onClick={onRetry}>{t('Cuba semula', 'Retry')}</button></div> : <>
       <section className="cp-controls">
-        {capability.experimentalRankingAvailable && <label className="cp-experiment-toggle"><input type="checkbox" checked={state.experimentalRanking === true} onChange={e=>onChange({experimentalRanking:e.target.checked})}/>{t('Cuba ranking Decision Tree eksperimen (label sintetik, belum disahkan)', 'Try experimental Decision Tree ranking (synthetic labels, not validated)')}</label>}
         <fieldset><legend>{t('Cara memilih bidang', 'How to choose a field')}</legend><div className="cp-modes">
           {['ASSESSMENT', 'CUSTOM'].map(mode => <button type="button" key={mode} aria-pressed={state.mode === mode} onClick={() => onMode(mode)}>{mode === 'ASSESSMENT' ? t('Daripada Penilaian Kerjaya', 'From Career Assessment') : t('Bina Roadmap Sendiri', 'Create Custom Roadmap')}</button>)}
         </div></fieldset>
@@ -127,7 +126,7 @@ export function CoursePreviewView({ state, capability, language, setLanguage, on
         </div>
         {state.mode === 'CUSTOM' && !state.field && <p>{t('Pilih satu bidang. Penilaian Kerjaya tidak diperlukan.', 'Choose a field. Career Assessment is not required.')}</p>}
       </section>
-      <p className="cp-notice">{state.experimentalRanking ? t('Eksperimen pilihan: sehingga tiga program berdasarkan ramalan pokok terlatih menggunakan label sintetik dan pemetaan kurikulum draf. Kelas yang sama dianggap seri, bukan ranking lebih baik. Syarat kemasukan hanyalah rujukan; anda bebas memilih kursus lain.', 'Opt-in experiment: up to three programmes based on trained-tree predictions using synthetic labels and draft curriculum mappings. Equal classes are ties, not evidence of a better rank. Admission requirements are reference only; you remain free to choose other courses.') : t('Sehingga tiga kursus sepadan bidang dipaparkan mengikut susunan tetap, bukan ranking akademik. Tiada skor kesesuaian atau kategori kesediaan. Gred Tingkatan 3 tidak menentukan kelayakan universiti.', 'Up to three field-matched courses appear in a stable display order, not an academic ranking. No suitability scores or readiness categories. Form 3 grades do not establish university eligibility.')}</p>
+      <p className="cp-notice">{state.experimentalRanking ? t('Eksperimen: sehingga tiga program berdasarkan ramalan pokok terlatih menggunakan label sintetik dan pemetaan kurikulum draf. Kelas yang sama dianggap seri, bukan ranking lebih baik. Syarat kemasukan hanyalah rujukan; anda bebas memilih kursus lain.', 'Experiment: up to three programmes based on trained-tree predictions using synthetic labels and draft curriculum mappings. Equal classes are ties, not evidence of a better rank. Admission requirements are reference only; you remain free to choose other courses.') : t('Sehingga tiga kursus sepadan bidang dipaparkan mengikut susunan tetap, bukan ranking akademik. Tiada skor kesesuaian atau kategori kesediaan. Gred Tingkatan 3 tidak menentukan kelayakan universiti.', 'Up to three field-matched courses appear in a stable display order, not an academic ranking. No suitability scores or readiness categories. Form 3 grades do not establish university eligibility.')}</p>
       {state.loading && <p role="status">{t('Memuatkan pilihan kursus…', 'Loading course options…')}</p>}
       {state.error && <div role="alert"><p>{state.error.status === 401 ? t('Sesi tamat. Log masuk semula.', 'Session expired. Sign in again.') : state.error.status === 403 ? t('Akses pelajar diperlukan.', 'Student access is required.') : t('Pratonton gagal dimuatkan. Cuba semula; pilihan lama telah dikosongkan.', 'Unable to load the preview. Retry; the old selection has been cleared.')}</p><button type="button" onClick={onRefresh}>{t('Cuba semula', 'Retry')}</button></div>}
       {data && <>
@@ -157,7 +156,9 @@ export function CoursePreviewView({ state, capability, language, setLanguage, on
 function CoursePreviewController({ mode, onMode, capability, onRetry }) {
   const { token } = useAuth(), [language, setLanguage] = useEducationLanguage();
   const [refresh, setRefresh] = useState(0);
-  const [state, dispatch] = useReducer(coursePreviewReducer, mode, initialCoursePreview);
+  const [state, dispatch] = useReducer(coursePreviewReducer, mode, value=>({
+    ...initialCoursePreview(value), experimentalRanking:capability.legacyPreviewRanking===true
+  }));
   const sequence = useRef(0);
   useEffect(() => {
     if (!capability.enabled || capability.loading || capability.error) return;
@@ -190,7 +191,7 @@ function CoursePreviewController({ mode, onMode, capability, onRetry }) {
 }
 export function CoursePreview({capability, onRetry}) {
   const [search, setSearch] = useSearchParams(), mode = search.get('mode') === 'ASSESSMENT' ? 'ASSESSMENT' : 'CUSTOM';
-  return <CoursePreviewController key={mode} mode={mode} capability={capability} onRetry={onRetry} onMode={next => setSearch(coursePreviewPath(next).split('?')[1])} />;
+  return <CoursePreviewController key={mode+':'+Boolean(capability.legacyPreviewRanking)} mode={mode} capability={capability} onRetry={onRetry} onMode={next => setSearch(coursePreviewPath(next).split('?')[1])} />;
 }
 
 // Direct /student/course-preview links still perform their own capability check.

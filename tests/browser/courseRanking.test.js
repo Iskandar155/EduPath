@@ -14,7 +14,7 @@ import {offeringInclude} from '../../server/catalogue.js';
 import {referenceOfferingWhere} from '../../server/catalogueVisibility.js';
 import {mockAttempt} from '../fixtures/courseRecommendation.js';
 
-test('experimental browser: real model, opt-in, exact offering, exploration, BM/EN and responsive layout', {timeout:240000}, async t=>{
+test('experimental browser: real model, legacy server control, exact offering, exploration, BM/EN and responsive layout', {timeout:240000}, async t=>{
  const prior=process.env.COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED;process.env.COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED='true';
  const prisma=new PrismaClient();t.after(async()=>{await prisma.$disconnect();if(prior===undefined)delete process.env.COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED;else process.env.COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED=prior;});
  const rows=await prisma.programmeOffering.findMany({where:referenceOfferingWhere,include:offeringInclude,orderBy:{id:'asc'}});
@@ -33,15 +33,15 @@ test('experimental browser: real model, opt-in, exact offering, exploration, BM/
   const req=route.request(),url=new URL(req.url());
   const reply=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
   if(url.pathname==='/api/auth/me')return reply({user:{id:101,name:'Synthetic browser fixture',role:'STUDENT',studentProfile:{formClass:'Form 3'}}});
-  if(url.pathname.endsWith('/capabilities'))return reply({enabled:true,experimentalRankingAvailable:true});
+  if(url.pathname.endsWith('/capabilities'))return reply({enabled:true,experimentalRankingAvailable:true,legacyPreviewRanking:true});
   if(url.pathname.endsWith('/preview')){const input=req.postDataJSON();requests.push(input);lastPreview=await previewCourseRecommendations(db,101,input);return reply({preview:lastPreview});}
   if(url.pathname.endsWith('/generate'))return reply({snapshot:await generateCourseRoadmap(db,101,req.postDataJSON())});
   return reply({message:'Unexpected mock request'},404);
  });
  await page.goto(`http://127.0.0.1:${server.address().port}/student/course-preview?mode=CUSTOM`);
- const toggle=page.getByRole('checkbox',{name:/Try experimental/});await toggle.waitFor();assert.equal(await toggle.isChecked(),false);
+ await page.getByLabel('Chosen field').waitFor();assert.equal(await page.getByRole('checkbox').count(),0);
  await page.getByLabel('Chosen field').selectOption('BUSINESS_STUDIES');await page.getByLabel('Destination level').selectOption('DIPLOMA');
- await page.locator('.cp-card').first().waitFor();await toggle.check();
+ await page.locator('.cp-card').first().waitFor();
  await page.getByRole('heading',{name:'Experimental recommendations (1/3)'}).waitFor({timeout:45000});
  assert.equal(lastPreview.ranking.modelInvoked,true);assert.equal(lastPreview.courses[0].programmeId,64);
  await page.getByRole('button',{name:'Select this suggested offering'}).click();
@@ -57,6 +57,7 @@ test('experimental browser: real model, opt-in, exact offering, exploration, BM/
  await page.getByRole('button',{name:'Bahasa Melayu',exact:true}).click();assert.match(await page.locator('.course-preview').innerText(),/label sintetik/);
  await page.getByRole('button',{name:'English',exact:true}).click();
  await page.getByRole('button',{name:'From Career Assessment',exact:true}).click();
- await page.getByRole('checkbox',{name:/Try experimental/}).waitFor();assert.equal(await page.getByRole('checkbox',{name:/Try experimental/}).isChecked(),false);
+ await page.getByRole('button',{name:'From Career Assessment',exact:true,pressed:true}).waitFor();
+ assert.equal(await page.getByRole('checkbox').count(),0);
  assert.ok(requests.some(r=>r.mode==='CUSTOM'&&r.experimentalRanking));assert.deepEqual(errors,[]);
 });

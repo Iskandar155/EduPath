@@ -1,5 +1,5 @@
 // Private opt-in integration check. All "student" inputs are in-memory fixtures.
-// Expose only the two catalogue reads; no real accounts or persistence methods.
+// Expose only catalogue and subject package reads; no real accounts or persistence methods.
 import 'dotenv/config';
 import assert from 'node:assert/strict';
 import {PrismaClient} from '@prisma/client';
@@ -9,7 +9,7 @@ import {mockRepository,mockAttempt} from '../tests/fixtures/courseRecommendation
 import {readCoverage} from '../server/coverageReview.js';
 import {writeFileSync} from 'node:fs';
 process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION='v2';
-Object.assign(process.env,{COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED:'true',
+Object.assign(process.env,{COURSE_RECOMMENDATION_PREVIEW_ENABLED:'true',COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED:'true',
   COURSE_RECOMMENDATION_MODEL:'five-field-v1',COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED:'true'});
 const prisma=new PrismaClient();
 const attempts=[],grades=['MATH','SCI','BI','BM','HIST'].map((code,i)=>({
@@ -17,6 +17,7 @@ const attempts=[],grades=['MATH','SCI','BI','BM','HIST'].map((code,i)=>({
 }));
 const {db:fixture}=mockRepository({attempts,grades});
 const db={academicResult:fixture.academicResult,assessmentAttempt:fixture.assessmentAttempt,
+  subjectPackage:{findMany:q=>prisma.subjectPackage.findMany(q)},
   programmeOffering:{findMany:q=>prisma.programmeOffering.findMany(q)},
   degreeProgramme:{findMany:q=>prisma.degreeProgramme.findMany(q)}};
 const levels=new Set();
@@ -49,10 +50,11 @@ try{
       if(mode==='ASSESSMENT')attempts.push(mockAttempt(field));
       grades.forEach((g,i)=>g.grade=pattern[i]);
       const go=extra=>generateUnifiedRoadmap(db,101,{format:'unified-v1',request:{
-        mode,...(mode==='CUSTOM'?{selectedField:field}:{}),experimentalRanking:true,...extra}});
+        mode,...(mode==='CUSTOM'?{selectedField:field}:{}),...extra}});
       const {snapshot:s,explore}=await go();
       assert.equal(s.selection.field,field);
       assert.equal(s.ranking.modelVersion,'catalogue-tree-v2');
+      assert.equal(s.recommendationBasis,'DECISION_TREE');
       for(const [group,size] of [[s.postSpm,s.coverage.postOptions],[s.degrees,s.coverage.degrees]]){
         assert.equal(group.length,Math.min(3,size));
         assert.equal(new Set(group.map(p=>p.routeOnly?p.routeId:p.programmeId)).size,group.length);

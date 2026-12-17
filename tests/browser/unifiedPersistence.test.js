@@ -42,9 +42,8 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   },tokens[0]);
   await page.goto(base+'/student/roadmap');
   await page.getByRole('link',{name:'Create Custom Roadmap'}).click();
-  const checkbox=page.getByRole('checkbox',{name:/Try experimental/});
-  assert.equal(await checkbox.isChecked(),false);
-  await checkbox.check();
+  await page.getByText(/Recommendations use an experimental Decision Tree/).waitFor();
+  assert.equal(await page.getByRole('checkbox').count(),0);
   const generated=page.waitForResponse(r=>r.url().endsWith('/generate'));
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
   const {snapshot}=await (await generated).json();
@@ -142,7 +141,8 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
   if(process.env.EDUPATH_TEST_CATALOGUE_TREE==='true'){
     await page.goto(base+'/student/roadmap?workflow=course&mode=CUSTOM');
-    await checkbox.check();
+    await page.getByLabel('Chosen field').waitFor();
+    assert.equal(await page.getByRole('checkbox').count(),0);
     const action=async fn=>{
       const response=page.waitForResponse(r=>r.url().endsWith('/generate'));
       await fn();

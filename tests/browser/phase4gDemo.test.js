@@ -27,7 +27,8 @@ test('demo CMD launchers isolate UI/API/uploads; actual login and Custom without
   });
   const start = async script => {
     const child = fork(resolve(root, script), [marker], { cwd: root, windowsHide: true,
-      env: { ...process.env, PORT: '4001', EDUPATH_DEMO_ML: 'true' }, stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+      env: { ...process.env, PORT: '4001', EDUPATH_DEMO_ML: 'true',
+        COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED:'true',COURSE_RECOMMENDATION_CATALOGUE_VERSION:'v2' }, stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
     children.push(child);
     await new Promise((yes, no) => {
       const timer = setTimeout(() => no(Error('Demo startup timeout')), 20000);
@@ -53,8 +54,8 @@ test('demo CMD launchers isolate UI/API/uploads; actual login and Custom without
   await page.getByText('Complete your Career Assessment for this mode.', { exact: false }).waitFor();
   await page.getByRole('link', {name: 'Back to Education Roadmap'}).click();
   await page.getByRole('link', { name: 'Create Custom Roadmap', exact: true }).click();
-  assert.equal(await page.getByRole('checkbox', { name: /Try experimental/ }).isChecked(), false);
-  await page.getByRole('checkbox', { name: /Try experimental/ }).check();
+  await page.getByText(/Recommendations use an experimental Decision Tree/).waitFor();
+  assert.equal(await page.getByRole('checkbox').count(),0);
   const response = page.waitForResponse(r => r.url().endsWith('/generate') && r.status() === 200);
   await page.getByLabel('Chosen field').selectOption('BUSINESS_STUDIES');
   const { snapshot:preview } = await (await response).json();

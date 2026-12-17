@@ -160,7 +160,7 @@ function RoadmapEntry(){
  if(!capability.enabled)return <CurrentRoadmap/>;
  const preview=search.get('workflow')==='course'&&['CUSTOM','ASSESSMENT'].includes(search.get('mode'));
  return <div className="career-module education-roadmap academic-journey" lang={language==='bm'?'ms':'en'}>
-  {preview?<UnifiedRoadmap key={search.get('mode')} mode={search.get('mode')} capability={capability}/>:<>
+  {preview?<UnifiedRoadmap key={search.get('mode')} mode={search.get('mode')}/>:<>
    <header className="career-header"><h1>{t('Peta Laluan Pendidikan','Education Roadmap')}</h1>
     <div className="career-language"><Languages size={18}/>{['bm','en'].map(l=>
      <button key={l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l.toUpperCase()}</button>)}</div>

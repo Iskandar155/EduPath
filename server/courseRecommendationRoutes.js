@@ -30,7 +30,12 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
     res.set('Cache-Control', 'private, no-store');
     res.json({ enabled: enabled === true, ...(enabled === true && courseRankingEnabled() ? {
       experimentalRankingAvailable:true, fiveFieldAvailable:process.env.COURSE_RECOMMENDATION_MODEL==='five-field-v1',
-      catalogueTree:expandedEnabled()
+      catalogueTree:expandedEnabled(),
+      // Only explicitly configured legacy test servers use the six-stage pilot.
+      // A disabled or failed local catalogue check must never activate it.
+      legacyPreviewRanking:process.env.EDUPATH_LEGACY_PREVIEW_RANKING==='true' &&
+        !process.env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED &&
+        !process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION && process.env.NODE_ENV!=='production'
     } : {}) });
   });
   app.post('/api/student/course-recommendations/preview', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {

@@ -29,11 +29,12 @@ export async function configureLocal(env,check=available) {
       env.COURSE_RECOMMENDATION_CATALOGUE_VERSION??='v2';
       await catalogueConfiguration(env.COURSE_RECOMMENDATION_CATALOGUE_VERSION);
       env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED='true';
-      console.log('Catalogue Tree available by opt-in.');
+      console.log(env.COURSE_RECOMMENDATION_CATALOGUE_VERSION==='v2'
+        ?'Trusted catalogue tree available for automatic local roadmaps.':'Legacy catalogue version: automatic ranking disabled.');
       return;
     }catch{env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED='false';}
   }
-  console.log(ready?'Five-field degree pilot available by opt-in.':'Degree pilot unavailable. Using unranked catalogue references.');
+  console.log('Automatic ranking unavailable. Using unranked catalogue references.');
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){

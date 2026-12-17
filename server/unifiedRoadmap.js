@@ -1,9 +1,10 @@
 import { z } from 'zod';
-import { ACTIVE_STUDENT_FIELDS } from '../shared/studentScope.js';
+import { ACTIVE_STUDENT_FIELDS, scopeParent } from '../shared/studentScope.js';
+import { PACKAGE_FIELDS } from '../shared/roadmap.js';
 import { recordedCareerExamples, recordedQualificationRoutes } from '../shared/courseRoadmapPresentation.js';
 import { preparationEvidence } from '../src/coursePreparation.js';
 import { academicEvidence, resolveSelection } from './courseRecommendation.js';
-import { collectCandidates, rankGroups, types, levels } from './roadmapCandidates.js';
+import { automaticCatalogueRanking, collectCandidates, rankGroups, types, levels } from './roadmapCandidates.js';
 import { courseCareers, withCourseSave } from './courseRoadmap.js';
 import { hash, offeringInclude } from './catalogue.js';
 import { referenceOfferingWhere, referenceProgrammeWhere } from './catalogueVisibility.js';
@@ -13,7 +14,8 @@ import {planOffering} from './planningEvidence.js';
 const version = 'unified-v1';
 const requestSchema = z.object({
   mode:z.enum(['CUSTOM','ASSESSMENT']), selectedField:z.enum(ACTIVE_STUDENT_FIELDS).optional(),
-  experimentalRanking:z.boolean().default(false),
+  // Resolve once on the server. Preserve explicit requests for legacy replays.
+  experimentalRanking:z.boolean().default(()=>automaticCatalogueRanking()),
   degreePage:z.number().int().min(0).max(10000).optional(),
   postPage:z.number().int().min(0).max(10000).optional()
 }).strict().refine(r=>r.mode!=='CUSTOM'||r.selectedField, 'Choose a field.');
@@ -67,13 +69,18 @@ export async function generateUnifiedRoadmap(db,userId,input) {
   const {request}=generateInput.parse(input);
   const selection=await resolveSelection(db,userId,request);
   if(!selection.field)return {status:selection.status,selection};
-  const [grades,rows,withoutOffers]=await Promise.all([
+  // School planning options, not programme admission evidence or model inputs.
+  const packages=Object.keys(PACKAGE_FIELDS).filter(id=>PACKAGE_FIELDS[id].includes(scopeParent(selection.field)));
+  const [grades,rows,withoutOffers,schoolPackages]=await Promise.all([
     db.academicResult.findMany({where:{userId},orderBy:{id:'asc'},include:{subject:true}}),
     db.programmeOffering.findMany({where:{...referenceOfferingWhere,programme:{
       ...referenceProgrammeWhere,level:{in:levels}}},
       include:{source:offeringInclude.source,requirements:offeringInclude.requirements,programme:offeringInclude.programme},orderBy:{id:'asc'}}),
     'degreeProgramme' in db ? db.degreeProgramme.findMany({where:{...referenceProgrammeWhere,offerings:{none:{}}},
-      include:offeringInclude.programme.include,orderBy:{id:'asc'}}) : []
+      include:offeringInclude.programme.include,orderBy:{id:'asc'}}) : [],
+    'subjectPackage' in db ? db.subjectPackage.findMany({
+      where:{status:'ACTIVE',packageId:{in:packages}},orderBy:{packageId:'asc'},
+      select:{packageId:true,subjects:true}}) : []
   ]);
   const academic=academicEvidence(grades);
   const pool=collectCandidates(rows,selection.field,withoutOffers);
@@ -107,7 +114,9 @@ export async function generateUnifiedRoadmap(db,userId,input) {
     }
   }
   // Use the same JSON representation for API, hashing and Prisma JSON fields.
-  const snapshot=JSON.parse(JSON.stringify({version,request,selection,academicEvidence:academic,preparation,postSpm,degrees,
+  const recommendationBasis=[ranking,postRanking].some(r=>r?.modelInvoked && r.rankableProgrammes>0)
+    ? 'DECISION_TREE' : 'REFERENCE_ONLY';
+  const snapshot=JSON.parse(JSON.stringify({version,request,selection,recommendationBasis,academicEvidence:academic,preparation,schoolPackages,postSpm,degrees,
     ranking,postRanking,coverage,careers,preference:null,explorerRevision:hash(explore)}));
   snapshot.revision=hash(snapshot);
   return {status:'READY',snapshot,explore,browseOnly:pool.browseOnly};

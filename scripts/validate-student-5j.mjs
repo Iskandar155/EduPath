@@ -75,10 +75,13 @@ try{
   assert.equal(await page.locator('.career-review').count(),15);
   await button('Submit Assessment').click();
   console.log('Submitted all questions');
+  const initial=page.waitForResponse(r=>r.url().endsWith('/generate'));
   await page.getByRole('link',{name:'From Career Assessment'}).click();
+  assert.equal((await (await initial).json()).snapshot.recommendationBasis,'DECISION_TREE');
   await page.locator('.unified-plan').waitFor();
+  assert.equal(await page.getByRole('checkbox').count(),0);
   const generation=page.waitForResponse(r=>r.url().endsWith('/generate'));
-  await page.getByRole('checkbox',{name:/Try experimental/}).check();
+  await button('Generate Roadmap').click();
   const {snapshot:s}=await (await generation).json();
   assert.equal(s.selection.field,'COMPUTING');
   assert.equal(s.ranking.modelVersion,'catalogue-tree-v2');

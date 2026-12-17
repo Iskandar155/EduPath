@@ -20,14 +20,14 @@ after(async () => { await vite?.close(); });
 const ready = () => ({ ...initialCoursePreview(), field: 'COMPUTING', data: structuredClone(sample) });
 const render = (state = ready(), language = 'en', capability = { enabled: true }) => load(renderToStaticMarkup(React.createElement(MemoryRouter, {}, React.createElement(View, { state, language, capability, setLanguage() {}, onMode() {}, onChange() {}, onSelect() {}, onRetry() {}, onRefresh() {} }))));
 
-test('experimental opt-in is absent by default and unranked options remain selectable in BM/EN', () => {
+test('no student opt-in even when enabled; unranked options remain selectable in BM/EN', () => {
   assert.equal(render()('.cp-experiment-toggle').length,0);
   const state=ready();state.experimentalRanking=true;
   state.data.browseCourses=state.data.courses.map(c=>({...c,experimental:{status:'NO_COURSE_ACADEMIC_FEATURES',ranked:false}}));
   state.data.courses=[];state.data.ranking={modelInvoked:false};
   for(const language of ['en','bm']){
     const $=render(state,language,{enabled:true,experimentalRankingAvailable:true});
-    assert.equal($('.cp-experiment-toggle input').attr('type'),'checkbox');
+    assert.equal($('input[type=checkbox]').length,0);
     assert.equal($('.cp-browse [data-course-id]').length,1);
     assert.match($.text(),language==='en'?/not mean unsuitable/:/tidak bermaksud tidak sesuai/);
     assert.equal($('.cp-browse .cp-card button').length,1);

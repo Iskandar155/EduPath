@@ -17,6 +17,10 @@ import { mockAttempt } from '../fixtures/courseRecommendation.js';
 
 test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact selection, six stages, responsive and rollback', { timeout: 240000 }, async t => {
   t.after(modelFlags());
+  const previous=process.env;
+  process.env={...previous,COURSE_RECOMMENDATION_PREVIEW_ENABLED:'true',
+    COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED:'true',COURSE_RECOMMENDATION_CATALOGUE_VERSION:'v2'};
+  t.after(()=>{process.env=previous;});
   const { chromium } = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
   const f = fiveFieldFixture(), saved = [], secret = 'synthetic-browser-test-only', dir = mkdtempSync(join(tmpdir(), 'edupath-4e-browser-'));
   const db = { user: f.db.user, academicResult: f.db.academicResult, assessmentAttempt: f.db.assessmentAttempt, programmeOffering: f.db.programmeOffering,
@@ -44,13 +48,13 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   await page.goto(base + '/student/roadmap');
   await page.getByRole('link', { name: 'Create Custom Roadmap', exact: true }).click();
   assert.match(page.url(), /workflow=course&mode=CUSTOM/);
-  const optIn = page.getByRole('checkbox', { name: /Try experimental/ });
-  assert.equal(await optIn.isChecked(), false);
-  await optIn.check();
+  await page.getByText(/Recommendations use an experimental Decision Tree/).waitFor();
+  assert.equal(await page.getByRole('checkbox').count(),0);
   const generatedPlan = page.waitForResponse(r=>r.url().endsWith('/generate'));
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
   const {snapshot:plan}=await (await generatedPlan).json();
   assert.equal(plan.ranking.modelInvoked,true);
+  assert.equal(plan.ranking.modelVersion,'catalogue-tree-v2');
   await page.locator('[data-prediction]').nth(2).waitFor();
   assert.equal(await page.locator('.journey-stage').count(),5);
   for(const width of [390,768,1440]){
@@ -61,8 +65,12 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   await page.getByText('Kerjaya Masa Hadapan',{exact:true}).waitFor();
   await page.getByRole('button',{name:'English'}).click();
   // Keep exercising the previous six-stage format through its compatibility URL.
+  delete process.env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED;
+  delete process.env.COURSE_RECOMMENDATION_CATALOGUE_VERSION;
+  process.env.EDUPATH_LEGACY_PREVIEW_RANKING='true';
   await page.goto(base+'/student/course-preview?mode=CUSTOM');
-  await optIn.check();
+  await page.getByLabel('Chosen field').waitFor();
+  assert.equal(await page.getByRole('checkbox').count(),0);
   const waitPreview = () => page.waitForResponse(r => r.url().endsWith('/preview') && r.status() === 200).then(r => r.json()).then(r => r.preview);
   for (const field of fields) {
     const [p] = await Promise.all([waitPreview(), page.getByLabel('Chosen field').selectOption(field)]);
@@ -110,7 +118,7 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   f.attempts[0] = mockAttempt('COMPUTING', ['ICT']);
   await page.getByRole('button', { name: 'From Career Assessment', exact: true }).click();
   await page.getByRole('radio', { name: 'ICT', exact: true }).waitFor();
-  await page.getByRole('checkbox', { name: /Try experimental/ }).check();
+  assert.equal(await page.getByRole('checkbox').count(),0);
   await page.getByRole('radio', { name: 'ICT', exact: true }).check();
   await page.getByRole('heading', { name: 'Experimental recommendations (2/3)', exact: true }).waitFor();
   assert.equal(predictions.at(-1).selection.field, 'ICT');

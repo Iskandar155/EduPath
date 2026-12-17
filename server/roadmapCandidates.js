@@ -75,8 +75,16 @@ export function expandedEnabled(env=process.env){
     env.COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED==='true';
 }
 
-export async function rankGroups({degrees,post},academic,optIn){
-  if(!optIn)return {degrees,post,ranking:null,postRanking:null};
+// The local launcher verifies private evidence before enabling these flags.
+// Never fall through to a legacy pilot when v2 is disabled or unavailable.
+export function automaticCatalogueRanking(env=process.env){
+  return (!env.NODE_ENV || env.NODE_ENV==='development') &&
+    env.COURSE_RECOMMENDATION_PREVIEW_ENABLED==='true' && expandedEnabled(env) &&
+    env.COURSE_RECOMMENDATION_CATALOGUE_VERSION==='v2';
+}
+
+export async function rankGroups({degrees,post},academic,requested){
+  if(!requested)return {degrees,post,ranking:null,postRanking:null};
   const enabled=courseRankingEnabled()&&process.env.COURSE_RECOMMENDATION_MODEL==='five-field-v1';
   const unavailable={modelInvoked:false,status:'MODEL_UNAVAILABLE'};
   if(!enabled)return {degrees,post,ranking:unavailable,postRanking:null};

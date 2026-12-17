@@ -7,7 +7,8 @@ import {useEducationLanguage} from './useEducationLanguage';
 import {ACTIVE_STUDENT_FIELDS, scopeName} from '../shared/studentScope.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 import {OfferingFacts, MissingEvidence, experimentLabel, evidenceName} from './CoursePreview';
-import {revisionAdvice,streamAdvice} from '../shared/planningText.js';
+import {revisionAdvice} from '../shared/planningText.js';
+import SchoolPreparation from './SchoolPreparation';
 import {AdmissionEvidence} from './AdmissionNote';
 import JourneyStage from './JourneyStage';
 import './unified-roadmap.css';
@@ -228,7 +229,7 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
       name:p.name,campus:o.facts.campus,reasons}]:[];
   }));
   const props={t,preference,onPrefer,degrees:s.degrees};
-  const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
+  const predicted=[s.postRanking,s.ranking].some(r=>r?.modelInvoked&&r.rankableProgrammes>0);
   const chosen=[...s.postSpm,...s.degrees,...explore,s.preferredExtra].find(p=>preference && p?.programmeId===preference.programmeId);
   const ranked=s.degrees.some(p=>p.experimental?.ranked);
   return <article className="journey-plan unified-plan">
@@ -239,16 +240,16 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
     </JourneyStage>
     <ArrowDown className="journey-arrow" aria-hidden/>
     <JourneyStage step={2} title={t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation')} layer="preparation">
-      <p>{streamAdvice(t)}</p>
-      {subjects.length?<><strong>{subjects.join(' · ')}</strong>
-        <p>{t('Subjek ini disebut dalam syarat SPM, termasuk pilihan alternatif. Bincang pilihan sekolah dengan guru dan semak syarat setiap program.','These subjects appear in SPM conditions, including alternatives. Ask your teacher about school options and check each programme separately.')}</p></>
-        :<p>{t('Maklumat subjek berstruktur belum tersedia. Semak syarat di bawah bersama guru.','Structured subject guidance is unavailable. Review the conditions below with a teacher.')}</p>}
+      <SchoolPreparation key={s.revision} snapshot={s} t={t}/>
     </JourneyStage>
     <ArrowDown className="journey-arrow" aria-hidden/>
     <JourneyStage step={3} title={t('Selepas SPM · Sehingga 3 pilihan','Post-SPM · Up to 3 options')} layer="postSpm">
       <p>{t('Pilihan berasingan, bukan langkah wajib. Tiada jaminan laluan ke mana-mana ijazah atau pemindahan kredit.','Separate alternatives, not compulsory steps. Progression to a particular degree and credit transfer are not guaranteed.')}</p>
-      {!s.postRanking && <small>{t('Rujukan tanpa ranking akademik.','Unranked planning references.')}</small>}
-      {s.postRanking && <small>{t('Ramalan berasaskan label sintetik, bukan keputusan kemasukan. Rujukan lain tidak disusun mengikut pencapaian.','Predictions use synthetic labels, not admission decisions. Other references have no academic ranking.')}</small>}
+      <small data-basis={predicted?'DECISION_TREE':'REFERENCE_ONLY'}>{predicted
+        ?t('Decision Tree digunakan untuk program bertanda sahaja. Ramalan berasaskan label sintetik.','Decision Tree predictions use synthetic labels and apply only to marked programmes.')
+        :t('Tiada ramalan untuk pelan ini. Gred, bukti program atau model mungkin tidak tersedia. Semua pilihan ialah rujukan tanpa ranking.',
+          'No predictions for this plan. Grades, programme evidence or the model may be unavailable. All options are unranked references.')}</small>
+      {predicted&&!s.postSpm.some(p=>p.experimental?.ranked)&&<small>{t('Pilihan selepas SPM di sini tidak diberi ranking.','These post-SPM options are unranked references.')}</small>}
       <GroupInfo {...{s,t,onPage}} post/>
       {(s.coverage?.postOptions??s.postSpm.length)<3 && <small>{t('Bukti katalog tidak mencukupi untuk tiga pilihan.','Insufficient catalogue evidence for three options.')}</small>}
       <Options items={s.postSpm} {...props}/>
@@ -311,22 +312,22 @@ function SavePlan({snapshot,explore,browseOnly,t,token,setPages}) {
   </>;
 }
 
-export default function UnifiedRoadmap({mode,capability}){
+export default function UnifiedRoadmap({mode}){
   const {token}=useAuth(),[language,setLanguage]=useEducationLanguage();
   const t=(bm,en)=>language==='bm'?bm:en,custom=mode==='CUSTOM';
-  const [field,setField]=useState(''),[opt,setOpt]=useState(false),[reload,refresh]=useState(0);
+  const [field,setField]=useState(''),[reload,refresh]=useState(0);
   const [result,setResult]=useState(null);
   const [pages,setPages]=useState({});
-  const key=JSON.stringify([mode,field,opt,reload,pages]);
+  const key=JSON.stringify([mode,field,reload,pages]);
   useEffect(()=>{
     if(custom&&!field)return;
     let active=true;
-    const request={mode,...pages,experimentalRanking:opt,...(field?{selectedField:field}:{})};
+    const request={mode,...pages,...(field?{selectedField:field}:{})};
     api('/student/course-recommendations/generate',{token,method:'POST',body:{format:'unified-v1',request}})
       .then(data=>{if(active)setResult({key,...data});})
       .catch(()=>{if(active)setResult({key,status:'ERROR'});});
     return ()=>{active=false;};
-  },[key,token,custom,mode,field,opt,reload,pages]);
+  },[key,token,custom,mode,field,pages]);
   const data=result?.key===key?result:null;
   const selection=data?.snapshot?.selection||data?.selection;
   return <div className="course-preview" lang={t('ms','en')}>
@@ -346,9 +347,9 @@ export default function UnifiedRoadmap({mode,capability}){
         <legend>{t('Minat tertinggi seri. Pilih satu bidang.','Equally highest-interest fields. Choose one.')}</legend>
         {selection.topFields.map(f=><label key={f}><input type="radio" name="interest-tie" checked={field===f} onChange={()=>{setPages({});setField(f);}}/>{scopeName(f,language)}</label>)}
       </fieldset>}
-      {capability.fiveFieldAvailable && <label className="ur-check"><input type="checkbox" checked={opt} onChange={e=>{setPages({});setOpt(e.target.checked);}}/>
-        {capability.catalogueTree?t('Cuba ranking Decision Tree eksperimen untuk program yang disokong','Try experimental Decision Tree ranking for supported programmes'):t('Cuba ranking Decision Tree eksperimen untuk ijazah sahaja','Try experimental Decision Tree ranking for degrees only')}</label>}
-      <button className="cp-button" disabled={custom&&!field} onClick={()=>{if(!custom&&data?.status==='ERROR')setField('');setPages({});refresh(n=>n+1);}}>
+      <p className="ur-model-note">{t('Cadangan menggunakan model Decision Tree eksperimen bagi program yang disokong. Keputusan ini bertujuan membantu perancangan pendidikan dan tidak menentukan kelayakan kemasukan universiti.',
+        'Recommendations use an experimental Decision Tree model where supported. Results are for educational planning and do not determine university admission.')}</p>
+      <button className="cp-button" disabled={!data||data.status==='NEEDS_FIELD_SELECTION'} onClick={()=>{if(!custom&&data?.status==='ERROR')setField('');setPages({});refresh(n=>n+1);}}>
         {t('Jana Roadmap','Generate Roadmap')}</button>
     </section>
     {!data && (!custom||field) && <p role="status">{t('Menjana…','Generating…')}</p>}

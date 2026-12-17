@@ -1,4 +1,5 @@
 import {scopeName} from '../shared/studentScope.js';
+import {preparationGroups} from '../shared/schoolPreparation.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 
 import {revisionAdvice,streamAdvice,admissionLabel,admissionRecords,bookNotes} from '../shared/planningText.js';
@@ -88,9 +89,18 @@ export function writeUnifiedReport(doc,s,language='en'){
   text(s.academicEvidence.results.map(g=>(g.subjectName||g.subjectCode||'-')+': '+(g.grade||'-')).join('  /  ')||t('Tiada gred','No recorded grades'));
   text('2   '+t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation'),'heading');
   if(s.degrees.some(p=>p.offerings.some(o=>o.planning)))text(streamAdvice(t),'note');
-  const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
-  text(subjects.length?t('Subjek disebut termasuk alternatif: ','Subjects mentioned including alternatives: ')+subjects.join(', '):
-    t('Tiada maklumat subjek berstruktur. Semak syarat bersama guru.','No structured subject guidance. Check conditions with a teacher.'));
+  if(s.schoolPackages){
+    const {core,relevant,other,practice}=preparationGroups(s,t);
+    if(core.length)text(t('Subjek teras: ','Core subjects: ')+core.join(', '));
+    if(relevant.length)text(t('Pilihan subjek berkaitan: ','Relevant subject options: ')+relevant.join(', '));
+    if(other.length)text(t('Pilihan subjek lain: ','Other subject options: ')+other.join(', '),'note');
+    if(practice.length)text(t('Lebihkan latihan: ','Extra practice: ')+practice.map(g=>g.name+' ('+g.grade+')').join(', '));
+    if(!core.length&&!relevant.length&&!other.length)text(t('Semak pilihan dengan guru.','Check options with your teacher.'));
+  }else{
+    const subjects=[...new Set(s.preparation.flatMap(r=>r.subjects))];
+    text(subjects.length?t('Subjek disebut termasuk alternatif: ','Subjects mentioned including alternatives: ')+subjects.join(', '):
+      t('Tiada maklumat subjek berstruktur. Semak syarat bersama guru.','No structured subject guidance. Check conditions with a teacher.'));
+  }
   text(t('Bukan pakej wajib atau keputusan kelayakan SPM. Syarat penuh tersedia dalam Sejarah Cadangan.',
     'Not a compulsory package or SPM eligibility decision. See Recommendation History for full conditions.'),'note');
   text('3   '+t('Selepas SPM · Sehingga 3 pilihan','Post-SPM · Up to 3 options'),'heading');

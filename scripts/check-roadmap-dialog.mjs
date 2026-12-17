@@ -12,6 +12,7 @@ import {mockRepository} from '../tests/fixtures/courseRecommendation.js';
 const prisma=new PrismaClient();
 const {db:mock}=mockRepository({attempts:[]});
 const db={academicResult:mock.academicResult,
+  subjectPackage:{findMany:q=>prisma.subjectPackage.findMany(q)},
   programmeOffering:{findMany:q=>prisma.programmeOffering.findMany(q)},
   degreeProgramme:{findMany:q=>prisma.degreeProgramme.findMany(q)}};
 const plan=(selectedField,postPage=0)=>generateUnifiedRoadmap(db,101,{format:'unified-v1',
@@ -185,6 +186,36 @@ try{
     assert.equal(await dialog.locator('[data-requirement-route]').count(),0);
     assert.ok((await dialog.innerText()).includes(lang==='en'?'Requirements not yet verified.':'Syarat kemasukan belum disahkan.'));
     await finish(true);
+  }
+  const scenarios=[
+    [data,'Computer Science','Sains Komputer'],[ict,'Computer Science','Sains Komputer'],
+    [eng,'Physics','Fizik'],[await plan('BUSINESS_STUDIES'),'Business','Perniagaan'],
+    [await plan('ACCOUNTING'),'Principles of Accounting','Prinsip Perakaunan']
+  ];
+  for(const [result,en,bm] of scenarios){
+    for(const lang of ['en','bm']){
+      await show(result,lang);
+      const stage=page.locator('.ur-school');
+      await stage.getByText(lang==='bm'?'Subjek teras':'Core subjects',{exact:true}).waitFor();
+      await stage.locator('.ur-relevant').getByText(lang==='bm'?bm:en,{exact:true}).waitFor();
+      assert.ok(await stage.locator('.ur-core li').count());
+      assert.equal(await page.locator('[data-basis=REFERENCE_ONLY]').count(),1);
+      if(result===eng)assert.doesNotMatch(await stage.innerText(),/Perniagaan|Business/);
+      for(const width of [1440,768,390,360]){
+        await page.setViewportSize({width,height:850});
+        assert.ok(await stage.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+        if(!await stage.locator('details').count())continue;
+        assert.equal(await stage.locator('details[open]').count(),0);
+        const summary=stage.locator('summary');
+        const short=await stage.evaluate(e=>e.offsetHeight);
+        await summary.click();
+        assert.ok(await stage.locator('details li').first().isVisible());
+        assert.ok(await stage.evaluate((e,h)=>e.scrollWidth<=e.clientWidth+1&&e.offsetHeight>h,short));
+        await summary.click();
+        assert.equal(await stage.locator('details[open]').count(),0);
+      }
+    }
+    console.log('Preparation OK',result.snapshot.selection.field);
   }
   assert.deepEqual(errors,[]);
   console.log('Roadmap dialogs OK');

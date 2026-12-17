@@ -4,7 +4,7 @@ Existing React/Vite frontend, Express API, Prisma/MySQL database, JWT authentica
 
 ## Public repository notice
 
-Read [publication safety and excluded assets](docs/PUBLIC-REPOSITORY.txt) before setup or publishing changes. Private student data and research evidence are intentionally excluded. A public clone can build the frontend but needs a configured MySQL schema, reference catalogue and accounts for the full local workflow. ML is off by default and requires additional authorized evidence.
+Read [publication safety and excluded assets](docs/PUBLIC-REPOSITORY.txt) before setup or publishing changes. Private student data and research evidence are intentionally excluded. A public clone can build the frontend but needs a configured MySQL schema, reference catalogue and accounts for the full local workflow. Automatic ranking requires the trusted local setup and authorized private evidence.
 
 ## Run the existing project
 
@@ -62,7 +62,7 @@ React routes the sidebar and dashboard to `/student/roadmap`. The authenticated 
 
 ### Local flags (Windows CMD)
 
-On an already configured local installation, start Laragon MySQL, then run `npm run dev` once. The loopback-only development launcher enables the unified workflow and checks the trusted local five-field assets and Python imports. No manual flags are needed. The checkbox starts unchecked. Missing assets leave unranked browsing and planning available. Direct API and production starts do not get these defaults.
+On an already configured local installation, start Laragon MySQL, then run `npm run dev` once. The loopback-only development launcher enables the unified workflow and checks the trusted local five-field assets and Python imports. No manual flags are needed. Both entries automatically attempt catalogue-tree-v2 on generation. No student toggle is needed. Missing assets leave unranked browsing and planning available. Direct API and production starts do not get these defaults.
 
 For the workflow **without** ML capability, set these in the same terminal **before** starting the server. Do not launch a second copy on the same ports.
 
@@ -86,7 +86,7 @@ set "COURSE_RECOMMENDATION_PYTHON=%CD%\machine_learning\.venv\Scripts\python.exe
 npm run dev
 ```
 
-The student must still tick the experimental ranking checkbox. Set the catalogue flag to false for the original degree-only experiment. Setting the preview and experiment booleans to `false` and restarting restores classic navigation. The older `phase4c` selector is not the five-field pilot.
+Set the catalogue flag to false to use reference-only unified plans. Setting the preview and experiment booleans to `false` and restarting restores classic navigation. The older `phase4c` selector is not the five-field pilot. See [Phase 5K](docs/phase5k/README.md) for controls and school subject guidance.
 
 ### What the model can and cannot do
 
@@ -94,7 +94,7 @@ The student must still tick the experimental ranking checkbox. Set the catalogue
 
 The original pilot covers **13 exact degree offerings**: Computing 3, ICT 2, Business 3, Accounting 2, Engineering 3. No diplomas are predicted. It can show up to three distinct programmes, preserving ties and abstaining where evidence is insufficient. Non-pilot options remain reference choices, not invented predictions. Only Computing and Business showed different within-field tiers in the [Phase 5A audit](docs/phase5a/audit-report.txt).
 
-The unified roadmap uses [Phase 5F](docs/phase5f/README.txt) catalogue-tree-v2 in local development when the experimental catalogue is available and the student opts in: **36 programmes / 62 exact offerings**, including **16 diplomas / 36 diploma offerings**. Set `COURSE_RECOMMENDATION_CATALOGUE_VERSION=v1` to roll back; direct API starts require explicit v2 selection. The [Phase 5E audit and review guide](docs/phase5e/README.txt) (14 December 2026) counts **148 named programmes / 270 offerings** plus five broad pathway records, including both KPM STPM streams. Admins can inspect the coverage panel in programme management and download a local proposal for separate source review. This does not publish a mapping. The original catalogue-tree-v1 has profiles for **20 programmes / 28 offerings**, including six diploma programmes. These are partial research assumptions, not assessments of every course. It requires the original private source and the frozen catalogue evidence. [Coverage, evaluation and reproduction](docs/phase5d/README.txt).
+The unified roadmap uses [Phase 5F](docs/phase5f/README.txt) catalogue-tree-v2 in local development when the experimental catalogue is available and verified: **36 programmes / 62 exact offerings**, including **16 diplomas / 36 diploma offerings**. Set `COURSE_RECOMMENDATION_CATALOGUE_VERSION=v1` for legacy explicit requests only, not automatic ranking. The [Phase 5E audit and review guide](docs/phase5e/README.txt) (14 December 2026) counts **148 named programmes / 270 offerings** plus five broad pathway records, including both KPM STPM streams. Admins can inspect the coverage panel in programme management and download a local proposal for separate source review. This does not publish a mapping. The original catalogue-tree-v1 has profiles for **20 programmes / 28 offerings**, including six diploma programmes. These are partial research assumptions, not assessments of every course. It requires the original private source and the frozen catalogue evidence. [Coverage, evaluation and reproduction](docs/phase5d/README.txt).
 
 Training labels were generated by a synthetic simulation policy. Subject emphasis is a research assumption, not an official university requirement. Agreement with simulated labels is not evidence of real educational success or an admission probability. See [Phase 5B](docs/phase5b/README.txt) for the navigation, reporting and regression checks.
 

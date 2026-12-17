@@ -30,6 +30,12 @@
 .ur-dialog :is(a,summary) {color:#17588d;cursor:pointer}
 .ur-dialog :focus-visible,.unified-plan .ur-view:focus-visible {outline:3px solid #117bb2;outline-offset:2px}
 .ur-dialog-body:focus-visible {outline-offset:-3px}
-.course-preview .cp-controls .ur-check {display:flex;align-items:center;gap:.6rem;margin:1rem 0}
-.course-preview .ur-check input {width:1.1rem;height:1.1rem;flex:none}
+.course-preview .cp-controls .ur-model-note {font-size:.9rem;line-height:1.5;color:#465f76;margin:.8rem 0}
+.unified-plan .ur-school {display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;overflow-wrap:anywhere}
+.unified-plan .ur-school :is(h4,p,ul,small) {margin:0;line-height:1.45}
+.unified-plan .ur-school h4 {font-size:.87rem;color:#244568}
+.unified-plan .ur-school ul {display:flex;flex-wrap:wrap;gap:.35rem;padding:.3rem 0 0;list-style:none}
+.unified-plan .ur-school li {font-size:.84rem;color:#334f67;background:#eef3f8;border-radius:1rem;max-width:100%;padding:.24rem .68rem;margin:0}
+.unified-plan .ur-relevant li {color:#06625c;background:#dff6f1;font-weight:600}
+.unified-plan .ur-school summary {cursor:pointer;color:#145da1;font-size:.88rem;font-weight:600;padding:.25rem 0}
 @media(max-width:800px){.unified-plan .cp-courses {grid-template-columns:minmax(0,1fr)}}
