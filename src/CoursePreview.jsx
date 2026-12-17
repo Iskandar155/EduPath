@@ -29,7 +29,7 @@ export function evidenceName(status, t) {
   return status === 'VERIFIED_REFERENCE' || status === 'VERIFIED' ? t('Rujukan disahkan dalam katalog', 'Reference verified in catalogue')
     : status === 'MISSING' ? t('Belum tersedia', 'Not available') : t('Rujukan — belum disahkan sepenuhnya', 'Reference — not fully verified');
 }
-function MissingEvidence({ offering, t }) {
+export function MissingEvidence({ offering, t }) {
   const missing = Object.entries(offering.factEvidence || {}).filter(([, v]) => v.status !== 'VERIFIED_REFERENCE');
   return <details className="cp-evidence"><summary>{t('Maklumat belum lengkap / belum disahkan', 'Missing / unverified information')}</summary>
     <p>{t('Persediaan akademik khusus kursus belum disemak. Tiada skor kesesuaian dikira.', 'Course-specific academic preparation has not been reviewed. No suitability score is calculated.')}</p>
@@ -78,7 +78,7 @@ export function CoursePreviewCard({ course, selection, onSelect, t }) {
     </details>}
   </article>;
 }
-function OfferingFacts({ offering: o, t }) {
+export function OfferingFacts({ offering: o, t }) {
   return <div className="cp-offering-facts" data-facts-offering-id={o.offeringId}>
     <h4>{o.facts?.campus || t('Kampus belum tersedia', 'Campus unavailable')}</h4>
     <p>{t('Mod pengajian', 'Study mode')}: {o.facts?.studyMode || t('Belum tersedia', 'Not available')} <small>({evidenceName(o.factEvidence?.studyMode?.status, t)})</small></p>

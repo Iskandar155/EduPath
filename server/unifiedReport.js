@@ -1,8 +1,8 @@
 import {scopeName} from '../shared/studentScope.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 
-import {revisionAdvice,streamAdvice,admissionLabel,bookNotes} from '../shared/planningText.js';
-import {sourceBackedRequirements,requirementPresentationTree,identifiableConditions} from '../shared/courseRoadmapPresentation.js';
+import {revisionAdvice,streamAdvice,admissionLabel,admissionRecords,bookNotes} from '../shared/planningText.js';
+import {requirementPresentationTree,identifiableConditions} from '../shared/courseRoadmapPresentation.js';
 
 function describe(n,t){
   if(n.children){
@@ -53,7 +53,9 @@ export function writeUnifiedReport(doc,s,language='en'){
     text([p.level==='BACHELOR_DEGREE'?null:level(p),provider,p.officialCode,p.name].filter(Boolean).join(' · '),'title');
     if(p.guidance)text(t('Sumber panduan bidang','Field guidance source'),'note',officialCourseSource(p.guidance.sources[0],provider));
     for(const o of p.offerings){
-      const routes=[...new Set(o.requirements.map(r=>qualificationRouteName(r.qualificationRoute,t)))];
+      const records=admissionRecords(o,provider,p.officialCode);
+      const routes=[...new Set(records.map(r=>qualificationRouteName(r.qualificationRoute,t)))];
+      const notes=bookNotes(o.planning?.admission?.reference,t);
       const chosen=s.preference?.programmeId===p.programmeId&&s.preference?.offeringId===o.offeringId;
       const ml=o.prediction||(p.experimental?.recommendedOfferingId===o.offeringId?p.experimental:null);
       const prediction=ml?.ranked?({
@@ -67,13 +69,12 @@ export function writeUnifiedReport(doc,s,language='en'){
         prediction?t('Eksperimen: ','Experimental: ')+prediction:t('Tanpa ranking','Unranked')].filter(Boolean).join(' · '));
       text((o.verificationStatus==='VERIFIED'?t('Disahkan','Verified'):t('Rujukan','Reference'))+' | '+
         (routes.length?t('Syarat mengikut laluan: ','Conditions by route: ')+routes.join(' / '):
-          o.planning?.admission?.reference?.routes?.length?t('Lihat nota laluan','See route notes'):t('Syarat tidak tersedia','Requirements unavailable')),
+          notes.length?t('Lihat nota sumber','See source notes'):t('Syarat kemasukan belum disahkan.','Requirements not yet verified.')),
         'note',officialCourseSource(o.source?.url,provider));
-      if(!o.planning)continue;
-      text(admissionLabel(o.planning.admission,t)+' · '+revisionAdvice(o.planning,t),'note');
-      for(const {label,url} of bookNotes(o.planning.admission.reference,t))text(label,'note',url);
+      if(o.planning?.admission)text(admissionLabel(o.planning.admission,t)+' · '+revisionAdvice(o.planning,t),'note');
+      for(const {label,url} of notes)text(label,'note',url);
       const numbers=[];
-      for(const r of sourceBackedRequirements(o,provider,p.officialCode)){
+      for(const r of records){
         const key=JSON.stringify([p.programmeId,r.qualificationRoute,r.scope,r.sourceUrl,r.academicSession,r.verificationStatus,r.conditions]);
         if(!references.has(key))references.set(key,{n:references.size+1,r,p});
         numbers.push(references.get(key).n);

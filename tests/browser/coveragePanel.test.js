@@ -31,6 +31,8 @@ test('Admin coverage: filters, evidence and local draft, no publication or write
     if(req.method()!=='GET')writes.push(path);
     const json=path==='/api/auth/me'?{user:{name:'Synthetic Admin',id:1,role:'ADMIN',status:'ACTIVE'}}:
       path==='/api/admin/catalogue/coverage'?{programmes:data,revision,modelChecked:true}:
+      path==='/api/admin/course-details/416'?{offering:{id:416,programmeId:454,programme:{officialCode:'UT6481007'}},
+        admission:{status:'NOT_VERIFIED'},displayRequirements:[]}:
         {data:[],pagination:{page:1,pages:1,total:0}};
     return route.fulfill({json});
   });
@@ -43,6 +45,8 @@ test('Admin coverage: filters, evidence and local draft, no publication or write
   await panel.getByLabel('Search coverage').fill('UT6481007');
   await panel.locator('summary').first().click();
   await panel.getByText(/UTM Johor Bahru/).waitFor();
+  await panel.getByText('Admission requirements #416',{exact:true}).click();
+  await panel.getByText('Requirements not yet verified.',{exact:true}).waitFor();
   await panel.getByText('Propose mapping').click();
   for(const width of [360,768,1440]){
     await page.setViewportSize({width,height:900});

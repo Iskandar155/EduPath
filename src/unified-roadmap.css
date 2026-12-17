@@ -1,6 +1,7 @@
 .unified-plan,.unified-plan * {min-width:0;overflow-wrap:anywhere}
-.unified-plan .cp-courses {margin-top:.85rem;gap:.75rem}
-.unified-plan .cp-card {padding:.85rem;gap:.4rem;grid-template-columns:minmax(0,1fr)}
+.unified-plan .cp-courses {margin-top:.85rem;gap:.75rem;align-items:stretch}
+.unified-plan .cp-card {display:flex;flex-direction:column;padding:.9rem;gap:.5rem;line-height:1.45}
+.unified-plan .ur-view {margin-top:auto;min-height:44px}
 .unified-plan h4 {margin:0;font-size:.98rem;line-height:1.45;color:#183b65}
 .unified-plan .ur-offer {display:grid;gap:.45rem;border-top:1px solid #dce7ee;padding-top:.7rem}
 .unified-plan .ur-offer summary {cursor:pointer;color:#155783}
@@ -9,11 +10,26 @@
 .ur-incomplete ul {max-height:18rem;overflow:auto;padding:.6rem;font-size:.88rem}
 .ur-incomplete li {padding:.5rem 0;border-top:1px solid #dce7ee}
 .unified-plan .ur-offer small:empty {display:none}
-.unified-plan .ur-offer {scroll-margin-top:6rem}
-.unified-plan .ur-offer:target {outline:2px solid #23899b;outline-offset:4px}
-.unified-plan .ur-others > summary {cursor:pointer;font-weight:600}
 .unified-plan .ur-offer .cp-button {font-size:.85rem;padding:.55rem}
-.unified-plan .cp-card:has(.ur-offer>details[open]) {grid-column:1/-1}
+.ur-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(46rem,94vw);max-width:94vw;
+  max-height:90vh;max-height:90dvh;border:0;border-radius:1rem;overflow:hidden;color:#18324e;
+  background:#fff;box-shadow:0 14px 60px #12304f30}
+.ur-dialog[open] {display:flex;flex-direction:column}
+.ur-dialog::backdrop {background:rgba(15,35,56,.5)}
+.ur-dialog-bar {flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 1rem;background:#f4f9fd;border-bottom:1px solid #dce7ee}
+.ur-dialog-bar .cp-languages {width:auto;display:flex;gap:.35rem}
+.ur-dialog-bar button {min-height:44px}
+.ur-dialog-body {padding:clamp(.85rem,3vw,1.4rem);overflow:auto;overscroll-behavior:contain;min-height:0;line-height:1.55}
+.ur-dialog-body select {display:block;width:100%;padding:.6rem;border:1px solid #bbcfde;border-radius:.6rem;
+  margin:.35rem 0 .8rem;background:#fff;color:inherit;font:inherit}
+.ur-dialog .cp-requirements {background:#f5faff;padding:.8rem;border-radius:.75rem}
+.ur-dialog .cp-requirements>small {color:#175d71;font-weight:600}
+.ur-dialog .cp-requirements [data-requirement-route] {margin-top:1rem;border-top:1px solid #d4e4ef}
+.ur-dialog .cp-requirements :is(ul,ol) {padding-inline-start:1rem}
+.ur-dialog :is(a,summary) {color:#17588d;cursor:pointer}
+.ur-dialog :focus-visible,.unified-plan .ur-view:focus-visible {outline:3px solid #117bb2;outline-offset:2px}
+.ur-dialog-body:focus-visible {outline-offset:-3px}
 .course-preview .cp-controls .ur-check {display:flex;align-items:center;gap:.6rem;margin:1rem 0}
 .course-preview .ur-check input {width:1.1rem;height:1.1rem;flex:none}
 @media(max-width:800px){.unified-plan .cp-courses {grid-template-columns:minmax(0,1fr)}}

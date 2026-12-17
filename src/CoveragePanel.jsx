@@ -4,6 +4,7 @@ import {useAuth} from './auth';
 import {useEducationLanguage} from './useEducationLanguage';
 import {ACTIVE_STUDENT_FIELDS,scopeName} from '../shared/studentScope.js';
 import './coverage.css';
+import {AdmissionEvidence} from './AdmissionNote';
 
 const labels={
   IN_SCOPE:['Dalam skop','In scope'],OUT_OF_SCOPE:['Di luar skop','Outside scope'],NEEDS_REVIEW:['Perlu semakan','Needs review'],
@@ -19,6 +20,28 @@ const labels={
   REVIEW_CURRICULUM_BRIDGE:['Semak kaitan kurikulum dengan subjek','Review curriculum to subject link'],
   CHECK_ASK_IDENTITY:['Sahkan identiti ASK','Verify ASK identity'],FINGERPRINT_CHANGED:['Bukti berubah','Evidence changed']
 };
+
+function SiteReview({programme,site,t}){
+  const {token}=useAuth();
+  const [open,setOpen]=useState(false),[record,setRecord]=useState(null);
+  useEffect(()=>{
+    if(!open)return;
+    let active=true;
+    api('/admin/course-details/'+site.id,{token}).then(({offering,displayRequirements,admission})=>{
+      if(!active)return;
+      if(offering.id!==site.id||offering.programmeId!==programme.id||
+        offering.programme.officialCode!==programme.officialCode||offering.academicSession!==site.session)
+        throw Error('Changed offering');
+      setRecord({id:site.id,academicSession:site.session,requirements:displayRequirements,admission});
+    }).catch(()=>{if(active)setRecord({error:true});});
+    return ()=>{active=false;};
+  },[open,token,programme,site]);
+  return <details onToggle={e=>{setOpen(e.currentTarget.open);setRecord(null);}}>
+    <summary>{t('Syarat kemasukan','Admission requirements')} #{site.id}</summary>
+    {open&&(!record?t('Memuatkan…','Loading…'):record.error?t('Muat semula semakan.','Refresh the review.'):
+      <AdmissionEvidence offering={record} provider={programme.provider} officialCode={programme.officialCode} t={t}/>)}
+  </details>;
+}
 
 export default function CoveragePanel(){
   const {token}=useAuth(),[language]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
@@ -55,14 +78,15 @@ export default function CoveragePanel(){
           <summary>#{p.id} · {p.provider} {p.officialCode} · {p.name} — {label(p.status)} {p.matched.length?'· ML':''}</summary>
           <p>{[p.level,p.publication,label(p.scope),label(p.admission),p.fields?.map(f=>scopeName(f,language)).join(' / '),label(p.reason),label(p.readiness)].filter(Boolean).join(' · ')}</p>
           {p.guidance&&<p lang="en">{p.guidance.reason} {p.guidance.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">[{i+1}] </a>)}</p>}
-          {p.offers.map(o=><p key={o.id}>#{o.id} · {o.campus||'—'} · {label(o.status)} · {o.verification} · {o.approval}
+          {p.offers.map(o=><div key={o.id}><p>#{o.id} · {o.campus||'—'} · {label(o.status)} · {o.verification} · {o.approval}
             {' · '+label(o.admission?.status)}
             {o.admission?.reference?.checked&&<span> · {t('Semakan program sahaja','Programme check only')} {o.admission.reference.checked} · {o.admission.reference.routes.join(' / ')}</span>}
             {[...new Set([o.sourceUrl,...(o.sources||[]),o.admission?.reference?.url,o.admission?.reference?.guide].filter(Boolean))].map((url,i)=>
               <a key={url} href={url} target="_blank" rel="noreferrer"> {t('Sumber','Source')} {i+1}</a>)}
             {o.ml!=='NOT_CANDIDATE'&&' · '+label(o.ml)}
             {!!o.missing.length&&' · '+label('MISSING')+': '+o.missing.map(label).join(', ')}
-            {o.routes&&' · '+o.routes.map(k=>scopeName(k,language)).join(', ')}</p>)}
+            {o.routes&&' · '+o.routes.map(k=>scopeName(k,language)).join(', ')}</p>
+            <SiteReview programme={p} site={o} t={t}/></div>)}
           <Proposal p={p} t={t} language={language} revision={result.revision}/>
         </details>)}
         <div className="coverage-controls">

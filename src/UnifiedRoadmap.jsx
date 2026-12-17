@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useState, useId, useLayoutEffect, useRef} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowDown} from 'lucide-react';
 import {api} from './api';
@@ -6,51 +6,54 @@ import {useAuth} from './auth';
 import {useEducationLanguage} from './useEducationLanguage';
 import {ACTIVE_STUDENT_FIELDS, scopeName} from '../shared/studentScope.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
-import {OfferingDetails, experimentLabel, evidenceName} from './CoursePreview';
+import {OfferingFacts, MissingEvidence, experimentLabel, evidenceName} from './CoursePreview';
 import {revisionAdvice,streamAdvice} from '../shared/planningText.js';
-import {AdmissionNote} from './AdmissionNote';
+import {AdmissionEvidence} from './AdmissionNote';
 import JourneyStage from './JourneyStage';
 import './unified-roadmap.css';
 
 function Offering({p,o,t,preference,onPrefer}) {
-  const [open,setOpen]=useState(false);
   const preferred=preference?.programmeId===p.programmeId && preference.offeringId===o.offeringId;
-  const ml=o.prediction||(p.experimental?.recommendedOfferingId===o.offeringId ? p.experimental : null);
-  const source=officialCourseSource(o.source?.url,p.university?.code||p.provider?.code);
-  return <section className="ur-offer" data-offer={o.offeringId} id={'offer-'+o.offeringId}>
-    <strong>{o.facts.campus || t('Kampus tidak dinyatakan','Campus unspecified')} · #{o.offeringId}</strong>
+  const ml=prediction(p,o);
+  const provider=p.university?.code||p.provider?.code;
+  const source=officialCourseSource(o.source?.url,provider);
+  return <section className="ur-offer" data-offer={o.offeringId}>
+    <OfferingFacts offering={o} t={t}/>
+    <small>#{o.offeringId} · {evidenceName(o.verificationStatus,t)} {source && <a href={source} target="_blank" rel="noreferrer">{t('Sumber','Source')}</a>}</small>
     {o.facts.campus && <small>{t('Kampus','Campus')}: {evidenceName(o.factEvidence?.campus?.status,t)}</small>}
-    <small>{[o.facts.studyMode,o.academicSession].filter(Boolean).join(' · ')}</small>
-    <small>{evidenceName(o.verificationStatus,t)} {source && <a href={source} target="_blank" rel="noreferrer">{t('Sumber','Source')}</a>}</small>
+    {onPrefer ? <button type="button" className="cp-button" aria-pressed={preferred}
+      onClick={()=>onPrefer(preferred?null:{programmeId:p.programmeId,offeringId:o.offeringId})}>
+      {preferred?t('Buang pilihan','Remove preference'):t('Jadikan pilihan','Mark as preferred')}</button>
+      : preferred && <strong>{t('Pilihan saya','My preference')}</strong>}
+    <AdmissionEvidence offering={o} provider={provider} officialCode={p.officialCode} t={t}/>
+    {o.facts.description&&<p>{o.facts.description}</p>}
+    {o.facts.structure&&<p>{o.facts.structure}</p>}
+    <MissingEvidence offering={o} t={t}/>
     {!ml?.ranked && <small>{t('Rujukan tanpa ranking','Unranked reference')} · {reason(p.abstention,t)}</small>}
     {ml?.ranked && <div className="cp-notice" data-prediction={ml.label}>
       <strong>{experimentLabel(ml.label,t)}</strong>
       {ml.equalPredictionCount>1 && <p>{t('Seri dengan program lain. Susunan bukan kelebihan.','Tied with another programme. Display order is not a preference.')}</p>}
       <small>{ml.relevantRecordedGrades.map(g=>g.subject+': '+g.grade).join(' · ')}</small>
     </div>}
-    {o.planning&&<AdmissionNote review={o.planning.admission} t={t}/>}
-    <details className="ur-conditions" onToggle={e=>setOpen(e.currentTarget.open)}>
-      <summary>{t('Butiran dan syarat','Details and requirements')} ({o.requirements.length})</summary>
-      {open && ml?.topic && <><p>{t('Topik rujukan (andaian kajian)','Reference topic (research assumption)')}: {ml.topic}</p>
+    {ml?.topic && <><p>{t('Topik rujukan (andaian kajian)','Reference topic (research assumption)')}: {ml.topic}</p>
         <small>{t('Hanya sebahagian kurikulum. Pelaksanaan mengikut kampus dan sesi belum disahkan.','Partial curriculum only. Delivery by campus and session is not confirmed.')}</small>
         {ml.sources?.map(s=>officialCourseSource(s.url,p.university?.code||p.provider?.code) &&
           <p key={s.id}><a href={s.url} rel="noreferrer" target="_blank">{s.locator}</a></p>)}
       </>}
-      {open && o.planning && <p>{revisionAdvice(o.planning,t)}</p>}
-      {open && <OfferingDetails course={p} offering={o} t={t}/>}
-    </details>
-    {onPrefer ? <button type="button" className="cp-button" aria-pressed={preferred}
-      onClick={()=>onPrefer(preferred?null:{programmeId:p.programmeId,offeringId:o.offeringId})}>
-      {preferred?t('Buang pilihan','Remove preference'):t('Jadikan pilihan','Mark as preferred')}</button>
-      : preferred && <strong>{t('Pilihan saya','My preference')}</strong>}
+      {o.planning && <p>{revisionAdvice(o.planning,t)}</p>}
+    <Guidance p={p} t={t}/>
   </section>;
 }
 
-function revealOffering(id){
-  const item=document.getElementById('offer-'+id);
-  const group=item?.closest('.ur-others');
-  if(group)group.open=true;
-  if(item)item.querySelector('details.ur-conditions').open=true;
+function prediction(p,o){
+  return o.prediction||(p.experimental?.recommendedOfferingId===o.offeringId ? p.experimental : null);
+}
+
+function mainSite(p,preference){
+  const preferred=p.programmeId===preference?.programmeId?preference.offeringId:null;
+  return p.offerings.find(o=>o.offeringId===preferred)||
+    p.offerings.find(o=>o.offeringId===p.experimental?.recommendedOfferingId)||
+    p.offerings.find(o=>o.facts.campus&&(o.requirements?.length||o.planning?.admission?.reference))||p.offerings[0];
 }
 
 function Guidance({p,t}){
@@ -64,47 +67,119 @@ function Guidance({p,t}){
   </details>;
 }
 
-function Options({items,degrees,t,preference,onPrefer}) {
-  return <div className="cp-courses">{items.map(p=>{
-    const level=p.level==='BACHELOR_DEGREE'?t('Sarjana muda','Bachelor degree'):qualificationRouteName(p.level,t);
-    if(p.routeOnly){
-      const r=p.reference, degree=r&&degrees.find(d=>d.programmeId===r.programmeId);
-      return <article className="cp-card" key={p.level}>
-        <h4>{level}</h4>
-        {p.general && <>
-          <p>{t('Laluan umum sahaja. Semak aliran yang berkaitan.','General pathway only. Check which stream applies.')}</p>
-          {p.general.map(n=><div key={n.offerings[0].offeringId}>
-            <strong>{n.provider.code} · {n.name}</strong>
-            <Guidance p={n} t={t}/>
-            <Offering p={n} o={n.offerings[0]} t={t}/>
-          </div>)}
-        </>}
-        {p.national && <>
-          <p>{t('Aliran umum KPM, bukan padanan program khusus.','General KPM stream, not a specific programme match.')}</p>
-          {p.national.map(n=><div key={n.offerings[0].offeringId}><strong>{n.name}</strong>
-            <Offering p={n} o={n.offerings[0]} t={t}/></div>)}
-        </>}
-        {r && <><p>{t('Laluan kelayakan sahaja. Lihat syarat ijazah di bawah:','Qualification route only. See the degree requirements below:')} <a href={'#offer-'+r.offeringId} onClick={()=>revealOffering(r.offeringId)}>{degree.name} · #{r.offeringId}</a></p>
-        {!p.national && !p.general && <small>{t('Tiada institusi atau syarat masuk tersendiri disahkan untuk laluan ini.','No separate provider or entry conditions confirmed for this route.')}</small>}
-        <small>{evidenceName(r.verified?'VERIFIED':'PENDING',t)}</small>
-        {r.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{t('Sumber','Source')} {i+1}</a>)}</>}
-      </article>;
+function CourseDialog({selection,degrees,preference,onPrefer,t,onDismiss}){
+  const {p,trigger}=selection;
+  const title=useId(), dialog=useRef(null), body=useRef(null);
+  const [site,setSite]=useState(selection.site);
+  const [,setLanguage]=useEducationLanguage();
+  useLayoutEffect(()=>{
+    const el=dialog.current, root=document.documentElement;
+    const {scrollX,scrollY}=window;
+    const {overflow,scrollbarGutter}=root.style;
+    if(root.clientWidth<window.innerWidth)root.style.scrollbarGutter='stable';
+    root.style.overflow='hidden';
+    el.showModal();
+    return ()=>{
+      el.close();
+      Object.assign(root.style,{overflow,scrollbarGutter});
+      trigger.focus({preventScroll:true});
+      window.scrollTo({left:scrollX,top:scrollY,behavior:'instant'});
+    };
+  },[trigger]);
+  function containTab(e){
+    if(e.key!=='Tab')return;
+    const focusable=[...dialog.current.querySelectorAll('button:not(:disabled),select,a[href],summary,[tabindex="0"]')]
+      .filter(el=>el.getClientRects().length);
+    const first=focusable[0],last=focusable.at(-1);
+    if(e.target===(e.shiftKey?first:last)){
+      e.preventDefault();
+      (e.shiftKey?last:first).focus();
     }
-    const main=p.offerings.find(o=>p.experimental?.recommendedOfferingId===o.offeringId)||p.offerings.find(o=>o.facts.campus&&o.requirements.length)||p.offerings[0];
-    const others=p.offerings.filter(o=>o!==main);
-    const offer=o=><Offering key={o.offeringId} {...{p,o,t,preference,onPrefer}}/>;
-    return <article key={p.programmeId} data-course-id={p.programmeId} className={'cp-card'+(preference?.programmeId===p.programmeId?' cp-selected':'')}>
-      <small className="cp-university">{level} · {p.university?.code||p.provider?.name} {p.officialCode}</small>
-      <h4>{p.name}</h4>
-      <small>{t('Bidang sepadan · Penawaran bersumber','Field match · Documented offering')}</small>
-      <Guidance p={p} t={t}/>
-      {offer(main)}
-      {others.length>0 && <details className="ur-others" open={others.some(o=>o.offeringId===preference?.offeringId)}>
-        <summary>{t('Penawaran lain','Other offerings')} ({others.length})</summary>
-        {others.map(offer)}
-      </details>}
-    </article>;
-  })}</div>;
+  }
+  const level=qualificationRouteName(p.level,t);
+  const streams=[...(p.general||[]),...(p.national||[])];
+  const r=p.reference;
+  const degree=r&&degrees.find(d=>d.programmeId===r.programmeId);
+  const linked=degree?.offerings.find(o=>o.offeringId===r.offeringId);
+  const lang=t('bm','en');
+  return <dialog className="ur-dialog" ref={dialog} aria-labelledby={title} aria-modal="true"
+    onKeyDown={containTab} onCancel={e=>{e.preventDefault();onDismiss();}}>
+    <div className="ur-dialog-bar">
+      <button type="button" onClick={onDismiss}>{t('Tutup','Close')}</button>
+      <div className="cp-languages">{['bm','en'].map(l=><button key={l} type="button" aria-pressed={l===lang}
+        onClick={()=>setLanguage(l)}>{l.toUpperCase()}</button>)}</div>
+    </div>
+    <div className="ur-dialog-body" ref={body} tabIndex={0}>
+      <h2 id={title}>{p.routeOnly?level:p.name}</h2>
+      {p.routeOnly?<section data-route-id={p.routeId||'route:'+p.level}>
+        <p>{t('Laluan umum. Semak aliran yang sesuai. Kemasukan ke ijazah tidak dijamin.',
+          'General route. Check the relevant stream. Degree admission is not guaranteed.')}</p>
+        {streams.map(n=><section key={n.programmeId}>
+          <h3>{n.provider?.name||n.provider?.code} · {n.name}</h3>
+          {n.offerings.map(o=><Offering key={o.offeringId} p={n} o={o} t={t}/>)}
+        </section>)}
+        {!streams.length&&<p>{t('Tiada institusi atau syarat masuk tersendiri disahkan untuk laluan ini.',
+          'No separate provider or entry conditions confirmed for this route.')}</p>}
+        {linked&&<details className="ur-linked">
+          <summary>{t('Syarat ijazah melalui laluan ini','Degree conditions via this route')} · {degree.name} · #{linked.offeringId}</summary>
+          <p>{linked.facts.campus} · {linked.facts.studyMode} · {linked.academicSession}</p>
+          <AdmissionEvidence offering={linked} route={p} provider={degree.university.code}
+            officialCode={degree.officialCode} t={t}/>
+        </details>}
+      </section>:<>
+        <p>{p.university?.name||p.provider?.name} · {p.officialCode} · {levelName(p,t)}</p>
+        {p.offerings.length>1&&<label>{t('Penawaran dan kampus','Offering and campus')}
+          <select value={site.offeringId} onChange={e=>{
+            setSite(p.offerings.find(o=>String(o.offeringId)===e.target.value));
+            body.current.scrollTop=0;
+          }}>
+            {p.offerings.map(o=><option key={o.offeringId} value={o.offeringId}>
+              {[o.facts.campus,o.facts.studyMode,o.academicSession,'#'+o.offeringId].filter(Boolean).join(' · ')}
+            </option>)}
+          </select>
+        </label>}
+        <Offering key={site.offeringId} p={p} o={site} {...{t,preference,onPrefer}}/>
+      </>}
+    </div>
+  </dialog>;
+}
+
+function levelName(p,t){
+  return p.level==='BACHELOR_DEGREE'?t('Sarjana muda','Bachelor degree'):qualificationRouteName(p.level,t);
+}
+
+function Options({items,degrees,t,preference,onPrefer}) {
+  const [selection,setSelection]=useState(null);
+  return <>
+    <div className="cp-courses">{items.map(p=>{
+      const route=p.routeOnly;
+      const main=route?null:mainSite(p,preference);
+      const ml=main&&prediction(p,main);
+      const selected=!route&&preference?.programmeId===p.programmeId;
+      const routeId=route?(p.routeId||'route:'+p.level):undefined;
+      return <article key={routeId||p.programmeId} data-course-id={p.programmeId} data-route-id={routeId}
+        className={'cp-card'+(selected?' cp-selected':'')}>
+        {route?<><small className="cp-university">{t('Laluan umum','General route')}</small>
+          <h4>{levelName(p,t)}</h4>
+          <small>{[...new Set([...(p.general||[]),...(p.national||[])].map(n=>n.provider?.code))].join(' · ')}</small>
+          <p>{t('Teroka pilihan kelayakan ini. Semak syarat setiap ijazah secara berasingan.',
+            'Explore this qualification route. Check each degree’s conditions separately.')}</p>
+        </>:<>
+          <small className="cp-university">{[levelName(p,t),p.university?.code||p.provider?.name,p.officialCode].filter(Boolean).join(' · ')}</small>
+          <h4>{p.name}</h4>
+          <small data-offer={main.offeringId}>{main.facts.campus||t('Kampus tidak dinyatakan','Campus unspecified')}
+            {p.offerings.length>1&&' · '+p.offerings.length+t(' penawaran',' offerings')}</small>
+          <small>{t('Bidang sepadan','Field match')} · {ml?.ranked?<strong data-prediction={ml.label}>{experimentLabel(ml.label,t)}</strong>:
+            t('Rujukan tanpa ranking','Unranked reference')}</small>
+          {ml?.equalPredictionCount>1&&<small>{t('Ramalan seri','Tied prediction')}</small>}
+          {selected&&<strong>{t('Pilihan saya','My preference')}</strong>}
+        </>}
+        <button className="cp-button ur-view" type="button" aria-haspopup="dialog"
+          onClick={e=>setSelection({p,site:main,trigger:e.currentTarget})}>{t('Lihat butiran','View Details')}</button>
+      </article>;
+    })}</div>
+    {selection&&<CourseDialog {...{selection,degrees,preference,onPrefer,t}} onDismiss={()=>setSelection(null)}/>}
+  </>;
 }
 
 function reason(code,t){
@@ -148,7 +223,7 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
   const gaps=[...s.degrees,...s.postSpm.filter(p=>!p.routeOnly),...explore].flatMap(p=>p.offerings.flatMap(o=>{
     if(!o.planning)return [];
     const reasons=['campus','duration'].filter(k=>!o.facts[k]);
-    if(!o.requirements.length)reasons.push('requirements');
+    if(!o.requirements?.length&&!o.planning.admission?.reference)reasons.push('requirements');
     return reasons.length?[{programmeId:p.programmeId,offeringId:o.offeringId,provider:p.university?.code||p.provider?.code,
       name:p.name,campus:o.facts.campus,reasons}]:[];
   }));

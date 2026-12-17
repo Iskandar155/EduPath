@@ -54,13 +54,17 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     assert.equal(snapshot.postRanking.modelVersion,'catalogue-tree-v2');
     const cs=snapshot.postSpm.find(p=>p.programmeId===79);
     assert.deepEqual(cs.offerings.filter(o=>o.prediction).map(o=>o.offeringId),[1648]);
-    await page.locator('[data-offer="1648"] [data-prediction]').waitFor();
+    await page.locator('.cp-card:has([data-offer="1648"]) [data-prediction]').waitFor();
   }
   await page.locator('[data-prediction]').nth(2).waitFor();
-  await page.locator('[data-layer=postSpm] a[href^="#offer-"]').first().click();
-  const conditions=page.locator('.ur-offer:target .cp-requirements');
-  await conditions.locator('summary').first().click();
+  const dialog=page.getByRole('dialog');
+  const route=snapshot.postSpm.find(p=>p.reference);
+  await page.locator('.cp-card[data-route-id="'+route.routeId+'"] .ur-view').click();
+  const conditions=dialog.locator('.ur-linked .cp-requirements');
+  await dialog.locator('.ur-linked > summary').click();
+  assert.match(await dialog.locator('.ur-linked > summary').innerText(),new RegExp('#'+route.reference.offeringId+'$'));
   await conditions.locator('[data-requirement-route]').first().waitFor();
+  await page.keyboard.press('Escape');
   for(const width of [390,768,1440]){
     await page.setViewportSize({width,height:900});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
@@ -82,9 +86,16 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   for(const suffix of ['','/download'])assert.equal((await call(path+suffix,null,1)).status,404);
   await page.getByRole('link',{name:/Saved · Open/}).click();
   await page.waitForURL('**/student/roadmap/'+id);
+  // The outgoing preview also has five stages. Wait for the saved-only
+  // header before measuring the newly loaded history snapshot.
+  const savedHeader=page.locator('.cp-header').getByRole('button',{name:'PDF',exact:true});
+  await savedHeader.waitFor();
   await page.locator('.unified-plan .journey-stage').nth(4).waitFor();
   assert.equal(await page.locator('.journey-stage').count(),5);
-  assert.equal(await page.locator('.ur-offer button').count(),0);
+  await page.locator('.unified-plan .ur-view').first().click();
+  await dialog.locator('.ur-offer .cp-requirements').first().waitFor();
+  assert.equal(await dialog.locator('.ur-offer button').count(),0);
+  await page.keyboard.press('Escape');
   await page.goto(base+'/student/history');
   await page.locator('.history-row').first().waitFor();
   await page.locator('.history-row a[href="/student/roadmap/'+id+'"]').click();
@@ -113,9 +124,11 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   await search.fill('no-such-test-programme');
   await page.locator('.cp-browse').getByText('No matches').waitFor();
   await search.fill('');
-  const option=page.locator('.cp-browse .ur-offer').first();
+  await page.locator('.cp-browse .ur-view').first().click();
+  const option=dialog.locator('.ur-offer');
   const offeringId=Number(await option.getAttribute('data-offer'));
   await option.getByRole('button',{name:'Mark as preferred'}).click();
+  await page.keyboard.press('Escape');
   const saveExtra=page.waitForResponse(r=>r.url().endsWith('/save'));
   await page.getByRole('button',{name:'Save Roadmap'}).click();
   const extra=await (await saveExtra).json();
@@ -124,6 +137,7 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   assert.notEqual(extra.id,id);
   await page.getByRole('link',{name:/Saved · Open/}).click();
   await page.waitForURL('**/student/roadmap/'+extra.id);
+  await savedHeader.waitFor();
   await page.locator('[data-offer="'+offeringId+'"]').waitFor();
   assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
   if(process.env.EDUPATH_TEST_CATALOGUE_TREE==='true'){
@@ -142,13 +156,15 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     assert.equal(plan.postSpm.every(p=>p.level==='DIPLOMA'&&p.experimental?.ranked),true);
     await page.locator('.cp-browse > summary').click();
     await search.fill('UB6526001');
-    const reference=page.locator('[data-offer="288"]');
-    await page.locator('.cp-browse [data-course-id="326"] .ur-others > summary').click();
-    await reference.getByText('Entry notes and official sources').click();
+    const reference=dialog.locator('[data-offer="288"]');
+    await page.locator('.cp-browse [data-course-id="326"] .ur-view').click();
+    await dialog.locator('select').selectOption('288');
+    await reference.getByText('Entry notes and official sources').waitFor();
     // Current 111-page UTHM guide: STPM, Matriculation/Foundation, Diploma.
     for(const pageNumber of [15,44,66])
       await reference.locator(`a[href$="#page=${pageNumber}"]`).first().waitFor();
     assert.equal(await reference.locator('[data-prediction]').count(),0);
+    await page.keyboard.press('Escape');
     await search.fill('');
     await page.locator('.ur-incomplete summary').click();
     assert.ok(await page.locator('.ur-incomplete li').count()>0);
@@ -163,6 +179,7 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     assert.deepEqual(result.snapshot,next);
     await page.getByRole('link',{name:/Saved · Open/}).click();
     await page.waitForURL('**/student/roadmap/'+result.id);
+    await savedHeader.waitFor();
     await post.getByText('Page 2/').waitFor();
     const pdf=await call('recommendations/'+result.id+'/download');
     assert.equal(pdf.status,200);

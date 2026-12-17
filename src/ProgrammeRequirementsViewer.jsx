@@ -1,6 +1,7 @@
 import {useId,useRef,useState} from 'react';
 import {programmeRequirements,admissionPortals,officialRequirementLink} from './studentProgramme.js';
 import {requirementHighlights} from './requirementSummary.js';
+import {bookNotes} from '../shared/planningText.js';
 import {RequirementRule} from './EntryRequirements';
 import {BookOpen,ExternalLink} from 'lucide-react';
 import './requirements-viewer.css';
@@ -48,11 +49,13 @@ export default function ProgrammeRequirementsViewer({course,t=(bm,en)=>en}) {
  const related=(course?.relatedOfferings||[]).map(r=>({...r,requirements:(r.requirements||[]).filter(q=>!ownKeys.has(`${q.qualificationRoute}:${q.scope}`))})).filter(r=>r.requirements.length);
  function keydown(event,index){let next;if(event.key==='ArrowRight')next=(index+1)%groups.length;else if(event.key==='ArrowLeft')next=(index-1+groups.length)%groups.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=groups.length-1;else return;event.preventDefault();setSelected(groups[next].route);buttons.current[next]?.focus();}
  return <div className="programme-requirements-viewer" data-requirements-viewer>
-  {!groups.length?<p>{missing(t)} {admissionPortals[provider]&&<a href={admissionPortals[provider]} target="_blank" rel="noreferrer">{t('Portal kemasukan rasmi','Official admission portal')}</a>}</p>:<>
+  {!groups.length?<p>{bookNotes(course?.admission?.reference,t).length
+    ?t('Rujuk nota sumber di atas. Tiada rekod laluan tambahan.','See the source notes above. No additional route records.')
+    :missing(t)} {admissionPortals[provider]&&<a href={admissionPortals[provider]} target="_blank" rel="noreferrer">{t('Portal kemasukan rasmi','Official admission portal')}</a>}</p>:<>
    <p className="requirements-route-label">{t('Terokai laluan kelayakan','Explore a qualification route')}</p>
    <div className="requirements-route-tabs" role="tablist" aria-label={t('Laluan kelayakan','Qualification routes')}>{groups.map((g,i)=><button type="button" role="tab" key={g.route} id={`${uid}-tab-${i}`} aria-controls={`${uid}-panel-${i}`} aria-selected={active===g.route} tabIndex={active===g.route?0:-1} ref={el=>buttons.current[i]=el} onKeyDown={e=>keydown(e,i)} onClick={()=>setSelected(g.route)}>{routeName(g.route,t)}</button>)}</div>
    {groups.map((g,i)=>active===g.route&&<div role="tabpanel" tabIndex={0} id={`${uid}-panel-${i}`} aria-labelledby={`${uid}-tab-${i}`} data-qualification-route={g.route} key={g.route}><RoutePanel group={g} provider={provider} t={t}/></div>)}
   </>}
-  {!!related.length&&<details className="requirements-related"><summary>{t('Syarat pada penawaran berkaitan','Requirements on related offerings')}</summary><p>{t('Rujukan berasingan, bukan syarat yang digabungkan untuk penawaran ini.','Separate references, not merged conditions for this offering.')}</p>{related.map(r=><section data-requirement-reference={r.offeringId} key={r.offeringId}><h4>{[r.academicSession,r.campus,r.studyMode].filter(Boolean).join(' · ')||t('Penawaran tanpa sesi khusus','Offering without a specified session')}</h4><ProgrammeRequirementsViewer course={{...course,id:r.offeringId,requirements:r.requirements,relatedOfferings:[]}} t={t}/></section>)}</details>}
+  {!!related.length&&<details className="requirements-related"><summary>{t('Syarat pada penawaran berkaitan','Requirements on related offerings')}</summary><p>{t('Rujukan berasingan, bukan syarat yang digabungkan untuk penawaran ini.','Separate references, not merged conditions for this offering.')}</p>{related.map(r=><section data-requirement-reference={r.offeringId} key={r.offeringId}><h4>{[r.academicSession,r.campus,r.studyMode].filter(Boolean).join(' · ')||t('Penawaran tanpa sesi khusus','Offering without a specified session')}</h4><ProgrammeRequirementsViewer course={{...course,admission:null,id:r.offeringId,requirements:r.requirements,relatedOfferings:[]}} t={t}/></section>)}</details>}
  </div>;
 }

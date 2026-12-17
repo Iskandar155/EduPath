@@ -156,7 +156,9 @@ export function registerCourseRoutes(app,db,authenticate,allow,asyncRoute) {
   app.get('/api/admin/course-details/:id',...admin,asyncRoute(async(req,res)=>{
     const o=await db.programmeOffering.findUnique({where:{id:idSchema.parse(req.params.id)},include:offeringInclude});
     if(!o)throw failure('Offering not found.',404);
-    res.json({offering:o,version:courseVersion(o),facts:storedFacts(o),currentFacts:publicCourse(o).facts,completeness:programmeCompleteness(o)});
+    const {facts:currentFacts,admission,requirements}=publicCourse(o);
+    res.json({offering:o,version:courseVersion(o),facts:storedFacts(o),currentFacts,admission,
+      displayRequirements:requirements,completeness:programmeCompleteness(o)});
   }));
   app.post('/api/admin/course-details/preview',...admin,asyncRoute(async(req,res)=>res.json(await previewCourseDetails(db,req.body))));
   app.post('/api/admin/course-details/apply',...admin,asyncRoute(async(req,res)=>{

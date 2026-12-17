@@ -43,8 +43,8 @@ export default function CourseDetails({offeringId,t=(bm,en)=>en}) {
         {f.applicationInstructions&&<p>{f.applicationInstructions}</p>}</section>
     </div>
     <section className="course-section course-requirements"><h4>{t('Syarat Kemasukan','Entry Requirements')}</h4>
-      {course.admission&&<AdmissionNote review={course.admission} t={t}/>}
-      <ProgrammeRequirementsViewer course={course} t={t}/>
+      {course.admission&&<AdmissionNote review={course.admission} expanded t={t}/>}
+      {course.admission?.status!=='NOT_VERIFIED'&&<ProgrammeRequirementsViewer course={course} t={t}/>}
       <details><summary>{t('Persediaan akademik','Academic preparation')}</summary><Preparation value={course.preparation} t={t}/></details>
       {course.unverifiedRequirements>0&&<p>{t('Sebahagian rekod syarat masih belum disahkan dan tidak dipaparkan sebagai syarat rasmi.','Some requirement records remain unverified and are not displayed as official conditions.')}</p>}
     </section>

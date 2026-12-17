@@ -1,5 +1,13 @@
-import {officialCourseSource} from './courseRoadmapPresentation.js';
+import {officialCourseSource,sourceBackedRequirements} from './courseRoadmapPresentation.js';
 import {spaceNotes} from './spaceNotes.js';
+
+// An exact database ID and an official domain cannot resolve a conflicting
+// award code. Keep the saved warning/guide, not disputed admission clauses.
+// Older snapshots without a review still use their own source-backed rows.
+export function admissionRecords(offering,provider,officialCode){
+  const review=offering.planning?.admission??offering.admission;
+  return review?.status==='NOT_VERIFIED'?[]:sourceBackedRequirements(offering,provider,officialCode);
+}
 
 export function admissionLabel(review,t){
   return review.status==='PARTIALLY_VERIFIED'?
