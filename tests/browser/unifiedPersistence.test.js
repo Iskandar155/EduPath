@@ -98,9 +98,18 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   }
   assert.deepEqual(await db.recommendation.findUnique({where:{id}}),original);
   await page.goto(base+'/student/roadmap?workflow=course&mode=CUSTOM');
+  const catalogue=page.waitForResponse(r=>r.url().endsWith('/generate'));
   await page.getByLabel('Chosen field').selectOption('COMPUTING');
+  const {explore}=await (await catalogue).json();
   await page.locator('.cp-browse > summary').click();
-  const search=page.getByRole('searchbox',{name:'Search programmes, codes or campuses'});
+  const search=page.getByRole('searchbox',{name:'Search programmes, codes, universities or campuses'});
+  for(const key of [p=>p.name,p=>p.officialCode,p=>p.university?.code,p=>p.university?.name,
+    p=>p.offerings.find(o=>o.facts.campus)?.facts.campus]){
+    const candidate=explore.find(p=>key(p));
+    assert.ok(candidate,'Computing fixture should include searchable programme evidence');
+    await search.fill(key(candidate).toLowerCase());
+    await page.locator('.cp-browse [data-course-id="'+candidate.programmeId+'"]').waitFor();
+  }
   await search.fill('no-such-test-programme');
   await page.locator('.cp-browse').getByText('No matches').waitFor();
   await search.fill('');

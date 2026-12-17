@@ -143,7 +143,7 @@ function GroupInfo({s,t,onPage,post=false}){
 
 export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference=s.preference,onPrefer,onPage}) {
   const [search,setSearch]=useState('');
-  const filtered=explore.filter(p=>[p.name,p.officialCode,p.university?.code,p.provider?.name,
+  const filtered=explore.filter(p=>[p.name,p.nameBm,p.nameEn,p.officialCode,p.university?.code,p.university?.name,p.provider?.code,p.provider?.name,
     ...p.offerings.map(o=>o.facts.campus)].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
   const gaps=[...s.degrees,...s.postSpm.filter(p=>!p.routeOnly),...explore].flatMap(p=>p.offerings.flatMap(o=>{
     if(!o.planning)return [];
@@ -193,7 +193,7 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
         :<p>{t('Contoh kerjaya bersumber belum tersedia untuk ijazah ini.','Sourced career examples are unavailable for these degrees.')}</p>}
     </JourneyStage>
     {!!explore.length && <details className="cp-browse"><summary>{t('Teroka program lain','Explore other programmes')} ({explore.length})</summary>
-      <label>{t('Cari program, kod atau kampus','Search programmes, codes or campuses')}
+      <label>{t('Cari program, kod, universiti atau kampus','Search programmes, codes, universities or campuses')}
         <input type="search" value={search} onChange={e=>setSearch(e.target.value)}/>
       </label>
       {filtered.length?<Options items={filtered} {...props}/>:<p>{t('Tiada hasil carian','No matches')}</p>}

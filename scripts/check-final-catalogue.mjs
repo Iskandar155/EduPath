@@ -20,6 +20,14 @@ const db={academicResult:fixture.academicResult,assessmentAttempt:fixture.assess
   programmeOffering:{findMany:q=>prisma.programmeOffering.findMany(q)},
   degreeProgramme:{findMany:q=>prisma.degreeProgramme.findMany(q)}};
 const levels=new Set();
+const demo=process.argv.includes('--demo');
+function describe(p){
+  if(p.routeOnly)return {route:p.routeId};
+  const site=p.offerings.find(o=>o.prediction?.ranked)??p.offerings[0];
+  return {id:p.programmeId,code:p.officialCode,name:p.name,exampleSite:site.offeringId,
+    campus:site.facts.campus,label:p.experimental?.label??null,subjects:site.planning.subjects,
+    priorities:site.planning.priorities};
+}
 try{
   const {programmes,modelChecked}=await readCoverage(prisma);
   assert.ok(modelChecked,'Trusted local model files required');
@@ -29,18 +37,26 @@ try{
   console.log('Sources',counts(offerings.filter(o=>o.admission.reference).map(o=>({kind:o.admission.reference.kind||'UTHM'})),'kind'));
   const coverage=[];
   for(const field of ACTIVE_STUDENT_FIELDS){
-    attempts[0]=mockAttempt(field);
+    const runs=[['CUSTOM','AECCB'],['ASSESSMENT','EACCB']];
+    if(demo) runs.push(['ASSESSMENT','AAABB'],['ASSESSMENT','CCCCC'],['CUSTOM','EEEEE'],['CUSTOM','AAABB']);
+    const comparisons=new Map();
     const audited=programmes.filter(p=>p.fields.includes(field)&&p.status==='CANDIDATE');
     const exact=offerings.filter(o=>audited.some(p=>p.id===o.programmeId)&&o.status==='CANDIDATE');
     const model=audited.filter(p=>p.field===field&&p.matched.length);
     coverage.push({field,programmes:counts(audited,'level'),offers:exact.length,matched:counts(model,'level')});
-    for(const [mode,pattern] of [['CUSTOM','AECCB'],['ASSESSMENT','EACCB']]){
+    for(const [mode,pattern] of runs){
+      attempts.length=0;
+      if(mode==='ASSESSMENT')attempts.push(mockAttempt(field));
       grades.forEach((g,i)=>g.grade=pattern[i]);
       const go=extra=>generateUnifiedRoadmap(db,101,{format:'unified-v1',request:{
         mode,...(mode==='CUSTOM'?{selectedField:field}:{}),experimentalRanking:true,...extra}});
       const {snapshot:s,explore}=await go();
       assert.equal(s.selection.field,field);
       assert.equal(s.ranking.modelVersion,'catalogue-tree-v2');
+      for(const [group,size] of [[s.postSpm,s.coverage.postOptions],[s.degrees,s.coverage.degrees]]){
+        assert.equal(group.length,Math.min(3,size));
+        assert.equal(new Set(group.map(p=>p.routeOnly?p.routeId:p.programmeId)).size,group.length);
+      }
       assert.equal(historyOutsideScope({decisionTrace:{unifiedRoadmap:s}}),false);
       const choices=[...s.degrees,...s.postSpm.filter(p=>!p.routeOnly),...explore];
       assert.deepEqual(choices.map(p=>p.programmeId).sort(),audited.map(p=>p.id).sort());
@@ -56,7 +72,15 @@ try{
           assert.equal(o.planning.admission.status,row.admission.status);
         }
       }
-      if(mode==='CUSTOM'){
+      if(demo){
+        const top={post:s.postSpm.map(describe),degrees:s.degrees.map(describe)};
+        if(comparisons.has(pattern))assert.deepEqual(top,comparisons.get(pattern));
+        comparisons.set(pattern,top);
+        const reference=explore.find(p=>p.offerings.every(o=>!o.prediction));
+        console.log('DEMO '+JSON.stringify({field,mode,pattern,...top,careers:s.careers.length,
+          reference:reference&&describe(reference)}));
+      }
+      if(mode==='CUSTOM'&&pattern==='AECCB'){
         // Check every general route including pages beyond the first three.
         const contexts=[];
         for(let n=0;n*3<s.coverage.postOptions;n++){
@@ -71,6 +95,7 @@ try{
         }
         assert.deepEqual(contexts.sort(),offerings.filter(o=>o.status==='GENERAL_ROUTE'&&o.routes.includes(field)).map(o=>o.id).sort());
       }
+      if(pattern!=='AECCB'&&pattern!=='EACCB')continue;
       let route=s.postSpm.find(p=>p.national);
       for(let i=1;!route&&i*3<s.coverage.postOptions;i++)
         route=(await go({postPage:i})).snapshot.postSpm.find(p=>p.national);
