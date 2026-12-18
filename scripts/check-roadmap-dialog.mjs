@@ -75,7 +75,14 @@ try{
     assert.equal(ids.length,new Set(ids).size);
     for(const record of records){
       const panel=site.locator('[data-requirement-route="'+record.qualificationRoute+'"]');
-      assert.equal(await panel.locator('[data-requirement-id="'+record.id+'"]').count(),1);
+      const row=panel.locator('[data-requirement-id="'+record.id+'"]');
+      assert.equal(await row.count(),1);
+      const text=record.conditions?.officialText;
+      if(text?.trim()){
+        assert.equal(await row.locator('.course-preserve-lines').textContent(),text);
+        if(record.conditions.rules||record.conditions.subjectGroups?.length)
+          assert.equal(await row.locator('.ur-clauses').count(),0);
+      }
     }
     const notes=bookNotes(review.reference,(_,en)=>en);
     const links=await site.locator('.cp-requirements a').evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href')));
@@ -115,6 +122,47 @@ try{
       if(layer)assert.deepEqual(await boxes(layer),before);
     };
   }
+  await page.locator('.cp-browse > summary').click();
+  const closeDiploma=await checkSite(data,1648);
+  const spm=dialog.locator('[data-requirement-route="SPM"]');
+  await spm.locator(':scope > summary').click();
+  const cs110=data.explore.flatMap(p=>p.offerings).find(o=>o.offeringId===1648);
+  const generalText=spm.locator('[data-requirement-id="12858"] .ur-clauses');
+  const specific=spm.locator('[data-requirement-id="12857"] .ur-clauses');
+  assert.doesNotMatch(await generalText.innerText(),/CS110|Diploma Sains Komputer/i);
+  assert.match(await generalText.innerText(),/Memiliki SPM atau yang diiktiraf setaraf dengannya/);
+  assert.match(await generalText.innerText(),/oleh Universiti/);
+  assert.equal(await specific.locator('.ur-clause-operator').count(),2);
+  assert.equal(await specific.locator('li').count(),3);
+  assert.equal(await spm.getByText('Additional notes and conditions',{exact:true}).count(),1);
+  for(const id of [12858,12857]){
+    const original=cs110.requirements.find(r=>r.id===id).conditions.officialText;
+    const record=spm.locator('[data-requirement-id="'+id+'"]');
+    await record.getByText('Official requirement text (Malay)',{exact:true}).waitFor();
+    const source=record.getByText('Original Source Text',{exact:true});
+    await source.click();
+    assert.equal(await record.locator('.course-preserve-lines').textContent(),original);
+    await source.click();
+  }
+  for(const width of [1440,768,390,360]){
+    await page.setViewportSize({width,height:800});
+    const [available,used,space,height]=await generalText.evaluate(el=>[
+      el.closest('.ur-dialog-body').clientWidth,el.clientWidth,getComputedStyle(el).whiteSpace,el.clientHeight]);
+    console.log('CS110',width,{available,used,space,height});
+    assert.ok(used>=available*.78);
+    assert.equal(space,'normal');
+    assert.ok(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    if(process.env.EDUPATH_DIALOG_SHOTS){
+      await generalText.evaluate(el=>el.scrollIntoView({block:'start'}));
+      await dialog.screenshot({path:'tmp/admission-'+width+'.png'});
+    }
+  }
+  await dialog.getByRole('button',{name:'BM',exact:true}).click();
+  await spm.getByText('Teks syarat rasmi (Bahasa Melayu)',{exact:true}).first().waitFor();
+  await dialog.getByRole('button',{name:'EN',exact:true}).click();
+  await page.setViewportSize({width:1440,height:800});
+  await closeDiploma(true);
+  await page.locator('.cp-browse > summary').click();
   for(const layer of ['postSpm','degrees']){
     const rects=await boxes(layer);
     console.log(layer,rects);

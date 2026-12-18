@@ -39,7 +39,7 @@
 .ur-dialog small {display:block;color:#4b6378;line-height:1.45;font-size:.79rem;margin:.3rem 0}
 .ur-dialog .ur-description {white-space:pre-line}
 .ur-dialog .ur-read {border:0;color:#145c9d;padding:.15rem 0;font-weight:600}
-.ur-dialog .cp-requirements {display:grid;gap:.95rem}
+.ur-dialog .cp-requirements {display:grid;grid-template-columns:minmax(0,1fr);gap:.95rem}
 .ur-dialog .ur-heading {display:flex;align-items:center;justify-content:space-between;gap:.3rem;flex-wrap:wrap}
 .ur-heading small[data-admission] {font-size:.75rem;line-height:1.45;color:#7b490d;background:#fff4dc;
   padding:.22rem .6rem;border-radius:.65rem;font-weight:600;margin:0}
@@ -52,12 +52,23 @@
 .ur-dialog details.ur-panel>summary {padding:.65rem 0;min-height:44px;font-size:.88rem}
 .ur-dialog details.ur-panel>summary:focus-visible {outline-offset:0}
 .ur-dialog .ur-source small {overflow-wrap:anywhere}
-.ur-dialog .ur-section .requirement-excerpt {padding:.5rem .75rem;margin-top:.45rem}
+.ur-dialog .ur-section .requirement-excerpt {padding:0;margin:.3rem 0;background:transparent}
+.ur-dialog .ur-section .requirement-excerpt>summary {font-size:.82rem;min-height:40px;color:#15578f}
+.ur-dialog .ur-alternatives {margin:.8rem 0 .35rem;font-size:.85rem}
 .ur-dialog .ur-panel>summary {display:flex;justify-content:space-between;align-items:center;gap:.75rem;list-style:none}
 .ur-dialog .ur-panel>summary::-webkit-details-marker {display:none}
 .ur-panel[open]>summary>svg {transform:rotate(180deg)}
 .ur-panel summary small {font-weight:400;margin:0}
-.ur-dialog .requirement-record.student-programme-condition {padding:.45rem 0;border:none}
+.ur-dialog .requirement-record.student-programme-condition {display:block;width:100%;padding:.55rem 0;border:none}
+.ur-dialog .requirement-record+.requirement-record {border-top:1px solid #dbe8f3}
+.ur-dialog .ur-wording {width:100%;font-size:.87rem;line-height:1.55}
+.ur-dialog .ur-clauses {white-space:normal;overflow-wrap:anywhere}
+.ur-dialog .ur-clauses ul {padding:0;margin:.4rem 0;list-style:none}
+.ur-dialog .ur-clauses li {padding-left:1.15rem;text-indent:-1.15rem;margin:.28rem 0}
+.ur-dialog .ur-clauses p {color:#304c65}
+.ur-dialog .ur-clauses .ur-clause-heading {font-weight:600;color:#224c72;margin-top:.55rem}
+.ur-dialog .ur-clauses .ur-clause-operator {font-weight:700;color:#126b66;font-size:.8rem}
+.ur-dialog .ur-wording .course-preserve-lines {background:#f4f7fb;padding:.75rem;border-radius:.55rem}
 .ur-dialog .requirement-record h4 {font-size:.88rem;margin:0}
 .ur-dialog .requirement-record h4 small {display:inline}
 .ur-dialog .requirement-source:empty {display:none}
