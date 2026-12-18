@@ -70,10 +70,17 @@ try{
     const review=o.planning.admission;
     assert.equal(await site.locator('[data-admission]').getAttribute('data-admission'),review.status);
     const records=review.status==='NOT_VERIFIED'?[]:sourceBackedRequirements(o,provider,p.officialCode);
-    assert.deepEqual(await site.locator('[data-requirement-id]').evaluateAll(nodes=>nodes.map(e=>Number(e.dataset.requirementId))),
-      records.map(r=>r.id));
+    const ids=await site.locator('[data-requirement-id]').evaluateAll(nodes=>nodes.map(e=>Number(e.dataset.requirementId)));
+    assert.deepEqual(ids.sort(),records.map(r=>r.id).sort());
+    assert.equal(ids.length,new Set(ids).size);
+    for(const record of records){
+      const panel=site.locator('[data-requirement-route="'+record.qualificationRoute+'"]');
+      assert.equal(await panel.locator('[data-requirement-id="'+record.id+'"]').count(),1);
+    }
     const notes=bookNotes(review.reference,(_,en)=>en);
     const links=await site.locator('.cp-requirements a').evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href')));
+    assert.equal(new Set(links).size,links.length);
+    for(const record of records)assert.ok(links.includes(record.sourceUrl));
     for(const note of notes)if(note.url)assert.ok(links.includes(note.url));
     if(review.status==='PARTIALLY_VERIFIED')assert.ok(records.length||notes.length);
   }
@@ -97,6 +104,8 @@ try{
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).overflow),'hidden');
     assert.ok(await dialog.evaluate(el=>el.clientHeight<=innerHeight&&el.clientWidth<=innerWidth));
     assert.ok(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'dialog overflow');
+    assert.ok(await dialog.locator('h2').innerText());
+    assert.ok(await dialog.locator('.ur-dialog-bar').isVisible());
     return async escape=>{
       if(escape)await page.keyboard.press('Escape');
       else await dialog.locator('.ur-dialog-bar > button').click();
@@ -123,6 +132,15 @@ try{
         const id=Number(await dialog.locator('[data-offer]').getAttribute('data-offer'));
         const o=item.offerings.find(site=>site.offeringId===id);
         await assertSite(item,o);
+        const entry=dialog.locator('.ur-panel > summary').first();
+        await entry.focus();
+        assert.equal(await entry.getAttribute('aria-expanded'),'false');
+        await page.keyboard.press('Enter');
+        await dialog.locator('.ur-panel[open] > summary[aria-expanded="true"]').waitFor();
+        assert.ok(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        await page.keyboard.press('Space');
+        await dialog.locator('.ur-panel[open]').waitFor({state:'detached'});
+        if(i===0&&process.env.EDUPATH_DIALOG_SHOTS)await dialog.screenshot({path:'tmp/5l-'+layer+'.png'});
         assert.ok(await dialog.locator('.cp-requirements a').count()||o.planning.admission.status==='NOT_VERIFIED');
       }
       await close(i!==1);
@@ -137,6 +155,10 @@ try{
   assert.ok(general>=0);
   const closeGeneral=await open(cards('postSpm').nth(general));
   await dialog.locator('[data-route-id="route:FOUNDATION"]').waitFor();
+  const stream=dialog.locator('.ur-stream').first();
+  await stream.locator(':scope > summary').click();
+  await stream.locator('.cp-requirements').first().waitFor();
+  assert.equal(await stream.locator('[data-prediction]').count(),0);
   await closeGeneral(true);
   for(const width of [1440,768,390,360]){
     await page.setViewportSize({width,height:720});
@@ -145,17 +167,43 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.ok(rects[asasi][3]<420);
     const close=await open(cards('postSpm').nth(asasi));
+    if(process.env.EDUPATH_DIALOG_SHOTS)await dialog.screenshot({path:'tmp/5l-foundation-'+width+'.png'});
     assert.ok(await dialog.locator('.cp-requirements a').count());
     await dialog.getByRole('button',{name:'BM',exact:true}).click();
     await dialog.getByRole('heading',{name:'Syarat kemasukan',exact:true}).waitFor();
     await dialog.getByRole('button',{name:'EN',exact:true}).click();
     await dialog.getByRole('heading',{name:'Admission requirements',exact:true}).waitFor();
+    await dialog.locator('[data-requirement-route] > summary').first().click();
+    await dialog.locator('.requirement-record').first().waitFor();
+    assert.ok(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.ok(await body.evaluate(el=>el.scrollHeight>el.clientHeight));
+    const headerTop=(await dialog.locator('.ur-dialog-bar').boundingBox()).y;
     await body.evaluate(el=>el.scrollTop=el.scrollHeight);
+    assert.ok(await body.evaluate(el=>el.scrollTop>0));
+    assert.equal((await dialog.locator('.ur-dialog-bar').boundingBox()).y,headerTop);
     await page.mouse.move(1,1);
     await page.mouse.wheel(0,500);
     await close(width!==390);
   }
+  // Stress only an in-memory copy. Never write placeholder text to the catalogue.
+  const longPlan=structuredClone(foundation);
+  const description='Long overview for layout testing. '.repeat(36);
+  const structure='End of test structure.';
+  for(const o of longPlan.snapshot.postSpm[asasi].offerings){
+    Object.assign(o.facts,{description,structure,studyMode:null,duration:null});
+  }
+  await show(longPlan);
+  const closeLong=await open(cards('postSpm').nth(asasi));
+  const read=dialog.getByRole('button',{name:'Read more'});
+  assert.equal(await read.getAttribute('aria-expanded'),'false');
+  assert.ok(await dialog.locator('.ur-facts').getByText('Not specified').count()>=2);
+  await read.click();
+  assert.equal(await dialog.locator('.ur-description').textContent(),description+'\n\n'+structure);
+  await dialog.getByRole('button',{name:'BM',exact:true}).click();
+  await dialog.getByRole('button',{name:'Tunjuk kurang'}).click();
+  assert.equal(await dialog.getByRole('button',{name:'Baca lagi'}).getAttribute('aria-expanded'),'false');
+  assert.ok(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await closeLong(true);
   await show(ict,'bm');
   const closeRoute=await open(cards('postSpm').nth(2));
   await dialog.locator('[data-route-id="route:MATRICULATION"]').waitFor();
@@ -177,6 +225,7 @@ try{
     return close;
   }
   const close=await checkSite(eng,288);
+  await dialog.locator('.ur-sources > summary').click();
   await dialog.locator('.cp-requirements a[href$="#page=44"]').first().waitFor();
   assert.doesNotMatch(await dialog.innerText(),/Entry requirements are not available/);
   await close(true);

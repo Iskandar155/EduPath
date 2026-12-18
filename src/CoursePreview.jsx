@@ -29,7 +29,14 @@ export function evidenceName(status, t) {
   return status === 'VERIFIED_REFERENCE' || status === 'VERIFIED' ? t('Rujukan disahkan dalam katalog', 'Reference verified in catalogue')
     : status === 'MISSING' ? t('Belum tersedia', 'Not available') : t('Rujukan — belum disahkan sepenuhnya', 'Reference — not fully verified');
 }
-export function MissingEvidence({ offering, t }) {
+export function MissingEvidence({ offering, t, compact=false }) {
+  if(compact){
+    const groups=Object.groupBy(Object.entries(offering.factEvidence||{}),([,value])=>value.status);
+    return Object.entries(groups).map(([status,entries])=><p key={status}>
+      <strong>{evidenceName(status,t)}: </strong>
+      {entries.map(([key])=>fieldLabels[key]?t(...fieldLabels[key]):t('Maklumat tambahan','Additional information')).join(', ')}
+    </p>);
+  }
   const missing = Object.entries(offering.factEvidence || {}).filter(([, v]) => v.status !== 'VERIFIED_REFERENCE');
   return <details className="cp-evidence"><summary>{t('Maklumat belum lengkap / belum disahkan', 'Missing / unverified information')}</summary>
     <p>{t('Persediaan akademik khusus kursus belum disemak. Tiada skor kesesuaian dikira.', 'Course-specific academic preparation has not been reviewed. No suitability score is calculated.')}</p>

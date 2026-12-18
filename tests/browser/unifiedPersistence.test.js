@@ -57,6 +57,19 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   }
   await page.locator('[data-prediction]').nth(2).waitFor();
   const dialog=page.getByRole('dialog');
+  if(snapshot.postRanking?.modelVersion==='catalogue-tree-v2'){
+    const diploma=snapshot.postSpm.find(p=>p.programmeId===79);
+    const predicted=diploma.offerings.find(o=>o.offeringId===1648);
+    const unranked=diploma.offerings.find(o=>!o.prediction);
+    assert.ok(unranked);
+    await page.locator('.cp-card[data-course-id="79"] .ur-view').first().click();
+    assert.equal(await dialog.locator('[data-offer="1648"] [data-prediction]').getAttribute('data-prediction'),predicted.prediction.label);
+    await dialog.locator('select').selectOption(String(unranked.offeringId));
+    await dialog.locator('[data-offer="'+unranked.offeringId+'"]').waitFor();
+    assert.equal(await dialog.locator('[data-prediction]').count(),0);
+    await dialog.getByText(/Unranked reference/).first().waitFor();
+    await page.keyboard.press('Escape');
+  }
   const route=snapshot.postSpm.find(p=>p.reference);
   await page.locator('.cp-card[data-route-id="'+route.routeId+'"] .ur-view').click();
   const conditions=dialog.locator('.ur-linked .cp-requirements');
@@ -93,7 +106,9 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
   assert.equal(await page.locator('.journey-stage').count(),5);
   await page.locator('.unified-plan .ur-view').first().click();
   await dialog.locator('.ur-offer .cp-requirements').first().waitFor();
-  assert.equal(await dialog.locator('.ur-offer button').count(),0);
+  // Reading the overview remains interactive; a saved preference must be immutable.
+  assert.equal(await dialog.locator('.ur-offer button:not(.ur-read)').count(),0);
+  assert.equal(await dialog.locator('.ur-offer [aria-pressed]').count(),0);
   await page.keyboard.press('Escape');
   await page.goto(base+'/student/history');
   await page.locator('.history-row').first().waitFor();
@@ -159,7 +174,9 @@ test('unified: isolated local dev, authenticated save, retry, read, history, PDF
     const reference=dialog.locator('[data-offer="288"]');
     await page.locator('.cp-browse [data-course-id="326"] .ur-view').click();
     await dialog.locator('select').selectOption('288');
-    await reference.getByText('Entry notes and official sources').waitFor();
+    await reference.getByText('Admission guide notes').click();
+    await reference.locator('.ur-notes ol li').first().waitFor();
+    await reference.locator('.ur-sources > summary').click();
     // Current 111-page UTHM guide: STPM, Matriculation/Foundation, Diploma.
     for(const pageNumber of [15,44,66])
       await reference.locator(`a[href$="#page=${pageNumber}"]`).first().waitFor();

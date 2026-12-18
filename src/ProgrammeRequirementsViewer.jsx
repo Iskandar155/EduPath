@@ -11,11 +11,11 @@ const routeName=(r,t)=>names[r]?t(...names[r]):r;
 const scopeName=(r,t)=>r==='GENERAL'?t('Syarat am','General requirements'):r==='SUBJECT_SELECTION'?t('Pemilihan mata pelajaran','Subject selection'):t('Syarat khusus program','Programme-specific requirements');
 const missing=t=>t('Syarat kemasukan belum tersedia dalam katalog EduPath.','Entry requirements are not available in the EduPath catalogue yet.');
 
-export function RequirementRecord({requirement:r,provider,t}) {
- const c=r.conditions||{},source=officialRequirementLink(r.sourceUrl,provider);
+export function RequirementRecord({requirement:r,provider,t,grouped=false}) {
+ const c=r.conditions||{},source=!grouped&&officialRequirementLink(r.sourceUrl,provider);
  return <section className="requirement-record student-programme-condition" data-requirement-id={r.id}>
-  <h4>{scopeName(r.scope,t)}</h4>
-  {c.completeness&&c.completeness!=='COMPLETE'&&<p className="requirements-summary-note">{t('Maklumat separa; semak semua syarat am dan khas dalam sumber rasmi.','Partial information; check all general and specific conditions in the official source.')}</p>}
+  <h4>{scopeName(r.scope,t)}{grouped&&<small> · {r.verificationStatus==='VERIFIED'?t('Rekod disahkan','Verified record'):t('Rujukan','Reference')}</small>}</h4>
+  {!grouped&&c.completeness&&c.completeness!=='COMPLETE'&&<p className="requirements-summary-note">{t('Maklumat separa; semak semua syarat am dan khas dalam sumber rasmi.','Partial information; check all general and specific conditions in the official source.')}</p>}
   {c.rules?<RequirementRule rule={c.rules} compact t={t}/>:c.subjectGroups?.length?<div className="requirement-rule">{c.subjectGroups.map((g,i)=><div key={i} className="requirement-legacy-group"><strong>{g.operator==='ALL'?t('Bagi setiap subjek berikut','For each of these subjects'):g.operator==='ANY'?((g.minimumCount??g.count??1)>1?t(`Pilih sekurang-kurangnya ${g.minimumCount??g.count} subjek berikut`,`Choose at least ${g.minimumCount??g.count} of these subjects`):t('Pilih satu subjek berikut','Choose one of these subjects')):`${g.operator}${g.count!=null?' '+g.count:''}`}</strong>{g.operator==='ALL'&&g.minimumCount!=null&&<span> · {t('Bilangan minimum direkodkan','Recorded minimum count')}: {g.minimumCount}</span>}<ul>{g.subjects?.map((s,j)=><li key={j}>{s.name} — {t('Gred minimum','Minimum grade')} {s.minimumGrade}</li>)}</ul></div>)}</div>:!c.officialText?.trim()&&<p>{missing(t)}</p>}
   {c.officialText?.trim()&&(c.rules||c.subjectGroups?.length?<details className="requirement-excerpt"><summary>{t('Petikan rasmi yang direkodkan','Recorded official excerpt')}</summary><p className="course-preserve-lines">{c.officialText}</p></details>:<p className="course-preserve-lines">{c.officialText}</p>)}
   {/* Legacy supplementary values remain accessible even alongside a rule tree. */}

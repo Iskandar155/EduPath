@@ -3,33 +3,77 @@
 .unified-plan .cp-card {display:flex;flex-direction:column;padding:.9rem;gap:.5rem;line-height:1.45}
 .unified-plan .ur-view {margin-top:auto;min-height:44px}
 .unified-plan h4 {margin:0;font-size:.98rem;line-height:1.45;color:#183b65}
-.unified-plan .ur-offer {display:grid;gap:.45rem;border-top:1px solid #dce7ee;padding-top:.7rem}
-.unified-plan .ur-offer summary {cursor:pointer;color:#155783}
 .ur-incomplete {margin:1rem 0;padding:.9rem;background:#f4f8fc;border-radius:.85rem;color:#405c72}
 .ur-incomplete summary {cursor:pointer;font-weight:600}
 .ur-incomplete ul {max-height:18rem;overflow:auto;padding:.6rem;font-size:.88rem}
 .ur-incomplete li {padding:.5rem 0;border-top:1px solid #dce7ee}
-.unified-plan .ur-offer small:empty {display:none}
-.unified-plan .ur-offer .cp-button {font-size:.85rem;padding:.55rem}
-.ur-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(46rem,94vw);max-width:94vw;
-  max-height:90vh;max-height:90dvh;border:0;border-radius:1rem;overflow:hidden;color:#18324e;
-  background:#fff;box-shadow:0 14px 60px #12304f30}
+.ur-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(47rem,94vw);max-width:94vw;
+  max-height:90vh;max-height:90dvh;border:0;border-radius:1.15rem;overflow:hidden;color:#193750;
+  background:white;box-shadow:0 18px 75px #102e5250}
 .ur-dialog[open] {display:flex;flex-direction:column}
-.ur-dialog::backdrop {background:rgba(15,35,56,.5)}
-.ur-dialog-bar {flex:none;display:flex;align-items:center;justify-content:space-between;
-  padding:.7rem 1rem;background:#f4f9fd;border-bottom:1px solid #dce7ee}
-.ur-dialog-bar .cp-languages {width:auto;display:flex;gap:.35rem}
-.ur-dialog-bar button {min-height:44px}
-.ur-dialog-body {padding:clamp(.85rem,3vw,1.4rem);overflow:auto;overscroll-behavior:contain;min-height:0;line-height:1.55}
+.ur-dialog::backdrop {background:rgb(12 34 58 / 48%)}
+.ur-dialog-bar {display:flex;flex:none;align-items:center;gap:.65rem;background:#f2f8fd;
+  padding:.55rem clamp(.85rem,3vw,1.5rem);border-bottom:1px solid #dce7ee}
+.ur-dialog-bar .ur-kicker {color:#12558c;font-size:.81rem;font-weight:700;margin-right:auto}
+.ur-dialog-bar .cp-languages {width:auto;display:flex;gap:.25rem;flex-wrap:nowrap}
+.ur-dialog-bar button {min-height:42px;white-space:nowrap;font-weight:600;padding:.45rem .65rem}
+.ur-dialog-bar>button {order:2;color:white;background:#155d9b;border-color:transparent}
+.ur-dialog-body {padding:1.15rem clamp(.95rem,3.4vw,1.6rem);overflow:auto;overscroll-behavior:contain;
+  min-height:0;line-height:1.5;scroll-padding-block:1rem}
+.ur-dialog-body .ur-programme {margin-bottom:1rem}
+.ur-dialog-body .ur-programme h2 {font-size:clamp(1rem,2vw,1.2rem);color:#11365b;line-height:1.4;margin:0}
+.ur-dialog-body .ur-programme p {font-size:.87rem;color:#116763;font-weight:600;margin:.25rem 0}
+.ur-dialog-body label {color:#485e75;font-size:.82rem}
 .ur-dialog-body select {display:block;width:100%;padding:.6rem;border:1px solid #bbcfde;border-radius:.6rem;
-  margin:.35rem 0 .8rem;background:#fff;color:inherit;font:inherit}
-.ur-dialog .cp-requirements {background:#f5faff;padding:.8rem;border-radius:.75rem}
-.ur-dialog .cp-requirements>small {color:#175d71;font-weight:600}
-.ur-dialog .cp-requirements [data-requirement-route] {margin-top:1rem;border-top:1px solid #d4e4ef}
-.ur-dialog .cp-requirements :is(ul,ol) {padding-inline-start:1rem}
-.ur-dialog :is(a,summary) {color:#17588d;cursor:pointer}
+  margin:0 0 .85rem;background:#fff;color:#193750;font:inherit}
+.unified-plan .ur-offer {display:grid;gap:1rem}
+.ur-offer .cp-button {min-height:44px;justify-self:start}
+.ur-facts {margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f2f7fc;
+  border-radius:.85rem;padding:.9rem;gap:.8rem}
+.ur-facts dt,.ur-section h3 {display:flex;align-items:center;gap:.4rem}
+.ur-facts dt {font-size:.76rem;color:#425c76;font-weight:500}
+.ur-facts dd {font-size:.86rem;font-weight:600;margin:.25rem 0 0}
+.ur-dialog svg {flex:none;color:#117b78}
+.ur-dialog .ur-section h3 {margin:0;color:#173b61;font-size:1rem}
+.ur-dialog .ur-section p,.ur-dialog .ur-source {font-size:.87rem;line-height:1.55;margin:.35rem 0}
+.ur-dialog small {display:block;color:#4b6378;line-height:1.45;font-size:.79rem;margin:.3rem 0}
+.ur-dialog .ur-description {white-space:pre-line}
+.ur-dialog .ur-read {border:0;color:#145c9d;padding:.15rem 0;font-weight:600}
+.ur-dialog .cp-requirements {display:grid;gap:.95rem}
+.ur-dialog .ur-heading {display:flex;align-items:center;justify-content:space-between;gap:.3rem;flex-wrap:wrap}
+.ur-heading small[data-admission] {font-size:.75rem;line-height:1.45;color:#7b490d;background:#fff4dc;
+  padding:.22rem .6rem;border-radius:.65rem;font-weight:600;margin:0}
+.ur-heading small[data-admission=VERIFIED] {background:#def7f1;color:#075e55}
+.ur-dialog .ur-practice {padding:.85rem 1rem;background:#f0faf9;border-radius:.8rem}
+.ur-practice [data-prediction] {margin-top:.35rem;font-size:.88rem;color:#0d655e}
+.ur-dialog :is(a,summary) {color:#15578f;cursor:pointer}
+.ur-dialog details.ur-panel {border:1px solid #dbe8f3;margin:.4rem 0 0;padding:0 .8rem;background:#f7faff;border-radius:.7rem}
+.ur-dialog details.ur-panel[open] {background:white;padding-bottom:.65rem}
+.ur-dialog details.ur-panel>summary {padding:.65rem 0;min-height:44px;font-size:.88rem}
+.ur-dialog details.ur-panel>summary:focus-visible {outline-offset:0}
+.ur-dialog .ur-source small {overflow-wrap:anywhere}
+.ur-dialog .ur-section .requirement-excerpt {padding:.5rem .75rem;margin-top:.45rem}
+.ur-dialog .ur-panel>summary {display:flex;justify-content:space-between;align-items:center;gap:.75rem;list-style:none}
+.ur-dialog .ur-panel>summary::-webkit-details-marker {display:none}
+.ur-panel[open]>summary>svg {transform:rotate(180deg)}
+.ur-panel summary small {font-weight:400;margin:0}
+.ur-dialog .requirement-record.student-programme-condition {padding:.45rem 0;border:none}
+.ur-dialog .requirement-record h4 {font-size:.88rem;margin:0}
+.ur-dialog .requirement-record h4 small {display:inline}
+.ur-dialog .requirement-source:empty {display:none}
+.ur-dialog .requirement-rule {padding-left:.55rem}
+.ur-dialog :is(ul,ol) {padding-inline-start:1.1rem}
+.ur-dialog li {margin-bottom:.45rem}
+.ur-dialog .ur-source {padding:.4rem 0}
+.ur-source a {display:inline-flex;gap:.3rem;align-items:center;font-weight:600}
 .ur-dialog :focus-visible,.unified-plan .ur-view:focus-visible {outline:3px solid #117bb2;outline-offset:2px}
 .ur-dialog-body:focus-visible {outline-offset:-3px}
+@media(max-width:680px){
+  .ur-dialog .ur-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ur-dialog-bar {gap:.4rem}
+  .ur-dialog-bar button {padding:.4rem .5rem;font-size:.82rem}
+  .ur-offer .cp-button {justify-self:stretch}
+}
 .course-preview .cp-controls .ur-model-note {font-size:.9rem;line-height:1.5;color:#465f76;margin:.8rem 0}
 .unified-plan .ur-school {display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;overflow-wrap:anywhere}
 .unified-plan .ur-school :is(h4,p,ul,small) {margin:0;line-height:1.45}
