@@ -34,6 +34,7 @@ test('Phase 4E.1: real Data Engineering content, route links, disclosures, EN/BM
   await page.route('**/api/**', async route => {
     const req = route.request(), path = new URL(req.url()).pathname;
     const reply = (value, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
+    if (path === '/api/student/reminders/unread' && route.request().method()==='GET') return reply({count:0});
     if (path === '/api/auth/me') return reply({ user: { id: 101, name: 'Synthetic Presentation Test', role: 'STUDENT', email: 'fixture@example.invalid', studentProfile: { formClass: 'Form 3' } } });
     if (path.endsWith('/capabilities')) return reply({ enabled: true });
     try {

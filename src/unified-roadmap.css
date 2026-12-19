@@ -55,6 +55,8 @@
 .ur-dialog .ur-section .requirement-excerpt {padding:0;margin:.3rem 0;background:transparent}
 .ur-dialog .ur-section .requirement-excerpt>summary {font-size:.82rem;min-height:40px;color:#15578f}
 .ur-dialog .ur-alternatives {margin:.8rem 0 .35rem;font-size:.85rem}
+.ur-dialog [data-scope="PROGRAMME_SPECIFIC"] h4 {color:#08665e}
+.ur-dialog .ur-section .ur-missing-specific {color:#7b490d;font-size:.82rem}
 .ur-dialog .ur-panel>summary {display:flex;justify-content:space-between;align-items:center;gap:.75rem;list-style:none}
 .ur-dialog .ur-panel>summary::-webkit-details-marker {display:none}
 .ur-panel[open]>summary>svg {transform:rotate(180deg)}

@@ -32,6 +32,7 @@ test('experimental browser: real model, legacy server control, exact offering, e
  await page.route('**/api/**',async route=>{
   const req=route.request(),url=new URL(req.url());
   const reply=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
+  if(url.pathname==='/api/student/reminders/unread'&&route.request().method()==='GET')return reply({count:0});
   if(url.pathname==='/api/auth/me')return reply({user:{id:101,name:'Synthetic browser fixture',role:'STUDENT',studentProfile:{formClass:'Form 3'}}});
   if(url.pathname.endsWith('/capabilities'))return reply({enabled:true,experimentalRankingAvailable:true,legacyPreviewRanking:true});
   if(url.pathname.endsWith('/preview')){const input=req.postDataJSON();requests.push(input);lastPreview=await previewCourseRecommendations(db,101,input);return reply({preview:lastPreview});}

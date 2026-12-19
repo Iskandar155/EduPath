@@ -24,8 +24,12 @@ export function AdditionalConditions({notes,t}) {
 
 export function RequirementRecord({requirement:r,provider,t,grouped=false,programme,sharedNotes=false}) {
  const c=r.conditions||{},source=!grouped&&officialRequirementLink(r.sourceUrl,provider);
- return <section className="requirement-record student-programme-condition" data-requirement-id={r.id}>
-  <h4>{scopeName(r.scope,t)}{grouped&&<small> · {r.verificationStatus==='VERIFIED'?t('Rekod disahkan','Verified record'):t('Rujukan','Reference')}</small>}</h4>
+ const heading=!grouped?scopeName(r.scope,t):
+   r.scope==='GENERAL'?t('Syarat am universiti','General University Requirements'):
+   r.scope==='PROGRAMME_SPECIFIC'?t('Syarat khusus program','Course-Specific Requirements'):
+   r.scope==='SUBJECT_SELECTION'?scopeName(r.scope,t):t('Syarat lain','Other requirements');
+ return <section className="requirement-record student-programme-condition" data-requirement-id={r.id} data-scope={r.scope}>
+  <h4>{heading}{grouped&&<small> · {r.verificationStatus==='VERIFIED'?t('Rekod disahkan','Verified record'):t('Rujukan','Reference')}</small>}</h4>
   {!grouped&&c.completeness&&c.completeness!=='COMPLETE'&&<p className="requirements-summary-note">{t('Maklumat separa; semak semua syarat am dan khas dalam sumber rasmi.','Partial information; check all general and specific conditions in the official source.')}</p>}
   {c.rules?<RequirementRule rule={c.rules} compact={!grouped} t={t}/>:c.subjectGroups?.length?<div className="requirement-rule">{c.subjectGroups.map((g,i)=><div key={i} className="requirement-legacy-group"><strong>{g.operator==='ALL'?t('Bagi setiap subjek berikut','For each of these subjects'):g.operator==='ANY'?((g.minimumCount??g.count??1)>1?t(`Pilih sekurang-kurangnya ${g.minimumCount??g.count} subjek berikut`,`Choose at least ${g.minimumCount??g.count} of these subjects`):t('Pilih satu subjek berikut','Choose one of these subjects')):`${g.operator}${g.count!=null?' '+g.count:''}`}</strong>{g.operator==='ALL'&&g.minimumCount!=null&&<span> · {t('Bilangan minimum direkodkan','Recorded minimum count')}: {g.minimumCount}</span>}<ul>{g.subjects?.map((s,j)=><li key={j}>{s.name} — {t('Gred minimum','Minimum grade')} {s.minimumGrade}</li>)}</ul></div>)}</div>:!c.officialText?.trim()&&<p>{missing(t)}</p>}
   {c.officialText?.trim()&&(grouped?

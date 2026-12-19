@@ -29,6 +29,8 @@ import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
 import {studentDashboard, completedAssessmentWhere} from './studentDashboard.js';
 
+import {registerReminders,startReminderWorker} from './reminders.js';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp(prisma, { jwtSecret = process.env.JWT_SECRET, uploadsDir = path.join(__dirname, 'uploads'), courseRecommendationPreviewEnabled = coursePreviewEnabled() } = {}) {
 if (!jwtSecret) throw new Error('JWT_SECRET must be configured.');
@@ -316,6 +318,7 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
 }));
 
 registerReportRoutes(app,prisma,authenticate,allow,asyncRoute);
+registerReminders(app,prisma,authenticate,allow,asyncRoute);
 
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
 app.use((err, _req, res, _next) => {
@@ -336,6 +339,7 @@ export function startApi(host) {
   const prisma = new PrismaClient();
   const app = createApp(prisma);
   const server = app.listen(Number(process.env.PORT || 4000), host, () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
+  server.once('close',startReminderWorker(prisma));
   const close = () => server.close(() => prisma.$disconnect().finally(() => process.exit(0)));
   process.once('SIGTERM', close); process.once('SIGINT', close);
 }

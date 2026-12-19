@@ -24,6 +24,7 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   const { chromium } = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
   const f = fiveFieldFixture(), saved = [], secret = 'synthetic-browser-test-only', dir = mkdtempSync(join(tmpdir(), 'edupath-4e-browser-'));
   const db = { user: f.db.user, academicResult: f.db.academicResult, assessmentAttempt: f.db.assessmentAttempt, programmeOffering: f.db.programmeOffering,
+    reminder:{findMany:async()=>[]},reminderNotification:{count:async()=>0},
     $queryRaw: async () => [{ id: 101 }], recommendation: {
       findFirst: async ({ where }) => saved.find(r => r.userId === where.userId && (where.id ? r.id === where.id : r.decisionTrace.courseSaveKey === where.decisionTrace.equals)),
       create: async ({ data }) => { const row = { id: saved.length + 1, createdAt: new Date(), ...structuredClone(data) }; saved.push(row); return row; } } };

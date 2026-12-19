@@ -1,0 +1,136 @@
+import {z} from 'zod';
+import {categories,localMinute} from '../shared/reminders.js';
+
+const id=z.coerce.number().int().positive().max(2147483647);
+export const reminderInput=z.object({
+  title:z.string().trim().min(1).max(120),description:z.string().trim().min(1).max(1000),
+  category:z.enum(categories),enabled:z.boolean(),
+  date:z.string().date().regex(/^20\d{2}-/),time:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+}).strict().transform(({date,time,...fields},ctx)=>{
+  const dueAt=new Date(date+'T'+time+':00+08:00');
+  if(!Number.isFinite(+dueAt)||localMinute(dueAt)!==date+' '+time){
+    ctx.addIssue({code:'custom',message:'Invalid Malaysian date or time.'});
+    return z.NEVER;
+  }
+  return {...fields,dueAt};
+});
+
+// Claim and insert in one transaction. Deleting the inbox item never
+// clears the claim. A concurrent edit must still match the same dueAt.
+export async function processDue(db,now=new Date(),userId){
+  const where={enabled:true,completedAt:null,notifiedAt:null,dueAt:{lte:now},
+    user:{role:'STUDENT',status:'ACTIVE'},...(userId?{userId}:{})};
+  let sent=0;
+  for(;;){
+    const rows=await db.reminder.findMany({where,select:{id:true,dueAt:true,userId:true},
+      orderBy:[{dueAt:'asc'},{id:'asc'}],take:100});
+    for(const row of rows){
+      sent+=await db.$transaction(async tx=>{
+        const {count}=await tx.reminder.updateMany({where:{...where,...row},data:{notifiedAt:now}});
+        if(count)await tx.reminderNotification.create({data:{reminderId:row.id,createdAt:now}});
+        return count;
+      });
+    }
+    if(rows.length<100)return sent;
+  }
+}
+
+export function startReminderWorker(db){
+  let running=false;
+  async function tick(){
+    if(running)return;
+    running=true;
+    try{await processDue(db);}
+    catch(error){console.error('Reminder processing failed; will retry:',error.code||error.name);}
+    finally{running=false;}
+  }
+  void tick();
+  const timer=setInterval(tick,30000);
+  timer.unref();
+  return ()=>clearInterval(timer);
+}
+
+function notFound(){
+  throw Object.assign(new Error('Record not found.'),{status:404});
+}
+
+export function registerReminders(app,db,authenticate,allow,asyncRoute){
+  const base='/api/student/reminders';
+  function route(method,path,fn){
+    app[method](base+path,authenticate,allow('STUDENT'),asyncRoute(async(req,res)=>{
+      res.set('Cache-Control','no-store');
+      const result=await fn(req.user.id,req);
+      if(result===undefined)return res.sendStatus(204);
+      res.json(result);
+    }));
+  }
+
+  route('get','',async userId=>{
+    const now=new Date();
+    await processDue(db,now,userId);
+    const reminders=await db.reminder.findMany({where:{userId},orderBy:[{dueAt:'asc'},{id:'asc'}],
+      select:{id:true,title:true,description:true,dueAt:true,completedAt:true,category:true,enabled:true,
+        notification:{select:{id:true,createdAt:true,readAt:true}}}});
+    return {now,reminders};
+  });
+
+  route('get','/unread',async userId=>{
+    await processDue(db,new Date(),userId);
+    return {count:await db.reminderNotification.count({where:{reminder:{userId},readAt:null}})};
+  });
+
+  route('post','',async(userId,req)=>db.reminder.create({
+    data:{userId,...reminderInput.parse(req.body)},select:{id:true}
+  }));
+
+  const action=z.discriminatedUnion('action',[
+    z.object({action:z.literal('complete')}).strict(),
+    z.object({action:z.literal('enable'),enabled:z.boolean()}).strict(),
+    z.object({action:z.literal('snooze'),minutes:z.literal(15)}).strict()
+  ]);
+  function change(userId,req){
+    const key={id:id.parse(req.params.id),userId};
+    const edit=req.method==='PUT'?reminderInput.parse(req.body):null;
+    const command=edit?null:action.parse(req.body);
+    return db.$transaction(async tx=>{
+      const row=await tx.reminder.findFirst({where:key});
+      if(!row)notFound();
+      if(row.completedAt)throw Object.assign(new Error('Reminder already completed.'),{status:409});
+      const now=new Date();
+      let data=edit;
+      if(command?.action==='complete')data={completedAt:now};
+      if(command?.action==='enable')data={enabled:command.enabled};
+      if(command?.action==='snooze'){
+        if(!row.enabled||row.dueAt>now)throw Object.assign(new Error('Only due reminders can be snoozed.'),{status:409});
+        data={dueAt:new Date(Math.ceil(+now/60000)*60000+15*60000)};
+      }
+      const rescheduled=data.dueAt&&+data.dueAt!==+row.dueAt;
+      if(rescheduled)data.notifiedAt=null;
+      const {count}=await tx.reminder.updateMany({
+        where:{...key,dueAt:row.dueAt,enabled:row.enabled,completedAt:null},data
+      });
+      if(!count)throw Object.assign(new Error('Reminder changed. Refresh and retry.'),{status:409});
+      const where={reminderId:row.id};
+      if(rescheduled)await tx.reminderNotification.deleteMany({where});
+      else if(data.completedAt||data.enabled===false)
+        await tx.reminderNotification.updateMany({where:{...where,readAt:null},data:{readAt:now}});
+    });
+  }
+  route('put','/:id',change);
+  route('patch','/:id',change);
+  route('delete','/:id',async(userId,req)=>{
+    if(!(await db.reminder.deleteMany({where:{id:id.parse(req.params.id),userId}})).count)notFound();
+  });
+
+  route('patch','/notifications/read-all',async userId=>{
+    await db.reminderNotification.updateMany({where:{reminder:{userId},readAt:null},data:{readAt:new Date()}});
+  });
+  route('patch','/notifications/:id/read',async(userId,req)=>{
+    const where={id:id.parse(req.params.id),reminder:{userId}};
+    if(!(await db.reminderNotification.updateMany({where,data:{readAt:new Date()}})).count)notFound();
+  });
+  route('delete','/notifications/:id',async(userId,req)=>{
+    const where={id:id.parse(req.params.id),reminder:{userId}};
+    if(!(await db.reminderNotification.deleteMany({where})).count)notFound();
+  });
+}

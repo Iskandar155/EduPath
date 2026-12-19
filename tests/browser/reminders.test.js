@@ -1,0 +1,147 @@
+// Opt in only with a validated private, disposable fixture.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {randomUUID} from 'node:crypto';
+import jwt from 'jsonwebtoken';
+import {readIsolation,connectIsolation} from '../../scripts/phase4g-isolation.mjs';
+import {processDue} from '../../server/reminders.js';
+import {localMinute} from '../../shared/reminders.js';
+
+const marker=process.env.EDUPATH_5C_ISOLATION;
+test('student reminders: isolated MySQL, worker concurrency, ownership, browser, EN/BM',{skip:!marker,timeout:180000},async t=>{
+  const config=readIsolation(marker);
+  assert.ok(config.ready);
+  const db=await connectIsolation(config);
+  t.after(()=>db.$disconnect());
+  const base=process.env.EDUPATH_ISOLATED_PORTS==='true'?'http://127.0.0.1:5275':'http://127.0.0.1:5173';
+  const tokens=[];
+  for(const {email,password,id} of config.accounts.slice(0,3)){
+    assert.ok(email.endsWith('@example.invalid'));
+    const login=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    assert.equal(login.status,200);
+    const {token}=await login.json();
+    assert.equal(Number(jwt.verify(token,config.jwtSecret).sub),id);
+    tokens.push(token);
+  }
+  const userId=config.accounts[0].id;
+  const call=async(path='',method='GET',body,i=0,status=204)=>{
+    const res=await fetch(base+'/api/student/reminders'+path,{method,
+      headers:{'Content-Type':'application/json',...(tokens[i]?{Authorization:'Bearer '+tokens[i]}:{})},
+      body:body?JSON.stringify(body):undefined});
+    assert.equal(res.status,status,method+' '+path);
+    if(status===200)return res.json();
+  };
+  await call('','GET',null,3,401);
+  await call('','GET',null,2,403);
+  const unique='Synthetic '+randomUUID().slice(0,8);
+  const fields={title:unique,category:'OTHER',description:'Study plan',date:'2098-03-02',time:'00:10',enabled:true};
+  const item=await call('','POST',fields,0,200);
+  const path='/'+item.id;
+  const command={action:'complete'};
+  for(const [method,body] of [['PATCH',command],['PUT',fields],['DELETE']])await call(path,method,body,1,404);
+  assert.ok(!(await call('','GET',null,1,200)).reminders.some(r=>r.id===item.id));
+  const row=()=>db.reminder.findUniqueOrThrow({where:{id:item.id},include:{notification:true}});
+  assert.equal((await row()).dueAt.toISOString(),'2098-03-01T16:10:00.000Z');
+  const tick=()=>processDue(db,new Date('2098-03-01T16:11:00Z'),userId);
+  await call(path,'PATCH',{action:'enable',enabled:false});
+  await tick();
+  assert.equal((await row()).notification,null);
+  await call(path,'PATCH',{action:'enable',enabled:true});
+  await Promise.all([tick(),tick(),tick()]);
+  const note=(await row()).notification;
+  assert.ok(note&&!note.readAt);
+  await call('/notifications/'+note.id+'/read','PATCH',null,1,404);
+  await call('/notifications/'+note.id,'DELETE',null,1,404);
+  await call('/notifications/read-all','PATCH',null,1);
+  assert.equal((await row()).notification.readAt,null);
+  await call('/notifications/'+note.id,'DELETE');
+  await tick();
+  assert.equal((await row()).notification,null);
+  await call(path,'PUT',{...fields,time:'00:11'});
+  await call(path,'PATCH',command);
+  await tick();
+  assert.equal((await row()).notification,null);
+  await call(path,'DELETE');
+
+  const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');
+  const browser=await chromium.launch({headless:true,channel:'msedge'});
+  t.after(()=>browser.close());
+  const page=await browser.newPage();
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.setDefaultTimeout(30000);
+  await page.addInitScript(token=>{
+    sessionStorage.setItem('edupath-token',token);
+    localStorage.setItem('edupath-assessment-language','en');
+  },tokens[0]);
+  await page.goto(base+'/student/reminders',{timeout:90000});
+  const button=(name,loc=page)=>loc.getByRole('button',{name,exact:true});
+  const card=page.getByRole('article',{name:unique,exact:true});
+  const form=page.getByRole('dialog');
+  const shot=async name=>{
+    if(process.env.EDUPATH_DIALOG_SHOTS==='true')await page.screenshot({path:'tmp/5m-'+name+'.png'});
+  };
+  const [today,time]=localMinute(new Date(Date.now()-120000)).split(' ');
+  await button('Create reminder').click();
+  await form.getByLabel('Template').selectOption('ACADEMIC');
+  assert.equal(await form.getByLabel('Title').inputValue(),'Update Academic Results');
+  assert.equal(await form.getByLabel('Date',{exact:true}).inputValue(),'');
+  await form.getByLabel('Title').fill(unique);
+  await form.locator('[type=date]').fill(today);
+  await form.locator('[type=time]').fill(time);
+  for(const width of [1440,768,390,360]){
+    await page.setViewportSize({width,height:800});
+    assert.ok(await form.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.clientWidth<=innerWidth));
+    if(width===360)await shot('form');
+  }
+  await button('Save reminder').click();
+  await card.waitFor();
+  await card.getByText('Overdue',{exact:true}).waitFor();
+  const bell=page.locator('.rm-bell');
+  await bell.locator('b').waitFor();
+  await bell.click();
+  await button('Mark as read',card).waitFor();
+  await shot('inbox');
+  await button('Mark as read',card).click();
+  await card.getByText('Read',{exact:true}).waitFor();
+  await button('Open reminder',card).click();
+  await button('Snooze 15 min',card).click();
+  await button('Snooze 15 min',card).waitFor({state:'detached'});
+  await button('Edit',card).click();
+  await form.getByLabel('Description').fill('Updated reminder');
+  await button('Save reminder').click();
+  await card.getByText('Updated reminder').waitFor();
+  await button('Disable',card).click();
+  await button('Enable',card).click();
+  await button('Disable',card).waitFor();
+  await button('Mark completed',card).click();
+  await card.getByText('Completed',{exact:true}).waitFor();
+  page.on('dialog',dialog=>dialog.accept());
+  await button('Delete',card).click();
+  await card.waitFor({state:'detached'});
+
+  await button('Create reminder').click();
+  await form.getByLabel('Title').fill(unique);
+  await form.getByLabel('Description').fill('Custom');
+  await form.locator('[type=date]').fill(today);
+  await form.locator('[type=time]').fill(time);
+  await button('Save reminder').click();
+  await card.waitFor();
+  for(const width of [1440,768,390,360]){
+    await page.setViewportSize({width,height:800});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    if(width===1440||width===390)await shot('list-'+width);
+  }
+  await bell.click();
+  await button('Mark all as read').click();
+  await card.getByText('Read',{exact:true}).waitFor();
+  await button('Delete notification',card).click();
+  await card.waitFor({state:'detached'});
+  await button('BM').click();
+  await page.getByRole('heading',{name:'Peringatan Saya'}).waitFor();
+  await page.locator('.rm-page nav a').first().click();
+  await button('Padam',card).click();
+  await card.waitFor({state:'detached'});
+  assert.deepEqual(errors,[]);
+});

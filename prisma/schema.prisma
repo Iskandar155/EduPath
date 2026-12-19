@@ -24,7 +24,33 @@ model User {
   assessmentAttempts AssessmentAttempt[]
   recommendations Recommendation[]
   favorites       Favorite[]
+  reminders       Reminder[]
   reports         Report[]        @relation("GeneratedReports")
+}
+
+model Reminder {
+  id           Int                    @id @default(autoincrement())
+  userId       Int
+  title        String                 @db.VarChar(120)
+  description  String                 @db.VarChar(1000)
+  category     String                 @db.VarChar(24)
+  dueAt        DateTime
+  enabled      Boolean                @default(true)
+  completedAt  DateTime?
+  notifiedAt   DateTime?
+  user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notification ReminderNotification?
+
+  @@index([userId, dueAt])
+  @@index([enabled, completedAt, notifiedAt, dueAt])
+}
+
+model ReminderNotification {
+  id         Int       @id @default(autoincrement())
+  reminderId Int       @unique
+  createdAt  DateTime  @default(now())
+  readAt     DateTime?
+  reminder   Reminder  @relation(fields: [reminderId], references: [id], onDelete: Cascade)
 }
 
 model StudentProfile {

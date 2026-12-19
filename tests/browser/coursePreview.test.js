@@ -38,6 +38,7 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   await page.route('**/api/**', async route => {
     const req = route.request(), url = new URL(req.url()); requests.push({ method: req.method(), path: url.pathname });
     const reply = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
+    if (url.pathname === '/api/student/reminders/unread' && req.method()==='GET') return reply({count:0});
     if (url.pathname === '/api/auth/me') return reply({ user: { id: 101, name: 'Synthetic Student', role: 'STUDENT', email: 'fixture@example.invalid', studentProfile: { formClass: 'Form 3' } } });
     if (url.pathname.endsWith('/capabilities')) return reply({ enabled });
     if (url.pathname.endsWith('/assessments')) return reply({ attempts: [oldAttempt] });

@@ -1,5 +1,5 @@
 import {NavLink} from 'react-router-dom';
-import {Home,UserCircle2,ClipboardCheck,Target,GraduationCap,Building2,FileText,Heart,Settings,LogOut} from 'lucide-react';
+import {AlarmClock,Home,UserCircle2,ClipboardCheck,Target,GraduationCap,Building2,FileText,Heart,Settings,LogOut} from 'lucide-react';
 import {useEducationLanguage} from './useEducationLanguage';
 import './student-navigation.css';
 
@@ -14,7 +14,8 @@ export const studentNavigation=[
   ['Education Roadmap','/student/roadmap',GraduationCap],
   ['Universities','/student/universities',Building2],
   ['Recommendation History','/student/history',FileText],
-  ['My Favorites','/student/favorites',Heart]
+  ['My Favorites','/student/favorites',Heart],
+  ['My Reminders','/student/reminders',AlarmClock]
  ]},
  {title:'SYSTEM',items:[['Settings','/student/settings',Settings]]}
 ];
@@ -23,7 +24,7 @@ function StudentMenuItem({item,language,onNavigate}){
  const [label,href,Icon]=item;
  return <NavLink to={href} onClick={onNavigate} className={({isActive})=>'side-link student-menu-item'+(isActive?' active':'')}>
   <Icon size={20} strokeWidth={1.8} aria-hidden="true"/>
-  <span>{href==='/student/roadmap'&&language==='bm'?'Peta Laluan Pendidikan':label}</span>
+  <span>{language==='bm'?({'/student/roadmap':'Peta Laluan Pendidikan','/student/reminders':'Peringatan Saya'}[href]||label):label}</span>
  </NavLink>;
 }
 

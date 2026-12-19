@@ -48,8 +48,15 @@ function Facts({offering:o,t,stream}){
 
 // Summarise only unconditional leaves in a single pathway. The full tree
 // remains in RequirementRecord, including ALL, ANY and AT_LEAST branches.
+function MissingSpecific({t}){
+  return <p className="ur-missing-specific">{t('Syarat khusus program belum disahkan melalui sumber rasmi.',
+    'Course-specific requirements have not yet been verified using official sources.')}</p>;
+}
+
+const specific=r=>r.scope==='PROGRAMME_SPECIFIC';
 function Pathway({route,records,t,provider,programme}){
-  const summary=requirementHighlights(records);
+  const course=records.filter(specific);
+  const summary=requirementHighlights(course);
   const hints=[...summary.cgpa.map(x=>t('PNGK','CGPA')+' '+x.value+' ('+x.context+')'),
     ...summary.muet.map(x=>'MUET '+x.context+' '+x.value),
     ...summary.subjects.map(s=>s.qualification+' '+s.subject+' '+s.minimum)];
@@ -61,7 +68,8 @@ function Pathway({route,records,t,provider,programme}){
   return <Disclosure data-requirement-route={route} label={<>{qualificationRouteName(route,t)}
     {hints.length>0&&<small>{t('Sorotan minimum','Minimum highlights')}: {hints.slice(0,2).join(' · ')}</small>}</>}>
     {partial&&<p>{t('Maklumat separa. Semak syarat lengkap dalam sumber rasmi.','Partial information. Check the full conditions at the official source.')}</p>}
-    {records.map(r=><RequirementRecord key={r.id} requirement={r} provider={provider} t={t}
+    {!course.length&&<MissingSpecific t={t}/>}
+    {[...course,...records.filter(r=>!specific(r))].map(r=><RequirementRecord key={r.id} requirement={r} provider={provider} t={t}
       grouped programme={programme} sharedNotes={sharedNotes}/>)}
     {sharedNotes&&<AdditionalConditions notes={notes} t={t}/>}
   </Disclosure>;
@@ -128,6 +136,7 @@ export function DialogEvidence({p,o,route,ml,abstention,t,stream=false}){
     if(!pathways.has(record.qualificationRoute))pathways.set(record.qualificationRoute,[]);
     pathways.get(record.qualificationRoute).push(record);
   }
+  const ordered=[...pathways].sort(([,a],[,b])=>Number(b.some(specific))-Number(a.some(specific)));
   return <div className="cp-requirements">
     <section className="ur-section">
       <div className="ur-heading">
@@ -136,8 +145,11 @@ export function DialogEvidence({p,o,route,ml,abstention,t,stream=false}){
       </div>
       <p>{pathways.size>1&&t('Pilih satu laluan untuk disemak. ','Review one entry pathway at a time. ')}
         {t('Gred Tingkatan 3 tidak menentukan kelayakan masuk.','Form 3 grades do not determine admission eligibility.')}</p>
-      {pathways.size>1&&<h4 className="ur-alternatives">{t('Laluan kemasukan alternatif','Alternative entry pathways')}</h4>}
-      {Array.from(pathways,([key,items])=><Pathway key={key} route={key} records={items} provider={provider} programme={p} t={t}/>)}
+      {!ordered.length&&<MissingSpecific t={t}/>}
+      {ordered.map(([key,items],index)=><div key={key}>
+        {index===1&&<h4 className="ur-alternatives">{t('Laluan kemasukan alternatif','Alternative entry pathways')}</h4>}
+        <Pathway route={key} records={items} provider={provider} programme={p} t={t}/>
+      </div>)}
       {notes.length>0&&<Disclosure className="ur-notes" label={t('Nota panduan kemasukan','Admission guide notes')}>
         <ol>{notes.map(({label},i)=><li key={i}>{label}</li>)}</ol>
       </Disclosure>}

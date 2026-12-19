@@ -126,6 +126,14 @@ try{
   const closeDiploma=await checkSite(data,1648);
   const spm=dialog.locator('[data-requirement-route="SPM"]');
   await spm.locator(':scope > summary').click();
+  assert.deepEqual(await spm.locator('[data-scope]').evaluateAll(rows=>rows.map(r=>r.dataset.scope)),
+    ['PROGRAMME_SPECIFIC','GENERAL']);
+  const headings=()=>spm.locator('[data-scope] > h4').evaluateAll(nodes=>nodes.map(h=>[
+    h.firstChild.textContent,h.querySelector('small').textContent
+  ]));
+  const labels=await headings();
+  assert.deepEqual(labels.map(([title])=>title),['Course-Specific Requirements','General University Requirements']);
+  assert.ok(labels.every(([,badge])=>/^ · (Reference|Verified record)$/.test(badge)));
   const cs110=data.explore.flatMap(p=>p.offerings).find(o=>o.offeringId===1648);
   const generalText=spm.locator('[data-requirement-id="12858"] .ur-clauses');
   const specific=spm.locator('[data-requirement-id="12857"] .ur-clauses');
@@ -159,6 +167,7 @@ try{
   }
   await dialog.getByRole('button',{name:'BM',exact:true}).click();
   await spm.getByText('Teks syarat rasmi (Bahasa Melayu)',{exact:true}).first().waitFor();
+  assert.deepEqual((await headings()).map(([title])=>title),['Syarat khusus program','Syarat am universiti']);
   await dialog.getByRole('button',{name:'EN',exact:true}).click();
   await page.setViewportSize({width:1440,height:800});
   await closeDiploma(true);
@@ -281,6 +290,8 @@ try{
     await show(data,lang);
     const finish=await checkSite(data,416);
     assert.equal(await dialog.locator('[data-requirement-route]').count(),0);
+    await dialog.getByText(lang==='en'?'Course-specific requirements have not yet been verified using official sources.':
+      'Syarat khusus program belum disahkan melalui sumber rasmi.',{exact:true}).waitFor();
     assert.ok((await dialog.innerText()).includes(lang==='en'?'Requirements not yet verified.':'Syarat kemasukan belum disahkan.'));
     await finish(true);
   }
