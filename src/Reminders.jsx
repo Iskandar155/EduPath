@@ -1,13 +1,14 @@
 import {useEffect,useRef,useState,useCallback} from 'react';
 import {Link,useNavigate,useSearchParams} from 'react-router-dom';
-import {AlarmClock,Bell,CalendarDays,Check,CheckCheck,ChevronRight,Clock3,Pencil,Plus,Trash2} from 'lucide-react';
+import {AlarmClock,Bell,CalendarDays,Check,CheckCheck,ChevronRight,Clock3,History,Pencil,Plus,Trash2} from 'lucide-react';
 import {useAuth} from './auth';
 import {api} from './api';
 import {useEducationLanguage} from './useEducationLanguage';
 import AccessibleDialog from './AccessibleDialog';
-import {categories,localMinute,reminderGroup,reminderZone} from '../shared/reminders.js';
+import {categories,localMinute,notificationGroup,reminderGroup,reminderZone} from '../shared/reminders.js';
 import {reminderContent} from '../shared/systemReminders.js';
-import {useRefresh,refreshEvent} from './useReminderRefresh';
+import {useRefresh} from './useReminderRefresh';
+import {refreshReminders} from './reminderEvents';
 export {default as ReminderBell} from './NotificationBell';
 import './reminders.css';
 
@@ -84,7 +85,8 @@ export default function Reminders(){
   const t=(bm,en)=>lang==='bm'?bm:en;
   const navigate=useNavigate();
   const [params,setParams]=useSearchParams();
-  const inbox=params.get('tab')==='notifications';
+  const history=params.get('tab')==='history';
+  const inbox=history||params.get('tab')==='notifications';
   const selected=params.get('id');
   const [data,setData]=useState(null);
   const [edit,setEdit]=useState(null);
@@ -102,8 +104,11 @@ export default function Reminders(){
   useRefresh(load);
   const items=(data?.reminders||[]).map(row=>reminderContent(row,t));
   const now=new Date(data?.now);
-  const messages=items.filter(r=>r.notification).sort((a,b)=>b.notification.id-a.notification.id);
-  const unread=messages.filter(r=>!r.notification.readAt).length;
+  const active=items.filter(r=>notificationGroup(r,now)==='active');
+  const unread=active.filter(r=>!r.notification.readAt).length;
+  const messages=history
+    ?items.filter(r=>notificationGroup(r,now)==='history').sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt))
+    :active.sort((a,b)=>b.notification.id-a.notification.id);
   const dateFormat=new Intl.DateTimeFormat(lang==='bm'?'ms-MY':'en-MY',{timeZone:reminderZone,dateStyle:'medium',timeStyle:'short'});
   const target=items.find(r=>String(r.id)===selected)?.id;
   useEffect(()=>{
@@ -119,7 +124,7 @@ export default function Reminders(){
     try{
       await api(base+path,{token,method,body});
       setEdit(null);
-      window.dispatchEvent(new Event(refreshEvent));
+      refreshReminders();
       if(destination)navigate(destination);
     }catch(e){
       setError(e.status===422?t('Semak butiran, tarikh dan masa.','Check the details, date and time.'):
@@ -133,17 +138,20 @@ export default function Reminders(){
     const path='/'+r.id;
     const command=body=>save(path,'PATCH',body);
     const notificationPath='/notifications/'+note?.id;
-    const isUnread=inbox&&!note.readAt;
+    const isUnread=inbox&&!history&&!note.readAt;
+    const timestamp=history?r.completedAt:inbox?note.createdAt:r.dueAt;
     return <article key={r.id} id={'rm-'+r.id} tabIndex={-1}
       className={'rm-card '+key+(isUnread?' unread':'')} aria-label={r.title}>
       <div className="rm-meta"><span>{r.systemType?t('Sistem','System'):r.templateKey?t('Templat','Predefined'):t('Sendiri','Custom')} · {t(...categoryLabels[r.category])}</span>
-        <span className="rm-tag">{inbox?(isUnread?t('Belum dibaca','Unread'):t('Dibaca','Read')):
+        <span className="rm-tag">{inbox&&!history?(isUnread?t('Belum dibaca','Unread'):t('Dibaca','Read')):
           key==='suggested'?t('Aktif','Active'):t(...groups[key])}</span>
       </div>
       <h3>{r.title}</h3><p>{r.description}</p>
-      <time dateTime={inbox?note.createdAt:r.dueAt}><Clock3 size={15}/>{dateFormat.format(new Date(inbox?note.createdAt:r.dueAt))}</time>
+      <time dateTime={timestamp}><Clock3 size={15}/>
+        {history&&t('Selesai pada','Completed on')} {dateFormat.format(new Date(timestamp))}</time>
       <div className="rm-actions">
-        {inbox?<><button disabled={busy} onClick={()=>isUnread?save(notificationPath+'/read','PATCH',undefined,r.to):navigate(r.to)}>
+        {history?<Link to={base+'?id='+r.id}>{t('Lihat peringatan','View reminder')}<ChevronRight/></Link>:
+        inbox?<><button disabled={busy} onClick={()=>isUnread?save(notificationPath+'/read','PATCH',undefined,r.to):navigate(r.to)}>
           {t('Buka peringatan','Open reminder')}<ChevronRight/></button>
           {isUnread&&<button disabled={busy} onClick={()=>save(notificationPath+'/read')}><Check/>{t('Tandakan dibaca','Mark as read')}</button>}
           <button className="rm-remove" disabled={busy} onClick={()=>save(notificationPath,'DELETE')}><Trash2/>{t('Padam notifikasi','Delete notification')}</button>
@@ -178,15 +186,18 @@ export default function Reminders(){
     </header>
     <nav aria-label={t('Paparan','Views')}>
       <Link to={base} aria-current={!inbox?'page':undefined}><CalendarDays/>{t('Peringatan','Reminders')}</Link>
-      <Link to={alerts} aria-current={inbox?'page':undefined}><Bell/>{t('Notifikasi','Notifications')}{unread>0&&' ('+unread+')'}</Link>
+      <Link to={alerts} aria-current={inbox&&!history?'page':undefined}><Bell/>{t('Notifikasi','Notifications')}{unread>0&&' ('+unread+')'}</Link>
+      <Link to={base+'?tab=history'} aria-current={history?'page':undefined}><History/>{t('Sejarah notifikasi','Notification history')}</Link>
     </nav>
     {failed&&<p role="alert">{t('Gagal memuatkan peringatan.','Unable to load reminders.')} <button onClick={load}>{t('Cuba lagi','Retry')}</button></p>}
     {!edit&&error&&<p role="alert">{error}</p>}
     {!failed&&!data&&<p role="status">{t('Memuatkan…','Loading…')}</p>}
     {data&&(inbox?<section>
-      {unread>0&&<button className="rm-all" disabled={busy} onClick={()=>save('/notifications/read-all')}><CheckCheck/>{t('Tandakan semua dibaca','Mark all as read')}</button>}
+      {history&&<p>{t('Notifikasi untuk peringatan yang telah selesai.','Notifications for completed reminders.')}</p>}
+      {!history&&unread>0&&<button className="rm-all" disabled={busy} onClick={()=>save('/notifications/read-all')}><CheckCheck/>{t('Tandakan semua dibaca','Mark all as read')}</button>}
       {messages.length?<div className="rm-grid">{messages.map(card)}</div>:
-        <p className="rm-empty">{t('Notifikasi akan muncul apabila tiba masa peringatan anda.','Notifications will appear when your reminders are due.')}</p>}
+        <p className="rm-empty">{history?t('Belum ada sejarah notifikasi.','No notification history yet.'):
+          t('Notifikasi akan muncul apabila tiba masa peringatan anda.','Notifications will appear when your reminders are due.')}</p>}
     </section>:<>
       {!items.length&&<p className="rm-empty">{t('Cipta peringatan pertama anda menggunakan templat atau tajuk sendiri.',
         'Create your first reminder from a template or use your own title.')}</p>}

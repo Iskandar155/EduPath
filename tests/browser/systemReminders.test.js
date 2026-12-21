@@ -46,7 +46,10 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   await call(key,'DELETE',null,404);
   await call(key,'PATCH',{action:'complete'},404,owner);
   await call(key,'PATCH',{action:'snooze',minutes:15},204);
-  assert.equal((await call('reminders/unread')).count,1);
+  const afterSnooze=await call('reminders/unread');
+  assert.equal(afterSnooze.count,1);
+  assert.deepEqual(afterSnooze.recent.map(n=>n.reminder.systemType),['ACADEMIC_PROFILE']);
+  const profileNote=afterSnooze.recent[0];
   const {attempt}=await call('assessments','POST',{},201);
   assert.deepEqual(await active(),['ACADEMIC_PROFILE','CAREER_ASSESSMENT']);
   const answers=Object.fromEntries(V2_QUESTIONS.map(q=>[q.id,q.field==='COMPUTING'?5:1]));
@@ -58,6 +61,11 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   assert.equal(subjects.length,3);
   for(const {id:subjectId} of subjects)await call('academic-results','POST',{subjectId,grade:'A'},201);
   assert.deepEqual(await active(),['GENERATE_ROADMAP']);
+  const afterProfile=await call('reminders/unread');
+  assert.deepEqual(afterProfile.recent.map(n=>n.reminder.systemType),['GENERATE_ROADMAP']);
+  assert.equal(afterProfile.count,1);
+  assert.equal((await list()).find(r=>r.id===profileNote.reminder.id).notification.id,profileNote.id);
+  await call('reminders/notifications/'+profileNote.id,'DELETE',null,404,owner);
   const generate=mode=>call('course-recommendations/generate','POST',{format:'unified-v1',
     request:{mode,...(mode==='CUSTOM'?{selectedField:'COMPUTING'}:{})}});
   assert.ok((await generate('ASSESSMENT')).snapshot.revision);
@@ -78,6 +86,7 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   assert.deepEqual(await active(),[]);
   assert.equal((await list()).length,5);
   assert.equal((await call('reminders/unread')).count,0);
+  assert.deepEqual((await call('reminders/unread')).recent,[]);
 
   const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');
   const browser=await chromium.launch({headless:true,channel:'msedge'});
@@ -103,6 +112,10 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   await page.getByText('Unable to update. Retry').click();
   await page.getByText('Unable to update. Retry').waitFor({state:'detached'});
   await page.keyboard.press('Escape');
+  await page.getByRole('link',{name:'Notification history'}).click();
+  const history=page.getByRole('article',{name:'Complete Your Academic Profile'});
+  await history.getByText('Completed',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Reminders',exact:true}).click();
   const first=await call('reminders','POST',fields);
   await call('reminders','POST',{...fields,title:'Second task'});
   await Promise.all(pages.map(refresh));
@@ -129,6 +142,18 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   await winner.waitForURL('**/reminders?id='+first.id);
   assert.equal((await call('reminders/unread')).count,0);
   assert.ok((await list()).some(r=>r.title==='Second task'&&!r.notification));
+  // A read task remains actionable. Completion in one tab retires the item
+  // from the other tab's already-open bell without reopening or polling.
+  await bell(loser).click();
+  const otherPanel=loser.locator('.nt-panel');
+  await otherPanel.getByText(fields.title,{exact:true}).waitFor();
+  await otherPanel.getByText(/^Read ·/).waitFor();
+  const personal=winner.getByRole('article',{name:fields.title,exact:true});
+  await personal.getByRole('button',{name:'Mark completed'}).click();
+  await otherPanel.getByText('No notifications yet').waitFor({timeout:5000});
+  await loser.keyboard.press('Escape');
+  await loser.getByRole('link',{name:'Notification history'}).click();
+  await loser.getByRole('article',{name:fields.title,exact:true}).getByText('Completed',{exact:true}).waitFor();
   await loser.close();
   await winner.getByRole('button',{name:'BM',exact:true}).click();
   await call('academic-results/'+subjects[0].id,'DELETE',undefined,200);

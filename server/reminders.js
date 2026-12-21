@@ -23,6 +23,11 @@ function present({systemKey,...row}){
   return {...row,systemType:systemKey?.split(':')[0]??null};
 }
 
+// Filter before the recent limit. Read status affects the badge, not actionability.
+function activeNotifications(userId,now){
+  return {reminder:{userId,enabled:true,completedAt:null,dueAt:{lte:now}}};
+}
+
 // Claim and insert in one transaction. Deleting the inbox item never
 // clears the claim. A concurrent edit must still match the same dueAt.
 export async function processDue(db,now=new Date(),userId){
@@ -85,8 +90,9 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
 
   route('get','/unread',async userId=>{
     await sync(userId);
-    await processDue(db,new Date(),userId);
-    const where={reminder:{userId}};
+    const now=new Date();
+    await processDue(db,now,userId);
+    const where=activeNotifications(userId,now);
     const [count,recent]=await db.$transaction([
       db.reminderNotification.count({where:{...where,readAt:null}}),
       db.reminderNotification.findMany({where,orderBy:{id:'desc'},take:20,
@@ -141,7 +147,8 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
   });
 
   route('patch','/notifications/read-all',async userId=>{
-    await db.reminderNotification.updateMany({where:{reminder:{userId},readAt:null},data:{readAt:new Date()}});
+    const now=new Date();
+    await db.reminderNotification.updateMany({where:{...activeNotifications(userId,now),readAt:null},data:{readAt:now}});
   });
   route('patch','/notifications/:id/read',async(userId,req)=>{
     const where={id:id.parse(req.params.id),reminder:{userId}};

@@ -1,3 +1,5 @@
+import {refreshReminders} from './reminderEvents.js';
+
 // Relative requests work through both Vite's development proxy and the Laragon Nginx proxy.
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
 const API_URL = configuredApiUrl ? configuredApiUrl.replace(/\/$/, '') : '/api';
@@ -10,7 +12,7 @@ export async function api(path, { token, method = 'GET', body, formData = false 
     body: body ? (formData ? body : JSON.stringify(body)) : undefined
   }); } catch { throw new Error('Cannot reach EduPath. Check your connection and that the frontend and API are running.'); }
   if(response.ok&&method!=='GET'&&/^\/student\/(academic-results(?:\/|$)|assessments\/[^/]+\/submit$|course-recommendations\/(generate|save)$|roadmaps$)/.test(path)){
-    window.dispatchEvent(new Event('edupath-reminder-change'));
+    refreshReminders();
   }
   if (response.status === 204) return null;
   const type = response.headers.get('content-type') || '';

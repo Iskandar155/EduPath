@@ -20,6 +20,14 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
   skip: process.env.RUN_EDUPATH_PHASE4F !== 'true', timeout: 360000
 }, async t => {
   t.after(modelFlags());
+  // This regression exercises the six-stage compatibility view. Current
+  // student navigation and the automatic catalogue model are covered separately.
+  const previousLegacy=process.env.EDUPATH_LEGACY_PREVIEW_RANKING;
+  process.env.EDUPATH_LEGACY_PREVIEW_RANKING='true';
+  t.after(()=>{
+    if(previousLegacy===undefined)delete process.env.EDUPATH_LEGACY_PREVIEW_RANKING;
+    else process.env.EDUPATH_LEGACY_PREVIEW_RANKING=previousLegacy;
+  });
   const prisma = new PrismaClient(), rollback = new Error('EXPECTED_SYNTHETIC_ROLLBACK');
   const output = 'docs/phase4f'; mkdirSync(output, { recursive: true });
   const report = { fixture: 'SYNTHETIC_ACCOUNTS_MYSQL_ROLLBACK_ONLY', checks: [], durableCommitTested: false, independentConnectionConcurrencyTested: false };
@@ -93,7 +101,10 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
         const errors = []; page.on('pageerror', e => errors.push(e.message));
         await page.addInitScript(value => { sessionStorage.setItem('edupath-token', value); localStorage.setItem('edupath-assessment-language', 'en'); }, token);
         const origin = `http://127.0.0.1:${web.address().port}`;
-        await page.goto(origin + '/student/career-assessment');
+        await page.goto(origin + '/student/career-assessment',{timeout:90000});
+        const careerAlert=(await request('/student/reminders/unread')).recent
+          .find(n=>n.reminder.systemType==='CAREER_ASSESSMENT');
+        assert.ok(careerAlert);
         await page.getByRole('button', { name: 'Start Career Assessment', exact: true }).click();
         for (let i = 0; i < 15; i++) {
           await page.locator(`[data-v2-question="V2_Q${i + 1}"]`).waitFor();
@@ -107,6 +118,9 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
         await page.getByRole('button', { name: 'Submit Assessment', exact: true }).click();
         await page.getByRole('heading', { name: 'Career Interest Results', exact: true }).waitFor();
         assert.equal(await page.locator('[data-interest-field]').count(), 5);
+        assert.ok(!(await request('/student/reminders/unread')).recent.some(n=>n.id===careerAlert.id));
+        assert.ok((await request('/student/reminders')).reminders
+          .some(r=>r.completedAt&&r.notification?.id===careerAlert.id));
         await page.reload(); await page.getByRole('heading', { name: 'Career Interest Results', exact: true }).waitFor();
         assert.doesNotMatch(await page.locator('body').innerText(), /\bV[12]\b/);
         const assessmentRequest = { mode: 'ASSESSMENT', experimentalRanking: true };
@@ -118,9 +132,9 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
         report.checks.push('Browser submits all 15 questions; five results; completed page refresh; academic grades do not override interest');
 
         // Use the real student UI to select Data Engineering and its exact campus.
-        await page.goto(origin + '/student/roadmap?workflow=course&mode=ASSESSMENT');
-        await page.getByRole('checkbox', { name: /Try experimental/ }).check();
+        await page.goto(origin + '/student/course-preview?mode=ASSESSMENT');
         await page.getByRole('heading', { name: 'Experimental recommendations (3/3)', exact: true }).waitFor();
+        assert.equal(await page.getByRole('checkbox', { name: /Try experimental/ }).count(),0);
         const card = page.locator('.cp-card').filter({ hasText: 'UT6481002' }).first();
         await card.getByRole('button', { name: 'Select this suggested offering', exact: true }).click();
         const generated = page.waitForResponse(r => r.url().endsWith('/generate'));

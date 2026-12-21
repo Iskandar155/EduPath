@@ -6,7 +6,8 @@ import {useEducationLanguage} from './useEducationLanguage';
 import {api} from './api';
 import {reminderZone} from '../shared/reminders.js';
 import {reminderContent} from '../shared/systemReminders.js';
-import {refreshEvent,useRefresh} from './useReminderRefresh';
+import {useRefresh} from './useReminderRefresh';
+import {refreshReminders} from './reminderEvents';
 import {claimToasts} from './toastClaim';
 import './notifications.css';
 
@@ -95,7 +96,7 @@ function NotificationCenter({userId,token}){
     setBusy(true);
     try{
       if(path)await api(base+'/notifications/'+path,{method,token});
-      window.dispatchEvent(new Event(refreshEvent));
+      refreshReminders();
       if(to){setShown(false);navigate(to);}
     }catch{setFailed(true);}
     finally{setBusy(false);}

@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
+import {refreshEvent} from './reminderEvents';
 
-export const refreshEvent='edupath-reminder-change';
 export function useRefresh(load){
   useEffect(()=>{
     const reload=()=>{if(!document.hidden)load();};

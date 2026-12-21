@@ -16,8 +16,13 @@ test('live catalogue: Prisma Date evidence -> authenticated preview -> real mode
   skip: process.env.RUN_EDUPATH_LIVE_CATALOGUE_TESTS !== 'true', timeout: 120000
 }, async t => {
   t.after(modelFlags()); const prisma = new PrismaClient(); t.after(() => prisma.$disconnect());
-  const f = fiveFieldFixture(), reads = [], db = {
+  const f = fiveFieldFixture(), reads = [], activityOwners = [], db = {
     user: f.db.user, academicResult: f.db.academicResult, assessmentAttempt: f.db.assessmentAttempt,
+    // The synthetic student does not exist in the live database. Keep the
+    // reminder hook's owner check entirely in memory, never lock a live row.
+    $transaction: async operation => operation({
+      $queryRaw: async (_sql, ownerId) => { activityOwners.push(ownerId); return []; }
+    }),
     programmeOffering: { findMany: async args => { reads.push('programmeOffering.findMany'); return prisma.programmeOffering.findMany(args); } }
   };
   const secret = 'synthetic-live-catalogue-check-only', dir = mkdtempSync(join(tmpdir(), 'edupath-live-pilot-'));
@@ -51,6 +56,7 @@ test('live catalogue: Prisma Date evidence -> authenticated preview -> real mode
     }
   }
   assert.ok(reads.length > 0);
+  assert.deepEqual(activityOwners, fields.map(()=>101), 'Only generation checks the synthetic reminder owner');
   writeFileSync('docs/course-recommendation-phase4e/live-predictions.json', JSON.stringify({
     testedAt: new Date().toISOString(), status: 'PASS', catalogue: 'LIVE_PRISMA_MYSQL',
     studentEvidence: 'SYNTHETIC_FIXTURE_NOT_ACTUAL_STUDENT', databaseMutations: 0,

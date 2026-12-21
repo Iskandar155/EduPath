@@ -14,3 +14,11 @@ export function reminderGroup(reminder,now){
   if(new Date(reminder.dueAt)<now)return 'overdue';
   return localMinute(reminder.dueAt).slice(0,10)===localMinute(now).slice(0,10)?'today':'upcoming';
 }
+
+// Use the API's clock, not the browser clock. Read pending tasks stay active.
+export function notificationGroup(reminder,now){
+  if(!reminder.notification)return null;
+  if(reminder.completedAt)return 'history';
+  if(reminder.enabled&&new Date(reminder.dueAt)<=now)return 'active';
+  return null;
+}
