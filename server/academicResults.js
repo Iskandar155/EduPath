@@ -35,7 +35,7 @@ export function academicFreshness(recommendation, results) {
   return { recommendationNeedsRegeneration: changed, academicWarning: changed ? 'Your saved subjects or grades have changed. Regenerate your recommendation to use the latest results. Your previous recommendation history is preserved.' : null };
 }
 
-export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute) {
+export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute, activity) {
   const guards = [authenticate, allow('STUDENT')];
   async function view(userId) {
     const [catalogue, rows, recommendation] = await Promise.all([
@@ -85,6 +85,7 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
         throw error;
       }
     }
+    await activity?.(req.user.id);
     res.status(201).json({ ...await view(req.user.id), message: 'Subject and grade added successfully.' });
   }));
   app.put('/api/student/academic-results', ...guards, asyncRoute(async (req, res) => {
@@ -99,11 +100,13 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
         if (!updated.count) throw fail(409, 'A subject is no longer in your results. Reload the page before saving.');
       }
     });
+    await activity?.(req.user.id);
     res.json({ ...await view(req.user.id), message: 'Academic results saved successfully.' });
   }));
   app.delete('/api/student/academic-results/:subjectId', ...guards, asyncRoute(async (req, res) => {
     const removed = await prisma.academicResult.deleteMany({ where: { userId: req.user.id, subjectId: idSchema.parse(req.params.subjectId) } });
     if (!removed.count) throw fail(404, 'Subject not found in your academic results.');
+    await activity?.(req.user.id);
     res.json({ ...await view(req.user.id), message: 'Subject removed from your results. The subject catalogue and other students are unchanged.' });
   }));
 }

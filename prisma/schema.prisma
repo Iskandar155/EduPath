@@ -25,6 +25,7 @@ model User {
   recommendations Recommendation[]
   favorites       Favorite[]
   reminders       Reminder[]
+  reminderState   Json?
   reports         Report[]        @relation("GeneratedReports")
 }
 
@@ -38,10 +39,13 @@ model Reminder {
   enabled      Boolean                @default(true)
   completedAt  DateTime?
   notifiedAt   DateTime?
+  systemKey    String?                @db.VarChar(100)
+  templateKey  String?                @db.VarChar(24)
   user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
   notification ReminderNotification?
 
   @@index([userId, dueAt])
+  @@unique([userId, systemKey])
   @@index([enabled, completedAt, notifiedAt, dueAt])
 }
 

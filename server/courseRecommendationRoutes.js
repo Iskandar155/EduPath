@@ -6,7 +6,7 @@ import {expandedEnabled} from './roadmapCandidates.js';
 
 export const coursePreviewEnabled = (env = process.env) => env.COURSE_RECOMMENDATION_PREVIEW_ENABLED === 'true';
 
-export function registerCourseRecommendationRoutes(app, db, authenticate, allow, asyncRoute, { enabled = coursePreviewEnabled() } = {}) {
+export function registerCourseRecommendationRoutes(app, db, authenticate, allow, asyncRoute, { enabled = coursePreviewEnabled(), activity } = {}) {
   for (const [path, operation] of [['generate', generateCourseRoadmap], ['save', saveCourseRoadmap]]) {
     app.post('/api/student/course-recommendations/' + path, authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
       res.set('Cache-Control', 'private, no-store');
@@ -15,6 +15,10 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
         const run = req.body?.format==='unified-v1'
           ? (path==='save'?saveUnifiedRoadmap:generateUnifiedRoadmap) : operation;
         const result = await run(db, req.user.id, req.body);
+        const snapshot=result.snapshot??result;
+        if(path==='generate'&&snapshot.revision&&snapshot.academicEvidence?.results)
+          await activity?.(req.user.id,snapshot);
+        if(path==='save'&&!result.reused)await activity?.(req.user.id);
         if(req.body?.format==='unified-v1')return res.status(path==='save'&&!result.reused?201:200).json(result);
         res.status(path === 'save' && !result.reused ? 201 : 200).json(path === 'generate' ? { snapshot: result } : result);
       } catch (error) {

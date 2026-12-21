@@ -24,11 +24,12 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   const { chromium } = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
   const f = fiveFieldFixture(), saved = [], secret = 'synthetic-browser-test-only', dir = mkdtempSync(join(tmpdir(), 'edupath-4e-browser-'));
   const db = { user: f.db.user, academicResult: f.db.academicResult, assessmentAttempt: f.db.assessmentAttempt, programmeOffering: f.db.programmeOffering,
-    reminder:{findMany:async()=>[]},reminderNotification:{count:async()=>0},
-    $queryRaw: async () => [{ id: 101 }], recommendation: {
+    reminder:{findMany:async()=>[]},reminderNotification:{count:async()=>0,findMany:async()=>[]},
+    // No persisted student activity in this isolated ranking fixture.
+    $queryRaw: async sql => sql[0].includes('SELECT id FROM User')&&sql.join('').includes('status=')?[]:[{ id: 101 }], recommendation: {
       findFirst: async ({ where }) => saved.find(r => r.userId === where.userId && (where.id ? r.id === where.id : r.decisionTrace.courseSaveKey === where.decisionTrace.equals)),
       create: async ({ data }) => { const row = { id: saved.length + 1, createdAt: new Date(), ...structuredClone(data) }; saved.push(row); return row; } } };
-  let queue = Promise.resolve(); db.$transaction = fn => { const r = queue.then(() => fn(db)); queue = r.catch(() => {}); return r; };
+  let queue = Promise.resolve(); db.$transaction = fn => { const r = queue.then(() => Array.isArray(fn)?Promise.all(fn):fn(db)); queue = r.catch(() => {}); return r; };
   const app = express();
   // Legacy data not part of this fixture; its normal navigation still exposes the new entry link.
   app.get(['/api/student/roadmaps', '/api/student/roadmaps/current'], (_req, res) => res.status(503).json({ message: 'Legacy data unavailable in isolated course-workflow fixture.' }));

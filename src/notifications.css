@@ -1,0 +1,41 @@
+.nt-root {position:relative;flex:none}
+.nt-panel,.nt-toast {
+  width:min(390px,calc(100vw - 24px));background:white;border:1px solid #d9e6f1;
+  box-shadow:0 16px 48px #15365226;border-radius:18px;color:#183851;
+  font-size:14px;line-height:1.45;overflow-wrap:anywhere;text-align:left;z-index:20
+}
+.nt-panel {position:absolute;top:calc(100% + 14px);right:-25px;display:flex;flex-direction:column;max-height:min(610px,calc(100dvh - 98px));overflow:hidden}
+.nt-row {display:flex;align-items:center;gap:7px;color:#186177;font-size:12px;font-weight:650}
+.nt-panel>.nt-row {padding:11px 15px;border-bottom:1px solid #e2ebf3}
+.nt-row strong {font-size:16px;color:#163959}
+.nt-root :is(.nt-panel,.nt-toast) button,.nt-panel a,.rm-actions a {
+  border:0;background:transparent;color:#1259a3;display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:12px;gap:5px;padding:7px;min-height:35px;min-width:35px;
+  cursor:pointer;text-decoration:none;border-radius:9px
+}
+.nt-row button {margin-left:auto}
+.nt-panel>a {border-top:1px solid #e2ebf3;border-radius:0;padding:14px;font-size:14px}
+.nt-list {overflow-y:auto;overscroll-behavior:contain}
+.nt-list p {text-align:center;padding:22px;color:#506580}
+.nt-item {display:grid;grid-template-columns:22px minmax(0,1fr) 36px;gap:6px;padding:12px 10px 12px 16px;align-items:start}
+.nt-item+.nt-item {border-top:1px solid #e6edf4}
+.nt-item.new {background:#f0f7ff;box-shadow:inset 3px 0 #1471ca}
+.nt-item>svg {margin-top:7px;color:#08766e}
+.nt-root .nt-panel button.nt-open {display:grid;text-align:left;justify-content:stretch;padding:4px;font-weight:400;color:#486178}
+.nt-open small,.nt-toast time {font-size:11px;color:#506580;font-weight:500}
+.nt-item.new small {color:#1159a7;font-weight:650}
+.nt-open strong,.nt-toast strong {font-size:14px;color:#123757}
+.nt-open span,.nt-toast p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.nt-root :is(.nt-panel,.nt-toast) button:hover,.nt-panel a:hover,.rm-actions a:hover {background:#e0effd}
+.nt-root :is(button,a):focus-visible {outline:3px solid #147f96;outline-offset:-2px}
+.nt-toast {position:fixed;right:22px;top:80px;padding:9px 16px;border-left:4px solid #09897d;animation:nt-appear .18s ease-out}
+.nt-toast p {margin:4px 0;color:#485f74;font-size:13px}
+.nt-toast.closing {animation:nt-appear .18s ease-in reverse forwards}
+@keyframes nt-appear {from{transform:translateY(-12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:680px){
+  .nt-panel,.nt-toast {position:fixed;right:12px;top:74px}
+  .nt-panel {max-height:calc(100dvh - 90px)}
+  .nt-toast {top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+  .nt-toast strong {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.nt-toast,.nt-toast.closing {animation:none}}

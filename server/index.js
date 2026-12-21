@@ -30,6 +30,7 @@ import {registerReportRoutes} from './reportRoutes.js';
 import {studentDashboard, completedAssessmentWhere} from './studentDashboard.js';
 
 import {registerReminders,startReminderWorker} from './reminders.js';
+import {syncSystemReminders} from './systemReminders.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp(prisma, { jwtSecret = process.env.JWT_SECRET, uploadsDir = path.join(__dirname, 'uploads'), courseRecommendationPreviewEnabled = coursePreviewEnabled() } = {}) {
@@ -112,11 +113,17 @@ app.post('/api/student/profile/photo', authenticate, allow('STUDENT'), upload.si
   res.json({ user: safeUser(user), message: 'Profile picture updated.' });
 }));
 
-registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute);
-registerAssessmentRoutes(app, prisma, authenticate, allow, asyncRoute);
+const syncReminders=(userId,snapshot)=>syncSystemReminders(prisma,userId,snapshot);
+// A reminder outage must not turn a committed grade/assessment change into a failed submission.
+async function activity(userId,snapshot){
+  try{await syncReminders(userId,snapshot);}
+  catch(error){console.error('Reminder activity unavailable:',error.code||error.name);}
+}
+registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
+registerAssessmentRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
 registerCatalogueRoutes(app, prisma, authenticate, allow, asyncRoute);
-registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute);
-registerCourseRecommendationRoutes(app, prisma, authenticate, allow, asyncRoute, { enabled: courseRecommendationPreviewEnabled });
+registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
+registerCourseRecommendationRoutes(app, prisma, authenticate, allow, asyncRoute, { enabled: courseRecommendationPreviewEnabled, activity });
 
 // Retired question bank is retained in MySQL for historical compatibility only.
 const retiredAssessment=(_req,res)=>res.status(410).json({code:'ASSESSMENT_RETIRED',message:'Open Career Assessment to use the current questions.'});
@@ -318,7 +325,7 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
 }));
 
 registerReportRoutes(app,prisma,authenticate,allow,asyncRoute);
-registerReminders(app,prisma,authenticate,allow,asyncRoute);
+registerReminders(app,prisma,authenticate,allow,asyncRoute,syncReminders);
 
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
 app.use((err, _req, res, _next) => {

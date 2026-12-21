@@ -1,19 +1,28 @@
 import {useEffect,useRef,useState,useCallback} from 'react';
-import {Link,useSearchParams} from 'react-router-dom';
+import {Link,useNavigate,useSearchParams} from 'react-router-dom';
 import {AlarmClock,Bell,CalendarDays,Check,CheckCheck,ChevronRight,Clock3,Pencil,Plus,Trash2} from 'lucide-react';
 import {useAuth} from './auth';
 import {api} from './api';
 import {useEducationLanguage} from './useEducationLanguage';
 import AccessibleDialog from './AccessibleDialog';
 import {categories,localMinute,reminderGroup,reminderZone} from '../shared/reminders.js';
+import {reminderContent} from '../shared/systemReminders.js';
+import {useRefresh,refreshEvent} from './useReminderRefresh';
+export {default as ReminderBell} from './NotificationBell';
 import './reminders.css';
 
 const base='/student/reminders';
 const alerts=base+'?tab=notifications';
 const groups={
+  suggested:['Cadangan EduPath','Suggested by EduPath'],
   overdue:['Tertunggak','Overdue'],today:['Hari ini','Due today'],upcoming:['Akan datang','Upcoming'],
   completed:['Selesai','Completed'],disabled:['Dimatikan','Disabled']
 };
+function groupFor(row,now){
+  // A system suggestion has a delivery time, not a missed academic deadline.
+  if(row.systemType&&!row.completedAt&&new Date(row.dueAt)<=now)return 'suggested';
+  return reminderGroup(row,now);
+}
 const categoryLabels={
   ACADEMIC:['Akademik','Academics'],ROADMAP:['Peta laluan','Roadmap'],REQUIREMENTS:['Syarat','Requirements'],
   PREPARATION:['Persediaan','Preparation'],CAREER:['Kerjaya','Career'],OTHER:['Lain-lain','Other']
@@ -26,42 +35,6 @@ const templates=[
   ['CAREER',['Semak matlamat kerjaya','Review Career Goals'],['Bandingkan minat saya dengan matlamat kerjaya.','Compare my interests with my career goals.']]
 ];
 const empty={title:'',description:'',category:'OTHER',date:'',time:'',enabled:true};
-const refreshEvent='edupath-reminder-change';
-
-function useRefresh(load){
-  useEffect(()=>{
-    const reload=()=>{if(!document.hidden)load();};
-    reload();
-    const timer=setInterval(reload,30000);
-    document.addEventListener('visibilitychange',reload);
-    window.addEventListener(refreshEvent,reload);
-    return ()=>{
-      clearInterval(timer);
-      document.removeEventListener('visibilitychange',reload);
-      window.removeEventListener(refreshEvent,reload);
-    };
-  },[load]);
-}
-
-export function ReminderBell(){
-  const {token}=useAuth();
-  const [lang]=useEducationLanguage();
-  const [count,setCount]=useState(null);
-  const serial=useRef(0);
-  const load=useCallback(async()=>{
-    const version=++serial.current;
-    try{
-      const result=await api(base+'/unread',{token});
-      if(version===serial.current)setCount(result.count);
-    }catch{if(version===serial.current)setCount(null);}
-  },[token]);
-  useRefresh(load);
-  const label=lang==='bm'?'Notifikasi':'Notifications';
-  return <Link to={alerts} className="icon-button bell rm-bell" title={label}
-    aria-label={count==null?label:label+' · '+count+(lang==='bm'?' belum dibaca':' unread')}>
-    <Bell size={23}/>{count>0&&<b>{count>99?'99+':count}</b>}
-  </Link>;
-}
 
 function Editor({item,t,close,save,busy,error}){
   const [form,setForm]=useState(()=>{
@@ -80,7 +53,7 @@ function Editor({item,t,close,save,busy,error}){
   }
   return <AccessibleDialog className="rm-dialog" title={item.id?t('Edit peringatan','Edit reminder'):t('Cipta peringatan','Create reminder')}
     closeLabel={t('Tutup','Close')} onClose={close}>
-    <form onSubmit={e=>{e.preventDefault();save(item.id?'/'+item.id:'',item.id?'PUT':'POST',form);}}>
+    <form onSubmit={e=>{e.preventDefault();save(item.id?'/'+item.id:'',item.id?'PUT':'POST',template?{...form,templateKey:template}:form);}}>
       {!item.id&&<label>{t('Templat','Template')}
         <select value={template} onChange={e=>preset(e.target.value)}>
           <option value="">{t('Peringatan sendiri','Custom reminder')}</option>
@@ -109,6 +82,7 @@ export default function Reminders(){
   const {token}=useAuth();
   const [lang,setLang]=useEducationLanguage();
   const t=(bm,en)=>lang==='bm'?bm:en;
+  const navigate=useNavigate();
   const [params,setParams]=useSearchParams();
   const inbox=params.get('tab')==='notifications';
   const selected=params.get('id');
@@ -126,7 +100,7 @@ export default function Reminders(){
     }catch{if(version===serial.current)setFailed(true);}
   },[token]);
   useRefresh(load);
-  const items=data?.reminders||[];
+  const items=(data?.reminders||[]).map(row=>reminderContent(row,t));
   const now=new Date(data?.now);
   const messages=items.filter(r=>r.notification).sort((a,b)=>b.notification.id-a.notification.id);
   const unread=messages.filter(r=>!r.notification.readAt).length;
@@ -139,14 +113,14 @@ export default function Reminders(){
       el?.scrollIntoView({block:'center'});
     }
   },[target,inbox]);
-  async function save(path,method='PATCH',body,openId){
+  async function save(path,method='PATCH',body,destination){
     if(busy)return;
     setBusy(true);setError('');
     try{
       await api(base+path,{token,method,body});
       setEdit(null);
       window.dispatchEvent(new Event(refreshEvent));
-      if(openId)setParams({id:String(openId)});
+      if(destination)navigate(destination);
     }catch(e){
       setError(e.status===422?t('Semak butiran, tarikh dan masa.','Check the details, date and time.'):
         t('Perubahan tidak dapat disimpan. Sila cuba lagi.','Could not save your change. Please try again.'));
@@ -155,34 +129,38 @@ export default function Reminders(){
   }
 
   function card(r){
-    const key=reminderGroup(r,now),note=r.notification;
+    const key=groupFor(r,now),note=r.notification;
     const path='/'+r.id;
     const command=body=>save(path,'PATCH',body);
     const notificationPath='/notifications/'+note?.id;
     const isUnread=inbox&&!note.readAt;
     return <article key={r.id} id={'rm-'+r.id} tabIndex={-1}
       className={'rm-card '+key+(isUnread?' unread':'')} aria-label={r.title}>
-      <div className="rm-meta"><span>{t(...categoryLabels[r.category])}</span>
-        <span className="rm-tag">{inbox?(isUnread?t('Belum dibaca','Unread'):t('Dibaca','Read')):t(...groups[key])}</span>
+      <div className="rm-meta"><span>{r.systemType?t('Sistem','System'):r.templateKey?t('Templat','Predefined'):t('Sendiri','Custom')} · {t(...categoryLabels[r.category])}</span>
+        <span className="rm-tag">{inbox?(isUnread?t('Belum dibaca','Unread'):t('Dibaca','Read')):
+          key==='suggested'?t('Aktif','Active'):t(...groups[key])}</span>
       </div>
       <h3>{r.title}</h3><p>{r.description}</p>
-      <time dateTime={r.dueAt}><Clock3 size={15}/>{dateFormat.format(new Date(r.dueAt))}</time>
+      <time dateTime={inbox?note.createdAt:r.dueAt}><Clock3 size={15}/>{dateFormat.format(new Date(inbox?note.createdAt:r.dueAt))}</time>
       <div className="rm-actions">
-        {inbox?<><button disabled={busy} onClick={()=>isUnread?save(notificationPath+'/read','PATCH',undefined,r.id):setParams({id:String(r.id)})}>
+        {inbox?<><button disabled={busy} onClick={()=>isUnread?save(notificationPath+'/read','PATCH',undefined,r.to):navigate(r.to)}>
           {t('Buka peringatan','Open reminder')}<ChevronRight/></button>
           {isUnread&&<button disabled={busy} onClick={()=>save(notificationPath+'/read')}><Check/>{t('Tandakan dibaca','Mark as read')}</button>}
           <button className="rm-remove" disabled={busy} onClick={()=>save(notificationPath,'DELETE')}><Trash2/>{t('Padam notifikasi','Delete notification')}</button>
         </>:<>
+          {r.systemType&&<Link to={r.to}>{t('Buka','Open')}<ChevronRight/></Link>}
           {!r.completedAt&&<>
             <button disabled={busy} onClick={()=>command({action:'complete'})}><Check/>{t('Tandakan selesai','Mark completed')}</button>
             {r.enabled&&new Date(r.dueAt)<=now&&<button disabled={busy} onClick={()=>command({action:'snooze',minutes:15})}>
               <AlarmClock/>{t('Tunda 15 minit','Snooze 15 min')}</button>}
-            <button disabled={busy} onClick={()=>{setError('');setEdit(r);}}><Pencil/>{t('Edit','Edit')}</button>
-            <button disabled={busy} onClick={()=>command({action:'enable',enabled:!r.enabled})}>{r.enabled?t('Matikan','Disable'):t('Aktifkan','Enable')}</button>
+            {!r.systemType&&<>
+              <button disabled={busy} onClick={()=>{setError('');setEdit(r);}}><Pencil/>{t('Edit','Edit')}</button>
+              <button disabled={busy} onClick={()=>command({action:'enable',enabled:!r.enabled})}>{r.enabled?t('Matikan','Disable'):t('Aktifkan','Enable')}</button>
+            </>}
           </>}
-          <button disabled={busy} className="rm-remove" onClick={()=>{
+          {!r.systemType&&<button disabled={busy} className="rm-remove" onClick={()=>{
             if(window.confirm(t('Padam peringatan dan notifikasinya?','Delete this reminder and its notification?')))save(path,'DELETE');
-          }}><Trash2/>{t('Padam','Delete')}</button>
+          }}><Trash2/>{t('Padam','Delete')}</button>}
         </>}
       </div>
     </article>;
@@ -213,7 +191,7 @@ export default function Reminders(){
       {!items.length&&<p className="rm-empty">{t('Cipta peringatan pertama anda menggunakan templat atau tajuk sendiri.',
         'Create your first reminder from a template or use your own title.')}</p>}
       {Object.entries(groups).map(([key,label])=>{
-        const rows=items.filter(r=>reminderGroup(r,now)===key);
+        const rows=items.filter(r=>groupFor(r,now)===key);
         return rows.length>0&&<section key={key}>
           <h2>{t(...label)} <small>{rows.length}</small></h2>
           <div className="rm-grid">{rows.map(card)}</div>

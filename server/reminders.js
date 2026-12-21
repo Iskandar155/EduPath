@@ -2,18 +2,26 @@ import {z} from 'zod';
 import {categories,localMinute} from '../shared/reminders.js';
 
 const id=z.coerce.number().int().positive().max(2147483647);
-export const reminderInput=z.object({
+const fields=z.object({
   title:z.string().trim().min(1).max(120),description:z.string().trim().min(1).max(1000),
   category:z.enum(categories),enabled:z.boolean(),
   date:z.string().date().regex(/^20\d{2}-/),time:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
-}).strict().transform(({date,time,...fields},ctx)=>{
+}).strict();
+function schedule({date,time,...fields},ctx){
   const dueAt=new Date(date+'T'+time+':00+08:00');
   if(!Number.isFinite(+dueAt)||localMinute(dueAt)!==date+' '+time){
     ctx.addIssue({code:'custom',message:'Invalid Malaysian date or time.'});
     return z.NEVER;
   }
   return {...fields,dueAt};
-});
+}
+export const reminderInput=fields.transform(schedule);
+const createInput=fields.extend({templateKey:z.enum(categories.filter(k=>k!=='OTHER')).optional()}).transform(schedule);
+
+const summary={id:true,title:true,description:true,category:true,systemKey:true,templateKey:true};
+function present({systemKey,...row}){
+  return {...row,systemType:systemKey?.split(':')[0]??null};
+}
 
 // Claim and insert in one transaction. Deleting the inbox item never
 // clears the claim. A concurrent edit must still match the same dueAt.
@@ -54,7 +62,7 @@ function notFound(){
   throw Object.assign(new Error('Record not found.'),{status:404});
 }
 
-export function registerReminders(app,db,authenticate,allow,asyncRoute){
+export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
   const base='/api/student/reminders';
   function route(method,path,fn){
     app[method](base+path,authenticate,allow('STUDENT'),asyncRoute(async(req,res)=>{
@@ -66,21 +74,29 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute){
   }
 
   route('get','',async userId=>{
+    await sync(userId);
     const now=new Date();
     await processDue(db,now,userId);
     const reminders=await db.reminder.findMany({where:{userId},orderBy:[{dueAt:'asc'},{id:'asc'}],
-      select:{id:true,title:true,description:true,dueAt:true,completedAt:true,category:true,enabled:true,
+      select:{...summary,dueAt:true,completedAt:true,enabled:true,
         notification:{select:{id:true,createdAt:true,readAt:true}}}});
-    return {now,reminders};
+    return {now,reminders:reminders.map(present)};
   });
 
   route('get','/unread',async userId=>{
+    await sync(userId);
     await processDue(db,new Date(),userId);
-    return {count:await db.reminderNotification.count({where:{reminder:{userId},readAt:null}})};
+    const where={reminder:{userId}};
+    const [count,recent]=await db.$transaction([
+      db.reminderNotification.count({where:{...where,readAt:null}}),
+      db.reminderNotification.findMany({where,orderBy:{id:'desc'},take:20,
+        select:{id:true,createdAt:true,readAt:true,reminder:{select:summary}}})
+    ]);
+    return {count,recent:recent.map(n=>({...n,reminder:present(n.reminder)}))};
   });
 
   route('post','',async(userId,req)=>db.reminder.create({
-    data:{userId,...reminderInput.parse(req.body)},select:{id:true}
+    data:{userId,...createInput.parse(req.body)},select:{id:true}
   }));
 
   const action=z.discriminatedUnion('action',[
@@ -95,6 +111,8 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute){
     return db.$transaction(async tx=>{
       const row=await tx.reminder.findFirst({where:key});
       if(!row)notFound();
+      if(row.systemKey&&(edit||command.action==='enable'))
+        throw Object.assign(new Error('System reminder settings cannot be edited.'),{status:403});
       if(row.completedAt)throw Object.assign(new Error('Reminder already completed.'),{status:409});
       const now=new Date();
       let data=edit;
@@ -119,7 +137,7 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute){
   route('put','/:id',change);
   route('patch','/:id',change);
   route('delete','/:id',async(userId,req)=>{
-    if(!(await db.reminder.deleteMany({where:{id:id.parse(req.params.id),userId}})).count)notFound();
+    if(!(await db.reminder.deleteMany({where:{id:id.parse(req.params.id),userId,systemKey:null}})).count)notFound();
   });
 
   route('patch','/notifications/read-all',async userId=>{

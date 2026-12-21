@@ -68,7 +68,7 @@ export async function assessmentRecommendation(db, userId, attempt) {
     include: { subjectPackage: true, pathway: true, programme: { include: { university: true, pathway: true } } } });
 }
 
-export function registerAssessmentRoutes(app, db, authenticate, allow, asyncRoute) {
+export function registerAssessmentRoutes(app, db, authenticate, allow, asyncRoute, activity) {
   const base = '/api/student/assessments';
   const guards = [authenticate, allow('STUDENT')];
   const id = z.string().uuid();
@@ -154,6 +154,7 @@ export function registerAssessmentRoutes(app, db, authenticate, allow, asyncRout
       if (!changed.count) throw assessmentError('STALE_ATTEMPT', 409);
 
     });
+    await activity?.(req.user.id);
     res.json(await view(req.user.id, req.params.id));
   }));
   app.post(`${base}/:id/recommendations`, ...guards, asyncRoute(async (req, res) => {

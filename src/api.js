@@ -9,6 +9,9 @@ export async function api(path, { token, method = 'GET', body, formData = false 
     headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body && !formData ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? (formData ? body : JSON.stringify(body)) : undefined
   }); } catch { throw new Error('Cannot reach EduPath. Check your connection and that the frontend and API are running.'); }
+  if(response.ok&&method!=='GET'&&/^\/student\/(academic-results(?:\/|$)|assessments\/[^/]+\/submit$|course-recommendations\/(generate|save)$|roadmaps$)/.test(path)){
+    window.dispatchEvent(new Event('edupath-reminder-change'));
+  }
   if (response.status === 204) return null;
   const type = response.headers.get('content-type') || '';
   const data = type.includes('application/json') ? await response.json() : await response.blob();

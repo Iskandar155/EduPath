@@ -6,7 +6,7 @@ import { academicFreshness } from './academicResults.js';
 import { idSchema } from './validation.js';
 import {isActiveStudentField,historyOutsideScope} from '../shared/studentScope.js';
 
-export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute) {
+export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute,activity) {
  const guards=[authenticate,allow('STUDENT')];
  const field=z.enum(ROADMAP_FIELDS).nullable().default(null);
  const where=userId=>({userId,decisionTrace:{path:'$.roadmapVersion',equals:ROADMAP_VERSION}});
@@ -41,6 +41,7 @@ export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute) {
      inputSnapshot:{academicResults:snapshot.academics},catalogueSnapshot:{subjectPackage:plan.packages[0]??null},
      reason:'Primary field combines current interests, unchanged academic classification and recorded preparation evidence. Exploration never overrides the primary. Immutable historical snapshot.'}}});
   },{timeout:60000});
+  await activity?.(req.user.id);
   res.status(201).json({id:saved.id,roadmaps:saved.decisionTrace.roadmapSnapshot});
  }));
  app.get('/api/student/roadmaps/:id',...guards,asyncRoute(async(req,res)=>{

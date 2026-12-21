@@ -84,6 +84,15 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
   };
   const [today,time]=localMinute(new Date(Date.now()-120000)).split(' ');
   await button('Create reminder').click();
+  for(const [category,title] of [
+    ['ROADMAP','Review Education Roadmap'],['REQUIREMENTS','Check Course Requirements'],
+    ['PREPARATION','Academic Preparation'],['CAREER','Review Career Goals']
+  ]){
+    await form.getByLabel('Template').selectOption(category);
+    assert.equal(await form.getByLabel('Title').inputValue(),title);
+    assert.ok(await form.getByLabel('Description').inputValue());
+    assert.equal(await form.getByLabel('Time',{exact:true}).inputValue(),'');
+  }
   await form.getByLabel('Template').selectOption('ACADEMIC');
   assert.equal(await form.getByLabel('Title').inputValue(),'Update Academic Results');
   assert.equal(await form.getByLabel('Date',{exact:true}).inputValue(),'');
@@ -99,8 +108,31 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
   await card.waitFor();
   await card.getByText('Overdue',{exact:true}).waitFor();
   const bell=page.locator('.rm-bell');
+  const panel=page.locator('.nt-panel');
+  const toast=page.locator('.nt-toast');
+  const viewAll=()=>panel.getByRole('link',{name:'View all notifications'}).click();
+  await toast.getByText(unique,{exact:true}).waitFor();
+  await button('Close',toast).click();
+  await toast.waitFor({state:'detached'});
+  await card.getByText(/Predefined/).waitFor();
   await bell.locator('b').waitFor();
+  const before=page.url();
+  for(const width of [1440,768,390,360]){
+    await page.setViewportSize({width,height:800});
+    await bell.click();
+    await panel.getByText(unique,{exact:true}).waitFor();
+    assert.equal(page.url(),before);
+    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().left>=0&&el.getBoundingClientRect().right<=innerWidth+1));
+    await shot('panel-'+width);
+    await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+    assert.ok(await bell.evaluate(el=>document.activeElement===el));
+  }
   await bell.click();
+  await page.getByRole('heading',{name:'My Reminders'}).click();
+  await panel.waitFor({state:'detached'});
+  await bell.click();
+  await viewAll();
   await button('Mark as read',card).waitFor();
   await shot('inbox');
   await button('Mark as read',card).click();
@@ -134,7 +166,8 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
     if(width===1440||width===390)await shot('list-'+width);
   }
   await bell.click();
-  await button('Mark all as read').click();
+  await button('Mark all as read',panel).click();
+  await viewAll();
   await card.getByText('Read',{exact:true}).waitFor();
   await button('Delete notification',card).click();
   await card.waitFor({state:'detached'});
