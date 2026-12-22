@@ -1,0 +1,151 @@
+/* Wayfinding and account surfaces */
+.workspace-label{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--navy);font-size:15px}
+.workspace-label svg{color:var(--teal);width:23px}
+.app-shell .sidebar>.brand-logo{max-width:188px;margin-bottom:10px}
+.student-sidebar .student-nav-group h2{color:#506989}
+.sidebar.student-sidebar .student-menu-item.active{background:var(--navy);color:white;box-shadow:inset 5px 0 var(--gold)}
+.sidebar.student-sidebar .student-menu-item{font-size:14px;padding:9px 13px}
+.student-sidebar .student-nav-items{gap:2px}
+.student-sidebar .student-nav-group+.student-nav-group{margin-top:16px}
+.sidebar.student-sidebar .student-menu-item:focus-visible{outline:3px solid #1964ce;outline-offset:-3px}
+.sd-welcome>:not(svg){max-width:46%}
+.sd-top .sd-welcome .highlands{width:54%}
+.content .empty-state{border:2px dashed #b7cbe2;background:#fafdff;max-width:680px;margin:32px auto}
+.content .empty-state>svg{color:var(--violet)}
+.content .settings-card{border-top:5px solid var(--teal);max-width:760px}
+.personal-profile .profile-card{position:relative;isolation:isolate;overflow:hidden;padding-top:42px}
+.identity-band{position:absolute;inset:0 0 auto;background:repeating-linear-gradient(125deg,#17478a 0 24px,#1c519a 24px 26px);height:95px;z-index:-1}
+.profile-card .profile-photo{outline:5px solid white;border-radius:50%}
+.auth-page .auth-card{box-shadow:0 20px 84px #12396c1a}
+.auth-card .auth-aside{position:relative;overflow:hidden;background:#dfedff;padding-bottom:min(20vw,290px)}
+.auth-aside .highlands{width:100%;max-height:300px}
+.auth-card .auth-aside :is(h1,p,em){color:var(--navy)}
+.auth-aside .brand-logo{max-width:210px}
+
+/* Interest discovery and response scale */
+.interest-v2 .career-save-state{margin:0;min-height:0}
+.interest-v2 .discovery{background:#eeeafd;border:0;padding:clamp(20px,4vw,60px);display:flow-root;color:#342361}
+.discovery .compass{float:right;display:grid;place-items:center;width:24%;max-width:220px;aspect-ratio:1;margin-left:24px;background:#6446aa;border:9px solid #d6cafa;border-radius:50%;transform:rotate(15deg)}
+.discovery .compass svg{width:85%;height:85%;color:#ffe29d}
+.interest-v2 .discovery h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;color:#382568}
+.discovery .button{background:#553999;color:white;border-color:#553999}
+.interest-v2 .career-option.is-selected{background:#ede8ff;border-color:#553999;box-shadow:inset 0 0 0 1px #553999}
+.interest-v2 .career-option.is-selected span{color:#32205e;font-weight:700}
+.question-path{display:flex;gap:4px;justify-content:space-between;margin:14px 0}
+.question-path span{display:grid;place-items:center;flex:1;font-weight:600;color:#554878;background:#f1edff;border-radius:6px;font-size:13px;min-height:30px}
+.question-path .answered{color:white;background:var(--teal)}
+.question-path [data-current=true]{outline:3px solid var(--violet);outline-offset:1px}
+.interest-v2 [data-v2-question]{border-top:4px solid var(--violet);padding:clamp(16px,3vw,42px)}
+.interest-v2 [data-v2-question] h2{font-size:clamp(21px,2vw,28px);line-height:1.4;animation:arrive .23s ease-out}
+@keyframes arrive{from{opacity:.3;transform:translateY(5px)}}
+.interest-v2 .career-option{border-radius:14px;transition:background .16s,color .16s;cursor:pointer}
+.interest-v2 .career-option input{accent-color:#6446aa;width:20px;height:20px}
+.interest-v2 .career-option:not(.is-selected):hover{background:#f1edff;border-color:#7753c2}
+.interest-v2-result .v2-top-fields{font-size:26px}
+.interest-ladder{border-left:3px solid #c8baee;padding-left:18px}
+#assessment-history .career-history-row{border-left:3px solid var(--violet);padding-inline:16px;margin-block:14px}
+@media(min-width:961px){
+ .interest-v2 .v2-likert{grid-template-columns:repeat(5,minmax(0,1fr));margin:32px 0}
+ .interest-v2 .v2-likert label{flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 8px;overflow-wrap:anywhere}
+}
+
+/* A live subject register next to the grade editor */
+.gradebook{display:grid;grid-template-columns:minmax(200px,27%) minmax(0,1fr);align-items:start;gap:var(--space)}
+.grade-summary{background:#095e63;padding:var(--pad);border-radius:16px;color:white}
+.grade-summary h2{font-size:24px;color:white;margin:14px 0 0}
+.grade-summary dl{margin:18px 0}
+.grade-summary dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff40;padding:10px 0;overflow-wrap:anywhere}
+.grade-summary dd{font-size:18px;font-weight:700;color:#ffe9a4}
+.grade-summary small{color:#dbf5f3}
+.gradebook .result-row:hover{background:#f1faf8}
+.gradebook .academic-editor{margin:0}
+.gradebook .result-row select{font-weight:700;color:#07574e}
+.plan-archive{border-left:3px dashed #a4bcdb;margin-left:24px}
+.plan-archive .history-row{margin:12px 0 12px -25px;padding:14px;background:white;border:1px solid var(--line);border-radius:12px;gap:14px}
+.plan-archive time{background:#e3edff;color:var(--navy);font-weight:700;padding:10px;border-radius:8px;text-align:center;flex:none}
+.plan-archive .history-row>div{flex:1;overflow-wrap:anywhere}
+.favorites-grid .favorite-card{border-top:5px solid #b83a62}
+
+/* University index */
+.campus-directory,.campus-entry{min-width:0}
+.campus-directory .university-tabs button.selected{background:#e4efff;border:2px solid var(--blue)}
+.campus-directory .university-tabs button strong{font-size:16px}
+.campus-entry .uni-meta{flex-wrap:wrap}
+.campus-entry .catalogue-search-filters{padding:16px;background:#eaf2ff;border-radius:12px}
+.campus-entry .programme-sheet{border-top:4px solid var(--teal);padding:18px}
+.programme-sheet .programme-provider{font-weight:700;color:var(--teal)}
+.programme-sheet .programme-disclosure{text-align:left}
+.programme-sheet .student-programme-facts{background:#f3f7fd;padding:12px}
+.ur-dialog .cp-requirements{border-left:3px solid var(--teal);padding-left:12px}
+@media(min-width:1250px){
+ .campus-directory{display:grid;grid-template-columns:212px minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+ .campus-directory .university-tabs{display:grid;grid-template-columns:1fr;margin:0;gap:10px}
+ .campus-directory .university-tabs button{align-items:start;flex-direction:column;min-height:110px}
+ .campus-entry .university-hero{margin-top:0}
+}
+/* Planner: compact date rail and grouped controls */
+.rm-page .planner-tabs{border:0;background:white;border-radius:12px;padding:6px;gap:4px}
+.rm-page .planner-tabs a[aria-current=page]{border:0;background:var(--navy);color:white;border-radius:9px}
+.rm-page .rm-grid{grid-template-columns:1fr;gap:10px}
+.rm-page .rm-card{display:grid;grid-template-columns:82px minmax(0,1fr) minmax(190px,26%);align-items:center;gap:18px;padding:18px}
+.agenda-date{display:grid;justify-items:center;gap:8px;color:var(--navy);background:#edf4ff;padding:12px 4px;border-radius:12px;font-weight:650;font-size:14px}
+.suggested .agenda-date{color:#56349c;background:#efebff}
+.completed .agenda-date{color:#086860;background:#e4f8f4}
+.overdue .agenda-date{color:#a52742;background:#ffedf0}
+.agenda-copy{min-width:0;overflow-wrap:anywhere}
+.agenda-copy .rm-meta{justify-content:flex-start;gap:10px}
+.agenda-copy time{margin:6px 0 0}
+.rm-page .rm-card .rm-actions{justify-content:flex-end;margin:0}
+.rm-page .rm-empty{padding:26px;border:2px dashed #c7d8ea;background:#fafcff}
+.rm-dialog .rm-schedule{background:#e9f2ff;padding:14px;border-radius:12px}
+.nt-root .nt-panel>.nt-row:first-child{background:#e6effe;padding:15px}
+.nt-panel strong svg{display:inline;vertical-align:middle}
+.nt-panel .nt-item.new{border-left:4px solid var(--blue);background:#f2f7ff}
+.nt-root .nt-toast{border-left:6px solid var(--gold)}
+.toast-copy{margin:12px 0}
+@media(max-width:1100px){
+ .gradebook{grid-template-columns:1fr}
+ .grade-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+ .grade-summary h2,.grade-summary p{margin:0}
+ .grade-summary dl{display:flex;flex-wrap:wrap;gap:12px;margin:0;order:5;width:100%}
+ .grade-summary dl div{padding:4px;gap:6px}
+}
+@media(max-width:960px){
+ .workspace-label{display:none}
+ .app-shell .mobile-menu{position:absolute}
+ .rm-page .rm-card{grid-template-columns:76px minmax(0,1fr)}
+ .rm-page .rm-card .rm-actions{grid-column:2;justify-content:start}
+}
+@media(max-width:600px){
+ .sd-welcome>:not(svg){max-width:100%}
+ .auth-card .auth-aside{padding:14px 20px 20px;align-items:start}
+ .auth-card .auth-aside .brand-logo{max-width:144px;margin:0 0 10px}
+ .auth-card .auth-aside .auth-welcome{max-width:65%;z-index:1}
+ .auth-card .auth-welcome h1{font-size:21px}
+ .auth-card .auth-aside .highlands{width:44%}
+ .sd-top .sd-welcome .highlands{width:225px}
+ .rm-page .rm-card{grid-template-columns:55px minmax(0,1fr);gap:12px;align-items:start;padding:14px}
+ .rm-page .rm-card .rm-actions{grid-column:1/-1}
+ .rm-page .agenda-date{font-size:12px}
+ .question-path{gap:3px}.question-path span{font-size:10px}
+ .plan-archive{margin:0;border:none}
+ .plan-archive .history-row{margin-left:0;display:flex;flex-wrap:wrap;align-items:center}
+ .plan-archive .history-row>div{flex-basis:65%}
+ .plan-archive .history-row :is(a,button){width:auto}
+ .discovery .compass{margin:0 0 12px 8px;border-width:4px}
+}
+.grade-summary p[role=status]{color:white;font-weight:650}
+.content .loading-card,.student-dashboard [aria-busy=true]{border-left:4px solid var(--blue)}
+.content .settings-card h2{margin-bottom:18px}
+.content .settings-card form{display:grid;gap:14px}
+.content .settings-card form .button{justify-self:start}
+.profile-form .personal-profile-bio{border-top:1px solid var(--line);padding-top:14px}
+.campus-directory .campus-entry .programme-sheet:has(.programme-expanded){grid-column:1/-1}
+.rm-dialog form>label:first-child{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.plan-archive .history-row{display:flex;align-items:center}
+@media(max-width:600px){
+ .plan-archive .history-row{display:grid;grid-template-columns:1fr 1fr}
+ .plan-archive .history-row>div{grid-column:1/-1}
+ .plan-archive .history-row time{display:none}
+ .plan-archive .history-row .button{width:100%}
+}

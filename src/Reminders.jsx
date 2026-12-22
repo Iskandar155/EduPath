@@ -142,13 +142,18 @@ export default function Reminders(){
     const timestamp=history?r.completedAt:inbox?note.createdAt:r.dueAt;
     return <article key={r.id} id={'rm-'+r.id} tabIndex={-1}
       className={'rm-card '+key+(isUnread?' unread':'')} aria-label={r.title}>
+      <div className="agenda-date" aria-hidden>
+        {r.systemType?<AlarmClock/>:<CalendarDays/>}
+        {new Intl.DateTimeFormat(lang==='bm'?'ms-MY':'en-MY',{timeZone:reminderZone,day:'numeric',month:'short'}).format(new Date(timestamp))}
+      </div>
+      <div className="agenda-copy">
       <div className="rm-meta"><span>{r.systemType?t('Sistem','System'):r.templateKey?t('Templat','Predefined'):t('Sendiri','Custom')} · {t(...categoryLabels[r.category])}</span>
         <span className="rm-tag">{inbox&&!history?(isUnread?t('Belum dibaca','Unread'):t('Dibaca','Read')):
           key==='suggested'?t('Aktif','Active'):t(...groups[key])}</span>
       </div>
       <h3>{r.title}</h3><p>{r.description}</p>
       <time dateTime={timestamp}><Clock3 size={15}/>
-        {history&&t('Selesai pada','Completed on')} {dateFormat.format(new Date(timestamp))}</time>
+        {history&&t('Selesai pada','Completed on')} {dateFormat.format(new Date(timestamp))}</time></div>
       <div className="rm-actions">
         {history?<Link to={base+'?id='+r.id}>{t('Lihat peringatan','View reminder')}<ChevronRight/></Link>:
         inbox?<><button disabled={busy} onClick={()=>isUnread?save(notificationPath+'/read','PATCH',undefined,r.to):navigate(r.to)}>
@@ -184,7 +189,7 @@ export default function Reminders(){
           <Plus/>{t('Cipta peringatan','Create reminder')}</button>
       </div>
     </header>
-    <nav aria-label={t('Paparan','Views')}>
+    <nav className="planner-tabs" aria-label={t('Paparan','Views')}>
       <Link to={base} aria-current={!inbox?'page':undefined}><CalendarDays/>{t('Peringatan','Reminders')}</Link>
       <Link to={alerts} aria-current={inbox&&!history?'page':undefined}><Bell/>{t('Notifikasi','Notifications')}{unread>0&&' ('+unread+')'}</Link>
       <Link to={base+'?tab=history'} aria-current={history?'page':undefined}><History/>{t('Sejarah notifikasi','Notification history')}</Link>

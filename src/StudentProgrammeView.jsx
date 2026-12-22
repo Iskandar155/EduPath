@@ -16,7 +16,7 @@ export default function StudentProgrammeView({ course, savedName, loading = fals
   const campuses = [...new Set((course?.campuses||[]).filter(c=>c.name).map(c=>[c.name,c.studyMode].filter(Boolean).join(' · ')))];
   const relatedDurations=(course?.relatedOfferings||[]).filter(r=>r.duration);
   const universityCode=course?.programme?.provider?.code || course?.programme?.university?.universityCode;
-  return <article className="student-programme-card course-section" data-offering-id={course?.id}>
+  return <article className="student-programme-card course-section programme-sheet" data-offering-id={course?.id}>
     <div data-programme-field="name"><h3>{course?.programme?.name || savedName || unavailable}</h3></div>
     <p className="programme-provider">{showUniversityLogo&&universityAsset(universityCode)&&<UniversityLogo code={universityCode} compact/>}{universityCode || course?.programme?.provider?.name || unavailable}</p>
     <dl className="student-programme-facts">

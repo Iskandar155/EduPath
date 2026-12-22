@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {createContext,useCallback,useEffect,useRef,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 import {Bell,Check,CheckCheck,ClipboardList,Compass,GraduationCap,Trash2,X} from 'lucide-react';
 import {useAuth} from './auth';
@@ -28,20 +28,22 @@ function Toast({note,t,format,open,dismiss}){
     <div className="nt-row"><Icon size={18}/>EduPath · {t('Notifikasi','Notification')}
       <button aria-label={t('Tutup','Close')} onClick={()=>setLeaving(true)}><X size={18}/></button>
     </div>
-    <strong>{item.title}</strong>
-    <p>{item.description}</p>
+    <div className="toast-copy"><strong>{item.title}</strong>
+    <p>{item.description}</p></div>
     <div className="nt-row"><time dateTime={note.createdAt}>{format(note)}</time>
       <button onClick={()=>open(note)}>{t('Lihat peringatan','View reminder')}</button>
     </div>
   </aside>;
 }
 
-export default function ReminderBell(){
+export const ReminderSummary=createContext([]);
+
+export default function ReminderBell({onRecent}){
   const {user,token}=useAuth();
-  return <NotificationCenter key={user.id} userId={user.id} token={token}/>;
+  return <NotificationCenter key={user.id} userId={user.id} token={token} onRecent={onRecent}/>;
 }
 
-function NotificationCenter({userId,token}){
+function NotificationCenter({userId,token,onRecent}){
   const [lang]=useEducationLanguage();
   const t=(bm,en)=>lang==='bm'?bm:en;
   const formatter=new Intl.DateTimeFormat(lang==='bm'?'ms-MY':'en-MY',{timeZone:reminderZone,dateStyle:'medium',timeStyle:'short'});
@@ -49,6 +51,7 @@ function NotificationCenter({userId,token}){
   const navigate=useNavigate();
   const [shown,setShown]=useState(false);
   const [inbox,setInbox]=useState(null);
+  useEffect(()=>{if(inbox)onRecent?.(inbox.recent||[]);},[inbox,onRecent]);
   const [failed,setFailed]=useState(false);
   const [queue,setQueue]=useState([]);
   const [busy,setBusy]=useState(false);
@@ -113,7 +116,7 @@ function NotificationCenter({userId,token}){
       <Bell size={23}/>{count>0&&<b>{count>99?'99+':count}</b>}
     </button>
     {shown&&<section className="nt-panel" id="student-notifications" aria-label={label}>
-      <div className="nt-row"><strong>{label}</strong>
+      <div className="nt-row"><strong><Bell size={17} aria-hidden/> {label}</strong>
         {count>0&&<button disabled={busy} onClick={()=>change('read-all')}><CheckCheck size={16}/>
           {t('Tandakan semua dibaca','Mark all as read')}</button>}</div>
       <div className="nt-list">

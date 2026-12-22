@@ -26,7 +26,7 @@ export function AcademicManagement(){
   useEffect(()=>{let live=true;setError('');setCounts(null);api('/admin/dashboard',{token}).then(d=>{if(live)setCounts(d.referenceCounts);}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[token,reload]);
   return <div className="academic-management"><header className="page-header"><div><h1>{t('Pengurusan Akademik','Academic Management')}</h1><p>{t('Urus rujukan pendidikan EduPath di satu tempat.','Manage EduPath’s education references in one place.')}</p></div></header>
     {error&&<p role="alert" className="form-error">{error} <button className="button outline" onClick={()=>setReload(n=>n+1)}>{t('Cuba Lagi','Retry')}</button></p>}
-    <div className="academic-management-grid">{academicSections.map(s=>{const Icon=icons[s.key],c=counts?.[s.key];return <NavLink className="academic-management-card" key={s.key} to={'/admin/'+s.key}>
+    <div className="academic-management-grid subject-directory">{academicSections.map(s=>{const Icon=icons[s.key],c=counts?.[s.key];return <NavLink className="academic-management-card" key={s.key} to={'/admin/'+s.key}>
       <div className="academic-card-heading"><Icon size={21}/><h2>{language==='bm'?s.bm:s.en}</h2><ArrowRight size={17}/></div>
       <p>{t(...s.description)}</p><div className="academic-card-metrics"><strong data-count={s.key}>{c?.total??'—'}</strong><span>{t('rekod','records')} · {c?.active??'—'} {t('aktif','active')}</span></div>
     </NavLink>;})}</div>

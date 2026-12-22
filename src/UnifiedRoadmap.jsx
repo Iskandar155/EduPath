@@ -1,6 +1,7 @@
+import {Trail} from './Explorer';
+import {ArrowDown,Landmark,Signpost,MapPin,ArrowUpRight} from 'lucide-react';
 import {useEffect, useState, useId, useLayoutEffect, useRef} from 'react';
 import {Link} from 'react-router-dom';
-import {ArrowDown} from 'lucide-react';
 import {api} from './api';
 import {useAuth} from './auth';
 import {useEducationLanguage} from './useEducationLanguage';
@@ -119,15 +120,15 @@ function Options({items,degrees,field,t,preference,onPrefer}) {
       const routeId=route?(p.routeId||'route:'+p.level):undefined;
       return <article key={routeId||p.programmeId} data-course-id={p.programmeId} data-route-id={routeId}
         className={'cp-card'+(selected?' cp-selected':'')}>
-        {route?<><small className="cp-university">{t('Laluan umum','General route')}</small>
+        {route?<><small className="cp-university"><Signpost size={19} aria-hidden/>{t('Laluan umum','General route')}</small>
           <h4>{levelName(p,t)}</h4>
           <small>{[...new Set([...(p.general||[]),...(p.national||[])].map(n=>n.provider?.code))].join(' · ')}</small>
           <p>{t('Teroka pilihan kelayakan ini. Semak syarat setiap ijazah secara berasingan.',
             'Explore this qualification route. Check each degree’s conditions separately.')}</p>
         </>:<>
-          <small className="cp-university">{[levelName(p,t),p.university?.code||p.provider?.name,p.officialCode].filter(Boolean).join(' · ')}</small>
+          <small className="cp-university"><Landmark size={18} aria-hidden/>{[levelName(p,t),p.university?.code||p.provider?.name,p.officialCode].filter(Boolean).join(' · ')}</small>
           <h4>{p.name}</h4>
-          <small data-offer={main.offeringId}>{main.facts.campus||t('Kampus tidak dinyatakan','Campus unspecified')}
+          <small data-offer={main.offeringId}><MapPin size={14} aria-hidden/> {main.facts.campus||t('Kampus tidak dinyatakan','Campus unspecified')}
             {p.offerings.length>1&&' · '+p.offerings.length+t(' penawaran',' offerings')}</small>
           <small>{t('Bidang sepadan','Field match')} · {ml?.ranked?<strong data-prediction={ml.label}>{experimentLabel(ml.label,t)}</strong>:
             t('Rujukan tanpa ranking','Unranked reference')}</small>
@@ -135,7 +136,7 @@ function Options({items,degrees,field,t,preference,onPrefer}) {
           {selected&&<strong>{t('Pilihan saya','My preference')}</strong>}
         </>}
         <button className="cp-button ur-view" type="button" aria-haspopup="dialog"
-          onClick={e=>setSelection({p,site:main,trigger:e.currentTarget})}>{t('Lihat butiran','View Details')}</button>
+          onClick={e=>setSelection({p,site:main,trigger:e.currentTarget})}>{t('Lihat butiran','View Details')}<ArrowUpRight size={16} aria-hidden/></button>
       </article>;
     })}</div>
     {selection&&<CourseDialog {...{selection,degrees,field,preference,onPrefer,t}} onDismiss={()=>setSelection(null)}/>}
@@ -192,9 +193,12 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
   const chosen=[...s.postSpm,...s.degrees,...explore,s.preferredExtra].find(p=>preference && p?.programmeId===preference.programmeId);
   const ranked=s.degrees.some(p=>p.experimental?.ranked);
   return <article className="journey-plan unified-plan">
+    <Trail t={t} interactive/>
     <JourneyStage step={1} title={t('Tingkatan 3','Form 3')} layer="form3">
       <h4>{scopeName(s.selection.field,t('bm','en'))} · {s.request.mode==='CUSTOM'?t('Pilihan sendiri','Custom selection'):t('Penilaian Kerjaya','Career Assessment')}</h4>
-      <p>{s.academicEvidence.results.map(g=>(g.subjectName||g.subjectCode||'—')+': '+(g.grade||'—')).join('  ·  ')||t('Belum ada gred.','No grades recorded.')}</p>
+      {s.academicEvidence.results.length?<ul className="grade-strip">{s.academicEvidence.results.map((g,index)=>
+        <li key={index}>{g.subjectName||g.subjectCode||'—'}: <strong>{g.grade||'—'}</strong></li>)}</ul>
+        :<p>{t('Belum ada gred.','No grades recorded.')}</p>}
       <small>{t('Ini bukan keputusan SPM atau penilaian kelayakan.','These are not SPM results or an admission assessment.')}</small>
     </JourneyStage>
     <ArrowDown className="journey-arrow" aria-hidden/>
@@ -202,7 +206,7 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
       <SchoolPreparation key={s.revision} snapshot={s} t={t}/>
     </JourneyStage>
     <ArrowDown className="journey-arrow" aria-hidden/>
-    <JourneyStage step={3} title={t('Selepas SPM · Sehingga 3 pilihan','Post-SPM · Up to 3 options')} layer="postSpm">
+    <JourneyStage step={3} title={<>{t('Selepas SPM','Post-SPM')}<span className="option-count">{t(' · Sehingga 3 pilihan',' · Up to 3 options')}</span></>} layer="postSpm">
       <p>{t('Pilihan berasingan, bukan langkah wajib. Tiada jaminan laluan ke mana-mana ijazah atau pemindahan kredit.','Separate alternatives, not compulsory steps. Progression to a particular degree and credit transfer are not guaranteed.')}</p>
       <small data-basis={predicted?'DECISION_TREE':'REFERENCE_ONLY'}>{predicted
         ?t('Decision Tree digunakan untuk program bertanda sahaja. Ramalan berasaskan label sintetik.','Decision Tree predictions use synthetic labels and apply only to marked programmes.')
@@ -214,7 +218,7 @@ export function UnifiedJourney({snapshot:s,t,explore=[],browseOnly=[],preference
       <Options items={s.postSpm} {...props}/>
     </JourneyStage>
     <ArrowDown className="journey-arrow" aria-hidden/>
-    <JourneyStage step={4} title={t('Sarjana Muda · Sehingga 3 program','Degree · Up to 3 programmes')} layer="degrees">
+    <JourneyStage step={4} title={<>{t('Sarjana Muda','Degree')}<span className="option-count">{t(' · Sehingga 3 program',' · Up to 3 programmes')}</span></>} layer="degrees">
       {ranked?<p>{t('Eksperimen FYP: andaian subjek dan label sintetik bagi penawaran bertanda sahaja. Ramalan khusus untuk kampus bertanda, bukan syarat rasmi atau keputusan kemasukan.','FYP experiment: subject assumptions and synthetic labels for marked offerings only. Predictions apply only to marked offerings, not official requirements or admission decisions.')}</p>
         :<p>{s.ranking && !s.ranking.modelInvoked && t('Tiada ramalan: semak gred, liputan dan ketersediaan model. ','No predictions: check grades, coverage and model availability. ')}{t('Rujukan katalog tanpa ranking akademik.','Catalogue references without academic ranking.')}</p>}
       <GroupInfo {...{s,t,onPage}}/>
@@ -294,7 +298,7 @@ export default function UnifiedRoadmap({mode}){
       <div className="cp-languages">{['bm','en'].map(l=><button key={l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l==='bm'?'Bahasa Melayu':'English'}</button>)}</div>
     </header>
     <Link to="/student/roadmap">{t('Kembali ke Peta Laluan Pendidikan','Back to Education Roadmap')}</Link>
-    <section className="cp-controls">
+    <section className="cp-controls route-builder">
       <h2>{custom?t('Bina Roadmap Sendiri','Create Custom Roadmap'):t('Daripada Penilaian Kerjaya','From Career Assessment')}</h2>
       {custom && <label>{t('Bidang pilihan','Chosen field')}
         <select value={field} onChange={e=>{setPages({});setField(e.target.value);}}>

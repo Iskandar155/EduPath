@@ -1,0 +1,80 @@
+.record-editor .modal-head{border-bottom:2px solid #b3d1e7;background:#eef6ff}
+.record-editor .modal-body label:has(textarea,.view-value,small){grid-column:1/-1}
+.record-editor .modal-actions{border-top:1px solid var(--line);background:#f5f9fd}
+.record-editor .modal-body .view-value{padding:9px 12px;background:#f3f7fb;border-radius:6px}
+@media(min-width:760px){
+ .record-editor .modal-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .record-editor .modal-body .programme-technical-details{grid-column:1/-1}
+}
+@media(min-width:1250px){
+ .admin-shell .registrar .four-stats .stat-card{min-height:0}
+ .admin-shell .registrar .charts-grid{align-self:stretch;align-items:stretch}
+ .admin-shell .registrar .charts-grid .chart-card{display:flex;flex-direction:column;justify-content:space-between;margin:0}
+}
+/* Shared collapsible desktop navigation */
+.rail-toggle{display:grid;place-items:center;background:white;border:1px solid var(--line);width:42px;height:42px;border-radius:10px;color:var(--navy)}
+@media(min-width:961px){
+ .app-shell.rail-closed{grid-template-columns:0 minmax(0,1fr)}
+ .rail-closed .sidebar{display:none}
+}
+@media(max-width:960px){.rail-toggle{display:none}}
+/* Academic administration: compact registers, not student journey panels. */
+.admin-shell .sidebar{background:#112f53;border:none}
+.admin-shell .sidebar .sidebar-caption,.admin-shell .admin-navigation h2{color:#b0cde8}
+.admin-shell .sidebar .admin-navigation .side-link{color:#f0f6ff;font-weight:500}
+.admin-shell .sidebar .admin-navigation .side-link.active,
+.admin-shell .sidebar .admin-navigation .side-link:hover{background:#275589;color:white;box-shadow:inset 4px 0 var(--gold)}
+.admin-shell .admin-navigation h2 a.active{color:#ffda80!important}
+.admin-shell .admin-navigation .side-link:focus-visible{outline:3px solid var(--gold)}
+.admin-shell .content .four-stats{gap:0;background:white;border-bottom:3px solid #377aab;box-shadow:var(--paper)}
+.admin-shell .four-stats .stat-card{border:0;border-right:1px solid var(--line);border-radius:0;padding:14px;min-width:0}
+.admin-shell .stat-card .stat-label{font-size:13px;color:#475e78}
+.admin-shell .stat-card .stat-value{font-variant-numeric:tabular-nums;color:var(--navy)}
+.admin-shell .page-header{align-items:center}
+.admin-shell .content .panel{border-radius:10px;box-shadow:var(--paper)}
+.admin-shell .panel :is(th,.activity-head){background:#e5edf7;color:#23466d;letter-spacing:.01em}
+.admin-shell .panel td{font-size:13px;font-variant-numeric:tabular-nums}
+.admin-shell tbody tr:focus-within,.admin-shell tbody tr:hover{background:#eef7ff}
+.admin-shell .evidence-query,.admin-shell .records-register .filters{background:#e8f1fa;padding:14px;border-bottom:1px solid #cadbed}
+.admin-shell .requirement-programme[open],.admin-shell .catalogue-editor{border-left:4px solid var(--teal)}
+.admin-shell .catalogue-card{border-radius:8px;border-top:4px solid var(--navy)}
+.admin-shell .modal h2,.admin-shell .requirement-dialog h2{color:var(--navy);padding-bottom:12px;border-bottom:2px solid #d7e6f4}
+.admin-shell .row-actions .icon-button:hover{box-shadow:0 0 0 2px var(--blue)}
+.admin-shell .academic-management-grid.subject-directory{grid-template-columns:1fr;gap:0;border-top:4px solid var(--teal)}
+.subject-directory .academic-management-card{border-radius:0;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:16px}
+.subject-directory .academic-card-metrics{margin:0}
+.subject-directory .academic-management-card:hover{background:#eef8fb}
+.admin-shell .report-controls h2{font-size:17px;margin-bottom:16px}
+.registrar .quick-actions a{border:0;border-bottom:1px solid var(--line)}
+@media(min-width:1250px){
+ .registrar{display:grid;grid-template-columns:minmax(207px,23%) minmax(0,1fr);gap:18px;align-items:start}
+ .registrar .four-stats{grid-template-columns:1fr;margin:0}
+ .registrar .four-stats .stat-card{border-bottom:1px solid var(--line);min-height:94px;margin:0}
+ .registrar .four-stats{gap:0;display:grid;grid-auto-rows:minmax(96px,1fr);align-self:stretch}
+ .registrar .charts-grid{grid-template-columns:1.1fr 1fr;gap:14px;margin:0;min-width:0}
+ .registrar .chart-card{min-height:100%;padding:16px}
+ .registrar .chart-wrap{height:300px}
+ .registrar .pie-layout{display:grid;justify-items:center}
+ .registrar .pie-layout .recharts-responsive-container{width:100%!important;height:170px!important}
+ .registrar .pie-legend{width:100%;display:grid;gap:4px}
+ .registrar .admin-bottom{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(208px,25%)}
+ .admin-reports .report-filter-grid :is(input,select){border:1px solid #afc2da}
+ .admin-reports{display:grid;grid-template-columns:minmax(250px,30%) minmax(0,1fr);gap:18px;align-items:start}
+ .admin-reports>:not(.panel){grid-column:1/-1}
+ .admin-reports .report-filter-grid{grid-template-columns:1fr}
+ .admin-reports .report-controls{border-top:4px solid var(--teal)}
+ .admin-reports .report-history{min-width:0}
+}
+@media(max-width:960px){
+ .subject-directory .academic-management-card{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:760px){
+ .admin-shell .records-register .table-scroll table{display:block;min-width:0;width:100%;table-layout:auto}
+ .records-register thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .records-register tbody,.records-register tbody tr{display:block}
+ .admin-shell .records-register tbody tr{padding:12px;border-bottom:5px solid #e3ecf7}
+ .admin-shell .records-register tbody td[data-label]{display:grid;grid-template-columns:38% 1fr;gap:8px;align-items:start;white-space:normal;width:auto;max-width:none;text-align:left;padding:7px 0;overflow-wrap:anywhere}
+ .admin-shell .records-register tbody td[data-label]:before{content:attr(data-label);font-weight:650;color:#38516e}
+ .admin-shell .records-register tbody td.row-actions{display:flex;align-items:center;justify-content:start;flex-wrap:wrap}
+ .admin-shell .records-register .row-actions .icon-button{width:42px;height:42px}
+}
