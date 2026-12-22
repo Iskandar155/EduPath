@@ -113,3 +113,10 @@ account identifiers; keep them out of the public index.
   are not a new translation project. No physical-device or screen-reader
   certification. Visual regression captures do not establish admission
   eligibility, predictive accuracy, or validity of the source data.
+
+## GitHub revision
+
+Implementation: [6a7c5685a9000b63c6999f6dbf3c13eda5ccfe1e](https://github.com/Iskandar155/EduPath/commit/6a7c5685a9000b63c6999f6dbf3c13eda5ccfe1e)
+on `main` (22 files). Public staging audit: no findings. The following
+documentation-only commit records this identifier. Use `git log -1 --format=%H -- docs/phase5n/README.md`
+to identify the documentation revision.
