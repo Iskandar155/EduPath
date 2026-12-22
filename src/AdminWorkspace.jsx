@@ -19,7 +19,7 @@ export function AdminNavigation({onNavigate,onLogout}){
     {group.title==='System'&&<button className="side-link logout" onClick={onLogout}><LogOut size={19}/><span>{tr('Logout')}</span></button>}
   </section>)}</nav>;
 }
-export function AdminLanguage(){const [language,setLanguage]=useEducationLanguage();return <div className="career-language admin-language" aria-label="Language / Bahasa"><button onClick={()=>setLanguage('bm')} aria-pressed={language==='bm'}>BM</button><button onClick={()=>setLanguage('en')} aria-pressed={language==='en'}>EN</button></div>;}
+
 export function AcademicManagement(){
   const {token}=useAuth(),[language]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
   const [counts,setCounts]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0);

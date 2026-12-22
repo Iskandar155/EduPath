@@ -94,3 +94,8 @@ desktop.ini
 /machine_learning/course_evidence_pilot_v1/sources-2026-12-08/*.html
 /machine_learning/course_evidence_pilot_v1/inspection/
 /machine_learning/review_workflow/outputs/**/*.png
+
+# Local design references may contain personal information.
+/docs/ui-mockups/
+/docs/ui-mockups*.zip
+/ui-mockups*.zip

@@ -16,6 +16,7 @@ const routes={
   guest:'login register'
 };
 const issues=[];
+const output='tmp/workspace-ui/';
 const {chromium}=createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE||'playwright');
 const browser=await chromium.launch({headless:true,channel:'msedge'});
 
@@ -39,26 +40,75 @@ async function inspect(page,key,width){
   },width===360||width===768);
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForTimeout(220); // settle responsive charts and drawer transitions
-  const path='tmp/phase5n/after/'+key+'-'+width;
+  const path=output+key+'-'+width;
   await page.screenshot({path:path+'.png'});
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   if(overflow>1)issues.push([key,width,overflow]);
   if(key.endsWith('-dashboard')){
+    const admin=key.startsWith('admin-');
+    const bm=width===360||width===768;
+    const rail=page.locator('#main-navigation');
+    const toolbar=page.locator('.topbar');
+    const switcher=toolbar.locator('.language-switch');
+    const selected=()=>switcher.locator('[aria-pressed=true]').innerText();
+    assert.equal(await selected(),bm?'BM':'EN');
+    await switcher.locator('[aria-pressed=false]').click();
+    assert.equal(await selected(),bm?'EN':'BM');
+    await switcher.locator('[aria-pressed=false]').click();
+    assert.equal(await selected(),bm?'BM':'EN');
+    const account=toolbar.locator('.account-trigger');
+    await account.focus();
+    await page.keyboard.press('ArrowDown');
+    await toolbar.getByRole('menu').waitFor();
+    assert.ok(await toolbar.getByRole('menu').evaluate(el=>{
+      const box=el.getBoundingClientRect();
+      return box.left>=0&&box.right<=innerWidth&&el.contains(document.activeElement);
+    }));
+    await page.keyboard.press('Escape');
+    assert.ok(await account.evaluate(el=>el===document.activeElement));
+    if(admin){
+      await toolbar.locator('.bell').click();
+      await toolbar.locator('#admin-notice').waitFor();
+      await page.keyboard.press('Escape');
+      await toolbar.locator('#admin-notice').waitFor({state:'detached'});
+    }
     if(width>960){
       const toggle=page.locator('.rail-toggle');
       await toggle.click();
       assert.equal(await page.locator('.sidebar').isVisible(),false);
+      assert.ok(await toolbar.locator('.brand-logo').isVisible());
       await toggle.click();
     }else{
       await page.locator('.mobile-menu').click();
       await page.locator('.sidebar.open').waitFor();
+      await page.screenshot({path:path+'-drawer.png'});
+      assert.ok(await rail.evaluate(el=>el.contains(document.activeElement)));
+    }
+    assert.ok(await rail.locator('.brand-logo img').evaluate(img=>
+      img.getAttribute('src')==='/images/edupath-logo.jpg' && img.naturalWidth>0));
+    const current=rail.locator('a[aria-current=page]');
+    assert.equal(await current.innerText(),bm?'Papan Pemuka':'Dashboard');
+    assert.ok(await current.evaluate(el=>getComputedStyle(el).backgroundImage.includes('linear-gradient')));
+    assert.equal(await rail.locator('a[href^="/'+(admin?'student':'admin')+'/"]').count(),0);
+    if(!admin){
+      assert.ok(await rail.locator('.trail-sign').evaluate(svg=>{
+        const box=svg.getBoundingClientRect();
+        return box.width>0 && Math.abs(box.width/box.height-270/192)<.02 && box.bottom<=innerHeight+1;
+      }),key+' landscape clipped at '+width);
+    }
+    if(width<=960){
       await page.keyboard.press('Escape');
       await page.locator('.sidebar.open').waitFor({state:'detached'});
+      assert.ok(await page.locator('.mobile-menu').evaluate(el=>el===document.activeElement));
     }
   }
   if(key==='student-dashboard'){
     await page.locator('.rm-bell').click();
     await page.locator('.nt-panel').waitFor();
+    assert.ok(await page.locator('.nt-panel').evaluate(el=>{
+      const box=el.getBoundingClientRect();
+      return box.left>=0&&box.right<=innerWidth;
+    }),key+' notifications clipped at '+width);
     await page.screenshot({path:path+'-bell.png'});
     await page.keyboard.press('Escape');
   }

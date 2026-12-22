@@ -1,20 +1,20 @@
-import {ReminderSummary} from './NotificationBell';
+import Shell from './AppShell';
+import {Badge, Button, EmptyState, IconButton, PageHeader} from './Interface';
 import {Highlands} from './Explorer';
 import CoveragePanel from './CoveragePanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
-  Activity, ArrowLeft, ArrowRight, Award, BarChart3, Bell, BookOpen, BriefcaseBusiness, Building2, CalendarDays,
+  Activity, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, BriefcaseBusiness, Building2, CalendarDays,
   Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardCheck, Download, Edit3,
   Eye, FileBarChart, FileText, Flag, GraduationCap, Heart, Home, IdCard, Lightbulb, Lock, LogIn,
-  LogOut, Mail, MapPin, Menu, MoreHorizontal, Pencil, Phone, Plus, RefreshCcw, Save, Search, Settings,
-  ShieldCheck, Sparkles, Target, Trash2, UserCircle2, Users, X
+  LogOut, Mail, MapPin, MoreHorizontal, Pencil, Phone, Plus, RefreshCcw, Save, Search, Settings,
+  ShieldCheck, Target, Trash2, UserCircle2, Users, X
 } from 'lucide-react';
 import { Area, AreaChart, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
-import AccountMenu from './AccountMenu.jsx';
 import StudentDashboardContent from './StudentDashboard.jsx';
 import {UniversityLogo,UniversityCampus,UniversityWebsite} from './UniversityMedia.jsx';
 import { useAuth } from './auth';
@@ -31,9 +31,8 @@ import UniversityCourses from './UniversityCourses.jsx';
 import EducationDisclaimer from './EducationDisclaimer.jsx';
 import { useEducationLanguage } from './useEducationLanguage';
 import { legacyRoadmapLocation } from './roadmapModel';
-import {AdminNavigation,AdminLanguage,AcademicManagement,ProgrammeTools,AdminPagination} from './AdminWorkspace';
-import StudentNavigation from './StudentNavigation';
-import Reminders,{ReminderBell} from './Reminders';
+import {AcademicManagement,ProgrammeTools,AdminPagination} from './AdminWorkspace';
+import Reminders from './Reminders';
 import StudentScopeNotice from './StudentScopeNotice';
 import {historyOutsideScope} from '../shared/studentScope.js';
 import {academicSections,adminText,programmeLevels} from './adminPresentation';
@@ -50,13 +49,8 @@ function useFlash() {
 }
 function Flash({ flash }) { return flash ? <div className={`flash ${flash.type}`}><CheckCircle2 size={18} />{flash.message}</div> : null; }
 function Avatar({ user, admin = false }) { return user?.avatar ? <img className="avatar" src={user.avatar} alt={user.name} /> : <div className={`avatar avatar-art ${admin ? 'admin' : ''}`}>{admin ? '👨🏻‍💼' : '👩🏻‍🎓'}</div>; }
-function IconButton({ title, children, onClick, className = '' }) { return <button type="button" title={title} className={`icon-button ${className}`} onClick={onClick}>{children}</button>; }
-function Button({ children, onClick, variant = 'primary', type = 'button', disabled = false, className = '' }) { return <button type={type} disabled={disabled} onClick={onClick} className={`button ${variant} ${className}`}>{children}</button>; }
-function Badge({ children, status }) { const kind = (status || children || '').toString().toLowerCase(); return <span className={`badge ${kind.includes('inactive') || kind.includes('scheduled') ? 'red' : kind.includes('degree') ? 'purple' : kind.includes('diploma') ? 'amber' : 'green'}`}>{children}</span>; }
-function PageHeader({ title, subtitle, action, crumbs }) { return <div className="page-header"><div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div><div className="header-side">{crumbs && <div className="crumbs">{crumbs}</div>}{action}</div></div>; }
 function StatCard({ icon: Icon, label, value, sub, tone = 'blue' }) { return <div className={`stat-card ${tone}`}><div className="stat-icon"><Icon size={31} /></div><div><strong className="stat-label">{label}</strong><div className="stat-value">{value}</div>{sub && <small>{sub}</small>}</div></div>; }
 function Pagination({ page = 1, pages = 1, onPage }) { return <div className="pagination"><IconButton title="First" onClick={() => onPage(1)}><ChevronLeft size={18} /></IconButton><IconButton title="Previous" onClick={() => onPage(Math.max(1, page - 1))}><ArrowLeft size={17} /></IconButton>{Array.from({ length: Math.min(pages, 3) }, (_, i) => i + 1).map((number) => <button key={number} className={page === number ? 'current' : ''} onClick={() => onPage(number)}>{number}</button>)}{pages > 3 && <><button>…</button><button onClick={() => onPage(pages)}>{pages}</button></>}<IconButton title="Next" onClick={() => onPage(Math.min(pages, page + 1))}><ArrowRight size={17} /></IconButton></div>; }
-function EmptyState({ title, text, action }) { return <div className="empty-state"><Sparkles size={32} /><h3>{title}</h3><p>{text}</p>{action}</div>; }
 
 function ModalFrame({ children, label, onClose }) {
   const container = useRef(null); const close = useRef(onClose); close.current = onClose;
@@ -76,57 +70,6 @@ function ModalFrame({ children, label, onClose }) {
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); if (previousFocus?.isConnected) previousFocus.focus(); };
   }, []);
   return <div ref={container} className="modal-backdrop" role="dialog" aria-modal="true" aria-label={label} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>{children}</div>;
-}
-
-function Sidebar({ role }) {
-  const [language] = useEducationLanguage();
-  const { logout } = useAuth(); const navigate = useNavigate(); const [open, setOpen] = useState(false);
-  const location = useLocation(); const drawerRef = useRef(null); const menuRef = useRef(null);
-  useEffect(() => { setOpen(false); }, [location.pathname]);
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 961px)');
-    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
-    desktop.addEventListener('change', closeOnDesktop);
-    return () => desktop.removeEventListener('change', closeOnDesktop);
-  }, []);
-  useEffect(() => {
-    if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    drawerRef.current?.querySelector('button')?.focus();
-    const onKey = (event) => {
-      if (event.key === 'Escape') { event.preventDefault(); setOpen(false); }
-      if (event.key !== 'Tab') return;
-      const items = [...drawerRef.current.querySelectorAll('a[href], button:not([disabled])')];
-      const first = items[0]; const last = items.at(-1);
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); menuRef.current?.focus(); };
-  }, [open]);
-  return <><button type="button" ref={menuRef} aria-label={language==='bm'?'Buka navigasi':'Open navigation'} aria-expanded={open} aria-controls="main-navigation" className="mobile-menu" onClick={() => setOpen(true)}><Menu /></button><aside id="main-navigation" ref={drawerRef} role={open?'dialog':undefined} aria-modal={open?true:undefined} aria-label={role==='ADMIN'&&language==='bm'?'Navigasi Admin':'Main navigation'} className={`sidebar ${role==='STUDENT'?'student-sidebar ':''}${open ? 'open' : ''}`}><div className="mobile-close"><IconButton title={language==='bm'?'Tutup navigasi':'Close navigation'} onClick={() => setOpen(false)}><X /></IconButton></div><Logo />{role === 'ADMIN' && <div className="sidebar-caption">{language==='bm'?'PENTADBIR':'ADMIN PANEL'}</div>}{role==='ADMIN'?<AdminNavigation onNavigate={()=>setOpen(false)} onLogout={()=>{logout();navigate('/login');}}/>:<StudentNavigation language={language} onNavigate={()=>setOpen(false)} onLogout={()=>{logout();navigate('/login');}}/>}</aside><button type="button" tabIndex={-1} aria-label={language==='bm'?'Tutup lapisan navigasi':'Close navigation overlay'} className="sidebar-overlay" onClick={() => setOpen(false)} /></>;
-}
-function Topbar({ role,collapsed,toggle,onRecent }) {
- const [language]=useEducationLanguage();
- const workspace=role==='ADMIN'?(language==='bm'?'Pengurusan akademik':'Academic workspace'):(language==='bm'?'Teroka masa depan anda':'Explore your future');
- const {user,logout}=useAuth(),navigate=useNavigate();
- const [notifications,setNotifications]=useState(false);
- return <header className="topbar topbar--account"><Logo compact/>
- <button type="button" className="rail-toggle" aria-controls="main-navigation" aria-expanded={!collapsed}
-  aria-label={language==='bm'?'Togol navigasi':'Toggle navigation'} onClick={toggle}><Menu size={20}/></button>
- <div className="workspace-label">{role==='ADMIN'?<Building2 aria-hidden/>:<SignpostIcon aria-hidden/>}{workspace}</div><div className="topbar-spacer"/>{role==='ADMIN'&&<AdminLanguage/>}{role==='STUDENT'?<ReminderBell onRecent={onRecent}/>:<><IconButton title="Notifications" className="bell" onClick={()=>setNotifications(!notifications)}><Bell size={25}/></IconButton>{notifications&&<div className="info-banner notification-popover" role="status">No notification service is configured. View your dashboard tasks and saved recommendations for updates.</div>}</>}<AccountMenu user={user} role={role} onLogout={()=>{logout();navigate('/login',{replace:true});}}/></header>;
-}
-function Shell({ role, children }) {
- const [recent,setRecent]=useState([]);
- const [collapsed,setCollapsed]=useState(false);
- return <div className={`app-shell ${role==='ADMIN'?'admin-shell':''}${collapsed?' rail-closed':''}`}>
-  <Sidebar role={role}/>
-  <main className="main">
-   <Topbar role={role} onRecent={setRecent} collapsed={collapsed} toggle={()=>setCollapsed(v=>!v)}/>
-   <div className="content"><ReminderSummary.Provider value={recent}>{children}</ReminderSummary.Provider></div>
-  </main>
- </div>;
 }
 function Protected({ role, children }) { const { user, loading, error, retrySession, logout } = useAuth(); if (error) return <div className="app-loading"><Logo /><p>{error}</p><Button onClick={retrySession}>Retry Connection</Button><Button variant="outline" onClick={logout}>Back to Login</Button></div>; if (loading) return <div className="app-loading"><Logo /><span>Loading EduPath…</span></div>; if (!user) return <Navigate to="/login" replace />; if (role && user.role !== role) return <Navigate to={user.role === 'ADMIN' ? '/admin/dashboard' : '/student/dashboard'} replace />; return children; }
 
