@@ -152,7 +152,17 @@ function AcademicPage() {
   }
   const available = catalog.filter((s) => !subjects.some((own) => (s.id && own.id === s.id) || subjectNameKey(own.name) === subjectNameKey(s.name)));
   return <Shell role="STUDENT">
-    <PageHeader title={t('Keputusan Akademik','Academic Results')} subtitle={t('Urus subjek dan gred Tingkatan 3 terkini anda.','Manage the subjects you actually study and your latest Form 3 grades.')}
+    <header className="academic-hero">
+      <div className="academic-hero-copy"><span className="academic-hero-mark"><ClipboardCheck size={30}/></span><div>
+        <h1>{t('Keputusan Akademik','Academic Results')}</h1>
+        <p>{t('Rekodkan keputusan Tingkatan 3 untuk membantu perancangan pendidikan anda.','Record your Form 3 results to support your education planning.')}</p>
+      </div></div>
+    </header>
+    <nav className="academic-tabs" aria-label={t('Bahagian keputusan akademik','Academic results sections')}>
+      <NavLink end to="/student/academic-results" className={({isActive})=>isActive?'is-active':''}><BookOpen size={18}/>{t('Keputusan Saya','My Result')}</NavLink>
+      <span className="academic-history-unavailable" aria-disabled="true" title={t('Sejarah keputusan tidak disimpan secara berasingan','Separate result history is not stored')}><Activity size={18}/>{t('Sejarah Keputusan','Result History')}</span>
+    </nav>
+    <PageHeader title={t('Keputusan Terkini','Current Results')} subtitle={t('Gred yang disimpan di sini digunakan sebagai bukti akademik Tingkatan 3.','Saved grades here are used as Form 3 academic evidence.')}
       action={<Button onClick={openAdd} disabled={loading || !!loadError || busy || dirty}><Plus />{t("Tambah Subjek","Add Subject")}</Button>} />
     <Flash flash={flash} />
     {loading ? <div className="loading-card">{t('Memuatkan keputusan akademik anda…','Loading your academic results…')}</div> : loadError ? <div className="panel academic-error"><p role="alert">{loadError}</p><Button onClick={load}>{t('Cuba lagi','Retry')}</Button></div> : <>
