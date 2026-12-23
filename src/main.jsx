@@ -12,5 +12,6 @@ import './explorer.css';
 import './student-explorer.css';
 import './management.css';
 import './shell.css';
+import './auth-screen.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><AuthProvider><App /></AuthProvider></BrowserRouter></React.StrictMode>);

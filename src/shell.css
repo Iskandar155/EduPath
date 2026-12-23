@@ -176,14 +176,14 @@
   box-shadow: none;
 }
 .ed-shell .topbar .account-placeholder { background: var(--ep-navy); color: var(--ep-cyan); }
-.ed-shell .language-switch {
+.language-switch {
   display: flex;
   background: #031938;
   border: 1px solid var(--ep-edge);
   padding: 2px;
   border-radius: var(--ep-radius);
 }
-.ed-shell .language-switch button {
+.language-switch button {
   background: transparent;
   color: white;
   font-weight: 650;
@@ -194,7 +194,7 @@
   min-height: 38px;
   padding: 0;
 }
-.ed-shell .language-switch button[aria-pressed=true] {
+.language-switch button[aria-pressed=true] {
   background: linear-gradient(150deg, #1765e4, #0d4ca9);
   box-shadow: inset 0 0 0 1px #59caff;
 }

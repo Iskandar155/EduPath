@@ -1,14 +1,14 @@
 import Shell from './AppShell';
 import {Badge, Button, EmptyState, IconButton, PageHeader} from './Interface';
-import {Highlands} from './Explorer';
+import AuthScreen from './AuthScreen';
 import CoveragePanel from './CoveragePanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   Activity, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, BriefcaseBusiness, Building2, CalendarDays,
   Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardCheck, Download, Edit3,
-  Eye, FileBarChart, FileText, Flag, GraduationCap, Heart, Home, IdCard, Lightbulb, Lock, LogIn,
-  LogOut, Mail, MapPin, MoreHorizontal, Pencil, Phone, Plus, RefreshCcw, Save, Search, Settings,
+  Eye, FileBarChart, FileText, Flag, GraduationCap, Heart, Home, IdCard, Lightbulb,
+  LogOut, MapPin, MoreHorizontal, Pencil, Plus, RefreshCcw, Save, Search, Settings,
   ShieldCheck, Target, Trash2, UserCircle2, Users, X
 } from 'lucide-react';
 import { Area, AreaChart, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -74,12 +74,15 @@ function ModalFrame({ children, label, onClose }) {
 function Protected({ role, children }) { const { user, loading, error, retrySession, logout } = useAuth(); if (error) return <div className="app-loading"><Logo /><p>{error}</p><Button onClick={retrySession}>Retry Connection</Button><Button variant="outline" onClick={logout}>Back to Login</Button></div>; if (loading) return <div className="app-loading"><Logo /><span>Loading EduPath…</span></div>; if (!user) return <Navigate to="/login" replace />; if (role && user.role !== role) return <Navigate to={user.role === 'ADMIN' ? '/admin/dashboard' : '/student/dashboard'} replace />; return children; }
 
 function AuthPage({ register = false }) {
-  const { login } = useAuth(); const navigate = useNavigate(); const [error, setError] = useState(''); const [sending, setSending] = useState(false); const [showPassword, setShowPassword] = useState(false); const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '', phone: '', role: 'STUDENT', acceptedTerms: false, remember: false });
-  const change = (event) => setForm((value) => ({ ...value, [event.target.name]: event.target.type === 'checkbox' ? event.target.checked : event.target.value }));
-  async function submit(event) { event.preventDefault(); setError(''); setSending(true); try { const result = await api(register ? '/auth/register' : '/auth/login', { method: 'POST', body: register ? form : { email: form.email, password: form.password } }); login(result, form.remember); navigate(result.user.role === 'ADMIN' ? '/admin/dashboard' : '/student/dashboard'); } catch (caught) { setError(caught.message); } finally { setSending(false); } }
-  return <div className="auth-page"><div className="auth-card"><section className="auth-aside"><Logo /><div className="auth-welcome"><h1>{register ? <>Create Your <em>Account</em></> : 'Welcome Back!'}</h1><p>{register ? 'Join EduPath and discover the best education pathway for your future.' : 'Login to your account and continue your educational journey with EduPath.'}</p></div><Highlands/></section><section className="auth-form"><form onSubmit={submit}><h2>{register ? 'Create Account' : 'Login to Your Account'}</h2><p className="auth-subtitle">{register ? 'Fill in the details below to create your account.' : 'Welcome back — your journey continues here.'}</p>{error && <div className="form-error">{error}</div>}{register && <div className="form-grid"><Field label="Full Name" icon={UserCircle2} name="name" value={form.name} onChange={change} placeholder="Enter your full name" required /><Field label="Email Address" icon={Mail} name="email" type="email" value={form.email} onChange={change} placeholder="Enter your email address" required /></div>}{!register && <Field label="Email Address" icon={Mail} name="email" type="email" value={form.email} onChange={change} placeholder="Enter your email address" required />}<div className={register ? 'form-grid' : ''}><Field label="Password" icon={Lock} name="password" type={showPassword ? 'text' : 'password'} value={form.password} onChange={change} placeholder="Enter your password" required trailing={<button type="button" onClick={() => setShowPassword(!showPassword)}><Eye size={21} /></button>} />{register && <Field label="Confirm Password" icon={Lock} name="confirmPassword" type={showPassword ? 'text' : 'password'} value={form.confirmPassword} onChange={change} placeholder="Confirm your password" required trailing={<button type="button" onClick={() => setShowPassword(!showPassword)}><Eye size={21} /></button>} />}</div>{register ? <><Field label="Phone Number" icon={Phone} name="phone" value={form.phone} onChange={change} placeholder="Enter your phone number" required /><label className="input-label">Role<select name="role" value={form.role} onChange={change}><option value="STUDENT">Student</option></select></label><label className="check-line"><input name="acceptedTerms" type="checkbox" checked={form.acceptedTerms} onChange={change} />I agree to the <button type="button" className="text-link" onClick={() => window.alert("EduPath provides educational guidance, not admission guarantees. Discuss your plan with a school counsellor.")}>Terms of Use</button> and <button type="button" className="text-link" onClick={() => window.alert("Your profile, grades and answers are stored in the project database and accessible to authorized administrators. Contact your school administrator about access or correction.")}>Privacy Policy</button></label></> : <div className="auth-options"><label className="check-line"><input name="remember" type="checkbox" checked={form.remember} onChange={change} /> Remember me</label><button type="button" className="text-link" onClick={() => setError("Contact your school administrator to reset your password. Email recovery is not configured.")}>Forgot Password?</button></div>}<Button type="submit" disabled={sending} className="auth-submit">{sending ? 'Please wait…' : register ? 'Register' : 'Login'}</Button><div className="or"><span />OR<span /></div><button type="button" className="outline-auth" onClick={() => navigate(register ? '/login' : '/register')}>{register ? <><LogIn size={23} />Already have an account? Login</> : <><Users size={24} />Create New Account</>}</button></form></section></div></div>;
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  async function authenticate(body, remember) {
+    const result = await api(register ? '/auth/register' : '/auth/login', { method: 'POST', body });
+    login(result, remember);
+    navigate(result.user.role === 'ADMIN' ? '/admin/dashboard' : '/student/dashboard');
+  }
+  return <AuthScreen key={register ? 'register' : 'login'} register={register} authenticate={authenticate} />;
 }
-function Field({ label, icon: Icon, trailing, ...input }) { return <label className="input-label">{label}<span className="input-shell"><Icon size={23} /><input {...input} />{trailing}</span></label>; }
 
 function StudentDashboard(){return <Shell role="STUDENT"><StudentDashboardContent/></Shell>;}
 function Panel({ title, link, href, children }) { return <div className="panel"><h2>{title}</h2><div className="panel-content">{children}</div>{link && <NavLink className="text-link panel-link" to={href}>{link} <ArrowRight size={17} /></NavLink>}</div>; }
