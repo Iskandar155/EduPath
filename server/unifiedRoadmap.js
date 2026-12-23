@@ -71,7 +71,7 @@ export async function generateUnifiedRoadmap(db,userId,input) {
   if(!selection.field)return {status:selection.status,selection};
   // School planning options, not programme admission evidence or model inputs.
   const packages=Object.keys(PACKAGE_FIELDS).filter(id=>PACKAGE_FIELDS[id].includes(scopeParent(selection.field)));
-  const [grades,rows,withoutOffers,schoolPackages]=await Promise.all([
+  const [grades,rows,withoutOffers,rawPackages]=await Promise.all([
     db.academicResult.findMany({where:{userId},orderBy:{id:'asc'},include:{subject:true}}),
     db.programmeOffering.findMany({where:{...referenceOfferingWhere,programme:{
       ...referenceProgrammeWhere,level:{in:levels}}},
@@ -80,8 +80,12 @@ export async function generateUnifiedRoadmap(db,userId,input) {
       include:offeringInclude.programme.include,orderBy:{id:'asc'}}) : [],
     'subjectPackage' in db ? db.subjectPackage.findMany({
       where:{status:'ACTIVE',packageId:{in:packages}},orderBy:{packageId:'asc'},
-      select:{packageId:true,subjects:true}}) : []
+      select:{packageId:true,name:true,description:true,formLevel:true,subjects:true}}) : []
   ]);
+  const parent=scopeParent(selection.field);
+  const schoolPackages=[...rawPackages].sort((a,b)=>
+    (PACKAGE_FIELDS[a.packageId]?.indexOf(parent)??99)-(PACKAGE_FIELDS[b.packageId]?.indexOf(parent)??99)||
+    String(a.packageId).localeCompare(String(b.packageId)));
   const academic=academicEvidence(grades);
   const pool=collectCandidates(rows,selection.field,withoutOffers);
   const groups=await rankGroups(pool,academic,request.experimentalRanking);

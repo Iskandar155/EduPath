@@ -23,10 +23,18 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   t.after(()=>{process.env=previous;});
   const { chromium } = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
   const f = fiveFieldFixture(), saved = [], secret = 'synthetic-browser-test-only', dir = mkdtempSync(join(tmpdir(), 'edupath-4e-browser-'));
-  const db = { user: f.db.user, academicResult: f.db.academicResult, assessmentAttempt: f.db.assessmentAttempt, programmeOffering: f.db.programmeOffering,
+  // The roadmap header reads the owner's dashboard before generation.
+  const db = { user: f.db.user, programmeOffering: f.db.programmeOffering,
+    academicResult: { ...f.db.academicResult, count: async ({where}) => f.grades.filter(g => g.userId === where.userId).length },
+    assessmentAttempt: { ...f.db.assessmentAttempt, findMany: async ({where}) => f.attempts.filter(a => a.userId === where.userId) },
+    favorite: {count: async () => 0},
     reminder:{findMany:async()=>[]},reminderNotification:{count:async()=>0,findMany:async()=>[]},
     // No persisted student activity in this isolated ranking fixture.
     $queryRaw: async sql => sql[0].includes('SELECT id FROM User')&&sql.join('').includes('status=')?[]:[{ id: 101 }], recommendation: {
+      count: async ({where}) => saved.filter(r => r.userId === where.userId).length,
+      findMany: async ({where}) => saved.filter(r => where.AND
+        ? r.userId === where.AND[0].userId && where.AND[1].id.in.includes(r.id)
+        : r.userId === where.userId),
       findFirst: async ({ where }) => saved.find(r => r.userId === where.userId && (where.id ? r.id === where.id : r.decisionTrace.courseSaveKey === where.decisionTrace.equals)),
       create: async ({ data }) => { const row = { id: saved.length + 1, createdAt: new Date(), ...structuredClone(data) }; saved.push(row); return row; } } };
   let queue = Promise.resolve(); db.$transaction = fn => { const r = queue.then(() => Array.isArray(fn)?Promise.all(fn):fn(db)); queue = r.catch(() => {}); return r; };
@@ -47,7 +55,12 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   page.on('response', async res => { if (res.url().endsWith('/preview') && res.status() === 200) predictions.push((await res.json()).preview); });
   await page.addInitScript(token => { sessionStorage.setItem('edupath-token', token); if (!localStorage.getItem('edupath-assessment-language')) localStorage.setItem('edupath-assessment-language', 'en'); }, jwt.sign({ sub: 101 }, secret));
   const base = `http://127.0.0.1:${web.address().port}`;
-  await page.goto(base + '/student/roadmap');
+  // Include the cold Vite module load before the dashboard request is sent.
+  const [dashboard] = await Promise.all([
+    page.waitForResponse(r => r.url().endsWith('/student/dashboard'), {timeout: 90000}),
+    page.goto(base + '/student/roadmap')
+  ]);
+  assert.equal(dashboard.status(), 200);
   await page.getByRole('link', { name: 'Create Custom Roadmap', exact: true }).click();
   assert.match(page.url(), /workflow=course&mode=CUSTOM/);
   await page.getByText(/Recommendations use an experimental Decision Tree/).waitFor();

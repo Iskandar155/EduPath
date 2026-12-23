@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" fill="none">
+  <defs>
+    <linearGradient id="cHillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c8fd2"/>
+      <stop offset="1" stop-color="#0a4a82"/>
+    </linearGradient>
+    <linearGradient id="cHillGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58cb6b"/>
+      <stop offset="1" stop-color="#0c6452"/>
+    </linearGradient>
+    <linearGradient id="cRoad" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#fff8d4"/>
+      <stop offset="1" stop-color="#ffca4f"/>
+    </linearGradient>
+  </defs>
+  <g fill="#d5efff" opacity=".82">
+    <path d="M24 44c0-7 6-12 14-10 4-10 18-10 22 0 8-2 15 3 14 10H24Z"/>
+    <path d="M222 36c0-6 5-10 12-8 4-9 16-9 19 0 7-1 13 3 12 8h-43Z"/>
+  </g>
+  <path d="M0 112Q70 50 144 74T320 48v64H0Z" fill="url(#cHillBack)"/>
+  <path d="M0 112Q88 74 176 80t144-16v48H0Z" fill="url(#cHillGreen)"/>
+  <path d="M138 112c22-22 36-30 22-46-6-7-12-10-8-14h16c4 4 14 9 20 16 14 17-12 24 10 44h-60Z" fill="url(#cRoad)" opacity=".92"/>
+  <g transform="translate(216 20)">
+    <rect x="11" y="14" width="8" height="74" rx="2" fill="#8b4d1d"/>
+    <rect x="12" y="14" width="3" height="74" rx="1" fill="#bb7434"/>
+    <path d="M-24 22h42l12 9-12 9h-42l-8-9 8-9Z" fill="#ffd834" stroke="#7d4a11" stroke-width="1.5"/>
+    <path d="M8 46h42l10 9-10 9H8l-6-9 6-9Z" fill="#ffbf1f" stroke="#7d4a11" stroke-width="1.5"/>
+    <path d="M10 11h10l3 5H7l3-5Z" fill="#e69a2c"/>
+  </g>
+  <circle cx="112" cy="96" r="11" fill="#179156"/>
+  <circle cx="128" cy="100" r="8" fill="#46c465"/>
+  <circle cx="272" cy="95" r="12" fill="#147a4c"/>
+  <circle cx="290" cy="100" r="9" fill="#3ab85e"/>
+</svg>
