@@ -1,17 +1,150 @@
-import {Highlands} from './Explorer';
+import {useContext, useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
+import {
+  ArrowRight, BarChart3, Bell, Bookmark, CalendarDays, Check, ChevronRight, ChevronsRight,
+  ClipboardCheck, FileText, Flag, GraduationCap, Heart, Landmark, Map, SquarePen,
+  Target, UserRound, Zap
+} from 'lucide-react';
 import {ReminderSummary} from './NotificationBell';
 import {reminderContent} from '../shared/systemReminders';
 import {V2_VERSION} from '../shared/assessmentV2.js';
 import {scopeName} from '../shared/studentScope.js';
-import {useContext,useEffect,useState} from 'react';
-import {NavLink} from 'react-router-dom';
-import {ArrowRight,Bell,ClipboardCheck,FileText,Heart,UserCircle2,GraduationCap} from 'lucide-react';
 import {api} from './api';
 import {useAuth} from './auth';
 import {useEducationLanguage} from './useEducationLanguage';
 import {dashboardRecommendation} from './dashboardPresentation.js';
-import './student-dashboard.css';
 import StudentScopeNotice from './StudentScopeNotice';
+import './student-dashboard.css';
+
+const paths = {
+  assessment: '/student/career-assessment', academics: '/student/academic-results',
+  roadmap: '/student/roadmap', reminders: '/student/reminders', profile: '/student/profile'
+};
+
+function Title({icon: Icon, children}) {
+  return <h2><Icon aria-hidden="true"/>{children}</h2>;
+}
+
+function Welcome({name, t}) {
+  return <header className="hub-panel hub-welcome">
+    <img src="/images/dashboard-school.webp" alt="" fetchPriority="high"/>
+    <h1>{t('Selamat kembali', 'Welcome back')}, <strong>{name}!</strong></h1>
+    <p>{t('Rancang pelajaran, terokai pilihan dan dekati cita-cita anda.',
+      'Plan your study path, explore your options and get closer to your future goals.')}</p>
+    <Link className="button" to={paths.roadmap}>{t('Terokai Peta Laluan Pendidikan', 'Explore Education Roadmap')} <ArrowRight size={20}/></Link>
+  </header>;
+}
+
+function ProgressRow({icon: Icon, title, to, checked, children}) {
+  return <Link to={to}>
+    <i aria-hidden="true" className={checked ? 'is-done' : ''}>{checked && <Check strokeWidth={3}/>}</i>
+    <Icon/><span><b>{title}</b>{children}</span><ChevronRight size={20}/>
+  </Link>;
+}
+
+function Progress({s, t, loading}) {
+  return <section className="hub-panel hub-progress">
+    <Title icon={BarChart3}>{t('Kemajuan Saya', 'My Progress')}</Title>
+    {loading ? <p role="status">{t('Memuatkan kemajuan…', 'Loading progress…')}</p> : !s ?
+      <p>{t('Kemajuan belum tersedia.', 'Progress is unavailable.')}</p> :
+      <div>
+        <ProgressRow icon={ClipboardCheck} title={t('Penilaian Kerjaya', 'Career Assessment')} to={paths.assessment} checked={s.assessmentComplete}>
+          {s.assessmentComplete ? t('Selesai', 'Completed') : t('Belum dihantar', 'Not submitted yet')}
+          {s.hasDraft && <> · {t('Draf', 'Draft')} {s.draftProgress == null ? '—' : s.draftProgress + '%'}
+            {s.draftProgress === 100 && t(' (sedia dihantar)', ' (ready to submit)')}</>}
+          {s.legacyAssessment && t(' · Rekod terdahulu', ' · Legacy record')}
+        </ProgressRow>
+        <ProgressRow icon={FileText} title={t('Keputusan Akademik', 'Academic Results')} to={paths.academics} checked={s.results > 0}>
+          {s.results ?? '—'} {t('subjek', s.results === 1 ? 'subject' : 'subjects')}
+        </ProgressRow>
+        <ProgressRow icon={UserRound} title={t('Profil Saya', 'My Profile')} to={paths.profile} checked={s.profileProgress === 100}>
+          {s.profileProgress === 100 ? t('Lengkap', 'Complete') : s.profileProgress == null ? '—' :
+            t(`${s.profileProgress}% lengkap`, `${s.profileProgress}% complete`)}
+          {s.profileFieldsTotal > 0 && <> · {s.profileFieldsFilled}/{s.profileFieldsTotal}</>}
+        </ProgressRow>
+      </div>}
+  </section>;
+}
+
+function Journey({t}) {
+  const stages = [t('Tingkatan 3', 'Form 3'), t('Tingkatan 4/5', 'Form 4 / 5'), t('Lepas SPM', 'Post-SPM'),
+    t('Ijazah', 'Degree'), t('Kerjaya', 'Future Career')];
+  return <section className="hub-panel hub-journey">
+    <Title icon={GraduationCap}>{t('Perjalanan Akademik Saya', 'My Academic Journey')}</Title>
+    <p>{t('Laluan pendidikan anda dari hari ini hingga ke alam kerjaya.', 'Your educational path from today to your future career.')}</p>
+    <ol>{stages.map((stage, i) => <li key={i}><span>{stage}</span>{i < stages.length - 1 && <ChevronsRight aria-hidden="true"/>}</li>)}</ol>
+  </section>;
+}
+
+function QuickActions({t}) {
+  const actions = [
+    ['academics', SquarePen, t('Kemas Kini Keputusan Akademik', 'Update Academic Results')],
+    ['assessment', Target, t('Penilaian Kerjaya', 'Career Assessment')],
+    ['roadmap', Map, t('Jana Peta Laluan Pendidikan', 'Generate Education Roadmap')],
+    ['reminders', Bell, t('Peringatan Saya', 'My Reminders')]
+  ];
+  return <section className="hub-panel hub-actions">
+    <Title icon={Zap}>{t('Tindakan Pantas', 'Quick Actions')}</Title>
+    <div>{actions.map(([key, Icon, label]) => <Link key={key} to={paths[key]}>
+      <Icon/><span>{label}</span><ChevronRight size={18}/>
+    </Link>)}</div>
+  </section>;
+}
+
+function Interests({assessment, language, t}) {
+  const fields = assessment?.version === V2_VERSION && assessment.status === 'COMPLETED' ? assessment.primaryTies : null;
+  const tied = fields?.length > 1;
+  return <section className="hub-panel hub-interest" data-dashboard-interest-v2={fields?.length ? true : undefined}>
+    <Title icon={Target}>{t('Minat Kerjaya', 'Career Interests')}</Title>
+    {fields?.length ? <>
+      <p>{t(tied ? 'Minat teratas yang seri:' : 'Minat utama anda:', tied ? 'Tied top interests:' : 'Your top interest:')}
+        {fields.map(field => <strong key={field}>{scopeName(field, language)}</strong>)}</p>
+      <Link to={paths.assessment + '?attempt=' + assessment.attemptId + '&view=history'}>
+        {t('Lihat semua lima skor minat', 'View all five interest scores')} <ArrowRight size={16}/>
+      </Link>
+    </> : <Link to={paths.assessment}>
+      {assessment?.status === 'NOT_COMPLETED' ?
+        t('Lengkapkan penilaian untuk melihat minat anda.', 'Complete the assessment to see your interests.') :
+        t('Skor tidak tersedia. Semak penilaian anda.', 'Scores unavailable. Review your assessment.')} <ArrowRight size={16}/>
+    </Link>}
+    <img src="/images/dashboard-compass.webp" alt=""/>
+  </section>;
+}
+
+function Activity({assessment, updatedAt, plans, language, t}) {
+  const [expanded, setExpanded] = useState(false);
+  const events = [
+    {at: assessment?.completedAt, icon: Check, to: paths.assessment + '?attempt=' + assessment?.attemptId + '&view=history',
+      label: t('Penilaian Kerjaya Selesai', 'Completed Career Assessment')},
+    {at: updatedAt, icon: FileText, to: paths.academics, label: t('Keputusan Akademik Dikemas Kini', 'Updated Academic Results')},
+    ...plans.map(plan => ({at: plan.createdAt, icon: Bookmark, to: plan.href,
+      label: t('Peta Laluan Disimpan', 'Saved Education Roadmap'), plan}))
+  ].filter(e => e.at && Number.isFinite(Date.parse(e.at))).sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
+  const date = new Intl.DateTimeFormat(language === 'bm' ? 'ms-MY' : 'en-MY',
+    {timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short'});
+  return <section className="hub-panel hub-activity">
+    <div>
+      <Title icon={CalendarDays}>{t('Aktiviti Terkini', 'Recent Activity')}</Title>
+      {events.length > 3 && <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? t('Ringkaskan', 'Show less') : t('Lihat semua', 'View all')}
+      </button>}
+    </div>
+    {!events.length && <div className="hub-empty">
+      <CalendarDays size={36} aria-hidden="true"/>
+      <b>{t('Belum ada aktiviti', 'No activity yet')}</b>
+      <p>{t('Aktiviti akan muncul selepas anda menyimpan keputusan, melengkapkan penilaian atau menyimpan pelan.',
+        'Save your grades, complete an assessment or save a roadmap to see activity here.')}</p>
+    </div>}
+    {events.slice(0, expanded ? events.length : 3).map(({at, icon: Icon, to, label, plan}) =>
+      <Link key={to} to={to}>
+        <i><Icon aria-hidden="true"/></i><span><b>{label}</b>
+          {plan && <small>{[plan.title, plan.university].filter(Boolean).join(' · ')}
+            {plan.outsideCurrentScope && t(' (Di luar skop atau belum disahkan)', ' (Outside scope or unconfirmed)')}</small>}
+          <time dateTime={at}>{date.format(new Date(at))}</time>
+        </span>
+      </Link>)}
+  </section>;
+}
 
 const nextSteps={
  assessment:['Lengkapkan Penilaian Kerjaya','Complete Career Assessment','Kenali minat dan kecenderungan anda.','Discover your interests and preferences.'],
@@ -24,49 +157,83 @@ const nextSteps={
  favorites:['Simpan Universiti Pilihan','Save Preferred Universities','Terokai program dan simpan universiti yang diminati.','Explore programmes and save universities that interest you.']
 };
 
-export default function StudentDashboardContent(){
- const {token,user}=useAuth(),[language,setLanguage]=useEducationLanguage();
- const t=(bm,en)=>language==='bm'?bm:en;
- const [data,setData]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[revision,setRevision]=useState(0);
- useEffect(()=>{let active=true;setLoading(true);setError('');
-  api('/student/dashboard',{token}).then(value=>{if(active)setData(value);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
-  return()=>{active=false;};
- },[token,revision]);
- // Refresh read-only summaries when returning to this tab after editing elsewhere.
- useEffect(()=>{const refresh=()=>{if(!document.hidden)setRevision(n=>n+1);};document.addEventListener('visibilitychange',refresh);return()=>document.removeEventListener('visibilitychange',refresh);},[]);
- const notes=useContext(ReminderSummary).filter(n=>n.reminder.systemType);
- const s=data?.statistics;
- const next=data?.tasks?.find(task=>nextSteps[task.id]);
- return <section className="student-dashboard journal" aria-busy={loading}>
-  <header className="page-header"><div><h1>{t('Papan Pemuka','Dashboard')}</h1><p>{t('Langkah kecil hari ini, hala tuju lebih jelas esok.','Small steps today, a clearer direction tomorrow.')}</p></div><div className="career-language" aria-label={t('Bahasa','Language')}>{['bm','en'].map(l=><button key={l} type="button" className={language===l?'active':''} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l.toUpperCase()}</button>)}</div></header>
-  <div className="sd-top"><section className="sd-welcome"><Highlands/><span className="sd-eyebrow">{t('PERJALANAN ANDA','YOUR JOURNEY')}</span><h2>{t('Selamat kembali','Welcome back')}, {user?.name?.trim().split(/\s+/)[0]||t('Pelajar','Student')}!</h2><p>{next?t(nextSteps[next.id][2],nextSteps[next.id][3]):t('Kenali kekuatan anda dan rancang langkah selepas Tingkatan 3.','Discover your strengths and plan your steps beyond Form 3.')}</p>{next&&next.href!=='/student/roadmap'&&<NavLink className="next-action" to={next.href}>{t(...nextSteps[next.id])}<ArrowRight size={16}/></NavLink>}
-   <NavLink className="button sd-primary" to="/student/roadmap">{t('Terokai Peta Laluan Pendidikan','Explore Education Roadmap')}<ArrowRight size={18}/></NavLink></section>
-  <section className="sd-card sd-progress"><h2>{t('Kemajuan Saya','My Progress')}</h2>{loading?<p role="status">{t('Memuatkan kemajuan…','Loading progress…')}</p>:error?<p>{t('Kemajuan belum tersedia.','Progress is unavailable.')}</p>:s&&<>
-   <Progress icon={ClipboardCheck} href="/student/career-assessment" label={t('Penilaian Kerjaya','Career Assessment')} value={s.assessmentProgress} detail={s.assessmentComplete?t('Penilaian selesai dan disimpan','Completed assessment saved'):t('Belum dihantar','Not submitted yet')}/>
-   {s.hasDraft&&<p className="sd-draft">{t('Draf semasa','Current draft')}: {s.draftProgress==null?t('Belum bermula','Not started'):`${s.draftProgress}%`}{s.draftProgress===100?t(' — sedia untuk dihantar',' — ready to submit'):''}</p>}
-   {s.legacyAssessment&&<p className="sd-draft">{t('Berdasarkan satu set jawapan sistem terdahulu.','Based on one legacy answer set.')}</p>}
-   <NavLink to="/student/academic-results" className="sd-progress-link"><FileText size={18}/><span>{t('Keputusan Akademik','Academic Results')}</span><strong>{s.results} {t('subjek','subjects')}</strong></NavLink>
-   <NavLink to="/student/history" className="sd-progress-link"><GraduationCap size={18}/><span>{t('Pelan tersimpan','Saved plans')}</span><strong>{s.recommendations}</strong></NavLink>
-   <Progress icon={UserCircle2} href="/student/profile" label={t('Profil Saya','My Profile')} value={s.profileProgress} detail={t(`${s.profileFieldsFilled}/${s.profileFieldsTotal} maklumat asas diisi`,`${s.profileFieldsFilled}/${s.profileFieldsTotal} core details filled`)}/>
-  </>}</section></div>
-  {error&&<div className="form-error" role="alert">{error} <button type="button" className="button outline" onClick={()=>setRevision(n=>n+1)}>{t('Cuba Lagi','Retry')}</button></div>}
-  {!loading&&!error&&s&&<>
-   <div className="dash-index">
-   <section className="sd-stats" aria-label={t('Ringkasan','Summary')}>
-    <Metric icon={ClipboardCheck} href="/student/career-assessment" value={s.assessmentCompleted} label={t('Penilaian Kerjaya Selesai','Career Assessments Completed')} detail={t(`${s.assessmentAttempts} percubaan disimpan`,`${s.assessmentAttempts} saved attempts`)}/>
-    <Metric icon={Heart} href="/student/favorites" value={s.favorites} label={t('Pilihan Disimpan','Saved Favorites')} detail={t('Universiti pilihan anda','Your preferred universities')}/>
-   </section>
-   </div>
-   <div className="dash-agenda">{notes.length>0&&<section className="dash-alert"><h2><Bell aria-hidden size={18}/>{t('Peringatan sistem','System reminders')}</h2>
-    {notes.map(n=><NavLink key={n.id} to={'/student/reminders?id='+n.reminder.id}>{reminderContent(n.reminder,t).title}<ArrowRight size={18}/></NavLink>)}
-   </section>}
-   {data?.careerAssessment?.version===V2_VERSION&&data.careerAssessment.status==='COMPLETED'&&<section className="sd-card" data-dashboard-interest-v2><h2>{t('Minat Kerjaya','Career Interests')}</h2><p>{t('Minat teratas yang direkodkan','Recorded top interests')}: {(data.careerAssessment.primaryTies||[]).map(f=>scopeName(f,language)).join(' / ')}</p><p>{t('Minat kendiri, bukan kebolehan atau kebarangkalian kemasukan.','Expressed interest, not aptitude or admission probability.')}</p><NavLink to={'/student/career-assessment?attempt='+data.careerAssessment.attemptId+'&view=history'}>{t('Lihat semua lima skor minat','View all five interest scores')}</NavLink></section>}</div>
-   <div className="sd-bottom"><section className="sd-card sd-recommendations"><div className="sd-section-heading"><h2>{t('Cadangan Terkini','Latest Recommendations')}</h2><NavLink to="/student/history">{t('Lihat Semua','View All')}<ArrowRight size={16}/></NavLink></div>
-    {data.latestRecommendations?.length?<><div className="sd-recommendation-list">{data.latestRecommendations.slice(0,3).map(item=>dashboardRecommendation(item,language)).map(item=><NavLink className="sd-recommendation" key={item.id} to={item.href}><span className="sd-icon"><GraduationCap size={21}/></span><div><h3>{item.title||t('Pelan pendidikan peribadi anda','Your personalised education plan')}</h3>{item.university&&<p>{item.university}</p>}{item.outsideCurrentScope&&<small>{t('Sejarah: di luar skop semasa / pemetaan belum disahkan','History: outside current scope / mapping unconfirmed')}</small>}<small>{t('Disimpan','Saved')} {new Date(item.createdAt).toLocaleDateString(language==='bm'?'ms-MY':'en-MY',{day:'numeric',month:'short',year:'numeric'})}</small></div><ArrowRight size={17}/></NavLink>)}</div><p className="sd-guidance">{t('Panduan perancangan pendidikan, bukan jaminan kemasukan universiti.','Education planning guidance, not a guarantee of university admission.')}</p></>:<div className="sd-empty"><GraduationCap size={28}/><h3>{t('Belum ada cadangan','No recommendations yet')}</h3><p>{t('Terokai pilihan anda dalam Peta Laluan Pendidikan dan simpan pelan pertama anda.','Explore your options in Education Roadmap and save your first plan.')}</p></div>}
-   </section><section className="sd-card sd-next"><h2>{t('Langkah Seterusnya','Next Steps')}</h2><ol>{data.tasks.map(task=>{const copy=nextSteps[task.id];return copy?<li key={task.id}><NavLink to={task.href}><div><h3>{t(copy[0],copy[1])}</h3><p>{t(copy[2],copy[3])}</p></div><ArrowRight size={17}/></NavLink></li>:null;})}</ol></section></div>
-   <StudentScopeNotice/>
-  </>}
- </section>;
+const stepIcons = {assessment: Target, resumeAssessment: ClipboardCheck, academics: SquarePen,
+  reviewAcademics: ClipboardCheck, profile: UserRound, roadmap: GraduationCap, universities: Landmark, favorites: Heart};
+
+function NextSteps({tasks, t}) {
+  return <section className="hub-panel hub-next">
+    <Title icon={Flag}>{t('Langkah Seterusnya', 'Next Steps')}</Title>
+    <ol>{tasks.map(({id, href}) => {
+      const Icon = stepIcons[id], copy = nextSteps[id];
+      return Icon && copy && <li key={id}>
+        <Link to={href}><i><Icon/></i><span><b>{t(copy[0], copy[1])}</b>{t(copy[2], copy[3])}</span><ArrowRight size={18}/></Link>
+      </li>;
+    })}</ol>
+  </section>;
 }
-function Metric({icon:Icon,href,value,label,detail}){return <NavLink className="sd-metric" to={href}><span className="sd-icon"><Icon size={21}/></span><div><strong>{value}</strong><h2>{label}</h2><p>{detail}</p></div></NavLink>;}
-function Progress({icon:Icon,href,label,value,detail}){return <div className="sd-progress-item"><NavLink className="sd-progress-link" to={href}><Icon size={18}/><span>{label}</span><strong>{value}%</strong></NavLink><div className="sd-bar" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><span style={{width:`${value}%`}}/></div><small>{detail}</small></div>;}
+
+export default function StudentDashboardContent() {
+  const {token, user} = useAuth();
+  const [language] = useEducationLanguage();
+  const t = (bm, en) => language === 'bm' ? bm : en;
+  const notes = useContext(ReminderSummary).filter(n => n.reminder.systemType);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(false);
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setError(false);
+    setData(null);
+    async function load() {
+      const summary = await api('/student/dashboard', {token});
+      if (!active) return;
+      if (!summary?.statistics) throw Error('Missing dashboard');
+      // Only the academic results endpoint carries the last saved result timestamp.
+      const results = summary.statistics.results > 0 ?
+        await api('/student/academic-results', {token}).catch(() => null) : null;
+      if (active) setData({...summary, updatedAt: results?.updatedAt});
+    }
+    load().catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [token, revision]);
+  useEffect(() => {
+    const refresh = () => { if (!document.hidden) setRevision(n => n+1); };
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, []);
+
+  const stats = data?.statistics;
+  const plans = (data?.latestRecommendations || []).map(item => dashboardRecommendation(item, language));
+  const name = user?.name?.trim().split(/\s+/)[0] || t('Pelajar', 'Student');
+  return <section className="student-dashboard" lang={language === 'bm' ? 'ms' : 'en'} aria-busy={!error && !data}>
+    <Welcome name={name} t={t}/>
+    <Progress s={stats} t={t} loading={!error && !data}/>
+    {error && <div className="hub-error" role="alert">
+      {t('Maklumat papan pemuka tidak dapat dimuatkan.', 'Unable to load dashboard information.')}
+      <button type="button" onClick={() => setRevision(n => n+1)}>{t('Cuba Lagi', 'Retry')}</button>
+    </div>}
+    <Journey t={t}/>
+    <QuickActions t={t}/>
+    {stats && <>
+      <Interests assessment={data.careerAssessment} language={language} t={t}/>
+      <Activity assessment={data.careerAssessment} updatedAt={data.updatedAt} plans={plans} language={language} t={t}/>
+      <NextSteps tasks={data.tasks || []} t={t}/>
+      {notes.length > 0 && <section className="hub-strip">
+        <Title icon={Bell}>{t('Peringatan sistem', 'System reminders')}</Title>
+        {notes.map(n => <Link key={n.id} to={paths.reminders + '?id=' + n.reminder.id}>
+          {reminderContent(n.reminder, t).title}<ArrowRight size={16}/>
+        </Link>)}
+      </section>}
+      <div className="hub-strip">
+        <Link to={paths.assessment}><ClipboardCheck/>{t('Penilaian selesai', 'Assessments completed')}: {stats.assessmentCompleted} / {stats.assessmentAttempts} {t('percubaan', stats.assessmentAttempts === 1 ? 'attempt' : 'attempts')}</Link>
+        <Link to="/student/history"><Bookmark/>{t('Pelan tersimpan', 'Saved plans')}: {stats.recommendations}</Link>
+        <Link to="/student/favorites"><Heart/>{t('Kegemaran', 'Saved favorites')}: {stats.favorites}</Link>
+      </div>
+      <footer>
+        <p>{t('Minat kendiri bukan ukuran kebolehan. Cadangan adalah untuk perancangan, bukan jaminan kemasukan.',
+          'Interests do not measure aptitude. Recommendations are for planning, not a guarantee of admission.')}</p>
+        <StudentScopeNotice/>
+      </footer>
+    </>}
+  </section>;
+}

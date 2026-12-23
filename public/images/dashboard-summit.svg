@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" fill="none">
+  <defs>
+    <radialGradient id="sky" cx=".72" cy=".46" r=".69">
+      <stop stop-color="#ebffff"/><stop offset=".53" stop-color="#35b8ff"/><stop offset="1" stop-color="#064377"/>
+    </radialGradient>
+    <linearGradient id="hill" x2="0" y2="1">
+      <stop stop-color="#a2dd2a"/><stop offset="1" stop-color="#07624e"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".6" stop-color="#064377" stop-opacity="0"/><stop offset="1" stop-color="#064377"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h280v80H0z"/>
+  <path fill="white" d="M43 35q10-8 28-7 8-12 20-5 23-27 44 0 16-3 25 7l16 5z"/>
+  <path fill="#4291c8" d="m54 56 72-21 20 4 26-12 46 18 44-28 18 10v43H54z"/>
+  <path fill="#007d79" d="m70 66 76-21 19 2 42-11 27 7 46-11v48z"/>
+  <path fill="url(#hill)" d="M104 76q53-29 87-39 31-13 54-2l35 17v28z"/>
+  <path fill="#ffe680" d="M209 31q43 7 0 19t-30 29h-26q-4-20 43-30t13-18"/>
+  <path stroke="#382745" stroke-width="2.5" d="M208 32V8"/>
+  <path fill="#ed3034" d="M209 8q15 8 26 4-5 5-26 8z"/>
+  <path fill="url(#fade)" d="M0 0h280v80H0z"/>
+</svg>
