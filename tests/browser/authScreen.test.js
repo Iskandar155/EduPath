@@ -24,6 +24,15 @@ test('auth: responsive forms, English and BM, role redirects and student-only re
     assert.equal(probe.status, 200);
     assert.equal(Number(jwt.verify((await probe.json()).token, config.jwtSecret).sub), student.id);
 
+    // HTML and the proxy can be healthy before Vite finishes its cold module
+    // transforms. Require real JavaScript, not the SPA's HTML fallback.
+    for (const path of ['/src/main.jsx', '/src/App.jsx']) {
+      const module = await fetch(base + path);
+      assert.equal(module.status, 200, path);
+      assert.match(module.headers.get('content-type') ?? '', /javascript/i);
+      assert.ok((await module.text()).trim(), path);
+    }
+
     const {chromium} = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
     const browser = await chromium.launch({channel: 'msedge', headless: true});
     t.after(() => browser.close());

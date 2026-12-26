@@ -17,7 +17,9 @@ import { courseDetailsIntegrationCases } from './course-details-integration-case
 import { approveRollbackFixtures, approvalIntegrationCases } from './approval-integration-cases.js';
 import { currentCatalogueIntegrationCases } from './current-catalogue-integration-cases.js';
 import {referenceAdminIntegrationCases} from './reference-admin-integration-cases.js';
-import {isReferenceVisible} from '../server/catalogueVisibility.js';
+import { ROADMAP_VERSION } from '../shared/roadmap.js';
+import { isReferenceVisible } from '../server/catalogueVisibility.js';
+import { V2_QUESTIONS, V2_VERSION } from '../shared/assessmentV2.js';
 const prisma = new PrismaClient({log:[{emit:'event',level:'error'}]});
 // Report safe driver diagnostics without SQL, parameters, user data or secrets.
 prisma.$on('error',event=>{
@@ -29,7 +31,7 @@ prisma.$on('error',event=>{
 const uploadDirectory = await mkdtemp(path.join(os.tmpdir(), 'edupath-integration-'));
 const rollback = new Error('ROLLBACK_TEST_FIXTURES');
 const secret = randomUUID() + randomUUID();
-const password = 'Integration-Only-123!';
+const password = 'T1!' + randomUUID();
 let checks = 0;
 let server;
 async function fingerprint() {
@@ -66,16 +68,16 @@ try {
       const adminLogin = await request('/auth/login', { method: 'POST', body: { email: admin.email.toUpperCase(), password } });
       const adminToken = adminLogin.token;
       const email = `student-${randomUUID()}@example.invalid`;
-      const student = await request('/auth/register', { method: 'POST', expected: 201, body: { name: 'Integration Student', email: ' ' + email.toUpperCase() + ' ', password, confirmPassword: password, phone: '0123456789', acceptedTerms: true } });
+      const student = await request('/auth/register', { method: 'POST', expected: 201, body: { name: 'Integration Student', email: ' ' + email.toUpperCase() + ' ', password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
       const token = student.token;
       await currentCatalogueIntegrationCases({ request, db, token });
       await approveRollbackFixtures(db);
       assert.equal(student.user.email, email);
       const stored = await tx.user.findUnique({ where: { id: student.user.id } });
       assert.notEqual(stored.password, password); assert.equal(await bcrypt.compare(password, stored.password), true);
-      await request('/auth/register', { method: 'POST', expected: 409, body: { name: 'Duplicate', email, password, confirmPassword: password, phone: '0123456789', acceptedTerms: true } });
+      await request('/auth/register', { method: 'POST', expected: 409, body: { name: 'Duplicate', email, password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
       await request('/auth/register', { method: 'POST', expected: 422, body: { email: 'invalid' } });
-      await request('/auth/register', { method: 'POST', expected: 403, body: { name: 'No Admin', email: 'no-admin@example.invalid', password, confirmPassword: password, phone: '0123456789', acceptedTerms: true, role: 'ADMIN' } });
+      await request('/auth/register', { method: 'POST', expected: 403, body: { name: 'No Admin', email: 'no-admin@example.invalid', password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true, role: 'ADMIN' } });
       await request('/auth/login', { method: 'POST', expected: 401, body: { email, password: 'wrong' } });
       await request('/auth/login', { method: 'POST', body: { email: ' ' + email.toUpperCase() + ' ', password } });
       await request('/student/profile', { expected: 401 });
@@ -85,8 +87,27 @@ try {
       await request('/student/dashboard', { token: adminToken, expected: 403 });
       const empty = await request('/student/recommendations/latest', { token }); assert.equal(empty.recommendation, null);
       assert.equal((await request('/student/recommendations', { token })).recommendations.length, 0);
-      await request('/student/recommendations/generate', { token, method: 'POST', expected: 422 });
-      const profileBody = { name: 'Updated Integration Student', email, phone: '0198765432', dateOfBirth: '2011-03-15', gender: 'Female', nationality: 'Malaysia', bio: 'I enjoy technology and programming.' };
+      const rows = () => db.recommendation.findMany({where:{userId:student.user.id},orderBy:{id:'asc'}});
+      const retired = async () => {
+        const prior = await rows();
+        const rejected = await request('/student/recommendations/generate', {token,method:'POST',expected:409});
+        assert.equal(rejected.code,'ROADMAP_REQUIRED');
+        assert.deepEqual(await rows(),prior,'Retired endpoint must leave all student recommendations intact');
+      };
+      const current = async () => (await request('/student/roadmaps/current',{token})).roadmaps;
+      const explore = async () => (await request('/student/roadmaps/explore',{token,method:'POST',body:{field:'COMPUTING'}})).roadmaps;
+      const save = (preview,expected=201) => request('/student/roadmaps',{token,method:'POST',expected,
+        body:{field:preview.interest?.field??null,academicField:preview.academicField,revision:preview.revision}});
+      assert.equal((await request('/student/course-recommendations/capabilities',{token})).enabled,true);
+      console.log('Authenticated synthetic student: Roadmap enabled');
+      await retired();
+      const blank = await current();
+      assert.equal(blank.hybrid.status,'NEEDS_BOTH');
+      assert.equal(blank.prediction.status,'INSUFFICIENT_RESULTS');
+      await save(blank,422);
+      await request('/student/roadmaps/explore',{token,method:'POST',body:{field:'COMPUTING',userId:admin.id},expected:422});
+      assert.deepEqual(await rows(),[]);
+      const profileBody = { name: 'Updated Integration Student', email, phone: '+12025550101', dateOfBirth: '2011-03-15', gender: 'Female', nationality: 'Malaysia', bio: 'I enjoy technology and programming.' };
       await request('/student/profile', { token, method: 'PUT', body: { ...profileBody, dateOfBirth: 'not-a-date' }, expected: 422 });
       await request('/student/profile', { token, method: 'PUT', body: profileBody });
       assert.equal((await request('/auth/me', { token })).user.studentProfile.bio, profileBody.bio);
@@ -127,27 +148,47 @@ try {
       assert.ok(await tx.subject.findUnique({ where: { id: custom.id } }), 'Removing a student result must retain the reference');
       await request('/student/academic-results/' + custom.id, { token, method: 'DELETE', expected: 404 });
       await request('/student/academic-results', { token, method: 'PUT', body: { results: [{ subjectId: custom.id, grade: 'A' }] }, expected: 409 });
-      await request('/student/recommendations/generate', { token, method: 'POST', expected: 422 });
-      const questions = (await request('/student/career-assessment', { token })).questions;
-      assert.ok(questions.length);
-      await request('/student/career-assessment/' + questions[0].id, { token, method: 'PUT', body: { selections: ['Invented answer'] }, expected: 422 });
-      for (const q of questions) {
-        const c = q.choices.find((c) => c.area === 'Technology') || q.choices[0];
-        await request('/student/career-assessment/' + q.id, { token, method: 'PUT', body: { selections: [c.label || c] } });
+      const gradesOnly = await current();
+      assert.equal(gradesOnly.hybrid.status,'NEEDS_ASSESSMENT');
+      await save(gradesOnly,422);
+      assert.deepEqual(await rows(),[]);
+      await request('/student/career-assessment',{token,expected:410});
+      await request('/student/career-assessment/1',{token,method:'PUT',body:{selections:['Invented answer']},expected:410});
+      const {attempt} = await request('/student/assessments',{token,method:'POST',body:{},expected:201});
+      assert.equal(attempt.questionnaireVersion,V2_VERSION);
+      const url = '/student/assessments/'+attempt.id;
+      await request(url,{token,method:'PUT',body:{answers:{V2_Q1:6},position:1,revision:0},expected:422});
+      const answers = Object.fromEntries(V2_QUESTIONS.map(q=>[q.id,q.field==='COMPUTING'?5:1]));
+      const draft = await request(url,{token,method:'PUT',body:{answers,position:15,revision:0}});
+      const submitted = await request(url+'/submit',{token,method:'POST',body:{revision:draft.attempt.revision}});
+      assert.deepEqual(submitted.attempt.answers,answers);
+      const high = await explore();
+      assert.equal(high.careerAssessment.attemptId,attempt.id);
+      assert.deepEqual(high.careerAssessment.primaryTies,['COMPUTING']);
+      assert.equal(high.hybrid.status,'READY');
+      assert.equal(high.version,ROADMAP_VERSION);
+      assert.equal(high.prediction.field,'TECHNOLOGY');
+      assert.equal(high.interest.field,'COMPUTING');
+      assert.deepEqual(await rows(),[],'Submission and exploration are not saves');
+      const rec = await save(high);
+      const [original] = await rows();
+      assert.equal(original.id,rec.id);
+      assert.deepEqual(original.decisionTrace.roadmapSnapshot,rec.roadmaps);
+      assert.deepEqual(original.careers,high.recommended.careers.map(c=>c.name));
+      assert.ok(high.recommended.degrees.length);
+      for (const option of [...high.recommended.degrees,...high.recommended.postSpm]) {
+        const source = await db.programmeOffering.findUniqueOrThrow({where:{id:option.id},include:{programme:{include:{provider:true,university:true}}}});
+        assert.ok(isReferenceVisible(source));
+        assert.equal(option.provider,source.programme.provider?.code || source.programme.university?.universityCode);
+        assert.equal(option.programmeId,source.programmeId);
+        assert.equal(option.level,source.programme.level);
+        assert.deepEqual(option.careers,source.programme.careers.filter(c=>c.trim()));
+        assert.ok(['UiTM','UTM','UTHM','UPSI','KPM'].includes(option.provider));
       }
-      const rec = (await request('/student/recommendations/generate', { token, method: 'POST', expected: 201 })).recommendation;
-      assert.equal(rec.decisionTrace.profile, 'STEM_TECH_HIGH');
-      assert.equal(rec.decisionTrace.version, 2);
-      assert.ok(['BACHELOR_DEGREE','DIPLOMA','FOUNDATION'].includes(rec.programme.level));
-      assert.ok(['UiTM', 'UTM', 'UTHM', 'UPSI'].includes(rec.programme.university.universityCode));
-      assert.equal(rec.programme.verificationStatus, 'VERIFIED');
-      assert.ok(rec.decisionTrace.verifiedOfferings.every(isReferenceVisible));
-      assert.ok(rec.decisionTrace.verifiedOfferings.some(o=>o.verificationStatus==='PENDING_VERIFICATION'));
-      assert.deepEqual(rec.careers, rec.programme.careers);
-      assert.ok(rec.decisionTrace.inputSnapshot.assessment.length === questions.length);
-      await request('/student/recommendations/' + rec.id, { token });
+      await retired();
+      assert.deepEqual((await request('/student/roadmaps/'+rec.id,{token})).roadmaps,rec.roadmaps);
       const pdf = await request('/student/recommendations/' + rec.id + '/download', { token }); assert.equal(pdf.subarray(0,4).toString(), '%PDF');
-      const other = await request('/auth/register', { method: 'POST', expected: 201, body: { name: 'Other Integration Student', email: `other-${randomUUID()}@example.invalid`, password, confirmPassword: password, phone: '0123456789', acceptedTerms: true } });
+      const other = await request('/auth/register', { method: 'POST', expected: 201, body: { name: 'Other Integration Student', email: `other-${randomUUID()}@example.invalid`, password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
       assert.deepEqual((await request('/student/academic-results', { token: other.token })).subjects, []);
       await request('/student/academic-results/' + subjects[0].id, { token: other.token, method: 'DELETE', expected: 404 });
       await request('/student/academic-results', { token: other.token, method: 'PUT', body: { results: [{ subjectId: subjects[0].id, grade: 'F' }] }, expected: 409 });
@@ -161,14 +202,29 @@ try {
       const academicChange = await request('/student/academic-results', { token, method: 'PUT', body: { results: [math, science].map((s) => ({ subjectId: s.id, grade: 'F' })) } });
       assert.equal(academicChange.recommendationNeedsRegeneration, true);
       assert.equal((await request('/student/recommendations/' + rec.id, { token })).recommendationNeedsRegeneration, true);
-      const lowRec = (await request('/student/recommendations/generate', { token, method: 'POST', expected: 201 })).recommendation;
-      assert.equal(lowRec.decisionTrace.profile, 'TECHNICAL');
-      assert.equal(lowRec.decisionTrace.inputSnapshot.academicResults.find((s) => s.code === 'SCI').grade, 'F');
+      await save(high,409);
+      assert.deepEqual(await rows(),[original]);
+      const low = await explore();
+      assert.equal(low.prediction.features.stemMinimum,0);
+      assert.notEqual(low.prediction.field,high.prediction.field);
+      assert.equal(low.academics.find(s=>s.subject.code==='SCI').grade,'F');
+      const lowRec = await save(low);
+      assert.deepEqual((await request('/student/roadmaps',{token})).snapshots.map(s=>s.id),[lowRec.id,rec.id]);
+      assert.deepEqual((await request('/student/roadmaps',{token:other.token})).snapshots,[]);
+      await request('/student/roadmaps/'+rec.id,{token:other.token,expected:404});
+      await request('/student/roadmaps/'+rec.id,{expected:401});
+      await request('/student/roadmaps/'+rec.id,{token:adminToken,expected:403});
       assert.equal((await request('/student/recommendations/latest', { token })).recommendationNeedsRegeneration, false);
       await request('/student/academic-results/' + math.id, { token, method: 'DELETE' });
       assert.equal((await request('/student/recommendations/latest', { token })).recommendationNeedsRegeneration, true);
-      const missingMath = await request('/student/recommendations/generate', { token, method: 'POST', expected: 422 }); assert.match(missingMath.message, /Mathematics/);
-      assert.equal((await tx.recommendation.findUnique({ where: { id: rec.id } })).decisionTrace.profile, 'STEM_TECH_HIGH', 'History must not be overwritten');
+      // Missing Math is not a blanket prohibition: a missing grade is not a zero.
+      const missingMath = await current();
+      assert.equal(missingMath.prediction.features.math,null);
+      assert.equal(missingMath.prediction.features.stemMinimum,null);
+      assert.ok(!missingMath.academics.some(s=>s.subject.code==='MATH'));
+      await save(low,409);
+      assert.deepEqual((await rows())[0],original,'History must not be overwritten');
+      assert.deepEqual((await request('/student/roadmaps/'+rec.id,{token})).roadmaps,rec.roadmaps);
       assert.equal(await tx.recommendation.count({ where: { userId: student.user.id } }), 2, 'Failed generation must not save a new recommendation');
       await request('/student/recommendations/' + rec.id, { token: other.token, expected: 404 });
       await request('/student/recommendations/' + rec.id + '/download', { token: other.token, expected: 404 });
@@ -194,7 +250,7 @@ try {
       await request('/admin/students?page=not-a-page', { token: adminToken, expected: 422 });
       await request('/admin/students/' + admin.id, { token: adminToken, method: 'PUT', body: { name: 'Forbidden target' }, expected: 404 });
       await request('/admin/students/' + admin.id, { token: adminToken, method: 'DELETE', expected: 404 });
-      const managed = (await request('/admin/students', { token: adminToken, method: 'POST', expected: 201, body: { name: 'Managed Student', email: `managed-${randomUUID()}@example.invalid`, password, phone: '0123456789' } })).data;
+      const managed = (await request('/admin/students', { token: adminToken, method: 'POST', expected: 201, body: { name: 'Managed Student', email: `managed-${randomUUID()}@example.invalid`, password, phone: '+12025550100' } })).data;
       await request('/admin/students/' + managed.id, { token: adminToken, method: 'PUT', body: { status: 'INACTIVE' } });
       await request('/auth/login', { method: 'POST', body: { email: managed.email, password }, expected: 403 });
       await request('/admin/students/' + managed.id, { token: adminToken, method: 'DELETE', expected: 204 });
@@ -202,7 +258,7 @@ try {
       for (const [resource, body] of [
         ['subject-packages', { packageId: 'TEST-' + Date.now(), name: 'Test Package', formLevel: 'Form 4', subjects: ['Mathematics'] }],
         ['pathways', { pathwayId: 'TEST-' + Date.now(), name: 'Test Pathway', type: 'Test' }],
-        ['programmes', { programmeCode: 'TEST-' + Date.now(), name: 'Test Programme', fieldOfStudy: 'Computing & IT', level: 'Degree', duration: '4 years', careers: ['Test Career'], universityId: universities[0].id, pathwayId: rec.pathwayId }]
+        ['programmes', { programmeCode: 'TEST-' + Date.now(), name: 'Test Programme', fieldOfStudy: 'Computing & IT', level: 'Degree', duration: '4 years', careers: ['Test Career'], universityId: universities[0].id, pathwayId: (await db.educationPathway.findFirstOrThrow({where:{status:'ACTIVE'},orderBy:{id:'asc'}})).id }]
       ]) {
         const row = (await request('/admin/' + resource, { token: adminToken, method: 'POST', expected: 201, body })).data;
         await request('/admin/' + resource + '/' + row.id, { token: adminToken, method: 'PUT', body: { name: 'Updated test record' } });
@@ -235,11 +291,15 @@ try {
       throw rollback;
     }, { maxWait: 10000, timeout: 180000 });
   } catch (error) { if (error !== rollback) throw error; }
-  await prisma.$disconnect(); await prisma.$connect();
-  assert.equal(await fingerprint(), before, 'Existing database records must be unchanged after rollback and reconnect');
+  finally {
+    await prisma.$disconnect(); await prisma.$connect();
+    assert.equal(await fingerprint(), before, 'Existing database records must be unchanged after rollback and reconnect');
+    console.log('Database fingerprint matched after rollback and reconnect');
+  }
   console.log(`PASS: ${checks} HTTP assertions plus classifier, bcrypt, ownership, PDFs, uploads and database checks. All fixtures rolled back. Existing-record fingerprint unchanged after reconnect.`);
 } catch (error) {
   console.error('Integration test failed:', error.message);
+  console.error(`HTTP checks passed before failure: ${checks}`);
   console.error(error.stack?.split('\n').filter((line) => line.trim().startsWith('at ')).join('\n'));
   process.exitCode = 1;
 } finally {

@@ -1,10 +1,11 @@
+import { sourceUrlSchema } from './validation.js';
 import { z } from 'zod';
 import { GRADE_SCALES, subjectKey } from '../shared/entryRequirements.js';
 import { QUALIFICATION_ROUTES } from '../shared/qualificationRoutes.js';
 const text=max=>z.string().trim().min(1).max(max);
 const nullable=max=>text(max).nullable().default(null);
 const qualification=z.enum(Object.keys(GRADE_SCALES));
-export const requirementSourceUrl=z.string().url().refine(value=>{
+export const requirementSourceUrl=sourceUrlSchema.refine(value=>{
   try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&
     ['uitm.edu.my','upsi.edu.my','uthm.edu.my','utm.my','utmspace.edu.my','moe.gov.my','mohe.gov.my','mpm.edu.my','malaysia.gov.my'].some(d=>u.hostname===d||u.hostname.endsWith('.'+d));}catch{return false;}
 },'Use an official supported institution or government HTTPS source.');

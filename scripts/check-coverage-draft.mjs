@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {PrismaClient} from '@prisma/client';
 import {z} from 'zod';
+import { sourceUrlSchema } from '../server/validation.js';
 import {readCoverage} from '../server/coverageReview.js';
 import {ACTIVE_STUDENT_FIELDS} from '../shared/studentScope.js';
 import {officialCourseSource} from '../shared/courseRoadmapPresentation.js';
@@ -12,7 +13,7 @@ export function checkDraft(input,coverage){
   const parsed=z.object({
     status:z.literal('DRAFT_NOT_PUBLISHED'),revision:z.literal(coverage.revision),
     programmeId:z.number().int().positive(),identityHash:z.string().regex(/^[a-f0-9]{64}$/),
-    field:z.enum(ACTIVE_STUDENT_FIELDS),url:z.string().url().max(800),
+    field:z.enum(ACTIVE_STUDENT_FIELDS),url:sourceUrlSchema.max(800),
     reason:z.string().trim().min(15).max(600)
   }).strict().safeParse(input);
   if(!parsed.success)throw Error('Malformed draft or outdated review revision');

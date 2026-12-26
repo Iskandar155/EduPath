@@ -5,7 +5,7 @@ import {readReportData,buildReportModel} from './reportData.js';
 import {reportPdf,reportCsv} from './reportExport.js';
 import {idSchema} from './validation.js';
 const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>{const d=new Date(v+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===v;},'Invalid calendar date');
-export const reportQuery=z.object({language:z.enum(['bm','en']).default('en'),from:day.optional(),to:day.optional(),status:z.enum(['ACTIVE','INACTIVE']).optional(),university:z.enum(['UiTM','UPSI','UTHM','UTM']).optional(),previewKey:z.string().uuid().optional()}).strict().refine(v=>!v.from||!v.to||v.from<=v.to,'Start date must be on or before end date');
+export const reportQuery=z.object({language:z.enum(['bm','en']).default('en'),from:day.optional(),to:day.optional(),status:z.enum(['ACTIVE','INACTIVE']).optional(),university:z.enum(['UiTM','UPSI','UTHM','UTM']).optional(),previewKey:z.guid().optional()}).strict().refine(v=>!v.from||!v.to||v.from<=v.to,'Start date must be on or before end date');
 const selection={id:true,name:true,category:true,description:true,status:true,createdAt:true,user:{select:{name:true}}};
 const fail=(message,status)=>Object.assign(new Error(message),{status});
 export function registerReportRoutes(app,db,authenticate,allow,asyncRoute){

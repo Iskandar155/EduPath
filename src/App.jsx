@@ -3,11 +3,11 @@ import {Badge, Button, EmptyState, IconButton, PageHeader} from './Interface';
 import AuthScreen from './AuthScreen';
 import CoveragePanel from './CoveragePanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   Activity, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, BriefcaseBusiness, Building2, CalendarDays,
   Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardCheck, Download, Edit3,
-  Eye, FileBarChart, FileText, Flag, GraduationCap, Heart, Home, IdCard, Lightbulb,
+  Eye, FileBarChart,   FileText, Flag, GraduationCap, Heart, History, Home, IdCard, Lightbulb,
   LogOut, MapPin, MoreHorizontal, Pencil, Plus, RefreshCcw, Save, Search, Settings,
   ShieldCheck, Target, Trash2, UserCircle2, Users, X
 } from 'lucide-react';
@@ -36,6 +36,7 @@ import Reminders from './Reminders';
 import StudentScopeNotice from './StudentScopeNotice';
 import {historyOutsideScope} from '../shared/studentScope.js';
 import {academicSections,adminText,programmeLevels} from './adminPresentation';
+import { analyzeAcademicResults } from './academicAnalysis.js';
 
 const grades = GRADES;
 const colour = ['blue', 'green', 'purple', 'orange'];
@@ -89,9 +90,43 @@ function Panel({ title, link, href, children }) { return <div className="panel">
 
 function ProfilePage(){return <Shell role="STUDENT"><StudentProfile/></Shell>;}
 
+const academicStandingCopy = {
+  EXCELLENT: ['Cemerlang', 'Excellent'],
+  GOOD: ['Baik', 'Good'],
+  SATISFACTORY: ['Memuaskan', 'Satisfactory'],
+  NEEDS_IMPROVEMENT: ['Perlu Dipertingkat', 'Needs Improvement'],
+  NOT_AVAILABLE: ['Tidak Tersedia', 'Not Available']
+};
+function AcademicAnalysisPanel({ results, t, includeNextStep=false }) {
+  const analysis = analyzeAcademicResults(results);
+  return <section className="academic-analysis" aria-label={t('Analisis keputusan akademik','Academic performance analysis')}><AcademicStandingCard analysis={analysis} t={t}/><AcademicStrengthsAreas analysis={analysis} t={t}/>{includeNextStep&&<AcademicNextStep t={t}/>}</section>;
+}
+function AcademicStandingCard({analysis,t}){
+  const [bmStanding,enStanding]=academicStandingCopy[analysis.standing];
+  return <article className={`academic-analysis-card academic-standing-card standing-${analysis.standing.toLowerCase()}`}>
+    <header><Award aria-hidden/><h2>{t('Kedudukan Akademik','Academic Standing')}</h2></header>
+    <div className="academic-standing-body"><div className="standing-medal"><img src="/images/academic-results-laurel-symmetric.png" alt=""/><strong className="academic-standing-value">{t(bmStanding,enStanding)}</strong></div><div className="standing-explanation"><b>{t('Petunjuk EduPath','EduPath indicator')}</b><span>{analysis.validCount?t(`${analysis.validCount} subjek dengan gred disokong dianalisis.`,`Based on ${analysis.validCount} subjects with supported grades.`):t('Belum ada gred akademik yang boleh dianalisis.','No valid academic results are available to analyse.')}</span></div><div className="standing-total"><BookOpen aria-hidden/><small>{t('Jumlah Subjek','Total Subjects')}</small><b>{analysis.validCount}</b></div></div>
+    <small className="standing-disclaimer">{t('Petunjuk dalaman EduPath sahaja; bukan klasifikasi rasmi KPM atau kedudukan kelas.','An internal EduPath indicator only; not an official Ministry of Education classification or class ranking.')}</small>
+  </article>;
+}
+function AcademicStrengthsAreas({analysis,t}){
+  const subjectList=(items,kind,emptyText)=><ul className={`academic-analysis-list ${kind}`}>
+    {items.length?items.map((item,index)=><li key={`${item.name}-${item.grade}-${index}`}><span>{item.name}</span><strong>{item.grade}</strong></li>):<li className="academic-analysis-empty">{emptyText}</li>}
+  </ul>;
+  return <section className="academic-analysis-card academic-strengths-areas"><header><BarChart3 aria-hidden/><h2>{t('Kekuatan Subjek & Bidang untuk Dipertingkat','Subject Strengths & Areas to Improve')}</h2></header><div className="academic-insight-columns">
+    <article className="academic-insight-panel academic-strength-card"><h3><CheckCircle2 aria-hidden/>{t('Kekuatan','Strengths')}</h3>{subjectList(analysis.strengths,'strengths',t('Tiada subjek bergred A atau B buat masa ini. Teruskan usaha dan semak kemajuan anda.','No subjects currently have an A or B grade. Keep working and review your progress.'))}</article>
+    <article className="academic-insight-panel academic-improvement-card"><h3><Target aria-hidden/>{t('Bidang untuk Dipertingkat','Areas to Improve')}</h3>{subjectList(analysis.improvementAreas,'improvements',t('Tiada bidang khusus dikenal pasti daripada gred semasa. Kekalkan usaha anda.','No specific areas are identified from the available grades. Keep up your effort.'))}{!!analysis.improvementAreas.length&&<p className="academic-improvement-note">{t('Petunjuk untuk perancangan belajar sahaja; bukan penilaian kesukaran pembelajaran.','Study-planning prompts only, not an assessment of learning difficulties.')}</p>}</article>
+  </div></section>;
+}
+function AcademicNextStep({t}){
+  return <section className="academic-analysis-card academic-next-step"><img src="/images/academic-results-next-step.png" alt=""/><div><h2><Target aria-hidden="true"/>{t('Langkah Seterusnya','Next Step')}</h2><p>{t('Gunakan keputusan Tingkatan 3 untuk meneroka pilihan subjek Tingkatan 4 dan laluan pendidikan.','Use your Form 3 results to explore suitable Form 4 subject choices and education pathways.')}</p></div><NavLink to="/student/roadmap" className="academic-next-link"><span>{t('Lihat Peta Laluan','View Roadmap')}</span><ArrowRight aria-hidden size={18}/></NavLink></section>;
+}
+
 function AcademicPage() {
   const [language]=useEducationLanguage(), t=(bm,en)=>language==='bm'?bm:en;
   const { token } = useAuth();
+  const [searchParams,setSearchParams]=useSearchParams();
+  const view=searchParams.get('view')==='history'?'history':'results';
   const [subjects, setSubjects] = useState([]); const [savedSubjects, setSavedSubjects] = useState([]);
   const [catalog, setCatalog] = useState([]); const [updated, setUpdated] = useState(null);
   const [warning, setWarning] = useState(null); const [flash, show] = useFlash();
@@ -100,10 +135,15 @@ function AcademicPage() {
   const [selection, setSelection] = useState(''); const [customName, setCustomName] = useState('');
   const [newGrade, setNewGrade] = useState(''); const [modalError, setModalError] = useState('');
   const [removing, setRemoving] = useState(null);
+  const [editingSubjectId,setEditingSubjectId]=useState(null);
+  const [snapshots,setSnapshots]=useState([]),[historyCursor,setHistoryCursor]=useState(null),[historyError,setHistoryError]=useState(''),[historyLoading,setHistoryLoading]=useState(false),[historyLoaded,setHistoryLoaded]=useState(false);
+  const [selectedSnapshotId,setSelectedSnapshotId]=useState(null),[selectedSnapshot,setSelectedSnapshot]=useState(null),[detailLoading,setDetailLoading]=useState(false),[detailError,setDetailError]=useState('');
+  const savedAnalysisResults=savedSubjects.map(subject=>({name:subject.name,grade:subject.grade}));
+  const historyLoadedRef=useRef(false),historyBusyRef=useRef(false),historyRequestRef=useRef(0),detailRequestRef=useRef(0),historyTokenRef=useRef(token);
   const dirty = subjects.some((s) => savedSubjects.find((saved) => saved.id === s.id)?.grade !== s.grade);
   function accept(data) {
     setSubjects(data.subjects); setSavedSubjects(data.subjects); setCatalog(data.catalog);
-    setUpdated(data.updatedAt); setWarning(data.academicWarning);
+    setUpdated(data.updatedAt); setWarning(data.academicWarning); setEditingSubjectId(null);
   }
   async function load() {
     setLoading(true); setLoadError('');
@@ -112,6 +152,31 @@ function AcademicPage() {
     finally { setLoading(false); }
   }
   useEffect(() => { load(); }, [token]);
+  function invalidateHistory(){historyLoadedRef.current=false;setHistoryLoaded(false);}
+  async function loadHistory(append=false){
+    if(historyBusyRef.current)return;
+    historyBusyRef.current=true;const requestId=++historyRequestRef.current;
+    setHistoryLoading(true);setHistoryError('');
+    try{
+      const cursor=append?historyCursor:null;
+      const query=new URLSearchParams({limit:'12',...(cursor?{cursor:String(cursor)}:{})});
+      const data=await api('/student/academic-results/history?'+query.toString(),{token});
+      if(requestId!==historyRequestRef.current)return;
+      setSnapshots(current=>append?[...current,...data.snapshots]:data.snapshots);
+      setHistoryCursor(data.nextCursor??null);setHistoryLoaded(true);historyLoadedRef.current=true;
+    }catch(error){if(requestId===historyRequestRef.current)setHistoryError(error.message);}
+    finally{if(requestId===historyRequestRef.current){setHistoryLoading(false);historyBusyRef.current=false;}}
+  }
+  useEffect(()=>{if(historyTokenRef.current!==token){historyTokenRef.current=token;historyRequestRef.current++;historyLoadedRef.current=false;historyBusyRef.current=false;setHistoryLoaded(false);setSnapshots([]);setHistoryCursor(null);setSelectedSnapshotId(null);}},[token]);
+  useEffect(()=>{if(view==='history'&&!historyLoadedRef.current)loadHistory();},[view,token]);
+  useEffect(()=>{
+    if(!selectedSnapshotId){setSelectedSnapshot(null);setDetailError('');return;}
+    let active=true;const requestId=++detailRequestRef.current;setDetailLoading(true);setDetailError('');setSelectedSnapshot(null);
+    api('/student/academic-results/history/'+selectedSnapshotId,{token}).then(data=>{if(active&&requestId===detailRequestRef.current)setSelectedSnapshot(data.snapshot);})
+      .catch(error=>{if(active&&requestId===detailRequestRef.current)setDetailError(error.message);})
+      .finally(()=>{if(active&&requestId===detailRequestRef.current)setDetailLoading(false);});
+    return()=>{active=false;};
+  },[selectedSnapshotId,token]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event) => { event.preventDefault(); event.returnValue = ''; };
@@ -124,7 +189,7 @@ function AcademicPage() {
     try {
       const results = subjects.filter((s) => savedSubjects.find((saved) => saved.id === s.id)?.grade !== s.grade).map((s) => ({ subjectId: s.id, grade: s.grade }));
       const data = await api('/student/academic-results', { token, method: 'PUT', body: { results } });
-      accept(data); show(data.message);
+      accept(data); invalidateHistory(); show(data.message);
     } catch (error) { show(error.message, 'error'); }
     finally { setBusy(false); }
   }
@@ -137,7 +202,7 @@ function AcademicPage() {
     setBusy(true); setModalError('');
     try {
       const data = await api('/student/academic-results', { token, method: 'POST', body: { ...(name !== null ? { name } : { subjectId: Number(selection.slice(3)) }), grade: newGrade } });
-      accept(data); setAdding(false); show(data.message);
+      accept(data); invalidateHistory(); setAdding(false); show(data.message);
     } catch (error) { setModalError(error.message); }
     finally { setBusy(false); }
   }
@@ -146,53 +211,82 @@ function AcademicPage() {
     setBusy(true); setModalError('');
     try {
       const data = await api('/student/academic-results/' + removing.id, { token, method: 'DELETE' });
-      accept(data); setRemoving(null); show(data.message);
+      accept(data); invalidateHistory(); setRemoving(null); show(data.message);
     } catch (error) { setModalError(error.message); }
     finally { setBusy(false); }
   }
   const available = catalog.filter((s) => !subjects.some((own) => (s.id && own.id === s.id) || subjectNameKey(own.name) === subjectNameKey(s.name)));
-  return <Shell role="STUDENT">
+  return <Shell role="STUDENT"><div className="academic-results-page">
     <header className="academic-hero">
-      <div className="academic-hero-copy"><span className="academic-hero-mark"><ClipboardCheck size={30}/></span><div>
+      <img className={`academic-hero-art${view==='history'?' academic-history-hero-art':''}`} src={view==='history'?'/images/academic-result-history-hero.png':'/images/academic-results-hero.png'} alt="" />
+      <div className="academic-hero-copy"><span className="academic-hero-mark"><img src="/images/academic-results-hero-mark.png" alt=""/></span><div>
         <h1>{t('Keputusan Akademik','Academic Results')}</h1>
-        <p>{t('Rekodkan keputusan Tingkatan 3 untuk membantu perancangan pendidikan anda.','Record your Form 3 results to support your education planning.')}</p>
+        <p>{view==='history'?t('Semak keputusan akademik Tingkatan 3 yang pernah disimpan.','Review your previously saved Form 3 academic results.'):t('Rekod keputusan subjek Tingkatan 3 anda. Keputusan ini membantu membina peta laluan pendidikan dan cadangan pembelajaran peribadi.','Record your Form 3 subject results. Your results will be used to generate a personalised education roadmap and study recommendations.')}</p>
       </div></div>
     </header>
     <nav className="academic-tabs" aria-label={t('Bahagian keputusan akademik','Academic results sections')}>
-      <NavLink end to="/student/academic-results" className={({isActive})=>isActive?'is-active':''}><BookOpen size={18}/>{t('Keputusan Saya','My Result')}</NavLink>
-      <span className="academic-history-unavailable" aria-disabled="true" title={t('Sejarah keputusan tidak disimpan secara berasingan','Separate result history is not stored')}><Activity size={18}/>{t('Sejarah Keputusan','Result History')}</span>
+      <button type="button" id="academic-results-tab" aria-current={view==='results'?'page':undefined} className={view==='results'?'is-active':''} onClick={()=>setSearchParams({})}><BookOpen size={18}/>{t('Keputusan Saya','My Result')}</button>
+      <button type="button" id="academic-history-tab" aria-current={view==='history'?'page':undefined} className={view==='history'?'is-active':''} onClick={()=>setSearchParams({view:'history'})}><History size={20}/>{t('Sejarah Keputusan','Result History')}</button>
     </nav>
-    <PageHeader title={t('Keputusan Terkini','Current Results')} subtitle={t('Gred yang disimpan di sini digunakan sebagai bukti akademik Tingkatan 3.','Saved grades here are used as Form 3 academic evidence.')}
-      action={<Button onClick={openAdd} disabled={loading || !!loadError || busy || dirty}><Plus />{t("Tambah Subjek","Add Subject")}</Button>} />
+    {view==='results'&&<div id="academic-results-panel" aria-labelledby="academic-results-tab">
     <Flash flash={flash} />
-    {loading ? <div className="loading-card">{t('Memuatkan keputusan akademik anda…','Loading your academic results…')}</div> : loadError ? <div className="panel academic-error"><p role="alert">{loadError}</p><Button onClick={load}>{t('Cuba lagi','Retry')}</Button></div> : <>
-      <div className="gradebook">
-      <aside className="grade-summary">
-        <BookOpen aria-hidden size={32}/>
-        <h2>{t('Tingkatan 3','Form 3')}</h2>
-        <strong>{subjects.length} {t('subjek','subjects')}</strong>
-        <dl>{subjects.map(subject=><div key={subject.id}><dt>{subject.name}</dt><dd>{subject.grade}</dd></div>)}</dl>
-        <p role="status">{dirty?t('Perubahan belum disimpan','Unsaved changes'):subjects.length?t('Disimpan','Saved'):t('Belum ada subjek','No subjects')}</p>
-        <small>{t('Kemas kini terakhir','Last updated')}: {updated?new Intl.DateTimeFormat(language==='bm'?'ms-MY':'en-MY',{dateStyle:'medium'}).format(new Date(updated)):t('Belum disimpan','No saved results')}</small>
-      </aside>
-      <div>
+    {loading ? <div className="loading-card" role="status" aria-busy="true">{t('Memuatkan keputusan akademik anda…','Loading your academic results…')}</div> : loadError ? <div className="panel academic-error"><p role="alert">{loadError}</p><Button onClick={load}>{t('Cuba lagi','Retry')}</Button></div> : <>
+      <div className="gradebook academic-results-layout">
+      <div className="academic-record-column">
       {warning && <div className="info-banner academic-warning" role="status"><CircleHelp /><div>{warning} <NavLink className="text-link" to="/student/roadmap">{t('Lihat Peta Laluan Pendidikan ','View Education Roadmap ')}<ArrowRight size={16} /></NavLink></div></div>}
       {dirty && <div className="info-banner" role="status">{t('Simpan perubahan atau tetapkan semula gred sebelum menambah atau membuang subjek.','You have unsaved grade changes. Save Changes or Reset before adding or removing subjects.')}</div>}
-      <section className="results-card panel academic-editor">
-        <h2><ClipboardCheck />{t('Keputusan subjek','Subject Results')}</h2>
-        <p className="academic-help">{t('Pilih gred untuk mengubahnya. Subjek yang ditambah atau dibuang disimpan serta-merta.','Only your saved subjects appear here. Use the grade dropdown to edit a result; adding or removing a subject saves immediately.')}</p>
-        {!subjects.length ? <EmptyState title={t('Tiada subjek lagi','No subjects added yet')} text={t('Pilih subjek atau masukkan nama sendiri dan pilih gred.','Choose a common subject or enter a custom subject, then select its grade.')} action={<Button onClick={openAdd}><Plus />{t("Tambah Subjek","Add Subject")}</Button>} /> : <div className="results-table">
-          <div className="result-head"><span>No.</span><span>{t("Nama subjek","Subject Name")}</span><span>{t("Ubah gred","Edit Grade")}</span><span className="remove-heading">{t("Padam","Delete")}</span></div>
+      <section className={`results-card panel academic-editor${dirty?' is-dirty':''}`}>
+        <header className="academic-editor-heading">
+          <h2><ClipboardCheck aria-hidden="true"/>{t('Keputusan Tingkatan 3','Form 3 Results')}</h2>
+          <div className="academic-record-meta">
+            <span role="status">{dirty?t('Perubahan belum disimpan','Unsaved changes'):subjects.length?t('Disimpan','Saved'):t('Belum ada subjek','No subjects')}</span>
+            <small>{t('Kemas kini terakhir','Last updated')}: {updated?new Intl.DateTimeFormat(language==='bm'?'ms-MY':'en-MY',{dateStyle:'medium'}).format(new Date(updated)):t('Belum disimpan','No saved results')}</small>
+          </div>
+        </header>
+        {!subjects.length ? <EmptyState title={t('Tiada subjek lagi','No subjects added yet')} text={t('Pilih subjek atau masukkan nama sendiri dan pilih gred.','Choose a common subject or enter a custom subject, then select a grade.')} action={<Button className="academic-add-subject" onClick={openAdd}><Plus />{t("Tambah Subjek","Add Subject")}</Button>} /> : <div className="results-table academic-results-table">
+          <div className="result-head"><span>No.</span><span>{t("Nama subjek","Subject")}</span><span>{t("Gred","Grade")}</span><span>{t("Tindakan","Actions")}</span></div>
           {subjects.map((subject, index) => <div className="result-row" key={subject.id}>
-            <span>{index + 1}</span><strong>{subject.name}{subject.category === 'Student custom' && <small className="custom-subject-label">{t('Subjek sendiri','Custom subject')}</small>}</strong>
-            <select value={subject.grade} disabled={busy} onChange={(e) => setSubjects((items) => items.map((s) => s.id === subject.id ? { ...s, grade: e.target.value } : s))} aria-label={subject.name + t(' gred',' grade')}>{grades.map((grade) => <option key={grade}>{grade}</option>)}</select>
-            <button type="button" className="icon-button danger" disabled={busy || dirty} title={t('Padam ','Delete ') + subject.name} aria-label={t('Padam ','Delete ') + subject.name} onClick={() => { setModalError(''); setRemoving(subject); }}><Trash2 size={19} /></button>
+            <span className="result-number">{index + 1}</span><strong>{subject.name}{subject.category === 'Student custom' && <small className="custom-subject-label">{t('Subjek sendiri','Custom subject')}</small>}</strong>
+              {editingSubjectId===subject.id
+                ? <select autoFocus value={subject.grade} data-band={subject.grade.startsWith('A')?'high':subject.grade.startsWith('B')?'mid':'low'} disabled={busy} onChange={(e) => setSubjects((items) => items.map((s) => s.id === subject.id ? { ...s, grade: e.target.value } : s))} aria-label={subject.name + t(' gred',' grade')}>{grades.map((grade) => <option key={grade}>{grade}</option>)}</select>
+                : <span className="academic-grade-badge" data-band={subject.grade.startsWith('A')?'high':subject.grade.startsWith('B')?'mid':'low'}>{subject.grade}</span>}
+            <div className="academic-row-actions">
+              <button type="button" className="icon-button academic-edit" title={t('Ubah gred ','Edit grade for ') + subject.name} aria-label={t('Ubah gred ','Edit grade for ') + subject.name} aria-expanded={editingSubjectId===subject.id} disabled={busy} onClick={()=>setEditingSubjectId(subject.id)}><Pencil size={17}/></button>
+              <button type="button" className="icon-button danger academic-delete" disabled={busy || dirty} title={t('Padam ','Delete ') + subject.name} aria-label={t('Padam ','Delete ') + subject.name} onClick={() => { setModalError(''); setRemoving(subject); }}><Trash2 size={18} /></button>
+            </div>
           </div>)}
         </div>}
+        <div className="academic-results-footer"><Button className="academic-add-subject" onClick={openAdd} disabled={busy||dirty||loading||!!loadError}><Plus/>{t('Tambah Subjek','Add Subject')}</Button><strong>{t('Jumlah Subjek','Total Subjects')}: {subjects.length}</strong></div>
         <div className="grade-note"><CircleHelp /><span><strong>{t('Gred yang disokong:','Supported grades:')}</strong> {grades.join(' · ')}. {t('Masukkan gred yang tertera dalam keputusan sekolah anda.','Enter the grade shown on your school results.')}</span></div>
-        <div className="form-actions"><Button variant="outline" disabled={busy || !dirty} onClick={() => setSubjects(savedSubjects)}><RefreshCcw />{t("Tetap semula","Reset")}</Button><Button onClick={save} disabled={busy || !dirty}><Save />{busy ? t('Menyimpan…','Saving…') : t('Simpan Perubahan','Save Changes')}</Button></div>
+        <div className="form-actions"><Button variant="outline" disabled={busy || !dirty} onClick={() => {setSubjects(savedSubjects);setEditingSubjectId(null);}}><RefreshCcw />{t("Tetap semula","Reset")}</Button><Button onClick={save} disabled={busy || !dirty}><Save />{busy ? t('Menyimpan…','Saving…') : t('Simpan Perubahan','Save Changes')}</Button></div>
       </section>
-    </div></div></>}
+      </div>
+      <AcademicAnalysisPanel results={savedAnalysisResults} t={t} includeNextStep/>
+      </div>
+      </>}
+    </div>}
+    {view==='history'&&<section className="academic-history" id="academic-history-panel" aria-labelledby="academic-history-tab">
+      {historyLoading&&!snapshots.length?<div className="academic-history-loading" role="status" aria-busy="true"><span className="loading-spinner"/>{t('Memuatkan sejarah keputusan…','Loading result history…')}</div>:historyError&&!snapshots.length?<div className="panel academic-history-empty" role="alert"><CircleHelp/><h3>{t('Sejarah belum dapat dimuatkan','History could not be loaded')}</h3><p>{historyError}</p><Button onClick={()=>loadHistory()}>{t('Cuba lagi','Retry')}</Button></div>:!snapshots.length?<div className="panel academic-history-empty"><Activity/><h3>{t('Belum ada sejarah keputusan','No result history yet')}</h3><p>{t('Sejarah akan tersedia selepas anda menyimpan perubahan bermakna pada keputusan akademik. Melihat atau menukar tab tidak mencipta rekod sejarah.','History becomes available after you save a meaningful change to your academic results. Viewing this page or switching tabs does not create a history record.')}</p><Button variant="outline" onClick={()=>setSearchParams({})}><ArrowLeft/>{t('Kembali ke Keputusan Saya','Back to My Result')}</Button></div>:<>
+        <div className="academic-history-columns"><div className="academic-snapshot-list" aria-label={t('Senarai rekod sejarah','History records')}>
+          <header className="academic-history-heading"><div><span className="academic-history-icon"><CalendarDays size={23}/></span><h2>{t('Sejarah Keputusan','Result History')}</h2></div><span className="academic-sort-label"><ChevronDown size={16}/>{t('Terbaharu dahulu','Newest first')}</span></header>
+          {snapshots.map(snapshot=><button type="button" key={snapshot.id} className={'academic-snapshot'+(selectedSnapshotId===snapshot.id?' is-selected':'')} aria-pressed={selectedSnapshotId===snapshot.id} onClick={()=>setSelectedSnapshotId(snapshot.id)}>
+            <span className="snapshot-calendar"><CalendarDays size={20}/></span><span className="snapshot-copy"><time dateTime={snapshot.createdAt}>{new Intl.DateTimeFormat(language==='bm'?'ms-MY':'en-MY',{dateStyle:'medium',timeStyle:'short'}).format(new Date(snapshot.createdAt))}</time><strong>{snapshot.formLevel||t('Konteks akademik tidak direkodkan','Academic context not recorded')}</strong></span><span className="snapshot-subject-count">{snapshot.items.length}<small>{t('subjek','subjects')}</small></span><ChevronRight className="snapshot-chevron" size={20}/>
+          </button>)}
+          {historyCursor&&<Button variant="outline" disabled={historyLoading} onClick={()=>loadHistory(true)}>{historyLoading?t('Memuatkan…','Loading…'):t('Muat lagi rekod','Load more records')}<ChevronDown size={17}/></Button>}
+          {historyError&&snapshots.length>0&&<p className="academic-inline-error" role="alert">{historyError} <button type="button" onClick={()=>loadHistory(Boolean(historyCursor))}>{t('Cuba lagi','Retry')}</button></p>}
+        </div><article className="academic-snapshot-detail" aria-live="polite">
+          <header className="snapshot-detail-header"><span><BarChart3 size={22}/></span><h3>{t('Butiran Keputusan','Result Details')}</h3></header>
+          {detailLoading?<div className="academic-history-loading" role="status" aria-busy="true"><span className="loading-spinner"/>{t('Memuatkan butiran rekod…','Loading snapshot details…')}</div>:detailError?<div role="alert" className="academic-history-empty"><p>{detailError}</p><Button variant="outline" onClick={()=>setSelectedSnapshotId(null)}>{t('Kembali ke senarai','Back to records')}</Button></div>:!selectedSnapshot?<div className="academic-history-empty academic-detail-empty"><BookOpen/><h3>{t('Pilih rekod keputusan','Select a result record')}</h3><p>{t('Pilih satu tarikh di sebelah kiri untuk melihat subjek dan gred yang disimpan pada masa itu.','Choose a date on the left to see the subjects and grades saved at that time.')}</p></div>:<>
+            <div className="snapshot-date-line"><CalendarDays size={23}/><strong><time dateTime={selectedSnapshot.createdAt}>{new Intl.DateTimeFormat(language==='bm'?'ms-MY':'en-MY',{dateStyle:'medium'}).format(new Date(selectedSnapshot.createdAt))}</time>, {selectedSnapshot.formLevel||t('Konteks akademik tidak direkodkan','Academic context not recorded')} {t('Keputusan','Results')}</strong></div>
+            <div className="snapshot-context"><GraduationCap size={19}/><strong>{selectedSnapshot.formLevel||t('Konteks akademik tidak direkodkan','Academic context not recorded')}</strong><span>{t('Jumlah Subjek','Total Subjects')}: {selectedSnapshot.items.length}</span></div>
+            {!selectedSnapshot.items.length?<p className="snapshot-empty-state">{t('Rekod ini menunjukkan tiada subjek selepas perubahan disimpan.','This snapshot records that no subjects remained after the saved change.')}</p>:<div className="snapshot-table-wrap"><table className="snapshot-table"><thead><tr><th scope="col">No.</th><th scope="col">{t('Subjek','Subject')}</th><th scope="col">{t('Gred','Grade')}</th></tr></thead><tbody>{selectedSnapshot.items.map((item,index)=><tr key={`${item.subjectId}-${item.subjectCode}`}><td>{index+1}</td><th scope="row">{item.subjectName}</th><td><span className="snapshot-grade" data-band={item.grade.startsWith('A')?'high':item.grade.startsWith('B')?'mid':'low'}>{item.grade}</span></td></tr>)}</tbody></table></div>}
+            <AcademicAnalysisPanel results={selectedSnapshot.items.map(item=>({subjectName:item.subjectName,grade:item.grade}))} t={t}/>
+            <Button className="academic-history-back" onClick={()=>setSearchParams({})}><ArrowLeft/>{t('Kembali ke Keputusan Saya','Back to My Result')}</Button>
+            <p className="snapshot-readonly"><ShieldCheck size={16}/>{t('Rekod sejarah ini hanya untuk dibaca dan tidak berubah apabila keputusan semasa dikemas kini.','This history record is read-only and does not change when current results are updated.')}</p>
+          </>}
+        </article></div>
+      </>}
+    </section>}
     {adding && <ModalFrame label={t('Tambah Subjek','Add Subject')} onClose={() => { if (!busy) setAdding(false); }}>
       <form className="modal" onSubmit={add}>
         <div className="modal-head"><h2>{t('Tambah Subjek','Add Subject')}</h2><button type="button" className="icon-button" aria-label="Close" disabled={busy} onClick={() => setAdding(false)}><X /></button></div>
@@ -212,7 +306,7 @@ function AcademicPage() {
         <p>{t('Buang ','Remove ')}<strong>{removing.name}</strong>{t(' bersama grednya daripada keputusan akademik anda?',' and its grade from your academic results?')}</p><p>{t('Hanya keputusan anda ini akan dibuang. Katalog subjek, pelajar lain dan sejarah cadangan anda tidak dipadamkan.','This removes only your result. The global subject catalogue, other students and your recommendation history will not be deleted.')}</p>
       </div><div className="modal-actions"><Button variant="outline" disabled={busy} onClick={() => setRemoving(null)}>{t('Batal','Cancel')}</Button><Button disabled={busy} onClick={remove}>{busy ? t('Membuang…','Removing…') : t('Buang Subjek','Remove Subject')}</Button></div></div>
     </ModalFrame>}
-  </Shell>;
+  </div></Shell>;
 }
 
 function AssessmentPage() {

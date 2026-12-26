@@ -20,6 +20,7 @@ model User {
   updatedAt      DateTime         @updatedAt
   studentProfile StudentProfile?
   academicResults AcademicResult[]
+  academicResultSnapshots AcademicResultSnapshot[]
   careerAnswers   CareerAnswer[]
   assessmentAttempts AssessmentAttempt[]
   recommendations Recommendation[]
@@ -90,6 +91,17 @@ model AcademicResult {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   @@unique([userId, subjectId])
+}
+
+model AcademicResultSnapshot {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  createdAt DateTime @default(now())
+  formLevel String?  @db.VarChar(50)
+  items     Json
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
 
 model CareerQuestion {

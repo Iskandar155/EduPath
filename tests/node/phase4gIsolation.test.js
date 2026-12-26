@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateIsolation } from '../../scripts/phase4g-isolation.mjs';
-const databaseName = 'edupath_phase4g_0123456789abcdef';
+const databaseName = 'edupath_phase4g_abcdefabcdefabcd';
 const config = { kind: 'EDUPATH_SYNTHETIC_DEMO_V1', databaseName, databaseUrl: 'mysql://localhost:3306/' + databaseName };
 test('isolation guard accepts only separate strictly named local MySQL targets', () => {
   assert.equal(validateIsolation(config, 'mysql://localhost:3306/edupath').pathname, '/' + databaseName);

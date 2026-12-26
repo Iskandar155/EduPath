@@ -71,7 +71,7 @@ export async function assessmentRecommendation(db, userId, attempt) {
 export function registerAssessmentRoutes(app, db, authenticate, allow, asyncRoute, activity) {
   const base = '/api/student/assessments';
   const guards = [authenticate, allow('STUDENT')];
-  const id = z.string().uuid();
+  const id = z.guid();
   async function owned(userId, attemptId, client = db) {
     const attempt = await client.assessmentAttempt.findFirst({ where: { id: id.parse(attemptId), userId } });
     if (!attempt) throw assessmentError('NOT_FOUND', 404);
@@ -134,7 +134,7 @@ export function registerAssessmentRoutes(app, db, authenticate, allow, asyncRout
   app.put(`${base}/:id`, ...guards, asyncRoute(async (req, res) => {
     const attempt=await owned(req.user.id,req.params.id);
     if(attempt.questionnaireVersion!==V2_VERSION)throw assessmentError('ASSESSMENT_RETIRED',410);
-    const body = z.object({ answers: z.unknown(), position: z.number().int().min(0).max(questionnaire(attempt.questionnaireVersion).questions.length), revision: z.number().int().nonnegative() }).strict().parse(req.body);
+    const body = z.object({ answers: z.unknown().optional(), position: z.number().int().min(0).max(questionnaire(attempt.questionnaireVersion).questions.length), revision: z.number().int().nonnegative() }).strict().parse(req.body);
     const answers = validateVersionAnswers(attempt.questionnaireVersion,body.answers);
     const changed = await db.assessmentAttempt.updateMany({ where: { id: req.params.id, userId: req.user.id, completedAt: null, revision: body.revision },
       data: { answers, position: body.position, revision: { increment: 1 } } });

@@ -1,3 +1,4 @@
+import { sourceUrlSchema } from './validation.js';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { hasProgrammeEvidence } from './recommendationEvidence.js';
@@ -22,7 +23,7 @@ export function officialUrl(value) {
 export const hash = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 const text = max => z.string().trim().min(1).max(max);
 const nullable = max => text(max).nullable().default(null);
-const sourceUrl = z.string().url().refine(officialUrl, 'Use an official supported institution/government HTTPS source.');
+const sourceUrl = sourceUrlSchema.refine(officialUrl, 'Use an official supported institution/government HTTPS source.');
 const date = z.string().datetime().refine(v => new Date(v) <= new Date(), 'Verification cannot be in the future.');
 export const recordSchema = z.object({
   provider: z.enum(Object.keys(PROVIDERS)), sourceIdentity: text(500),

@@ -13,7 +13,7 @@ import { writeCourseRoadmapReport } from './roadmapReport.js';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { classifyEducationPath, programmeEligibility, allowedUniversities } from './decisionTree.js';
-import { emailSchema, passwordSchema, idSchema, adminSchemas } from './validation.js';
+import { emailSchema, passwordSchema, idSchema, adminSchemas, adminUpdateSchemas } from './validation.js';
 import { randomUUID } from 'node:crypto';
 import { registerAcademicRoutes, academicFreshness } from './academicResults.js';
 import { registerAssessmentRoutes, latestAssessment, latestAssessmentProgress, assessmentRecommendation } from './assessmentRoutes.js';
@@ -298,7 +298,7 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(asy
   const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
-  const data = adminSchemas[req.params.resource].partial().parse(req.body);
+  const data = adminUpdateSchemas[req.params.resource].parse(req.body);
   if(config.model==='degreeProgramme'&&data.programmeCode&&data.programmeCode!==existing.programmeCode)return res.status(409).json({message:'The internal catalogue identifier cannot be changed.'});
   if (data.password) data.password = await bcrypt.hash(data.password, 12);
   const record = await db.update({ where: { id }, data, include: config.include });
@@ -308,13 +308,31 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
   if (!adminModels[req.params.resource]) return next();
   const { config, db } = adminRepo(req.params.resource);
   const id = idSchema.parse(req.params.id);
+  if (config.model === 'user') {
+    // MySQL FK inserts take a shared parent lock. Lock the student first so
+    // a concurrent child insert either commits before our checks or cannot
+    // complete after deletion. Read committed sees any writer we waited for.
+    const status = await prisma.$transaction(async tx => {
+      const locked = await tx.$queryRaw`SELECT id FROM \`User\` WHERE id = ${id} AND role = 'STUDENT' FOR UPDATE`;
+      if (!locked.length) return 404;
+      for (const model of ['academicResultSnapshot','academicResult','careerAnswer','recommendation','favorite']) {
+        if (await tx[model].findFirst({where:{userId:id},select:{id:true}})) return 409;
+      }
+      if (await latestAssessmentProgress(tx, id)) return 409;
+      await tx.user.delete({where:{id}});
+      return 204;
+    }, {isolationLevel:'ReadCommitted'}).catch(error => {
+      if (error.code === 'P2034') return 409;
+      throw error;
+    });
+    if (status === 404) return res.status(404).json({message:'Record not found.'});
+    if (status === 409) return res.status(409).json({message:'This student has saved records. Set the account to INACTIVE to preserve their data.'});
+    return res.status(204).end();
+  }
   const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
-  if (config.model === 'user') {
-    const records = await Promise.all([prisma.academicResult.count({ where: { userId: id } }), prisma.careerAnswer.count({ where: { userId: id } }), prisma.recommendation.count({ where: { userId: id } }), prisma.favorite.count({ where: { userId: id } })]);
-    if (records.some(Boolean) || await latestAssessmentProgress(prisma, id)) return res.status(409).json({ message: 'This student has saved records. Set the account to INACTIVE to preserve their data.' });
-  } else {
+  {
     const fk = { subjectPackage: 'subjectPackageId', educationPathway: 'pathwayId', degreeProgramme: 'programmeId' }[config.model];
     const linkedRecommendations = fk ? await prisma.recommendation.count({ where: { [fk]: id } }) : 0;
     const linkedProgrammes = ['university', 'educationPathway'].includes(config.model) ? await prisma.degreeProgramme.count({ where: { [config.model === 'university' ? 'universityId' : 'pathwayId']: id } }) : 0;
@@ -330,7 +348,7 @@ registerReminders(app,prisma,authenticate,allow,asyncRoute,syncReminders);
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
 app.use((err, _req, res, _next) => {
   if (res.headersSent) return res.end();
-  if (err instanceof z.ZodError) return res.status(422).json({ message: err.issues.map((issue) => (issue.path.join('.') || 'Input') + ': ' + issue.message).join(' '), errors: err.flatten() });
+  if (err instanceof z.ZodError) return res.status(422).json({ message: err.issues.map((issue) => (issue.path.join('.') || 'Input') + ': ' + issue.message).join(' '), errors: z.flattenError(err) });
   if (err instanceof multer.MulterError) return res.status(400).json({ message: err.code === 'LIMIT_FILE_SIZE' ? 'Image must be under 3 MB.' : 'Invalid upload.' });
   const codes = { P2002: [409, 'This email or reference code is already in use.'], P2003: [422, 'The linked record does not exist or is still in use.'], P2025: [404, 'Record not found.'], P1001: [503, 'Database unavailable. Check that MySQL is running.'], P1002: [503, 'Database connection timed out.'] };
   if (codes[err.code]) return res.status(codes[err.code][0]).json({ message: codes[err.code][1] });

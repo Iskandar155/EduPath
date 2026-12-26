@@ -35,7 +35,15 @@ No shared login credentials are distributed in this public repository. Use your 
 
 ## Database safety
 
-Startup never migrates, seeds or resets data. db:setup now only generates Prisma Client and checks the existing database. No migration was needed for these repairs.
+Startup never migrates, seeds or resets data. db:setup only generates Prisma Client and checks the existing database.
+
+Academic Result History requires migration `20261223000100_academic_result_snapshots`.
+Check the target and migration status first. For a deployment with pending migrations,
+verify a restorable backup and review **all** pending SQL on an isolated copy before
+running `npx prisma migrate deploy`, then `npx prisma generate` and
+`npx prisma migrate status`. Do not reapply an existing migration. The snapshot
+table has no historical backfill. Current grades remain the recommendation input.
+See [Phase 5 verification](docs/phase5e/README.txt) for test evidence and release gates.
 
 ```powershell
 npx prisma validate
@@ -62,7 +70,11 @@ React routes the sidebar and dashboard to `/student/roadmap`. The authenticated 
 
 ### Local flags (Windows CMD)
 
-On an already configured local installation, start Laragon MySQL, then run `npm run dev` once. The loopback-only development launcher enables the unified workflow and checks the trusted local five-field assets and Python imports. No manual flags are needed. Both entries automatically attempt catalogue-tree-v2 on generation. No student toggle is needed. Missing assets leave unranked browsing and planning available. Direct API and production starts do not get these defaults.
+On an already configured local installation, start Laragon MySQL, then use `npm run dev` as the preferred startup method. Run it once; it starts Vite and the loopback-only `scripts/local-dev.mjs` launcher, which applies local defaults and checks the trusted five-field assets and Python imports. Both entries automatically attempt catalogue-tree-v2 on generation when the verified local artifacts are available. Missing artifacts leave unranked browsing and planning available.
+
+The approved Phase 4 Education Roadmap interface requires the backend setting `COURSE_RECOMMENDATION_PREVIEW_ENABLED=true`. The local launcher defaults this flag to `true` only when it is not explicitly set. Direct API and production starts do not receive the local launcher defaults, so an unset flag can leave the authenticated Roadmap capability disabled. Keep any local override in the ignored `.env` or process environment; never commit `.env`.
+
+After every backend restart, check the authenticated `GET /api/student/course-recommendations/capabilities` endpoint and confirm its response contains `"enabled": true` before verifying `/student/roadmap`. Do not troubleshoot the Roadmap UI as a visual regression until this runtime capability check succeeds.
 
 For the workflow **without** ML capability, set these in the same terminal **before** starting the server. Do not launch a second copy on the same ports.
 
@@ -119,6 +131,10 @@ npm run db:check
 ```
 
 The full local test suite assumes authorized research artifacts. For focused checks without the private five-field bundle, run `node --test tests/node/workflowConsistency.test.js tests/node/reports.test.js tests/node/studentScope.test.js`. Browser tests require a local Playwright installation and Edge. Do not run database-writing integration scripts against student records; use a separate disposable synthetic database.
+
+### Visual regression
+
+After each development phase, recheck previously approved interfaces visually in the actual application, including Student Dashboard, Education Roadmap (My Roadmap and Compare Pathways), and Academic Results. Compare against their approved references or screenshots at matching viewport, zoom, and device scale; include responsive sizes when relevant. A successful build or test run does not replace this visual check.
 
 No JavaScript lint or TypeScript setup exists; do not describe those checks as passed. The Laravel PHPUnit example tests do not test the active React/Express application.
 

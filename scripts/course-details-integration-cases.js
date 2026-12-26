@@ -1,18 +1,21 @@
 import assert from 'node:assert/strict';
 import { offeringInclude } from '../server/catalogue.js';
-import { isApproved } from '../server/catalogueApproval.js';
-import {isReferenceVisible,referenceProgrammeWhere} from '../server/catalogueVisibility.js';
-import {studentVisibleOffering} from '../shared/catalogueCompleteness.js';
+import {referenceProgrammeWhere,legacyReference} from '../server/catalogueVisibility.js';
+import {expectedDiscoverableReference} from './current-catalogue-integration-cases.js';
+function sharedDetail({scopeFields,...detail}){
+  assert.ok(Array.isArray(scopeFields)&&scopeFields.includes(detail.scopeField));
+  return detail;
+}
 export async function courseDetailsIntegrationCases({request,db,token,adminToken}) {
   await request('/courses',{expected:401});
   for(const provider of ['UiTM','UPSI','UTHM','UTM']){
     const list=await request('/courses?provider='+provider,{token});
     const stored=await db.programmeOffering.findMany({where:{programme:{provider:{code:provider}}},include:offeringInclude});
-    const legacy=await db.degreeProgramme.count({where:{...referenceProgrammeWhere,university:{status:'ACTIVE',universityCode:provider},offerings:{none:{}}}});
-    assert.equal(list.total,stored.filter(studentVisibleOffering).length,'Only complete offerings, independent of approval');
+    const legacy=await db.degreeProgramme.findMany({where:{...referenceProgrammeWhere,university:{status:'ACTIVE',universityCode:provider},offerings:{none:{}}},include:{university:true,provider:true}});
+    assert.equal(list.total,[...stored,...legacy.map(legacyReference)].filter(expectedDiscoverableReference).length,'Student discovery is independent of approval');
     if(!list.total)continue;
     assert.ok(list.courses.every(o=>o.programme.provider.code===provider));
-    const direct=await request('/courses/'+list.courses[0].id,{token});assert.deepEqual(direct.course,list.courses[0]);
+    const direct=await request('/courses/'+list.courses[0].id,{token});assert.deepEqual(direct.course,sharedDetail(list.courses[0]));
     assert.equal(direct.course.preparation.currentEligible,null);
   }
   const software=await request('/courses?provider=UTM&search=UT6481006',{token});assert.ok(software.total>=1);
@@ -36,7 +39,7 @@ export async function courseDetailsIntegrationCases({request,db,token,adminToken
   const approval=await request('/admin/catalogue/approval/preview',{token:adminToken,method:'POST',body:{ids:[o.id]}});
   await request('/admin/catalogue/approval/apply',{token:adminToken,method:'POST',body:{selection:{ids:[o.id]},previewHash:approval.previewHash,confirmReviewedOfficialSources:true}});
   const updated=await request('/courses/'+o.id,{token});assert.equal(updated.course.facts.creditUnits,120);assert.equal(updated.course.facts.campus,fixtureCampus);assert.equal(updated.course.preparation.currentEligible,null);
-  const filtered=await request('/courses?provider=UTM&campus='+encodeURIComponent(fixtureCampus)+'&search=UT6481006',{token});assert.ok(filtered.total>=1);assert.deepEqual(filtered.courses.find(c=>c.id===o.id),updated.course);
+  const filtered=await request('/courses?provider=UTM&campus='+encodeURIComponent(fixtureCampus)+'&search=UT6481006',{token});assert.ok(filtered.total>=1);assert.deepEqual(sharedDetail(filtered.courses.find(c=>c.id===o.id)),updated.course);
   assert.ok(filtered.courses.every(c=>c.facts.campus===fixtureCampus||!c.facts.campus&&c.campuses.some(v=>v.name===fixtureCampus)),'Campus filter may include explicitly labelled related references, never an unrelated campus');
   await request('/admin/course-details/apply',{token:adminToken,method:'POST',body:{manifest,previewHash:preview.previewHash,confirmUpdates:true},expected:409});
   const repeat=await request('/admin/course-details/preview',{token:adminToken,method:'POST',body:manifest});assert.equal(repeat.counts.MATCH,1);

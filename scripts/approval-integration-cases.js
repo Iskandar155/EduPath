@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {offeringInclude} from '../server/catalogue.js';
 import {approvalValidation,previewApproval,applyApproval,isApproved} from '../server/catalogueApproval.js';
 import {isReferenceVisible,referenceProgrammeWhere,legacyReference} from '../server/catalogueVisibility.js';
-import {studentVisibleOffering} from '../shared/catalogueCompleteness.js';
+import {expectedDiscoverableReference as studentVisibleOffering} from './current-catalogue-integration-cases.js';
 // This helper is called only inside test-integration's outer rollback transaction.
 export async function approveRollbackFixtures(db) {
  const rows=await db.programmeOffering.findMany({include:offeringInclude});

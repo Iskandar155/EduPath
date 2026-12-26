@@ -50,7 +50,7 @@ export function registerCatalogueRoutes(app, db, authenticate, allow, asyncRoute
     const p = await previewImport(db, req.body); res.json(p);
   }));
   app.post('/api/admin/catalogue/import', ...admin, asyncRoute(async (req,res) => {
-    const b = z.object({ manifest: z.unknown(), previewHash: z.string().regex(/^[a-f0-9]{64}$/), confirmInsertOnly: z.literal(true) }).strict().parse(req.body);
+    const b = z.object({ manifest: z.unknown().optional(), previewHash: z.string().regex(/^[a-f0-9]{64}$/), confirmInsertOnly: z.literal(true) }).strict().parse(req.body);
     res.status(201).json(await applyImport(db, b.manifest, b.previewHash, 'admin:' + req.user.id));
   }));
   app.get('/api/admin/catalogue/logs', ...admin, asyncRoute(async (req,res) => res.json({ logs: await db.programmeImportLog.findMany({ take: 30, orderBy: { id: 'desc' }, select: { id:true, actor:true, mode:true, createdAt:true, manifestHash:true } }) })));

@@ -30,21 +30,21 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.511.0",
-    "multer": "^2.0.1",
+    "multer": "^2.5.0",
     "pdfkit": "^0.17.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router-dom": "^7.6.1",
+    "react-router-dom": "7.18.5",
     "recharts": "^2.15.3",
-    "zod": "^3.24.4"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.4.1",
     "autoprefixer": "^10.4.21",
-    "concurrently": "^9.1.2",
+    "concurrently": "9.2.5",
     "postcss": "^8.5.3",
     "prisma": "^6.7.0",
     "tailwindcss": "^3.4.17",
-    "vite": "^6.3.5"
+    "vite": "6.4.6"
   }
 }

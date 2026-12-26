@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { idSchema } from './validation.js';
 import { GRADES, cleanSubjectName, subjectNameKey } from '../shared/academics.js';
 import { latestRecommendation } from './recommendationQueries.js';
+import { canonicalAcademicItems, createAcademicSnapshotIfChanged, validateSnapshotItems } from './academicResultSnapshots.js';
 
 // Selectable labels, not student results. Missing references are created only
 // when a student explicitly adds that subject; no startup seed is required.
@@ -24,6 +25,14 @@ const gradeSchema = z.enum(GRADES);
 const subjectName = z.string().transform(cleanSubjectName).pipe(z.string().min(1).max(100).refine((v) => !/[\p{Cc}\p{Cf}]/u.test(v), 'Use a printable subject name.'));
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const subjectMatch = (name) => COMMON_SUBJECTS.find((s) => [s.name, ...s.aliases, s.code].some((n) => subjectNameKey(n) === subjectNameKey(name)));
+async function serializableMutation(prisma, operation, retries = 3) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await prisma.$transaction(operation, { isolationLevel: 'Serializable' }); }
+    catch (error) {
+      if (error.code !== 'P2034' || attempt >= retries) throw error;
+    }
+  }
+}
 
 export function academicFreshness(recommendation, results) {
   if (!recommendation) return { recommendationNeedsRegeneration: false, academicWarning: null };
@@ -54,6 +63,23 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
     };
   }
   app.get('/api/student/academic-results', ...guards, asyncRoute(async (req, res) => res.json(await view(req.user.id))));
+  app.get('/api/student/academic-results/history', ...guards, asyncRoute(async (req, res) => {
+    const query=z.object({limit:z.coerce.number().int().min(1).max(100).default(50),cursor:idSchema.optional()}).strict().parse(req.query);
+    const rows=await prisma.academicResultSnapshot.findMany({
+      where:{userId:req.user.id},orderBy:[{createdAt:'desc'},{id:'desc'}],take:query.limit+1,
+      ...(query.cursor?{cursor:{id:query.cursor},skip:1}:{}),
+      select:{id:true,userId:true,createdAt:true,formLevel:true,items:true}
+    });
+    const hasMore=rows.length>query.limit, page=rows.slice(0,query.limit);
+    res.json({snapshots:page.map(s=>({id:s.id,createdAt:s.createdAt,formLevel:s.formLevel,items:validateSnapshotItems(s.items)})),
+      nextCursor:hasMore?page.at(-1)?.id??null:null});
+  }));
+  app.get('/api/student/academic-results/history/:id', ...guards, asyncRoute(async (req,res)=>{
+    const id=idSchema.parse(req.params.id);
+    const s=await prisma.academicResultSnapshot.findFirst({where:{id,userId:req.user.id},select:{id:true,createdAt:true,formLevel:true,items:true}});
+    if(!s)throw fail(404,'Academic result snapshot not found.');
+    res.json({snapshot:{...s,items:validateSnapshotItems(s.items)}});
+  }));
   app.post('/api/student/academic-results', ...guards, asyncRoute(async (req, res) => {
     const data = z.object({ subjectId: idSchema.optional(), name: subjectName.optional(), grade: gradeSchema }).strict()
       .refine((d) => Boolean(d.subjectId) !== Boolean(d.name), 'Select a subject OR enter a custom subject name.').parse(req.body);
@@ -77,7 +103,9 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
           if (!subject) throw fail(422, 'That subject is unavailable. Refresh the subject list and try again.');
           if (await tx.academicResult.findUnique({ where: { userId_subjectId: { userId: req.user.id, subjectId: subject.id } } })) throw fail(409, 'This subject is already in your results. Edit its grade instead.');
           await tx.academicResult.create({ data: { userId: req.user.id, subjectId: subject.id, grade: data.grade } });
-        });
+          const rows=await tx.academicResult.findMany({where:{userId:req.user.id},include:{subject:true}});
+          await createAcademicSnapshotIfChanged(tx,req.user.id,canonicalAcademicItems(rows));
+        },{isolationLevel:'Serializable'});
         break;
       } catch (error) {
         if (['P2002', 'P2034'].includes(error.code) && attempt < 2) continue;
@@ -91,7 +119,8 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
   app.put('/api/student/academic-results', ...guards, asyncRoute(async (req, res) => {
     const data = z.object({ results: z.array(z.object({ subjectId: idSchema, grade: gradeSchema }).strict()).min(1).max(100) }).strict().parse(req.body);
     if (new Set(data.results.map((r) => r.subjectId)).size !== data.results.length) throw fail(422, 'Each subject can appear only once.');
-    await prisma.$transaction(async (tx) => {
+    await serializableMutation(prisma, async (tx) => {
+      const before=await tx.academicResult.findMany({where:{userId:req.user.id},include:{subject:true}});
       const owned = await tx.academicResult.count({ where: { userId: req.user.id, subjectId: { in: data.results.map((r) => r.subjectId) } } });
       if (owned !== data.results.length) throw fail(409, 'A subject is no longer in your results. Reload the page before saving.');
       for (const item of data.results) {
@@ -99,13 +128,20 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
         const updated = await tx.academicResult.updateMany({ where: { userId: req.user.id, subjectId: item.subjectId }, data: { grade: item.grade } });
         if (!updated.count) throw fail(409, 'A subject is no longer in your results. Reload the page before saving.');
       }
+      const after=await tx.academicResult.findMany({where:{userId:req.user.id},include:{subject:true}});
+      if(JSON.stringify(canonicalAcademicItems(before))!==JSON.stringify(canonicalAcademicItems(after)))
+        await createAcademicSnapshotIfChanged(tx,req.user.id,canonicalAcademicItems(after));
     });
     await activity?.(req.user.id);
     res.json({ ...await view(req.user.id), message: 'Academic results saved successfully.' });
   }));
   app.delete('/api/student/academic-results/:subjectId', ...guards, asyncRoute(async (req, res) => {
-    const removed = await prisma.academicResult.deleteMany({ where: { userId: req.user.id, subjectId: idSchema.parse(req.params.subjectId) } });
-    if (!removed.count) throw fail(404, 'Subject not found in your academic results.');
+    await serializableMutation(prisma, async tx=>{
+      const removed=await tx.academicResult.deleteMany({where:{userId:req.user.id,subjectId:idSchema.parse(req.params.subjectId)}});
+      if(!removed.count)throw fail(404,'Subject not found in your academic results.');
+      const rows=await tx.academicResult.findMany({where:{userId:req.user.id},include:{subject:true}});
+      await createAcademicSnapshotIfChanged(tx,req.user.id,canonicalAcademicItems(rows));
+    });
     await activity?.(req.user.id);
     res.json({ ...await view(req.user.id), message: 'Subject removed from your results. The subject catalogue and other students are unchanged.' });
   }));

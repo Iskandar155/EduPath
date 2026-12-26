@@ -1,3 +1,166 @@
+Academic Results redesign | Phase 5 verification checkpoint
+==========================================================
+Separate from the earlier catalogue report below. Counts overlap; do not sum.
+
+5F.3 — HOLD pending residual-risk approval. See dependency-review.md.
+Zod 3.25.76 -> 4.6.7 only. Reviewed 20 server consumers and the offline
+draft checker. No new business limits, schema or UI changes. No staging.
+Full and omit-dev npm audits: 0 critical, 12 high, 1 moderate package entry.
+Both dependency trees valid. Node 397/397 (concurrency 2, no skips), focused
+52/52 plus 3 migration tests covering 14 rejected requests. MySQL rollback
+1,532 HTTP checks, fingerprint unchanged on reconnect, Roadmap enabled.
+Isolated snapshot API 31/31. Prisma validation and production build passed.
+Python ML 158/158 retained. Bundle-size and Prisma config warnings remain.
+
+Browser startup: reproduced the original 30 s timeout with fresh Vite cache,
+no API required. Relative to launch, listening at 117 ms, /login HTTP 200
+at 8,099 ms, main.jsx at 36,073 ms and App.jsx at 36,099 ms. HTML readiness
+did not imply module readiness. After verifying synthetic login/JWT, require
+both transformed JavaScript responses (status, MIME, content) before normal
+navigation. One attempt, unchanged browser and suite deadlines. Isolated
+Vite scans index.html instead of treating private HTML captures as entries.
+This does not establish that all cold starts have identical timing.
+Fresh cold-cache full browser run: 12/12 passed, zero skips or retries.
+Isolated Academic Results UI 38/38; no runtime exceptions. Two fresh demo
+databases and their private marker files removed; academic fixture returned
+to zero users, subjects and snapshots. Test ports released. Synthetic output,
+logs, recovery files and caches remain local. Standard index scan clean;
+optional index identity scan still sees seven old fixtures until staging.
+
+5F.3 files: package.json, package-lock.json, server/index.js, this README and
+dependency-review.md were already in the inventory. Additional paths:
+  scripts/check-coverage-draft.mjs
+  server/assessmentRoutes.js
+  server/catalogue.js
+  server/catalogueRoutes.js
+  server/reportRoutes.js
+  server/requirementRoutes.js
+  server/requirementSchema.js
+  server/validation.js
+  tests/browser/authScreen.test.js
+  tests/node/validationMigration.test.js
+  vite.config.js
+Together with the inventories below: 48 review candidates, 4 local only.
+
+5F.2 dependency remediation — HOLD. Extend the 35-file 5F.1 inventory below
+with package.json and package-lock.json. Only those two dependency files and
+the two documents in docs/phase5e changed in 5F.2. See dependency-review.md
+for the batch results, remaining advisory paths and Zod migration proposal.
+No application, model, schema or applied migration changes in this step.
+Full audit 27 -> 14; production installation 21 -> 14. No critical findings
+remain; 13 high and one moderate package entries remain in both reports.
+The existing index was not staged: standard audit clean, seven previous
+fixture collisions still visible there. Check the actual index after approval.
+
+Fresh 5F.2: Node 394/394, concurrency 2, no skips; MySQL rollback 1,532
+HTTP checks and matching fingerprint after reconnect, Roadmap enabled;
+isolated API 31/31, Academic Results UI 38/38. Prisma validation and build
+passed. Python 158/158 retained, not rerun. No automatic audit fix applied.
+Browser verification: initial runner could not bind while the academic UI
+test owned 4105. After release, the first full run's summary was lost at
+session interruption. Repeated with local reporting: 11/12 passed, no skips.
+authScreen.test.js:42 timed out at 30 s loading /login before form checks.
+The unchanged isolated test passed separately (10.8 s) on the warmed server.
+This does not establish a clean cold start. Investigate startup readiness
+and rerun without weakening the timeout. Other 11 tests passed including
+real ML, dashboard, reminders, ownership, saved plans and PDF.
+Three newly provisioned synthetic browser databases were removed after
+identity checks; test ports released. Private fixture directories remain
+ignored under tmp/ because local cleanup was blocked. No staging or push.
+
+5F.1 remediation checkpoint — publication HOLD (supersedes 5F findings below)
+The old admin guard missed students with only historical results; account
+deletion would cascade to their snapshots. The route now locks the student
+row FOR UPDATE before all educational checks and deletion in one READ COMMITTED
+transaction. A snapshot insert first holds a parent FK lock; deletion waits
+and sees the committed snapshot (409). Deletion first leaves no parent for a
+later insert. Empty accounts remain deletable (204). This is an API guarantee,
+not protection against privileged direct SQL. No migration or FK change.
+
+Fresh 5F.1: isolated snapshot checks passed; API 31/31 including concurrent
+insert, rollback, retention and authorization. Isolated users and snapshots
+both zero after cleanup. Rollback-only MySQL: 1,532 HTTP checks, matching
+fingerprint after reconnect and authenticated Roadmap capability enabled.
+Node 394/394 (concurrency 2, zero skipped), academic UI 38/38, Prisma
+validation and production build passed. Standalone profile, account menu and
+dashboard checks passed after updating stale selectors, V2 progress fixtures,
+unread response and transaction harness. Dashboard checked 12 destinations.
+Python, full browser, catalogue and assessment suite results below are retained.
+
+Seven fixture collisions replaced with fictional numbers or a test DB suffix;
+matches in existing history did not establish actual personal data exposure.
+No history rewrite. The unchanged index passes standard audit but still has
+seven identity matches. Rescan both modes on the actual index before release.
+Test credentials generated at runtime where needed; browser overrides:
+EDUPATH_BROWSER_PATH and, for standalone Playwright scripts,
+EDUPATH_PLAYWRIGHT_MODULE. Keep local test output, mockups, backups and .env
+private. See dependency-review.md for unresolved production advisories and
+the separate proposed upgrade plan. No package or lockfile changes.
+
+Review inventory (not staged):
+  README.md
+  docs/phase5e/README.txt
+  prisma/schema.prisma
+  scripts/approval-integration-cases.js
+  scripts/assessment-integration-cases.js
+  scripts/catalogue-integration-cases.js
+  scripts/course-details-integration-cases.js
+  scripts/current-catalogue-integration-cases.js
+  scripts/reference-admin-integration-cases.js
+  scripts/test-integration.js
+  scripts/test-profile-navigation.js
+  scripts/test-student-account-menu.js
+  scripts/test-student-dashboard.js
+  server/academicResults.js
+  server/index.js
+  src/App.jsx
+  src/student-explorer.css
+  tests/node/personalProfile.test.js
+  tests/node/phase4gIsolation.test.js
+  tests/node/studentDashboard.test.js
+  docs/phase5e/dependency-review.md
+  prisma/migrations/20261223000100_academic_result_snapshots/migration.sql
+  public/images/academic-result-history-hero.png
+  public/images/academic-results-background-waves.png
+  public/images/academic-results-hero-mark.png
+  public/images/academic-results-hero.png
+  public/images/academic-results-laurel-symmetric.png
+  public/images/academic-results-next-step.png
+  scripts/test-phase5b-snapshot.mjs
+  scripts/test-phase5c-api.mjs
+  scripts/test-phase5d-ui.mjs
+  server/academicResultSnapshots.js
+  src/academicAnalysis.js
+  tests/node/academicAnalysis.test.js
+  tests/node/academicResultSnapshots.test.js
+Local only (unused variants and private reference extraction helper):
+  public/images/academic-results-laurel.png
+  public/images/academic-results-sidebar.png
+  public/images/edupath-logo-transparent.png
+  scripts/extract-academic-reference-crops.mjs
+
+5E.3 final run: rollback-only MySQL integration passed 1,532 HTTP assertions.
+The existing-record fingerprint matched after reconnect. Authenticated synthetic
+student Roadmap capability was enabled. Node passed 394/394 (concurrency 2,
+no skips); Prisma validation and production build passed. The retired generation
+endpoint returns 409 ROADMAP_REQUIRED without writing. V2 assessment and
+Roadmap exploration are separate from saving an immutable plan.
+
+Earlier verification retained, not rerun in 5F: Python ML 158/158, browser
+regression 12/12, Academic Results API 22/22, Academic Results UI 38/38,
+catalogue/scope 23/23 and Assessment V2 API 61/61.
+
+5F pre-commit: Prisma validation and production build passed; all six migrations
+reported current. Ten focused Node checks passed. A separate in-memory Express
+check passed 27 access, validation and method assertions. Account deletion still
+needs a snapshot-only retention guard; do not publish pending security review,
+dependency triage and fixture privacy clearance. No release commit yet.
+
+Non-blocking warnings: Vite WebSocket port 24678 contention during Node tests,
+deprecated package.json Prisma configuration, and a JS bundle over 500 kB.
+Use npm run dev and confirm COURSE_RECOMMENDATION_PREVIEW_ENABLED=true via
+the authenticated capability check in the main README.
+
 EduPath 5E | Programme coverage & evidence review | 14 December 2026
 ====================================================================
 
@@ -121,6 +284,11 @@ Validation (Windows CMD, configured local environment)
   machine_learning\.venv\Scripts\python.exe machine_learning\course_ranking_v1\test_model.py
   node --test --test-concurrency=1 tests/browser/*.test.js
   npm run build
+
+Use `node --test --test-concurrency=2 tests/node/*.test.js` for the complete
+resource-safe Node regression run. Default-parallel `npm test` has previously
+reported resource-related failures; the exact worker failure mechanism has not
+been established, so do not attribute it to a specific test or runtime cause.
 
 Audit output uses exclusive creation. Live verification requires local MySQL
 catalogue and authorized private evidence; see Phase 5D for model setup. Browser

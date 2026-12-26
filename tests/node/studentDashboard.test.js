@@ -4,7 +4,7 @@ import {dashboardProgress,dashboardNextSteps} from '../../server/studentDashboar
 import {dashboardProgrammeTitle,dashboardRecommendation} from '../../src/dashboardPresentation.js';
 import {ASSESSMENT_VERSION} from '../../shared/assessment.js';
 import {V2_VERSION,V2_QUESTIONS} from '../../shared/assessmentV2.js';
-const user={id:5,name:'Student',email:'test@example.invalid',phone:'0123456789',studentProfile:{icNumber:'TEST',dateOfBirth:'2011-01-01',gender:'Female',nationality:'Malaysia'}};
+const user={id:5,name:'Student',email:'test@example.invalid',phone:'+12025550160',studentProfile:{icNumber:'TEST',dateOfBirth:'2011-01-01',gender:'Female',nationality:'Malaysia'}};
 const answers=Object.fromEntries(V2_QUESTIONS.map(q=>[q.id,4]));
 const draft=(data={})=>({activeUserId:5,questionnaireVersion:V2_VERSION,answers:{},...data});
 test('completed assessment stays 100% when a new empty draft is started',()=>{

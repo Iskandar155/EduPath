@@ -34,7 +34,7 @@ export function registerRequirementRoutes(app,db,authenticate,allow,asyncRoute) 
   app.get('/api/admin/entry-requirements',...admin,asyncRoute((req,res)=>list(req,res,true)));
   app.post('/api/admin/entry-requirements/preview',...admin,asyncRoute(async(req,res)=>res.json(await previewRequirements(db,req.body))));
   app.post('/api/admin/entry-requirements/import',...admin,asyncRoute(async(req,res)=>{
-    const b=z.object({manifest:z.unknown(),previewHash:z.string().length(64),confirmInsertOnly:z.literal(true)}).strict().parse(req.body);
+    const b=z.object({manifest:z.unknown().optional(),previewHash:z.string().length(64),confirmInsertOnly:z.literal(true)}).strict().parse(req.body);
     res.status(201).json(await importRequirements(db,b.manifest,b.previewHash,'admin:'+req.user.id));
   }));
   app.get('/api/admin/entry-requirements/:offeringId/history',...admin,asyncRoute(async(req,res)=>{

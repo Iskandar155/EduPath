@@ -5,16 +5,16 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 const isAdmin=process.argv.includes('--admin'),prefix=isAdmin?'admin':'student';
-const dir=`docs/${prefix}-account-menu`,base='http://edupath.test:8080',checks=[],requests=[],errors=[];
+const dir=`tmp/${prefix}-account-menu`,base='http://edupath.test:8080',checks=[],requests=[],errors=[];
 const firstLabel=isAdmin?'Settings':'My Profile';
 const labels=language=>language==='en'?(isAdmin?['Settings','Logout']:['My Profile','Settings','Logout']):(isAdmin?['Tetapan','Log Keluar']:['Profil Saya','Tetapan','Log Keluar']);
 const avatar='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6xGkAAAAASUVORK5CYII=';
-const user={id:999999,name:isAdmin?'Test Administrator Binti Ahmad':'Synthetic Student Example',role:isAdmin?'ADMIN':'STUDENT',status:'ACTIVE',email:'header-test@example.invalid',phone:'0123456789',avatar,createdAt:'2026-01-01T00:00:00.000Z',studentProfile:isAdmin?null:{studentId:'TEST-HEADER',formClass:'3 Amanah'}};
+const user={id:999999,name:isAdmin?'Test Administrator Binti Ahmad':'Synthetic Student Example',role:isAdmin?'ADMIN':'STUDENT',status:'ACTIVE',email:'header-test@example.invalid',phone:'+12025550120',avatar,createdAt:'2026-01-01T00:00:00.000Z',studentProfile:isAdmin?null:{studentId:'TEST-HEADER',formClass:'3 Amanah'}};
 const digest=async()=>createHash('sha256').update(await readFile('public/images/edupath-logo.jpg')).digest('hex');
 let browser;
 try{
  await mkdir(dir,{recursive:true});const before=await digest();
- const {chromium}=await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext({reducedMotion:'reduce'});
+ const {chromium}=await import(process.env.EDUPATH_PLAYWRIGHT_MODULE ? pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href : 'playwright');browser=await chromium.launch({...(process.env.EDUPATH_BROWSER_PATH?{executablePath:process.env.EDUPATH_BROWSER_PATH}:{channel:'msedge'}),headless:true});const context=await browser.newContext({reducedMotion:'reduce'});
  await context.addInitScript(()=>{
   if(!sessionStorage.getItem('header-test-initialized')){sessionStorage.setItem('header-test-initialized','yes');sessionStorage.setItem('edupath-token','synthetic-header-test');localStorage.setItem('edupath-token','synthetic-header-test');}
   if(!localStorage.getItem('edupath-assessment-language'))localStorage.setItem('edupath-assessment-language','en');
@@ -23,6 +23,7 @@ try{
   const req=route.request(),url=new URL(req.url());requests.push({path:url.pathname,method:req.method()});assert.equal(req.method(),'GET','No mutation allowed');
   if(['/api/auth/me','/api/student/profile'].includes(url.pathname))return route.fulfill({json:{user}});
   if(isAdmin&&url.pathname==='/api/admin/dashboard')return route.fulfill({json:{metrics:{totalStudents:5,activeStudents:4,inactiveStudents:1,newRegistrations:2},trends:[{date:'2026-12-02',students:2,active:2}],activities:[],referenceCounts:{}}});
+  if(!isAdmin&&url.pathname==='/api/student/reminders/unread')return route.fulfill({json:{recent:[],count:0}});
   throw Error('Unexpected endpoint: '+url.pathname);
  });
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(base+(isAdmin?'/admin/dashboard':'/student/settings'));const trigger=page.locator('.account-trigger'),menu=page.getByRole('menu');await trigger.waitFor();

@@ -7,6 +7,9 @@ const target = isolated ? 'http://127.0.0.1:4105' : 'http://127.0.0.1:4000';
 
 export default defineConfig({
   plugins: [react()],
+  // Test runs share the repository with private HTML research captures.
+  // The SPA has one entry; do not crawl those captures as Vite applications.
+  ...(isolated && { optimizeDeps: { entries: ['index.html'] } }),
 
   server: {
     host: '0.0.0.0',

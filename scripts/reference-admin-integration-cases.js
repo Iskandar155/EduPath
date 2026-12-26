@@ -17,7 +17,9 @@ export async function referenceAdminIntegrationCases({request,db,token,adminToke
   // for this isolated rollback fixture; it is never saved to the live catalogue.
   requirement.sourceUrl='https://study.uthm.edu.my/rollback-only-requirements';
   await request(`/admin/catalogue/offerings/${created.id}/requirements`,{token:adminToken,method:'PUT',body:{confirm:true,requirement}});
-  detail=(await request('/courses/'+created.id,{token})).course;
+  // Completing metadata does not create a reviewed five-field mapping.
+  await request('/courses/'+created.id,{token,expected:404});
+  detail=(await request('/courses/'+created.id,{token:adminToken})).course;
   assert.equal(detail.requirements.length,1);assert.equal(detail.requirements[0].conditions.rules.children[1].type,'ANY');
   const options=await verifiedOptions(db,{programmeFields:['Computing & IT']},null);
   // Admin references remain discoverable, but a homepage is not evidence that
@@ -33,11 +35,13 @@ export async function referenceAdminIntegrationCases({request,db,token,adminToke
   assert.ok(!(await verifiedOptions(db,{programmeFields:['Computing & IT']},null)).some(o=>o.id===created.id));
   const next=await request('/admin/course-details/'+created.id,{token:adminToken});
   await request('/admin/reference-programmes/'+created.id,{token:adminToken,method:'PUT',body:{...edit,hidden:false,version:next.version}});
-  detail=(await request('/courses/'+created.id,{token})).course;
+  await request('/courses/'+created.id,{token,expected:404});
+  detail=(await request('/courses/'+created.id,{token:adminToken})).course;
   assert.equal(detail.facts.campus,edit.campus);assert.equal(detail.facts.duration,'4 years');assert.equal(detail.requirements.length,1);
   // Explicit offering archive must override programme visibility on every API.
   for(const state of ['INACTIVE','ARCHIVED','HIDDEN','DELETED','DISABLED']){
     await db.programmeOffering.update({where:{id:created.id},data:{verificationStatus:state}});
+    await request('/courses/'+created.id,{token:adminToken,expected:404});
     await request('/courses/'+created.id,{token,expected:404});
     assert.equal((await request('/student/entry-requirements?search='+encodeURIComponent(name),{token})).total,0);
   }
