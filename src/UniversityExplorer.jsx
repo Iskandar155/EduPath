@@ -1,5 +1,6 @@
 import {useState,useRef,useEffect} from 'react';
 import {useLocation} from 'react-router-dom';
+import {useBookmarks} from './BookmarkButton';
 import {GraduationCap,MapPin,Heart,ArrowRight,ExternalLink,CalendarDays,Info,Search,Check,BookOpen} from 'lucide-react';
 import {useEducationLanguage} from './useEducationLanguage';
 import {useAuth} from './auth';
@@ -32,18 +33,25 @@ function Campus({asset}){
 
 export default function UniversityExplorer(){
  const {token}=useAuth(),[language]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
- const code=new URLSearchParams(useLocation().search).get('code');
+ const bookmarks=useBookmarks();
+ const params=new URLSearchParams(useLocation().search);
+ const code=params.get('code'),courseId=params.get('course');
  const [universities,setUniversities]=useState([]),[selected,setSelected]=useState(null);
  const [listing,setListing]=useState(false),[detail,setDetail]=useState(null),[query,setQuery]=useState('');
  const [loading,setLoading]=useState(true),[error,setError]=useState(''),[reload,setReload]=useState(0);
  const [favorite,setFavorite]=useState(false),[saving,setSaving]=useState(false);
  const request=useRef(0),previous=useRef(null);
- async function open(key){
+ async function open(key,requested){
   const n=++request.current;
   setLoading(true);setSelected(null);setError('');setDetail(null);
   try{
    const data=await api('/universities/'+encodeURIComponent(key),{token});
    if(n===request.current){setSelected(data.university);setFavorite(data.favorite);}
+   if(requested&&n===request.current){
+    setListing(true);
+    const {course}=await api('/courses/'+encodeURIComponent(requested)+'?view=planning',{token});
+    if(n===request.current&&course.programme.university?.id===data.university.id)showCourse(course,null);
+   }
   }catch(e){if(n===request.current)setError(e.message);}
   finally{if(n===request.current)setLoading(false);}
  }
@@ -54,10 +62,10 @@ export default function UniversityExplorer(){
    const sorted=[...universities].sort((a,b)=>order.indexOf(a.universityCode)-order.indexOf(b.universityCode));
    setUniversities(sorted);
    const choice=sorted.find(u=>u.universityCode.toLowerCase()===code?.toLowerCase())||sorted[0];
-   if(choice)open(choice.universityCode);else setLoading(false);
+   if(choice)open(choice.universityCode,courseId);else setLoading(false);
   }).catch(e=>{if(active){setError(e.message);setLoading(false);}});
   return ()=>{active=false;request.current++;};
- },[token,code,reload]);
+ },[token,code,courseId,reload]);
  async function toggleFavorite(){
   if(saving)return;
   const n=request.current;setSaving(true);setError('');
@@ -73,7 +81,7 @@ export default function UniversityExplorer(){
  }
  function back(){
   setDetail(null);
-  requestAnimationFrame(()=>{previous.current.button.focus({preventScroll:true});window.scrollTo(0,previous.current.scroll);});
+  requestAnimationFrame(()=>{previous.current.button?.focus({preventScroll:true});window.scrollTo(0,previous.current.scroll);});
  }
  const view=detail?'detail':listing?'grid':'overview';
  const matches=universities.filter(u=>(u.name+' '+u.universityCode).toLowerCase().includes(query.toLowerCase().trim()));
@@ -81,7 +89,7 @@ export default function UniversityExplorer(){
  return <div className={'ux-page ux-'+view} lang={language==='bm'?'ms':'en'}>
   <Banner view={view} t={t}/>
   {error&&<p role="alert">{error} <button onClick={()=>setReload(n=>n+1)}>{t('Cuba lagi','Retry')}</button></p>}
-  {detail&&<UniversityProgramme course={detail} asset={asset} back={back} t={t}/>}
+  {detail&&<UniversityProgramme bookmarks={bookmarks} course={detail} asset={asset} back={back} t={t}/>}
   <div hidden={!!detail}>
    <div className="ux-columns">
     <section className="ux-box ux-selector">
@@ -109,7 +117,7 @@ export default function UniversityExplorer(){
        <button aria-pressed={!listing} onClick={()=>setListing(false)}><Info/>{t('Gambaran Umum','Overview')}</button>
        <button aria-pressed={listing} onClick={()=>setListing(true)}><GraduationCap/>{t('Program & Syarat','Programmes & Requirements')}</button>
       </div>
-      {listing?<UniversityCourses key={selected.id} provider={asset.code} t={t} onOpen={showCourse}/>:<div className="ux-about">
+      {listing?<UniversityCourses bookmarks={bookmarks} key={selected.id} provider={asset.code} t={t} onOpen={showCourse}/>:<div className="ux-about">
        <p>{selected.about}</p>
        <div>{[[MapPin,t('Lokasi','Location'),[selected.location,selected.state].filter(Boolean).join(', ')],[CalendarDays,t('Ditubuhkan','Established'),selected.established],[BookOpen,t('Program','Programmes'),selected.programmeCount]].map(([Icon,label,value])=>
         <section key={label}><Icon/><div><b>{label}</b>{value||'—'}</div></section>)}</div>

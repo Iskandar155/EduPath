@@ -7,7 +7,8 @@ import {programmeDuration} from './studentProgramme';
 const icons={COMPUTING:Laptop,ICT:Network,BUSINESS_STUDIES:Briefcase,ACCOUNTING:Calculator,ENGINEERING:Wrench};
 import {STUDENT_FIELDS} from '../shared/studentScope.js';
 import StudentScopeNotice from './StudentScopeNotice';
-export default function UniversityCourses({provider,t,onOpen}) {
+import {BookmarkButton,courseKey} from './BookmarkButton';
+export default function UniversityCourses({provider,t,onOpen,bookmarks}) {
   const {token}=useAuth(),[filters,setFilters]=useState({search:'',campus:'',level:'',studyMode:'',faculty:'',field:'',page:1}),[data,setData]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0),[facets,setFacets]=useState({});
   useEffect(()=>{let active=true;setData(null);setError('');const q=new URLSearchParams({provider,...Object.fromEntries(Object.entries(filters).filter(([,v])=>v!==''))});
     api('/courses?view=planning&'+q,{token}).then(r=>{if(active){setData(r);setFacets(r.facets||{});}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[provider,JSON.stringify(filters),token,reload]);
@@ -38,7 +39,7 @@ export default function UniversityCourses({provider,t,onOpen}) {
       const {programme:p,facts:f}=o;
       return <article key={o.id} data-offering-id={o.id}>
        <Icon aria-hidden/>
-       <div><h3>{p.name}</h3>
+       <div><BookmarkButton store={bookmarks} target={courseKey(o.id)} t={t}/><h3>{p.name}</h3>
         <p>{[p.officialCode,courseLevel(p.level,t),f.studyMode,programmeDuration(o,t)].filter(Boolean).join(' · ')}</p>
         <p>{[f.campus,o.academicSession].filter(Boolean).join(' · ')}</p>
         <button className="ux-gold" onClick={e=>onOpen(o,e.currentTarget)}>{t('Butiran & Syarat','Details & Requirements')}<ArrowRight/></button>

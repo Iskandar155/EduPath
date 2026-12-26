@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {registerBookmarks} from './studentBookmarks.js';
 import { generateRoadmaps } from './roadmapEngine.js';
 import { POST_SPM_LEVELS, ROADMAP_FIELDS, ROADMAP_VERSION } from '../shared/roadmap.js';
 import { orderedRecommendations } from './recommendationQueries.js';
@@ -29,7 +30,11 @@ export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute,activ
  const where=userId=>({userId,decisionTrace:{path:'$.roadmapVersion',equals:ROADMAP_VERSION}});
  app.get('/api/student/pathways',...guards,asyncRoute(async(req,res)=>{
   res.set('Cache-Control','private, no-store');
-  const [records,offerings,careerAssessment]=await Promise.all([
+  const [pathways,careerAssessment]=await Promise.all([studentPathways(db),roadmapAssessment(db,req.user.id)]);
+  res.json({pathways,careerAssessment});
+ }));
+ async function studentPathways(db){
+  const [records,offerings]=await Promise.all([
    'educationPathway' in db ? db.educationPathway.findMany({
     where:{status:'ACTIVE'},orderBy:{pathwayId:'asc'},
     select:{id:true,pathwayId:true,name:true,type:true,description:true}
@@ -38,7 +43,6 @@ export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute,activ
     where:{...referenceOfferingWhere,programme:{...referenceProgrammeWhere,level:{in:POST_SPM_LEVELS}}},
     include:{programme:offeringInclude.programme},orderBy:{id:'asc'}
    }) : [],
-   roadmapAssessment(db,req.user.id)
   ]);
   const byLevel=new Map();
   for(const row of offerings){
@@ -64,7 +68,7 @@ export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute,activ
    seenLevels.add(key);
    const stats=byLevel.get(key);
    return {
-    id:r.pathwayId,pathwayId:r.pathwayId,key,name:r.name,type:r.type,description:r.description||null,
+    id:r.pathwayId,pathwayId:r.pathwayId,bookmarkKey:'pathway-'+r.id,key,name:r.name,type:r.type,description:r.description||null,
     source:'DATABASE',
     programmeCount:stats?.programmes.size??0,
     offeringCount:stats?.offeringIds.size??0,
@@ -76,7 +80,7 @@ export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute,activ
    if(seenLevels.has(lvl)||!byLevel.has(lvl))continue;
    const stats=byLevel.get(lvl);
    pathways.push({
-    id:lvl,pathwayId:null,key:lvl,name:levelLabels[lvl]||lvl,type:levelTypes[lvl]||'Post-SPM',description:null,
+    id:lvl,pathwayId:null,bookmarkKey:'level-'+lvl,key:lvl,name:levelLabels[lvl]||lvl,type:levelTypes[lvl]||'Post-SPM',description:null,
     source:'CATALOGUE_LEVEL',
     programmeCount:stats.programmes.size,
     offeringCount:stats.offeringIds.size,
@@ -84,8 +88,9 @@ export function registerRoadmapRoutes(app,db,authenticate,allow,asyncRoute,activ
     examples:[...stats.programmes.values()].slice(0,3)
    });
   }
-  res.json({pathways,careerAssessment});
- }));
+  return pathways;
+ }
+ registerBookmarks(app,db,guards,asyncRoute,studentPathways);
  app.get('/api/student/roadmaps',...guards,asyncRoute(async(req,res)=>{
   const rows=await orderedRecommendations(db,{where:where(req.user.id)});
   res.json({snapshots:rows.map(r=>({id:r.id,createdAt:r.createdAt,field:r.decisionTrace.roadmapSnapshot?.recommended?.field,

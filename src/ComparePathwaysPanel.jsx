@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import {BookmarkButton,useBookmarks} from './BookmarkButton';
 import {
   BookOpen, Check, GraduationCap, Laptop, Lightbulb, Minus, Scale, Target
 } from 'lucide-react';
@@ -22,6 +23,9 @@ export default function ComparePathwaysPanel({
   onAssessmentLoaded
 }) {
   const { token } = useAuth();
+  const bookmarks=useBookmarks();
+  const [params]=useSearchParams();
+  const requested=params.get('pathway');
   const [pathways, setPathways] = useState([]);
   const [assessment, setAssessment] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,7 +50,7 @@ export default function ComparePathwaysPanel({
         onAssessmentLoaded?.(data.careerAssessment || null);
         if (list.length >= 2) {
           const prefer = keys => list.find(p => keys.includes(p.key));
-          const first = prefer(['MATRICULATION', 'STPM', 'FOUNDATION']) || list[0];
+          const first = list.find(p=>p.bookmarkKey===requested) || prefer(['MATRICULATION', 'STPM', 'FOUNDATION']) || list[0];
           const second = list.find(p => p.id !== first.id && p.key === 'DIPLOMA')
             || list.find(p => p.id !== first.id)
             || null;
@@ -64,7 +68,7 @@ export default function ComparePathwaysPanel({
         if (active) setLoading(false);
       });
     return () => { active = false; };
-  }, [token, reload]);
+  }, [token, reload, requested]);
 
   function handleCompare(e) {
     e.preventDefault();
@@ -238,6 +242,7 @@ export default function ComparePathwaysPanel({
                         <PathwayGlyph pathway={pathway} size={30} />
                       </span>
                       <div>
+                        <BookmarkButton store={bookmarks} target={pathway.bookmarkKey} t={t}/>
                         <h2>{pathwayDisplayName(pathway, language)}</h2>
                         <small>
                           {pathway.type}

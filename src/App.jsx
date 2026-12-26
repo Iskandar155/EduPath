@@ -16,7 +16,7 @@ import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
 import StudentDashboardContent from './StudentDashboard.jsx';
-import {UniversityLogo} from './UniversityMedia.jsx';
+import MyFavorites from './MyFavorites';
 import { useAuth } from './auth';
 import { GRADES, subjectNameKey } from '../shared/academics.js';
 import CareerAssessment from './CareerAssessment.jsx';
@@ -324,14 +324,8 @@ function HistoryPage() {
 function UniversitiesPage() {
   return <Shell role="STUDENT"><UniversityExplorer/></Shell>;
 }
-function UniBadge({ code, large = false }) { return <UniversityLogo code={code} large={large}/>; }
 function FavoritesPage() {
-  const [language]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
-  const { token } = useAuth(); const [items, setItems] = useState(null); const [flash, show] = useFlash();
-  const load = () => api('/student/favorites', { token }).then((d) => setItems(d.favorites)).catch((e) => show(e.message, 'error'));
-  useEffect(() => { load(); }, [token]);
-  async function remove(id) { try { await api('/student/favorites/' + id, { token, method: 'POST' }); await load(); } catch (e) { show(e.message, 'error'); } }
-  return <Shell role="STUDENT"><PageHeader title={t("Kegemaran Saya","My Favorites")} subtitle={t("Universiti yang anda simpan.","Your saved universities are all in one place.")} /><Flash flash={flash} />{items === null ? <p>Loading favorites…</p> : !items.length ? <EmptyState title={t("Belum ada universiti kegemaran","No favorite universities yet")} text={t("Teroka dan simpan universiti yang anda minati.","Browse partner universities and save the ones that interest you.")} action={<NavLink to="/student/universities"><Button>{t("Teroka Universiti","Explore Universities")}</Button></NavLink>} /> : <div className="favorites-grid">{items.map(({ id, university }) => <div className="favorite-card panel" key={id}><UniBadge code={university.universityCode} large /><h2>{university.name}</h2><p><MapPin />{university.location}, {university.state}</p><NavLink to={'/student/universities?code=' + university.universityCode}><Button variant="outline">{t("Lihat Universiti","View University")}</Button></NavLink><Button variant="outline" onClick={() => remove(university.id)}>Remove Favorite</Button></div>)}</div>}</Shell>;
+  return <Shell role="STUDENT"><MyFavorites/></Shell>;
 }
 
 function AdminDashboard() {

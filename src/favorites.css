@@ -1,0 +1,88 @@
+.ed-shell .main>.content:has(>.fv-page){
+ margin:0 auto;padding:0 0 56px;border:0;box-shadow:none;
+ background:url('/images/academic-results-background-waves.png') center bottom/100% 50px no-repeat,linear-gradient(#011c43,#00102c)
+}
+.fv-page{
+ --rim:2px solid #168bd9;--gold:linear-gradient(#fffa6d,#ffeb00 46%,#ffc400);
+ color:white;font-size:clamp(16px,1.23vw,23px);line-height:1.23;overflow-wrap:anywhere;
+}
+.fv-page :is(h1,h2,p){color:inherit;margin:0}
+.fv-page :is(button,a,select,input){font:inherit;color:inherit;background:none;border:0}
+.fv-page :is(button,a,select),button.fav-toggle{cursor:pointer}
+.fv-page :is(button,a):hover,button.fav-toggle:hover{filter:brightness(1.18);box-shadow:0 0 10px #2dcfff}
+.fv-page :focus-visible,button.fav-toggle:focus-visible{outline:3px solid #58ffff;outline-offset:2px}
+.fv-page svg{width:1.35em;height:1.35em;flex:none}
+.fv-hero,.fv-tabs,.fv-tools,.fv-tools label,.fv-info header,.fv-facts,.fv-actions,.fv-page :is(button,a),.fv-row span{display:flex;align-items:center}
+.fv-hero{
+ isolation:isolate;position:relative;overflow:hidden;gap:2%;padding:14px 2.3%;min-height:clamp(146px,10.2vw,198px);
+ border:2px solid #00dcff;border-radius:25px;margin-bottom:18px;
+ background:radial-gradient(ellipse at 15% 54%,#000d2e 10%,transparent 57%),linear-gradient(150deg,#003081,#0056cb 52%,#07afff);
+ box-shadow:inset 0 0 25px #018aff99
+}
+.fv-hero img{position:absolute;right:0;top:0;width:52%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 9%)}
+.fv-hero svg{width:9%;height:auto;color:#ffef00;stroke-width:2}
+.fv-hero div{width:38%}
+.fv-hero h1{font-size:clamp(26px,3vw,55px);font-weight:900;letter-spacing:-.04em;line-height:1.05;font-style:italic}
+.fv-hero p{margin-top:10px;line-height:1.36;font-weight:550}
+.fv-page :is(button,a){justify-content:center;text-decoration:none;font-weight:750;gap:.5em}
+.fv-tabs{border-bottom:var(--rim)}
+.fv-tabs button{border:var(--rim);border-bottom:0;border-radius:17px 17px 0 0;width:27%;min-height:clamp(52px,3.7vw,75px);background:linear-gradient(#03285b,#00102c);font-size:1.14em}
+.fv-tabs button[aria-pressed=true],.fv-actions>span{background:var(--gold);color:#04102a;border-color:#fff475;box-shadow:inset 0 2px 3px #fff9}
+.fv-tabs svg{width:1.65em;height:1.65em}
+.fv-tools{justify-content:space-between;margin:19px .5%;gap:10px}
+.fv-tools label{gap:.5em;font-weight:650}
+.fv-tools label:first-child,.fv-tools select{border:var(--rim);border-radius:40px;padding:0 16px;min-height:47px;background:#01193b}
+.fv-tools label:first-child{width:40%}
+.ed-shell .fv-page .fv-tools input[type=search]{min-width:0;width:100%;padding:6px 0;background:transparent;color:white;border:0;box-shadow:none;font:inherit;font-weight:500}
+.fv-tools input::placeholder{color:#dfedff}
+.fv-row,.fv-empty{background:linear-gradient(172deg,#064797,#001334 36%,#001433 72%,#03326b);border:var(--rim);border-radius:21px;box-shadow:inset 0 2px 14px #0589ed45,0 5px 9px #001028;margin:0 .25% 14px}
+.fv-row{display:grid;grid-template-columns:21% 1fr auto;gap:2%;align-items:center;padding:8px 1.5% 8px 8px;min-height:clamp(128px,8.4vw,170px)}
+.fv-campus,.fv-sign{width:100%;height:100%;min-height:110px;object-fit:cover;border-radius:14px}
+.fv-sign{display:grid;place-items:center;background:radial-gradient(#0662a8,#001a47);color:#ffea00}
+.fv-sign svg{width:4em;height:4em}
+.fv-info header{gap:.65em}
+.fv-info .university-logo{width:3.2em;height:2.6em;margin:0;flex:none;background:#fff;border:1px solid #98eaff;border-radius:10px;box-shadow:none;padding:3px}
+.fv-info h2{font-size:1.19em;line-height:1.13;font-weight:820;letter-spacing:-.025em}
+.fv-info p{font-size:.9em;margin-top:6px}
+.fv-facts{flex-wrap:wrap;gap:7px 1.4em;margin-top:13px;font-size:.88em;font-weight:550}
+.fv-row span{gap:.4em}
+.fv-actions{gap:1.45vw;border-left:1px solid #5bbdff;padding-left:2vw;min-height:90%;font-size:.95em}
+.fv-actions>span{padding:.42em .7em;border-radius:44px;font-weight:750;font-size:.9em}
+.fv-actions a,.fv-actions button,.fv-empty :is(a,button){border:2px solid white;padding:.52em .9em;border-radius:40px}
+.fv-actions button{border-color:#61a7f4;border-radius:16px;padding:.54em .7em;background:linear-gradient(#07336c,#001031)}
+.fv-empty{display:grid;justify-items:center;gap:18px;padding:42px 12px}
+.fv-empty>svg{width:60px;height:60px;color:gold}
+:is(.ux-page,.ep-compare-card-head) button.fav-toggle{
+ display:inline-grid;place-items:center;float:right;width:40px;height:40px;border:1px solid #56d9ff;border-radius:50%;margin:0 0 4px 7px;background:#032453;color:white;padding:6px
+}
+button.fav-toggle svg{width:23px;height:23px}
+button.fav-toggle[aria-pressed=true] svg{color:#ffdf00}
+@media(min-width:1201px){
+ .fv-campus{height:clamp(110px,7.22vw,155px)}
+}
+@media(max-width:1200px){
+ .fv-tabs button{width:33.333%}
+ .fv-row{grid-template-columns:22% 1fr;gap:10px 17px;padding:10px}
+ .fv-campus,.fv-sign{grid-row:span 2}
+ .fv-actions{border:0;padding:0;gap:12px}
+ .fv-actions button{margin-left:auto}
+ .fv-hero div{width:48%}
+ .fv-hero img{width:42%;object-fit:cover;object-position:30% center}
+}
+@media(max-width:700px){
+ .fv-hero{align-items:flex-start;padding:16px 12px 85px;gap:9px;border-radius:18px}
+ .fv-hero div{width:auto}
+ .fv-hero p{font-size:14px;margin-top:6px}
+ .fv-hero img{width:100%;height:83px;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 12%)}
+ .fv-tabs button{font-size:13px;flex-direction:column;gap:3px;padding:7px 2px;border-radius:11px 11px 0 0;align-self:stretch}
+ .fv-tools{flex-wrap:wrap;margin:12px 0;font-size:15px}
+ .fv-tools label:first-child,.fv-tools label{width:100%;justify-content:space-between}
+ .fv-tools select{max-width:75%;min-height:42px}
+ .fv-row{grid-template-columns:1fr;padding:9px;gap:12px}
+ .fv-campus,.fv-sign{height:105px;min-height:0;grid-row:auto}
+ .fv-actions{gap:6px;justify-content:space-between;font-size:14px}
+ .fv-actions a,.fv-actions button,.fv-actions>span{padding:6px;min-height:40px}
+ .fv-actions button{margin:0}
+ .fv-actions a svg:last-child{display:none}
+ .fv-info h2{font-size:17px}
+}

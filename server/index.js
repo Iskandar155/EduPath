@@ -239,6 +239,10 @@ app.post('/api/student/favorites/:universityId', authenticate, allow('STUDENT'),
   await prisma.favorite.create({ data: { userId: req.user.id, universityId } });
   res.status(201).json({ favorite: true, message: 'Added to favorites.' });
 }));
+app.delete('/api/student/favorites/:universityId', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
+  await prisma.favorite.deleteMany({where:{userId:req.user.id,universityId:idSchema.parse(req.params.universityId)}});
+  res.json({favorite:false});
+}));
 app.get('/api/student/favorites', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
   const favorites = await prisma.favorite.findMany({ where: { userId: req.user.id }, include: { university: true }, orderBy: { createdAt: 'desc' } });
   const universities = await publishedUniversities(prisma, favorites.map(f=>f.university));
@@ -315,7 +319,7 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
     const status = await prisma.$transaction(async tx => {
       const locked = await tx.$queryRaw`SELECT id FROM \`User\` WHERE id = ${id} AND role = 'STUDENT' FOR UPDATE`;
       if (!locked.length) return 404;
-      for (const model of ['academicResultSnapshot','academicResult','careerAnswer','recommendation','favorite']) {
+      for (const model of ['academicResultSnapshot','academicResult','careerAnswer','recommendation','favorite','studentBookmark']) {
         if (await tx[model].findFirst({where:{userId:id},select:{id:true}})) return 409;
       }
       if (await latestAssessmentProgress(tx, id)) return 409;

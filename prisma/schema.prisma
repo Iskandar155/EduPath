@@ -25,6 +25,7 @@ model User {
   assessmentAttempts AssessmentAttempt[]
   recommendations Recommendation[]
   favorites       Favorite[]
+  bookmarks       StudentBookmark[]
   reminders       Reminder[]
   reminderState   Json?
   reports         Report[]        @relation("GeneratedReports")
@@ -157,6 +158,7 @@ model SubjectPackage {
 }
 
 model EducationPathway {
+  bookmarks StudentBookmark[]
   id          Int      @id @default(autoincrement())
   pathwayId   String   @unique @db.VarChar(30)
   name        String   @db.VarChar(120)
@@ -170,6 +172,7 @@ model EducationPathway {
 }
 
 model DegreeProgramme {
+  bookmarks StudentBookmark[]
   id          Int      @id @default(autoincrement())
   programmeCode String @unique @db.VarChar(30)
   name        String   @db.VarChar(300)
@@ -209,6 +212,7 @@ model EducationProvider {
 }
 
 model ProgrammeOffering {
+  bookmarks StudentBookmark[]
   id Int @id @default(autoincrement())
   identityKey String @unique @db.VarChar(64)
   programmeId Int
@@ -319,6 +323,25 @@ model Recommendation {
   subjectPackage   SubjectPackage?   @relation(fields: [subjectPackageId], references: [id], onDelete: SetNull)
   pathway          EducationPathway? @relation(fields: [pathwayId], references: [id], onDelete: SetNull)
   programme        DegreeProgramme?  @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+}
+
+// Exactly one target per bookmark (CHECK in MySQL). Levels are catalogue-only pathways.
+model StudentBookmark {
+  id Int @id @default(autoincrement())
+  userId Int
+  offeringId Int?
+  programmeId Int?
+  pathwayId Int?
+  level String? @db.VarChar(50)
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  offering ProgrammeOffering? @relation(fields: [offeringId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  programme DegreeProgramme? @relation(fields: [programmeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  pathway EducationPathway? @relation(fields: [pathwayId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  @@unique([userId, offeringId])
+  @@unique([userId, programmeId])
+  @@unique([userId, pathwayId])
+  @@unique([userId, level])
 }
 
 model Favorite {

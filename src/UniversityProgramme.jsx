@@ -51,7 +51,8 @@ function Requirements({course,provider,t}){
  </section>;
 }
 
-export default function UniversityProgramme({course,asset,back,t}){
+import {BookmarkButton,courseKey} from './BookmarkButton';
+export default function UniversityProgramme({course,asset,back,t,bookmarks}){
  const {programme:p,facts:f}=course;
  const source=officialRequirementLink(course.source?.url,asset.code);
  const identity=officialRequirementLink(course.identityEvidence?.sourceUrl,asset.code);
@@ -62,7 +63,7 @@ export default function UniversityProgramme({course,asset,back,t}){
   <button autoFocus className="ux-back" onClick={back}><ArrowLeft/>{t('Kembali ke Program','Back to Programmes')}</button>
   <section className="ux-box ux-summary">
    <UniversityLogo code={asset.code} large/>
-   <div><h2>{p.name}</h2>
+   <div><BookmarkButton store={bookmarks} target={courseKey(course.id)} t={t}/><h2>{p.name}</h2>
     <div>{[[GraduationCap,courseLevel(p.level,t)],[CalendarDays,programmeDuration(course,t)],[BookOpen,f.studyMode],[MapPin,f.campus||t('Kampus belum disahkan','Campus not verified')]].map(([Icon,value],i)=>value&&<span key={i}><Icon/>{value}</span>)}</div>
     <small>{[asset.name,p.officialCode,course.academicSession].filter(Boolean).join(' · ')}</small>
    </div>
