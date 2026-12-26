@@ -37,7 +37,10 @@ try{
    await page.locator('.personal-profile').screenshot({path:`${dir}/${language}-${width}.png`});checks.push({language,width,noTabs:true,fieldsPreserved:true,responsive:true});
   }
   await page.locator('.language-switch').getByRole('button',{name:'EN',exact:true}).click();const form=page.locator('.profile-form');
+  const edit=form.getByRole('button',{name:'Edit Profile',exact:true});
+  await edit.click();
   await form.locator('[name=name]').fill('Unsaved name');await form.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await form.locator('[name=name]').inputValue(),student.name);
+  await edit.click();
   await form.locator('[name=email]').fill('invalid');await form.getByRole('button',{name:'Save Changes',exact:true}).click();assert.equal(writes.length,0);assert.equal(await form.locator('[name=email]').evaluate(n=>n.validity.typeMismatch),true);
   await form.locator('[name=email]').fill(email);await form.locator('[name=name]').fill('Updated Profile Student');await form.locator('[name=phone]').fill('+12025550111');await form.getByRole('button',{name:'Save Changes',exact:true}).click();await page.getByText('Personal information saved.',{exact:true}).waitFor();
   const saved=await tx.user.findUniqueOrThrow({where:{id:student.id},include:{studentProfile:true}});assert.equal(saved.name,'Updated Profile Student');assert.equal(saved.phone,'+12025550111');assert.equal(saved.studentProfile.formClass,student.studentProfile.formClass);assert.equal(saved.studentProfile.studentId,student.studentProfile.studentId);assert.equal(saved.studentProfile.bio,student.studentProfile.bio);assert.equal(saved.password,student.password);
