@@ -16,7 +16,7 @@ import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
 import StudentDashboardContent from './StudentDashboard.jsx';
-import {UniversityLogo,UniversityCampus,UniversityWebsite} from './UniversityMedia.jsx';
+import {UniversityLogo} from './UniversityMedia.jsx';
 import { useAuth } from './auth';
 import { GRADES, subjectNameKey } from '../shared/academics.js';
 import CareerAssessment from './CareerAssessment.jsx';
@@ -27,8 +27,7 @@ import ProgrammeCatalogue from './ProgrammeCatalogue.jsx';
 import AdminRequirementManager from './AdminRequirementManager';
 import AdminReports from './AdminReports';
 import UniversityForm from './UniversityForm';
-import UniversityCourses from './UniversityCourses.jsx';
-import EducationDisclaimer from './EducationDisclaimer.jsx';
+import UniversityExplorer from './UniversityExplorer.jsx';
 import { useEducationLanguage } from './useEducationLanguage';
 import { legacyRoadmapLocation } from './roadmapModel';
 import {AcademicManagement,ProgrammeTools,AdminPagination} from './AdminWorkspace';
@@ -329,36 +328,9 @@ function HistoryPage() {
   <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleDateString(language==='bm'?'ms-MY':'en-MY',{month:'short',day:'numeric'})}</time><div><strong>{r.decisionTrace?.unifiedRoadmap ? unifiedTitle(r.decisionTrace.unifiedRoadmap,language) : r.decisionTrace?.courseRoadmap?.programme?.name || r.decisionTrace?.catalogueSnapshot?.programme?.name || r.programme?.name || 'Education plan'}</strong><small>{new Date(r.createdAt).toLocaleString('en-MY')}</small>{historyOutsideScope(r)&&<StudentScopeNotice historical/>}</div><NavLink to={'/student/roadmap/' + r.id}><Button variant="outline">{t('Lihat','View')}</Button></NavLink><Button variant="outline" onClick={() => downloadPdf('/student/recommendations/' + r.id + '/download', token, 'EduPath-' + r.id, show)}><Download />PDF</Button></div>)}</section> : <EmptyState title={t("Tiada cadangan tersimpan","No saved recommendations")} text={t("Teroka pilihan anda dan simpan pelan pertama.","Explore your options and save your first plan.")} action={<NavLink to="/student/roadmap"><Button>{t("Buka Peta Laluan Pendidikan","Open Education Roadmap")}</Button></NavLink>} />}</Shell>;
 }
 function UniversitiesPage() {
-  const location=useLocation(),code=new URLSearchParams(location.search).get('code');
-  const {token}=useAuth(),[language,setLanguage]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
-  const [universities,setUniversities]=useState([]),[selected,setSelected]=useState(null),[tab,setTab]=useState('About'),[favorite,setFavorite]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState(''),[reload,setReload]=useState(0);
-  const [flash,show]=useFlash(),requestId=useRef(0);
-  async function open(universityCode) {
-    const revision=++requestId.current;setLoading(true);setSelected(null);setError('');
-    try {const data=await api('/universities/'+encodeURIComponent(universityCode),{token});if(revision===requestId.current){setSelected(data.university);setFavorite(data.favorite);setTab('About');}}
-    catch(e){if(revision===requestId.current)setError(e.message);}finally{if(revision===requestId.current)setLoading(false);}
-  }
-  useEffect(()=>{let active=true;api('/universities',{token}).then(data=>{if(!active)return;setUniversities(data.universities);const chosen=data.universities.find(u=>u.universityCode.toLowerCase()===code?.toLowerCase())||data.universities[0];if(chosen)open(chosen.universityCode);else setLoading(false);}).catch(e=>{if(active){setError(e.message);setLoading(false);}});return()=>{active=false;requestId.current++;};},[token,code,reload]);
-  async function toggleFavorite(){if(!selected)return;try{const data=await api('/student/favorites/'+selected.id,{token,method:'POST'});setFavorite(data.favorite);show(data.message);}catch(e){show(e.message,'error');}}
-  const labels={About:t('Tentang Universiti','About'),Courses:t('Program dan Syarat Kemasukan','Programmes and Entry Requirements'),Careers:t('Peluang Kerjaya','Career Opportunities'),Website:t('Laman Rasmi','Official Website')};
-  return <Shell role="STUDENT"><PageHeader title={t('Maklumat Universiti','University Information')} subtitle={t('Terokai empat universiti dan butiran program rasmi.','Explore the four universities and official programme details.')} />
-    <EducationDisclaimer t={t}/>
-    <div className="career-language"><button onClick={()=>setLanguage('bm')} aria-pressed={language==='bm'}>BM</button><button onClick={()=>setLanguage('en')} aria-pressed={language==='en'}>EN</button></div><Flash flash={flash}/>
-    {error&&<div className="form-error" role="alert">{error}<Button variant="outline" onClick={()=>setReload(n=>n+1)}>{t('Cuba lagi','Retry')}</Button></div>}
-    <div className="campus-directory"><div className="university-tabs">{universities.map(item=><button aria-pressed={selected?.id===item.id} className={selected?.id===item.id?'selected':''} onClick={()=>open(item.universityCode)} key={item.id}><UniBadge code={item.universityCode}/><div><strong>{item.universityCode}</strong><span>{item.name}</span></div></button>)}</div>
-    <div className="campus-entry">{loading?<p role="status">{t('Memuatkan maklumat universiti…','Loading university information…')}</p>:!selected?<p>{t('Tiada universiti tersedia.','No universities available.')}</p>:<>
-      <section className={'university-hero panel '+(tab==='Courses'?'university-hero-compact':'')}><div className="uni-about"><UniBadge code={selected.universityCode} large/><div><h2>{selected.name} ({selected.universityCode})</h2><p>{selected.about}</p><div className="uni-meta"><span><MapPin/><b>{t('Lokasi universiti','University location')}</b>{selected.location}, {selected.state}</span><span><CalendarDays/><b>{t('Ditubuhkan','Established')}</b>{selected.established}</span><span><Activity/><b>{t('Laman web','Website')}</b><a href={selected.website} target="_blank" rel="noreferrer">{selected.website}</a></span></div></div></div><UniversityCampus code={selected.universityCode} t={t}/></section>
-      <div className="university-details-tabs">{Object.entries(labels).map(([key,label])=><button className={tab===key?'active':''} onClick={()=>setTab(key)} key={key}>{label}</button>)}</div>
-      {tab==='Courses'&&<UniversityCourses key={selected.id} provider={selected.universityCode} t={t}/>}
-      {tab==='About'&&<InfoPanel icon={CircleHelp} title={labels.About}><p>{selected.about}</p><p>{t('Lokasi universiti bukan bukti bahawa setiap program ditawarkan di kampus itu. Fakulti dan kampus sebenar disenaraikan dalam penapis serta butiran setiap kursus.','University location does not prove every programme is offered there. Recorded faculties and campuses appear in the course filters and each course detail.')}</p><Button onClick={()=>setTab('Courses')}>{t('Lihat program, fakulti dan kampus','View programmes, faculties and campuses')}</Button></InfoPanel>}
-      {tab==='Careers'&&<InfoPanel icon={BriefcaseBusiness} title={labels.Careers}><ul>{(Array.isArray(selected.careerOpportunities)?selected.careerOpportunities:[]).map(c=><li key={c}>{c}</li>)}</ul><p>{t('Bidang penerokaan daripada katalog, bukan jaminan pekerjaan.','Exploration fields from the catalogue, not guaranteed employment.')}</p></InfoPanel>}
-      {tab==='Website'&&<InfoPanel icon={Activity} title={labels.Website}><UniversityWebsite code={selected.universityCode} t={t}/></InfoPanel>}
-      <section className="favorite-cta"><Heart className={favorite?'liked':''}/><div><strong>{selected.universityCode}</strong><p>{t('Simpan universiti ini untuk rujukan.','Save this university for reference.')}</p></div><Button variant="outline" onClick={toggleFavorite}><Heart fill={favorite?'currentColor':'none'}/>{favorite?t('Disimpan','Saved to Favorites'):t('Tambah Kegemaran','Add to Favorites')}</Button><Button onClick={()=>window.open(selected.website,'_blank','noopener,noreferrer')}>{t('Laman Rasmi','Official Website')}</Button></section>
-    </>}</div></div>
-  </Shell>;
+  return <Shell role="STUDENT"><UniversityExplorer/></Shell>;
 }
 function UniBadge({ code, large = false }) { return <UniversityLogo code={code} large={large}/>; }
-function InfoPanel({ icon: Icon, title, children }) { return <div className="info-panel panel"><h2><span className="round-icon blue"><Icon /></span>{title}</h2>{children}</div>; }
 function FavoritesPage() {
   const [language]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
   const { token } = useAuth(); const [items, setItems] = useState(null); const [flash, show] = useFlash();

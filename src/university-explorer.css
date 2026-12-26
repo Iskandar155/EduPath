@@ -1,0 +1,231 @@
+.ed-shell .main>.content:has(>.ux-page){
+ margin:0 auto;padding:0 0 46px;background:url('/images/academic-results-background-waves.png') center bottom/100% 48px no-repeat,linear-gradient(#021534,#001333);border:0;box-shadow:none
+}
+.ux-page{
+ --sun:#ffea00;--sky:linear-gradient(150deg,#fff,#d1edff);--rim:2px solid #16c6fc;--gap:clamp(10px,1vw,18px);
+ color:white;font-size:clamp(16px,1.22vw,23px);line-height:1.3;overflow-wrap:anywhere
+}
+.ux-page :is(h1,h2,h3,p){margin:0;color:inherit}
+.ux-page :is(h1,h2,h3){font-weight:850;line-height:1.12}
+.ux-page h2{font-size:clamp(22px,1.8vw,34px)}
+.ux-page svg{width:1.3em;height:1.3em;flex:none}
+.ux-page :focus-visible,.ux-search:focus-within{outline:3px solid #ffb822;outline-offset:2px}
+.ux-page button:hover,.ux-gold:hover{filter:brightness(1.16)}
+.ux-page button:disabled{opacity:.62;cursor:default}
+.ux-page summary{cursor:pointer;padding:8px 0;font-weight:700}
+.ux-page .education-disclaimer{margin:12px auto 0;background:none;border:none;font-size:14px;color:#c8e2ff}
+.ux-page a{color:#92eaff}
+.ux-page .ux-gold,.ux-tabs button,.ux-list footer button,.ux-page .ux-back{
+ display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:44px;
+ padding:.38em 1em;border:2px solid #82dfff;background:linear-gradient(#063370,#011634);border-radius:38px;color:white;
+ font:inherit;line-height:1.15;text-align:center;text-decoration:none;font-weight:750
+}
+.ux-page .ux-gold,.ux-tabs button[aria-pressed=true]{
+ background:linear-gradient(#fff970,#ffe900 48%,#ffc800);color:#00112c;border-color:#fff8a6;
+ box-shadow:inset 0 1px 6px white,0 3px 9px #001e4144;font-weight:850
+}
+.ux-banner,.ux-box,.ux-condition{
+ border:var(--rim);border-radius:clamp(17px,1.5vw,26px);min-width:0;
+ background:linear-gradient(175deg,#074991,#011638 16%,#00275b);
+ box-shadow:inset 0 1px 14px #008cff44,0 6px 18px #0004
+}
+.ux-banner{
+ display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;column-gap:1.3%;
+ min-height:clamp(145px,10.4vw,200px);padding:16px 2.2%;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 15% 48%,#001232 9%,transparent 62%),linear-gradient(160deg,#001947,#0074e6 54%,#0deaff)
+}
+.ux-banner img{position:absolute;right:0;top:0;width:50.8%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 10%);z-index:-1}
+.ux-banner svg{color:var(--sun);width:clamp(74px,6.8vw,116px);height:auto;stroke-width:1.6}
+.ux-overview .ux-banner svg{grid-row:span 2}
+.ux-banner h1{font-style:italic;font-size:clamp(32px,3.12vw,62px);letter-spacing:-.035em;text-shadow:0 4px 8px #0006;max-width:47%}
+.ux-banner p{max-width:43%;font-size:.98em}
+.ux-page:not(.ux-overview) .ux-banner h1{padding-left:1.6%;border-left:2px solid white}
+.ux-page:not(.ux-overview) .ux-banner h1:after{content:"";display:block;margin:6px 10% 0;border-top:8px solid var(--sun);border-radius:50%;width:42%;transform:rotate(-4deg)}
+.ux-page:not(.ux-overview) .ux-banner p{grid-column:1/-1;max-width:50%}
+.ux-grid .ux-banner img{width:59%}
+.ux-grid .ux-banner p{max-width:40%!important}
+.ux-columns{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:var(--gap);margin-top:var(--gap)}
+.ux-grid .ux-columns{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}
+.ux-selector{padding:3%;display:flex;flex-direction:column;gap:14px}
+.ux-selector>div,.ux-brand,.ux-tabs,.ux-tools,.ux-list footer,.ux-options,.ux-summary,.ux-summary span,.ux-back,.ux-requirements h2,.ux-condition h3{display:flex;align-items:center;gap:12px}
+.ux-selector>div{flex-wrap:wrap;justify-content:space-between;margin-bottom:6px}
+.ux-selector h2{display:flex;align-items:center;gap:8px}
+.ux-selector h2 svg,.ux-requirements h2 svg{color:var(--sun)}
+.ux-grid .ux-selector h2{font-style:italic}
+.ux-search,.ux-page select{display:flex;min-width:0;border:2px solid #41aff4;align-items:center;border-radius:28px;background:#032957;color:white;padding:0 14px;gap:8px;min-height:45px}
+.ux-search{flex:1;min-width:min(190px,100%)}
+.ux-page .ux-columns .ux-search input[type=search]{padding:0;width:100%;min-width:0;border:none;outline:none;box-shadow:none;background:none;font:inherit;font-size:.87em;color:inherit}
+.ux-page .ux-search input::placeholder{color:inherit;opacity:.95}
+.ux-selector button,.ux-brand{position:relative;overflow:hidden;isolation:isolate;border:2px solid #83ccff;border-radius:21px;text-align:left;color:white}
+.ux-selector button{background:linear-gradient(110deg,#001337,#054b9a);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 12px;padding:10px 34% 10px 3%;flex:1;min-height:102px;font:inherit}
+.ux-selector button[aria-pressed=true]{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun),0 0 12px #fffc4877}
+.ux-photo{position:absolute;inset:0 0 0 auto;height:100%;width:43%;object-fit:cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 43%)}
+.ux-selector button .university-logo{grid-row:span 2;width:clamp(66px,6vw,110px);height:60px}
+.ux-selector strong{font-size:1.5em;font-weight:900;align-self:end}
+.ux-selector button>span:last-of-type{font-size:.82em;font-weight:600;align-self:start}
+.ux-selector button>svg{position:absolute;right:8px;top:8px;background:var(--sun);border-radius:50%;padding:4px;color:#001531;stroke-width:4}
+.ux-grid .ux-selector button,.ux-grid .ux-search,.ux-grid select,.ux-courses article{background:var(--sky);color:#031533;border-color:#bdeaff}
+.ux-grid .ux-selector button{min-height:108px;gap:4px 8px;padding:7px 42% 7px 4%}
+.ux-grid .ux-selector button[aria-pressed=true]{border-color:var(--sun)}
+.ux-grid .ux-selector button .university-logo{grid-row:1;width:72px;height:46px;background:transparent}
+.ux-grid .ux-selector button>span:last-of-type{grid-column:1/-1;line-height:1.12}
+.ux-grid .ux-selector strong{align-self:center;font-size:1.32em}
+.ux-main{padding:10px;background:linear-gradient(155deg,#063c79,#011334 55%,#034fa0);overflow:hidden}
+.ux-brand{padding:16px 33% 16px 2%;min-height:140px;background:linear-gradient(110deg,#361580,#4550cf)}
+.ux-brand[data-provider=UTM]{background:linear-gradient(165deg,#110a30,#890b42)}
+.ux-brand[data-provider=UPSI],.ux-brand[data-provider=UTHM]{background:linear-gradient(155deg,#061f63,#0059ba)}
+.ux-brand h2{font-size:1.18em}
+.ux-brand b{display:block;font-size:1.9em;margin-bottom:6px}
+.ux-page .university-logo--large{width:clamp(110px,10vw,180px);height:84px;border-radius:14px}
+.ux-favorite,.ux-options button{border:1px solid #80dafd;border-radius:50%;background:#031b44;color:white;display:grid;place-items:center;width:44px;height:44px}
+.ux-favorite{position:absolute;top:10px;right:10px}
+.ux-favorite[aria-pressed=true]{color:var(--sun)}
+.ux-tabs{margin:14px 4px;flex-wrap:wrap}
+.ux-tabs button{flex:1;min-height:50px;padding:.38em .65em}
+.ux-main .ux-tabs button+button{flex:1.65}
+.ux-about{padding:1% 2%;display:grid;justify-items:center;gap:24px}
+.ux-about>div{width:100%;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+.ux-about section{display:flex;align-items:center;gap:10px;border:var(--rim);padding:16px 10px;background:linear-gradient(145deg,#034680,#01173a);border-radius:17px;font-size:.86em}
+.ux-about section svg{font-size:1.4em}
+.ux-about b{display:block;font-size:1.08em}
+.ux-about .ux-gold{font-size:1.27em;padding:.55em 2em}
+.ux-about details,.ux-list details{font-size:.84em}
+.ux-grid .ux-brand{padding:10px 60px 10px 2%;min-height:92px;margin:-10px -10px 0;border-radius:20px 20px 0 0;border:0;border-bottom:var(--rim)}
+.ux-grid .ux-brand h2{font-style:italic;font-size:1.38em;padding-left:2%;border-left:2px solid white}
+.ux-grid .ux-brand .university-logo{height:70px}
+.ux-tools{display:grid;grid-template-columns:1.9fr 1fr 1fr;padding-top:10px;border-top:1px solid #66caff}
+.ux-page .ux-tools select,.ux-page .ux-options select{font:inherit;font-weight:650;font-size:.86em;width:100%;max-width:100%}
+.ux-options{justify-content:space-between;margin:4px 0}
+.ux-options button{width:36px;height:36px;font-size:15px}
+.ux-options details{flex:1;min-width:0}
+.ux-options details div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ux-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:clamp(310px,37vh,570px);overflow:auto;scrollbar-color:#00ddfc #003876;padding:4px}
+.ux-courses article{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;border:2px solid #bdeaff;box-shadow:0 3px 8px #0004}
+.ux-courses article>svg{width:14%;height:auto;color:#054ca4;stroke-width:1.8;filter:drop-shadow(0 2px 1px #477ebf55)}
+.ux-courses article>div{padding-left:10px;border-left:1px solid #548bc1;flex:1;min-width:0}
+.ux-courses h3{font-size:clamp(16px,1.08vw,21px)}
+.ux-courses p{font-size:14px;margin-top:4px}
+.ux-courses .ux-gold{font-size:14px;min-height:36px;margin-top:6px;padding:4px 10px}
+.ux-list footer{font-size:.82em;flex-wrap:wrap;margin:10px 0 0;border-top:1px solid #4590df;padding-top:8px}
+.ux-list footer span:first-child{margin-right:auto}
+.ux-list footer button{min-height:38px}
+.ux-list .career-notice{color:#10264a;background:white;padding:10px}
+.ux-page .ux-back{border:none;background:none;padding-left:5px}
+.ux-summary{padding:15px;gap:1.6%;background:linear-gradient(155deg,#00458f,#011432 55%,#03538c)}
+.ux-summary>div:nth-child(2){flex:1;padding:0 1.6%;border-inline:2px solid #83bbec}
+.ux-summary h2{border-bottom:1px solid #77abe5;padding-bottom:10px}
+.ux-summary span{display:inline-flex;font-size:.86em;margin:8px 16px 4px 0;gap:6px}
+.ux-summary small{color:#cceaff}
+.ux-summary>div:last-child{display:grid;gap:8px;font-size:.86em}
+.ux-summary a+a.ux-gold{background:#072856;border-color:#8bdcff;color:white}
+.ux-requirements,.ux-more{padding:14px 16px;margin-top:14px}
+.ux-requirements h2{font-size:clamp(24px,2.2vw,42px);font-style:italic}
+.ux-requirements .ux-tabs button{min-width:130px;font-size:.93em}
+.ux-panels{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:12px;align-items:start}
+.ux-panels>div{display:grid;gap:12px}
+.ux-condition{background:linear-gradient(#0369bd,#063269 80px);padding:5px;border-color:#8ae9ff;border-radius:19px}
+.ux-condition h3{padding:8px 10px 12px;font-size:1.1em}
+.ux-condition h3 small{margin-left:auto;border-radius:12px;background:var(--sun);color:#071838;font-size:14px;padding:6px 10px}
+.ux-condition>div{background:var(--sky);border-radius:14px;padding:14px;color:#062047;font-size:16px;line-height:1.5}
+.ux-condition .requirement-record{background:none;padding:0;border:0}
+.ux-condition .requirement-record h4{font-size:15px;color:#214772}
+.ux-condition .requirement-record :is(li,p,strong,summary){color:#10274c;font-size:16px}
+.ux-condition a,.ux-more .requirements-related a{color:#05499a;text-decoration:underline}
+.ux-condition a svg{width:16px;vertical-align:middle}
+.ux-condition .course-preserve-lines{white-space:pre-wrap}
+.ux-condition .ur-clauses{max-height:270px;overflow:auto}
+.ux-requirements>small{display:block;color:#ffed80;margin-top:14px}
+.ux-requirements .ux-status{font-size:15px;color:#ffec7b;margin-left:auto}
+.ux-requirements h2{flex-wrap:wrap}
+.ux-page .ux-more p{white-space:pre-line;margin:8px 0}
+@media(min-width:1101px){
+ .ux-grid .ux-main .ux-tabs{margin-block:9px}
+ .ux-grid .ux-columns{margin-top:12px}
+ .ux-grid .ux-brand{min-height:84px;padding-block:7px}
+ .ux-grid .ux-tools{padding-top:8px}
+ .ux-grid .ux-selector{gap:10px}
+ .ux-grid .ux-options{margin:0}
+ .ux-grid .ux-options summary{padding:4px 0}
+ .ux-grid .ux-courses{max-height:clamp(285px,34vh,490px);gap:10px}
+ .ux-grid .ux-courses article{padding:8px}
+ .ux-grid .ux-courses article>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px}
+ .ux-courses h3{width:100%}
+ .ux-grid .ux-courses .ux-gold{margin:0 0 0 auto;padding-inline:8px}
+ .ux-grid .ux-courses article p:empty{display:none}
+ .ux-list footer{margin-top:5px;padding-top:5px}
+ .ux-list>details{font-size:14px}
+ .ux-overview .ux-about{gap:20px}
+}
+.ux-requirements>p,.ux-more{font-size:16px;line-height:1.5}
+.ux-more .programme-requirements-viewer{padding:14px;background:white;color:#10274c}
+.ux-more .programme-requirements-viewer a{color:#004995}
+@media(max-width:1290px){
+ .ux-grid .ux-columns{grid-template-columns:minmax(245px,31%) minmax(0,1fr)}
+ .ux-grid .ux-selector button{padding-right:27%}
+ .ux-page .ux-selector button .university-logo{width:58px}
+ .ux-page .ux-tabs button{font-size:16px}
+ .ux-about>div{gap:6px}
+ .ux-about section{display:grid}
+ .ux-page .ux-brand{padding-right:60px}
+ .ux-brand h2{max-width:55%;text-shadow:0 2px 4px #001132}
+ .ux-courses article>svg{display:none}
+ .ux-courses article>div{border:0;padding:0}
+ .ux-page .ux-tools{grid-template-columns:1fr 1fr}
+ .ux-tools label{grid-column:1/-1}
+ .ux-page .ux-banner img{object-fit:cover}
+ .ux-page .ux-summary{flex-wrap:wrap}
+ .ux-summary>div:nth-child(2){border-right:0}
+ .ux-summary>div:last-child{display:flex;width:100%;flex-wrap:wrap}
+}
+@media(max-width:1100px){
+ .ux-page .ux-columns,.ux-panels{grid-template-columns:minmax(0,1fr)}
+ .ux-page .ux-selector{display:grid;grid-template-columns:1fr 1fr;padding:14px}
+ .ux-selector>div{grid-column:1/-1}
+ .ux-selector button{padding-right:27%}
+ .ux-page .ux-courses{max-height:none}
+ .ux-courses article>svg{display:block}
+ .ux-page .ux-about section{display:flex}
+ .ux-page .ux-selector h2{font-size:21px}
+ .ux-page .ux-selector strong{font-size:1.15em}
+ .ux-page .ux-selector button>span:last-of-type{grid-column:1/-1}
+ .ux-overview .ux-selector button>span:last-of-type{background:#001b40;border-radius:6px;padding:2px 5px}
+ .ux-page .ux-selector button .university-logo{grid-row:1;height:40px}
+ .ux-banner p{font-size:15px}
+ .ux-page .ux-banner img{object-position:35%}
+}
+@media(max-width:660px){
+ .ux-page .ux-banner{padding:14px 12px 26%;column-gap:8px}
+ .ux-page .ux-banner img{width:100%;height:auto;inset:auto 0 0;mask-image:linear-gradient(transparent,#000 12%)}
+ .ux-page.ux-grid .ux-banner{padding-bottom:22%}
+ .ux-page .ux-banner h1{font-size:26px;max-width:none}
+ .ux-banner svg{width:56px;grid-row:1}
+ .ux-page .ux-banner p{grid-column:1/-1;max-width:100%!important;margin:8px 0}
+ .ux-page .ux-selector{padding:10px;gap:10px}
+ .ux-selector>div{gap:8px;margin:0}
+ .ux-page .ux-selector button{display:flex;align-items:start;flex-direction:column;gap:4px;padding:8px;font-size:15px;border-radius:14px}
+ .ux-selector button>span:last-of-type{background:#011b3e;border-radius:5px;padding:3px}
+ .ux-grid .ux-selector button>span:last-of-type{background:#edf8ff}
+ .ux-page .ux-selector button strong{align-self:start;font-size:16px}
+ .ux-selector .ux-photo{width:56%;height:68px}
+ .ux-page .ux-brand{padding:12px 45px 12px 8px;gap:8px;min-height:96px}
+ .ux-page .ux-brand h2{max-width:none;font-size:16px}
+ .ux-brand .ux-photo{opacity:.35}
+ .ux-brand .ux-favorite{width:36px;height:36px;right:5px}
+ .ux-page .university-logo--large{width:80px;height:54px}
+ .ux-page .ux-tabs{gap:6px;margin:10px 0}
+ .ux-page .ux-tabs button{font-size:14px;padding:4px;gap:4px}
+ .ux-about{gap:14px}
+ .ux-about>div,.ux-courses,.ux-options details div{grid-template-columns:minmax(0,1fr)}
+ .ux-about section{padding:9px 12px}
+ .ux-about .ux-gold{padding:10px 16px;font-size:18px}
+ .ux-list footer{gap:8px;justify-content:center}
+ .ux-list footer span:first-child{width:100%;text-align:center}
+ .ux-summary{gap:12px}
+ .ux-summary>div:nth-child(2){flex-basis:100%;border:none}
+ .ux-summary>div:last-child a{width:100%}
+ .ux-requirements{padding:10px}
+ .ux-condition h3{flex-wrap:wrap;font-size:17px}
+ .ux-condition h3 small{margin:0}
+ .ux-condition>div{padding:10px}
+ .ux-condition .ur-clauses{max-height:none}
+}
