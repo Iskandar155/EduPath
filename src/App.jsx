@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   Activity, ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, BriefcaseBusiness, Building2, CalendarDays,
-  Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardCheck, Download, Edit3,
+  Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardCheck, Edit3,
   Eye, FileBarChart,   FileText, Flag, GraduationCap, Heart, History, Home, IdCard, Lightbulb,
   LogOut, MapPin, MoreHorizontal, Pencil, Plus, RefreshCcw, Save, Search, Settings,
   ShieldCheck, Target, Trash2, UserCircle2, Users, X
@@ -21,7 +21,7 @@ import { useAuth } from './auth';
 import { GRADES, subjectNameKey } from '../shared/academics.js';
 import CareerAssessment from './CareerAssessment.jsx';
 import EducationRoadmap from './EducationRoadmap.jsx';
-import {unifiedTitle} from './dashboardPresentation.js';
+import RecommendationHistory from './RecommendationHistory';
 import CoursePreview from './CoursePreview.jsx';
 import ProgrammeCatalogue from './ProgrammeCatalogue.jsx';
 import AdminRequirementManager from './AdminRequirementManager';
@@ -32,8 +32,6 @@ import { useEducationLanguage } from './useEducationLanguage';
 import { legacyRoadmapLocation } from './roadmapModel';
 import {AcademicManagement,ProgrammeTools,AdminPagination} from './AdminWorkspace';
 import Reminders from './Reminders';
-import StudentScopeNotice from './StudentScopeNotice';
-import {historyOutsideScope} from '../shared/studentScope.js';
 import {academicSections,adminText,programmeLevels} from './adminPresentation';
 import { analyzeAcademicResults } from './academicAnalysis.js';
 
@@ -321,11 +319,7 @@ async function downloadPdf(path, token, name, show) {
   try { const blob = await api(path, { token }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name + '.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); } catch (error) { show(error.message, 'error'); }
 }
 function HistoryPage() {
-  const [language]=useEducationLanguage(), t=(bm,en)=>language==='bm'?bm:en;
-  const { token } = useAuth(); const [items, setItems] = useState(null); const [flash, show] = useFlash();
-  useEffect(() => { api('/student/recommendations', { token }).then((d) => setItems(d.recommendations)).catch((e) => show(e.message, 'error')); }, [token]);
-  return <Shell role="STUDENT"><PageHeader title={t('Sejarah Cadangan','Recommendation History')} subtitle={t('Pelan dan laporan anda yang terdahulu.','Your previously generated plans and reports.')} /><Flash flash={flash} />{items === null ? <p>Loading history…</p> : items.length ? <section className="plan-archive">{items.map((r) => <div className="list-row history-row" key={r.id}>
-  <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleDateString(language==='bm'?'ms-MY':'en-MY',{month:'short',day:'numeric'})}</time><div><strong>{r.decisionTrace?.unifiedRoadmap ? unifiedTitle(r.decisionTrace.unifiedRoadmap,language) : r.decisionTrace?.courseRoadmap?.programme?.name || r.decisionTrace?.catalogueSnapshot?.programme?.name || r.programme?.name || 'Education plan'}</strong><small>{new Date(r.createdAt).toLocaleString('en-MY')}</small>{historyOutsideScope(r)&&<StudentScopeNotice historical/>}</div><NavLink to={'/student/roadmap/' + r.id}><Button variant="outline">{t('Lihat','View')}</Button></NavLink><Button variant="outline" onClick={() => downloadPdf('/student/recommendations/' + r.id + '/download', token, 'EduPath-' + r.id, show)}><Download />PDF</Button></div>)}</section> : <EmptyState title={t("Tiada cadangan tersimpan","No saved recommendations")} text={t("Teroka pilihan anda dan simpan pelan pertama.","Explore your options and save your first plan.")} action={<NavLink to="/student/roadmap"><Button>{t("Buka Peta Laluan Pendidikan","Open Education Roadmap")}</Button></NavLink>} />}</Shell>;
+  return <Shell role="STUDENT"><RecommendationHistory downloadPdf={downloadPdf}/></Shell>;
 }
 function UniversitiesPage() {
   return <Shell role="STUDENT"><UniversityExplorer/></Shell>;
