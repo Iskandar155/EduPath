@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import AdminDashboardContent from './AdminDashboard';
 import ManageStudents from './ManageStudents';
+import ManagePackages from './ManagePackages';
 import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
@@ -347,6 +348,7 @@ const resourceConfig = {
 function getValue(object, key) { return key.split('.').reduce((value, part) => value?.[part], object); }
 function AdminResourcePage({resource}) {
   if(resource==='students')return <Shell role="ADMIN"><ManageStudents/></Shell>;
+  if(resource==='subject-packages')return <Shell role="ADMIN"><ManagePackages/></Shell>;
   return <ManagementTable resource={resource}/>;
 }
 function ManagementTable({resource}) {

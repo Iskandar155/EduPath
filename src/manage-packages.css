@@ -1,0 +1,51 @@
+.ep-packages header img{width:43%;height:100%;mask-image:linear-gradient(90deg,transparent,black 6%)}
+.ep-packages header h1{font-size:clamp(22px,2.88vw,54px)}
+.ep-packages header p{font-size:.94em;margin-left:0;max-width:58%;letter-spacing:-.025em}
+.ep-packages .eps-heading>div{display:flex;flex-wrap:wrap;gap:8px}
+.ep-packages .eps-tools{grid-template-columns:1.2fr 1fr auto}
+.ep-packages th:nth-child(3){width:18%}
+.ep-packages th:nth-child(4){width:12%}
+.ep-packages th:nth-child(5){width:30%}
+.ep-packages table :is(td,th):nth-child(5){text-align:left}
+.ep-packages .eps-grid table td{padding-block:.48em}
+.ep-packages td small{display:block;color:#673100}
+.ep-packages .eps-dialog{width:min(95%,48rem);font-size:clamp(17px,1.39vw,24px);border-width:4px}
+.ep-packages .eps-dialog form{display:flex;flex-direction:column;max-height:calc(92dvh - 1.2em - 8px)}
+.ep-packages .eps-body{overflow-y:auto;overscroll-behavior:contain}
+.ep-packages .eps-dialog footer{margin-top:.6em}
+.ep-packages .eps-dialog h2,.ep-packages .eps-dialog footer{flex:none}
+.ep-packages .eps-register>p{margin:0 0 .7em;color:#96ffde}
+.ep-packages .eps-body{padding:.95em}
+.ep-packages .eps-body label,.pkg-subjects{display:grid;grid-template-columns:30% minmax(0,1fr);line-height:1.16;align-items:center;gap:6px}
+.ep-packages .eps-body label+label,.pkg-subjects,.pkg-subjects+label{margin-top:.62em}
+.ep-packages .eps-body output,.ep-packages .eps-body textarea,.ed-shell .ep-packages .pkg-subjects input[maxlength]{
+ font:inherit;min-width:0;font-weight:600;border:2px solid #00215b;padding:.35em .75em;background:white;color:#001535;border-radius:10px;width:100%
+}
+.ep-packages .eps-body textarea{resize:vertical;min-height:3.5em}
+.ep-packages .eps-body output{background:#edf6ff;font-size:.9em}
+.ep-packages dd{white-space:pre-line}
+.pkg-subjects>div,.pkg-subjects>div>div{display:flex;flex-wrap:wrap;gap:.35em}
+.pkg-subjects>div>div{width:100%;flex-wrap:nowrap}
+.ep-packages .pkg-subjects button{font-size:.88em;border:none;padding:.35em .56em}
+.ep-packages .pkg-subjects button:not(.eps-primary){max-width:100%;color:#00183a;background:linear-gradient(#c1e6ff,#8cc5ff)}
+@media(max-width:1250px){
+ .ep-packages header h1{font-size:2.6vw}
+ .ep-packages .eps-tools{gap:.5em}
+}
+@media(max-width:1100px){
+ .ep-packages header h1{font-size:clamp(20px,3.1vw,29px)}
+ .ep-packages header img{object-fit:contain}
+ .ep-packages .eps-grid table td[data-label]{display:block;text-align:left}
+ .ep-packages td[data-label]:before{display:block;color:#264577;font-size:.86em;margin-bottom:.25em}
+ .ep-packages .eps-dialog h2{font-size:1.55em}
+}
+@media(max-width:700px){
+ .ep-packages header img{width:100%;height:105px;object-position:center bottom}
+ .ep-packages header h1{font-size:clamp(19px,5.5vw,32px)}
+ .ep-packages header p{max-width:none}
+ .ep-packages .eps-tools,.ep-packages .eps-body label,.pkg-subjects{grid-template-columns:minmax(0,1fr)}
+ .ep-packages .eps-dialog h2{font-size:1.2em}
+ .ep-packages .eps-body{padding:.7em}
+ .ep-packages .eps-heading>div{width:100%}
+ .ep-packages .eps-heading select{flex:1}
+}

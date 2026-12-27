@@ -20,6 +20,7 @@ import { registerAssessmentRoutes, latestAssessment, latestAssessmentProgress, a
 import { registerCatalogueRoutes } from './catalogueRoutes.js';
 import { verifiedOptions } from './catalogue.js';
 import {STUDENT_SCOPE_VERSION,supportedSubfields} from '../shared/studentScope.js';
+import {PACKAGE_FIELDS} from '../shared/roadmap.js';
 import { publishedUniversities } from './universityCatalogue.js';
 import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
 import { registerRoadmapRoutes } from './roadmapRoutes.js';
@@ -312,7 +313,8 @@ app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (
     return res.json({...result,statistics:[all.length,all.filter(p=>p.status==='ACTIVE').length,all.filter(p=>p.status==='INACTIVE').length,new Set(all.map(p=>p.universityId).filter(Boolean)).size],pagination:{page:currentPage,limit:size,total:result.total,pages:Math.max(1,Math.ceil(result.total/size))}});
   }
   const where = { ...(config.where || {}), ...(req.query.status ? { status: String(req.query.status).toUpperCase() } : {}), ...(search ? { OR: config.fields.slice(0, 4).filter((field) => !['subjects', 'careers'].includes(field)).map((field) => ({ [field]: { contains: search } })) } : {}) };
-  const [total, data] = await Promise.all([db.count({ where }), db.findMany({ where, include: config.include, orderBy: { updatedAt: 'desc' }, skip: (currentPage - 1) * size, take: size })]);
+  const orderBy = config.model === 'subjectPackage' ? [{updatedAt:'desc'},{id:'desc'}] : {updatedAt:'desc'};
+  const [total, data] = await Promise.all([db.count({ where }), db.findMany({ where, include: config.include, orderBy, skip: (currentPage - 1) * size, take: size })]);
   const all = await db.findMany({ where: config.where || {}, include: config.include });
   const extra = req.params.resource === 'students' ? all.filter((r) => r.createdAt >= new Date(Date.now() - 30 * 86400000)).length
     : req.params.resource === 'subject-packages' ? new Set(all.flatMap((r) => Array.isArray(r.subjects) ? r.subjects : [])).size
@@ -340,6 +342,10 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(asy
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
   const data = adminUpdateSchemas[req.params.resource].parse(req.body);
+  if (config.model === 'subjectPackage' && data.packageId && data.packageId !== existing.packageId &&
+      Object.hasOwn(PACKAGE_FIELDS,existing.packageId)) {
+    return res.status(409).json({message:'The roadmap package code cannot be changed.'});
+  }
   if(config.model==='degreeProgramme'&&data.programmeCode&&data.programmeCode!==existing.programmeCode)return res.status(409).json({message:'The internal catalogue identifier cannot be changed.'});
   if (data.password) data.password = await bcrypt.hash(data.password, 12);
   const record = await db.update({ where: { id }, data, include: config.include });
@@ -373,8 +379,23 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
   const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
+  if (config.model === 'subjectPackage') {
+    // Roadmaps also store mapped package codes in JSON without an FK.
+    // Keep these definitions and lock the parent before checking direct references.
+    const status = await prisma.$transaction(async tx => {
+      const [row] = await tx.$queryRaw`SELECT packageId FROM SubjectPackage WHERE id = ${id} FOR UPDATE`;
+      if (!row) return 404;
+      if (Object.hasOwn(PACKAGE_FIELDS,row.packageId) ||
+          await tx.recommendation.count({where:{subjectPackageId:id}})) return 409;
+      await tx.subjectPackage.delete({where:{id}});
+      return 204;
+    },{isolationLevel:'ReadCommitted'});
+    if (status===409) return res.status(status).json({message:'Package used by roadmap mappings or recommendations. Set it to INACTIVE instead.'});
+    if (status===404) return res.status(status).json({message:'Record not found.'});
+    return res.status(status).end();
+  }
   {
-    const fk = { subjectPackage: 'subjectPackageId', educationPathway: 'pathwayId', degreeProgramme: 'programmeId' }[config.model];
+    const fk = { educationPathway: 'pathwayId', degreeProgramme: 'programmeId' }[config.model];
     const linkedRecommendations = fk ? await prisma.recommendation.count({ where: { [fk]: id } }) : 0;
     const linkedProgrammes = ['university', 'educationPathway'].includes(config.model) ? await prisma.degreeProgramme.count({ where: { [config.model === 'university' ? 'universityId' : 'pathwayId']: id } }) : 0;
     const favorites = config.model === 'university' ? await prisma.favorite.count({ where: { universityId: id } }) : 0;
