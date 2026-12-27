@@ -21,6 +21,8 @@ import { registerCatalogueRoutes } from './catalogueRoutes.js';
 import { verifiedOptions } from './catalogue.js';
 import {STUDENT_SCOPE_VERSION,supportedSubfields} from '../shared/studentScope.js';
 import {PACKAGE_FIELDS} from '../shared/roadmap.js';
+import {campusReference} from '../shared/coverageEvidence.js';
+import {storedFacts} from './courseDetails.js';
 import { publishedUniversities } from './universityCatalogue.js';
 import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
 import { registerRoadmapRoutes } from './roadmapRoutes.js';
@@ -308,6 +310,23 @@ app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (
     });
   }
   if(req.params.resource==='programmes'){
+    if(req.query.directory==='true'){
+      // Keep the register small. Full facts and evidence are fetched by offering ID.
+      const rows=await db.findMany({orderBy:{id:'asc'},include:{
+        university:{select:{universityCode:true}},provider:{select:{code:true}},pathway:{select:{name:true}},
+        offerings:{orderBy:{id:'asc'},select:{id:true,identityKey:true,programmeId:true,campus:true,studyMode:true,
+          academicSession:true,intake:true,verificationStatus:true,source:{select:{contentHash:true}}}}
+      }});
+      const {data}=adminProgrammeRows(rows,{limit:rows.length});
+      return res.json({data:data.map(({catalogueMetadata,offerings,...p})=>({...p,offerings:offerings.map(o=>{
+        const record={...o,programme:{...p,catalogueMetadata}};
+        const facts=storedFacts(record);
+        return {id:o.id,academicSession:o.academicSession,verificationStatus:o.verificationStatus,
+          campus:campusReference(record)?.value??(facts.campus?facts.campus.value:o.campus),
+          studyMode:facts.studyMode?facts.studyMode.value:o.studyMode,
+          duration:facts.duration?facts.duration.value:p.duration,intake:facts.intake?facts.intake.value:o.intake};
+      })}))});
+    }
     const all=await db.findMany({include:config.include,orderBy:[{updatedAt:'desc'},{id:'desc'}]});
     const result=adminProgrammeRows(all,{search,status:req.query.status?String(req.query.status).toUpperCase():'',page:currentPage,limit:size});
     return res.json({...result,statistics:[all.length,all.filter(p=>p.status==='ACTIVE').length,all.filter(p=>p.status==='INACTIVE').length,new Set(all.map(p=>p.universityId).filter(Boolean)).size],pagination:{page:currentPage,limit:size,total:result.total,pages:Math.max(1,Math.ceil(result.total/size))}});
@@ -340,7 +359,7 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(asy
   const id = idSchema.parse(req.params.id);
   const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
-  if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
+  if (config.model === 'degreeProgramme' && (existing.catalogueKey || await prisma.programmeOffering.count({where:{programmeId:id}}))) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
   const data = adminUpdateSchemas[req.params.resource].parse(req.body);
   if (config.model==='educationPathway' && data.pathwayId && data.pathwayId!==existing.pathwayId) {
     return res.status(409).json({message:'The pathway code is a permanent reference.'});
@@ -381,7 +400,26 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
   }
   const existing = await db.findFirst({ where: { id, ...(config.where || {}) } });
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
-  if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
+  if (config.model === 'degreeProgramme') {
+    // An offering may itself be bookmarked or cited by an immutable roadmap.
+    const status=await prisma.$transaction(async tx=>{
+      const [row]=await tx.$queryRaw`SELECT catalogueKey, programmeCode FROM DegreeProgramme WHERE id = ${id} FOR UPDATE`;
+      if(!row)return 404;
+      if(row.catalogueKey || await tx.programmeOffering.count({where:{programmeId:id}}) ||
+         await tx.studentBookmark.count({where:{programmeId:id}}) ||
+         await tx.recommendation.count({where:{programmeId:id}}))return 409;
+      const code=row.programmeCode.replace(/[!%_]/g,'!$&');
+      const history=await tx.$queryRaw`SELECT id FROM Recommendation WHERE
+        JSON_CONTAINS(JSON_EXTRACT(decisionTrace,'$**.programmeId','$**.programme.id'),${String(id)})
+        OR JSON_SEARCH(decisionTrace,'one',${code},'!','$**.programmeCode') IS NOT NULL LIMIT 1`;
+      if(history.length)return 409;
+      await tx.degreeProgramme.delete({where:{id}});
+      return 204;
+    },{isolationLevel:'ReadCommitted'});
+    if(status===409)return res.status(status).json({message:'Programme has catalogue, offering or saved references. Deletion blocked.'});
+    if(status===404)return res.status(status).json({message:'Record not found.'});
+    return res.status(204).end();
+  }
   if (config.model === 'subjectPackage') {
     // Roadmaps also store mapped package codes in JSON without an FK.
     // Keep these definitions and lock the parent before checking direct references.
@@ -419,11 +457,9 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
     return res.status(status).end();
   }
   {
-    const fk = config.model==='degreeProgramme' ? 'programmeId' : null;
-    const linkedRecommendations = fk ? await prisma.recommendation.count({ where: { [fk]: id } }) : 0;
     const linkedProgrammes = config.model==='university' ? await prisma.degreeProgramme.count({ where: { universityId:id } }) : 0;
     const favorites = config.model === 'university' ? await prisma.favorite.count({ where: { universityId: id } }) : 0;
-    if (linkedRecommendations || linkedProgrammes || favorites) return res.status(409).json({ message: 'This record is in use. Set it to INACTIVE to preserve existing relationships.' });
+    if (linkedProgrammes || favorites) return res.status(409).json({ message: 'This record is in use. Set it to INACTIVE to preserve existing relationships.' });
   }
   await db.delete({ where: { id } }); res.status(204).end();
 }));

@@ -1,0 +1,80 @@
+.ep-programmes header img{width:42%;mask-image:linear-gradient(90deg,transparent,black 7%)}
+.ep-programmes header h1{font-size:clamp(24px,3.12vw,58px)}
+.ep-programmes header p{font-size:1.08em;max-width:57%}
+.ep-programmes .eps-tools{grid-template-columns:1.75fr 1.15fr 1fr 1fr auto;gap:.65em;font-size:.94em}
+.ep-programmes .eps-register{padding:.4em .88em .8em}
+.ep-programmes table th:nth-child(3){width:12%}
+.ep-programmes table th:nth-child(4){width:11%}
+.ep-programmes table th:nth-child(5){width:12%}
+.ep-programmes table th:nth-child(6){width:11%}
+.ep-programmes table th:last-child{width:17%}
+.ep-programmes table :is(td,th):nth-child(n+3){text-align:center}
+.ep-programmes .eps-grid table{font-size:.9em}
+.ep-programmes .eps-grid table th{padding-block:.75em}
+.ep-programmes .eps-grid table td{padding:.38em .32em}
+.eppr-name{display:flex;align-items:center;gap:.6em;line-height:1.12}
+.eppr-name img{width:2.55em;mask-image:radial-gradient(ellipse,#000 60%,transparent 76%)}
+.eppr-name small{display:block;color:#215083;font-size:.75em;margin-top:.18em}
+.ep-programmes footer select{margin-left:auto;font-size:.9em}
+.ep-programmes .admin-pagination{gap:5px}
+.ep-programmes .admin-pagination button{padding:.26em .58em}
+.eppr-tools{color:#042254;font-size:16px;margin-top:22px}
+.eppr-tools p{color:#042254}
+.eppr-tools button,.eppr-light button{display:inline-flex;font-size:inherit}
+.ep-programmes button.eppr-back{background:none;border:0;text-decoration:underline}
+.eppr-tabs{display:flex;gap:.5em;border-bottom:3px solid cyan;margin:0 0 .85em}
+.eppr-tabs button{border-radius:16px 16px 0 0;border-bottom:0;font-size:1.15em;font-weight:800}
+.eppr-tabs button[aria-pressed=true]{background:var(--epdash-gold);color:#00132c}
+.eppr-sheet h2{font-style:italic;font-size:1.56em;margin:0 .4em .4em}
+.eppr-light{border-radius:15px;background:linear-gradient(145deg,#d5efff,#f9fdff);padding:1em;color:#00143b;margin-bottom:.6em}
+.eppr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.74em 1.5em}
+.eppr-fields h3{grid-column:1/-1;margin:0;padding-top:.5em;border-top:1px solid #739bc8}
+.eppr-value,.eppr-fields label,.eppr-site{display:grid;grid-template-columns:28% minmax(0,1fr);align-items:center;gap:.5em;font-weight:800;line-height:1.2}
+.eppr-site{grid-template-columns:auto minmax(0,1fr);margin-bottom:.8em}
+.ed-shell .ep-programmes .eppr-fields label :is(input,select,textarea),.eppr-value span{
+ min-width:0;width:100%;background:white;color:#001332;font:inherit;font-weight:600;padding:.45em .65em;border:2px solid #00265d;border-radius:10px;overflow-wrap:anywhere
+}
+.eppr-value span{background:#f5fbff;font-size:.93em}
+.ed-shell .ep-programmes .eppr-fields label textarea{resize:vertical;min-height:3em;padding-block:.2em}
+.ep-programmes .eppr-sheet .eppr-fields{gap:.55em 1.4em}
+.eppr-light a{color:#004ca0;text-decoration:underline}
+.eppr-sheet>div>form>p,.eppr-sheet footer{font-size:.92em}
+.eppr-sheet>div>form>p a,.ep-programmes footer a{color:#82efff;text-decoration:underline}
+.eppr-sheet footer button{padding:.65em 1.1em}
+.eppr-sheet footer button:last-child{margin-left:auto}
+.ep-programmes .eppr-light .catalogue-editor :is(input,select,textarea){color:#001332;background:white}
+.eppr-light .catalogue-editor button{background:#002953;color:white}
+.eppr-light .catalogue-editor .primary{background:#ffe400;color:#001332}
+.eppr-light .catalogue-editor .catalogue-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:1380px){
+ .ep-programmes .eps-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ep-programmes .eps-tools label{grid-column:1/-1}
+ .ep-programmes .eps-register footer{font-size:.86em}
+ .ep-programmes .eps-grid table{font-size:14px}
+}
+@media(max-width:1100px){
+ .ep-programmes :is(.eps-grid table td,.eps-grid table th):nth-child(n+3){text-align:left}
+ .ep-programmes .eps-grid table td:first-child{display:none}
+ .ep-programmes .eps-grid table td:nth-child(3){margin-bottom:0}
+ .eppr-name{min-height:4.1em}
+ .ep-programmes .eps-grid table tbody tr{display:flex;flex-direction:column}
+ .ep-programmes .eps-grid table td:last-child{margin-top:auto}
+ .eppr-fields{grid-template-columns:1fr}
+ .ep-programmes header h1{font-size:3.6vw}
+ .ep-programmes .eps-tools{grid-template-columns:1fr 1fr}
+ .ep-programmes .eps-register footer{gap:12px}
+}
+@media(max-width:700px){
+ .ep-programmes header img{width:100%;height:105px;object-fit:contain}
+ .ep-programmes header h1{font-size:clamp(20px,6vw,30px)}
+ .ep-programmes header p{max-width:none;font-size:.97em}
+ .ep-programmes .eps-tools,.eppr-fields label,.eppr-value,.eppr-site,.eppr-light .catalogue-editor .catalogue-filters{grid-template-columns:minmax(0,1fr)}
+ .eppr-name{min-height:0}
+ .eppr-tabs button{font-size:.92em}
+ .eppr-sheet h2{font-size:1.16em}
+ .eppr-light{padding:.7em}
+ .ep-programmes .eps-register footer{font-size:14px}
+ .eppr-sheet footer button{width:100%}
+ .ep-programmes .admin-pagination{gap:3px}
+ .ep-programmes .admin-pagination button{padding:.25em;min-width:29px}
+}
