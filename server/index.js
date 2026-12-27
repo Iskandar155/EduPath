@@ -282,6 +282,30 @@ app.get('/api/admin/dashboard', authenticate, allow('ADMIN'), asyncRoute(async (
 app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
   if (!adminModels[req.params.resource]) return next();
   const { config, db } = adminRepo(req.params.resource); const currentPage = page(req.query.page); const size = take(req.query.limit); const search = String(req.query.search || '').trim();
+  if (req.params.resource === 'students' && req.query.directory === 'true') {
+    const complete = completedAssessmentWhere();
+    const draft = { questionnaireVersion: complete.questionnaireVersion, completedAt: null, activeUserId: { not: null } };
+    const where = { role: 'STUDENT' };
+    if (search) where.OR = [{name:{contains:search}}, {email:{contains:search}}];
+    if (['ACTIVE','INACTIVE'].includes(req.query.status)) where.status = req.query.status;
+    if (req.query.assessment === 'completed') where.assessmentAttempts = {some:complete};
+    if (req.query.assessment === 'draft') where.assessmentAttempts = {none:complete,some:draft};
+    if (req.query.assessment === 'none') where.assessmentAttempts = {none:{OR:[complete,draft]}};
+    const orderBy = req.query.sort === 'name' ? {name:'asc'} : {createdAt:req.query.sort === 'oldest' ? 'asc' : 'desc'};
+    const [total,rows] = await Promise.all([db.count({where}),db.findMany({
+      where, orderBy:[orderBy,{id:'desc'}], skip:(currentPage-1)*size, take:size,
+      select:{id:true,name:true,email:true,phone:true,status:true,createdAt:true,
+        studentProfile:{select:{studentId:true,formClass:true}},
+        _count:{select:{academicResults:true,assessmentAttempts:{where:complete}}},
+        assessmentAttempts:{where:draft,select:{id:true},take:1}}
+    })]);
+    return res.json({
+      data:rows.map(({_count,assessmentAttempts,...student})=>({...student,
+        subjectCount:_count.academicResults,
+        assessment:_count.assessmentAttempts?'completed':assessmentAttempts.length?'draft':'none'})),
+      pagination:{page:currentPage,limit:size,total,pages:Math.max(1,Math.ceil(total/size))}
+    });
+  }
   if(req.params.resource==='programmes'){
     const all=await db.findMany({include:config.include,orderBy:[{updatedAt:'desc'},{id:'desc'}]});
     const result=adminProgrammeRows(all,{search,status:req.query.status?String(req.query.status).toUpperCase():'',page:currentPage,limit:size});

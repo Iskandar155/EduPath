@@ -1,0 +1,112 @@
+.admin-shell.ed-shell .main>.content:has(>.epstudents){background:none;box-shadow:none;border:0;margin:auto;padding:0 0 36px}
+.epstudents{color:white;line-height:1.2;font-size:clamp(15px,1.28vw,23px);overflow-wrap:anywhere}
+.epstudents :is(h1,h2,p){margin:0;color:inherit}
+.epstudents header,.eps-register,.eps-dialog{border:var(--epdash-border);background:var(--epdash-shine);border-radius:var(--epdash-radius);box-shadow:inset 0 0 24px #005fb044}
+.epstudents header{position:relative;isolation:isolate;min-height:clamp(142px,10vw,186px);display:flex;flex-direction:column;justify-content:center;padding:14px 3.6%;margin-bottom:1vw}
+.epstudents header img{position:absolute;right:0;top:0;width:48%;height:104%;mask-image:linear-gradient(90deg,transparent,#000 19%);border-radius:0 20px 20px 0;z-index:-1}
+.epstudents :is(h1,h2,button),.eps-tools label,.eps-heading,.epstudents footer,.eps-actions{display:flex;align-items:center;gap:.43em}
+.epstudents h1{font-size:clamp(28px,3.25vw,62px);font-style:italic;font-weight:900;letter-spacing:-.04em;gap:.24em}
+.epstudents h1 em{position:relative;color:var(--epdash-gold)}
+.epstudents h1 em:after{content:"";position:absolute;top:100%;left:0;width:100%;height:.27em;border-top:.12em solid;border-radius:50%;transform:rotate(-1deg)}
+.epstudents header p{font-size:1.16em;font-weight:650;font-style:italic;margin:.55em 0 0 2%;max-width:53%}
+.epstudents h2{font-size:1.82em;font-weight:850;letter-spacing:-.025em}
+.epstudents svg{width:1.24em;height:1.24em;flex:none}
+.epstudents :is(h1,h2)>svg{color:var(--epdash-gold);width:1.4em;height:1.4em}
+.eps-register{padding:.5em 1em 1em}
+.eps-heading,.epstudents footer{justify-content:space-between;flex-wrap:wrap}
+.epstudents :is(button,input,select){font:inherit;font-weight:650;color:inherit;min-width:0;border:2px solid #a8ebff;background:#001739;border-radius:.58em;padding:.5em .78em}
+.epstudents :is(button,select,summary){cursor:pointer}
+.epstudents button{justify-content:center}
+.epstudents :is(button,summary):hover:not(:disabled){box-shadow:0 0 0 2px #00dffe}
+.epstudents :focus-visible{outline:3px solid #0faeff;outline-offset:2px}
+.epstudents button:disabled{opacity:.62;cursor:default}
+.epstudents button.eps-primary,.epstudents .admin-pagination button[aria-current=page]{background:linear-gradient(#ffef00,#ffdc00);color:#000d23;border-color:#fff264;font-weight:850}
+.eps-heading select{font-size:.8em}
+.eps-tools{display:grid;grid-template-columns:1.4fr 1.05fr .85fr auto;gap:.8em;margin:.8em 0 1em}
+.eps-tools label{border:2px solid #a8ebff;background:#06264e;border-radius:.58em;padding-left:.8em;min-width:0}
+.ed-shell .epstudents .eps-tools input[type=search]{border:none;width:100%;background:none;color:white;font:inherit;font-weight:650;padding:0 .32em;box-shadow:none}
+.eps-tools input::placeholder{color:#ecf7ff}
+.epstudents .eps-grid{border-radius:.85em;border:2px solid #63dbff;background:#001c44;overflow:hidden}
+.eps-grid p{padding:2em;text-align:center}
+.eps-grid p button{margin:1em auto 0}
+.epstudents .eps-grid table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:.94em}
+.epstudents .eps-grid table :is(td,th){height:auto;max-width:none;background:transparent}
+.epstudents .eps-grid table td{padding-block:.38em}
+.epstudents table :is(th,td){background:none;color:inherit;border:0;padding:.43em .45em;font-size:inherit;font-weight:700;text-align:center;line-height:1.16;white-space:normal}
+.epstudents thead tr{background:#00193f;color:white}
+.epstudents table th+th{border-left:1px solid #0086cc}
+.epstudents th:first-child{width:6%}
+.epstudents th:nth-child(3){width:21%}
+.epstudents th:nth-child(5){width:12%}
+.epstudents th:last-child{width:16%}
+.epstudents table :is(td,th):is(:nth-child(2),:nth-child(3)){text-align:left}
+.epstudents tbody tr:nth-child(n){background:#dff2ff;color:#010d26}
+.epstudents tbody tr:nth-child(even){background:#b7e1ff}
+.epstudents tbody tr:hover{background:#a4edff}
+.epstudents td span{display:inline-block;padding:.3em .48em;border-radius:.62em;background:#42628e;color:white;font-size:.9em;min-width:87%}
+.epstudents td .eps-completed{background:linear-gradient(#007e0a,#006500)}
+.epstudents td .eps-draft{background:#ffcf00;color:#061128}
+.eps-actions{justify-content:center}
+.eps-actions button{background:white;border-color:currentColor;border-radius:.42em;color:#0061df;padding:.19em .36em}
+.eps-actions button:nth-child(2){color:#794800;border-color:#e49d00}
+.eps-actions button:last-child{color:#ce1111}
+.epstudents footer{margin:.88em .25em 0;font-weight:650}
+.epstudents .admin-pagination{gap:.6em;flex-wrap:wrap}
+.epstudents .admin-pagination button{padding:.32em .79em;border-radius:.4em;background:#01173a;color:white;border-color:#b8e8ff}
+.epstudents .admin-pagination button[aria-label]:first-child:after,.epstudents .admin-pagination button[aria-label]:last-child:before{content:attr(aria-label)}
+.eps-dialog{position:fixed;margin:auto;padding:.6em;width:min(94%,46rem);color:white;max-height:92dvh;overscroll-behavior:contain;font-size:clamp(17px,1.65vw,27px)}
+.eps-dialog::backdrop{background:#000a22a6}
+body:has(.eps-dialog[open]){overflow:hidden}
+.eps-dialog h2{font-style:italic;font-weight:900;margin:0 .36em .36em}
+.eps-dialog h2 button{margin-left:auto;padding:0;background:none;border:0;font-size:.69em}
+.eps-body{padding:1em;background:linear-gradient(135deg,#d2ebff,#f9fcff);color:#001035;border-radius:.8em}
+.eps-body label,.eps-body dl div{display:grid;grid-template-columns:24% 1fr;align-items:center;font-weight:850;gap:5px}
+.eps-body label+label,.eps-body dl div+div,.eps-body details{margin-top:.75em}
+.ed-shell .epstudents .eps-body label :is(input,select,span){background:white;border:2px solid #00194c;border-radius:10px;padding:.35em .75em;font:inherit;font-weight:650;line-height:1.2;width:100%;height:auto}
+.ed-shell .epstudents .eps-body label span{display:flex;align-items:center;gap:.62em;background:#dce3ef;color:#455573}
+.eps-body small{grid-column:2;font-weight:550;font-style:italic;font-size:.75em}
+.eps-body summary{font-weight:700;font-size:.73em}
+.eps-body details[open] summary{margin-bottom:.75em}
+.eps-body :is(dl,dd){margin:0}
+.eps-body dl{font-size:.78em}
+.eps-body dd{font-weight:550}
+.eps-body p[role=alert]{color:#931324;font-size:.78em;margin-top:1em}
+.eps-dialog footer{flex-wrap:nowrap;gap:.8em}
+.eps-dialog footer button{flex:1 auto;padding:.58em .4em}
+.eps-dialog button.eps-danger{background:#ad1229}
+@media(max-width:1250px){
+ .eps-tools{grid-template-columns:1fr 1fr}
+ .eps-actions{gap:4px}
+ .eps-actions button{padding:.35em .22em}
+ .epstudents th:last-child{width:19%}
+}
+@media(max-width:1100px){
+ .eps-register{padding:.8em}
+ .epstudents .eps-grid{border:none;background:none}
+ .epstudents table,.epstudents tbody{display:block}
+ .epstudents thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .epstudents tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .epstudents tbody tr{display:block;padding:12px;border-radius:14px;position:relative}
+ .epstudents table td{display:block;padding:4px;text-align:left}
+ .epstudents table td:first-child{float:left}
+ .epstudents table td:nth-child(3){margin-bottom:8px;font-weight:550}
+ .epstudents table td[data-label]{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #6ea2c3;text-align:right}
+ .epstudents td[data-label]:before{content:attr(data-label);font-weight:500;text-align:left}
+ .epstudents td span{min-width:0;text-align:center}
+ .eps-actions{gap:14px;margin-top:6px}
+ .eps-actions button{width:54px;height:42px}
+}
+@media(max-width:700px){
+ .epstudents header{padding:16px 8px 110px;text-align:center;margin-bottom:12px}
+ .epstudents h1{justify-content:center;font-size:clamp(22px,6.7vw,34px)}
+ .epstudents header p{max-width:none;margin:.65em 0 0;font-size:1em}
+ .epstudents header img{inset:auto 0 -3px 0;height:110px;width:100%;object-fit:contain;object-position:center bottom}
+ .epstudents h2{font-size:1.35em}
+ .eps-tools,.epstudents tbody,.eps-body label,.eps-body dl div{grid-template-columns:minmax(0,1fr)}
+ .eps-body small{grid-column:1}
+ .eps-body{padding:.8em}
+ .eps-dialog footer{gap:5px}
+ .eps-dialog footer button{font-size:.9em}
+ .epstudents .admin-pagination{gap:4px}
+ .epstudents .admin-pagination button[aria-label]:first-child:after,.epstudents .admin-pagination button[aria-label]:last-child:before{content:none}
+}

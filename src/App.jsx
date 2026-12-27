@@ -12,6 +12,7 @@ import {
   ShieldCheck, Target, Trash2, UserCircle2, Users, X
 } from 'lucide-react';
 import AdminDashboardContent from './AdminDashboard';
+import ManageStudents from './ManageStudents';
 import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
@@ -345,6 +346,10 @@ const resourceConfig = {
 };
 function getValue(object, key) { return key.split('.').reduce((value, part) => value?.[part], object); }
 function AdminResourcePage({resource}) {
+  if(resource==='students')return <Shell role="ADMIN"><ManageStudents/></Shell>;
+  return <ManagementTable resource={resource}/>;
+}
+function ManagementTable({resource}) {
   const config=resourceConfig[resource],{token}=useAuth(),[language]=useEducationLanguage(),tr=s=>adminText(language,s),t=(bm,en)=>language==='bm'?bm:en;
   const [data,setData]=useState([]),[statistics,setStatistics]=useState([]),[pageInfo,setPageInfo]=useState({page:1,pages:1,total:0});
   const [search,setSearch]=useState(''),[status,setStatus]=useState(''),[page,setPage]=useState(1),[reload,setReload]=useState(0),[loading,setLoading]=useState(true),[error,setError]=useState(''),[modal,setModal]=useState(null),[flash,show]=useFlash();
