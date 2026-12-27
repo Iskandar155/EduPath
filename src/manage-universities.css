@@ -1,0 +1,57 @@
+.ep-unis .eps-tools{grid-template-columns:minmax(0,32em) auto;justify-content:space-between}
+.ep-unis .eps-grid table{font-size:1em}
+.ep-unis .eps-grid table th:nth-child(3){width:14%}
+.ep-unis .eps-grid table th:nth-child(4){width:15%}
+.ep-unis .eps-grid table th:nth-child(5){width:16%}
+.ep-unis .eps-grid table th:last-child{width:19%}
+.ep-unis .eps-grid table td{padding:.7em .42em;font-weight:700}
+.ep-unis .eppr-name img{width:4.3em;height:3.1em;object-fit:contain;mask-image:none}
+.ep-unis .uni-link,.uni-info aside a{display:inline-flex;align-items:center;gap:.38em;border-radius:10px;background:#0545a1;color:white;padding:.55em .8em;text-decoration:none;font-weight:750;font-size:.87em}
+.ep-unis .uni-info:not([hidden]){display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:1.6em}
+.ep-unis .eppr-fields{grid-template-columns:minmax(0,1fr);gap:.52em}
+.ep-unis .eppr-fields label{color:#001737;font-size:1em;margin:0}
+.ep-unis .eppr-fields label :is(input,select):disabled{opacity:1}
+.ep-unis .eppr-light h2,.uni-info h3{display:flex;align-items:center;gap:.4em;color:#002455;margin:0 0 .5em;padding-bottom:.35em;border-bottom:1px solid #86b5dd}
+.ep-unis .eppr-light h2{font-size:1.45em}
+.ep-unis .eppr-light h2 svg,.uni-info h3 svg{color:#0555b6}
+.ep-unis .eppr-light .view-value,.ep-unis .uni-general{white-space:pre-line;overflow-wrap:anywhere}
+.uni-info aside section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4em .8em;background:#c2e4ff;border:2px solid #427bcc;padding:.72em;border-radius:16px;margin-bottom:.8em}
+.uni-info h3{grid-column:1/-1;margin:0;font-size:1.16em}
+.uni-info aside img{width:100%;height:6.5em;object-fit:contain;border-radius:10px;background:white}
+.uni-info aside section+section img{object-fit:cover}
+.uni-info aside a{background:var(--epdash-gold);color:#001a39}
+.uni-more{margin-top:.6em}
+.uni-more summary{font-weight:800;cursor:pointer;margin-bottom:.6em}
+.ep-unis .university-careers{margin-top:.8em}
+.ep-unis .university-careers :is(input,.input-label,small){color:#002455}
+.ep-unis .uni-general a{color:#00469b;text-decoration:underline}
+.ep-unis .eps-register form footer{justify-content:center;flex-wrap:wrap}
+.ep-unis .eps-heading h2,.uni-info h3{font-weight:900;font-style:italic}
+.ep-unis .uni-link{color:#003887;background:#e5f5ff;border:2px solid #0752b9;padding:.42em .6em}
+.ep-unis .uni-link:hover{background:#06499e;color:white}
+@media(min-width:1101px){
+ .ep-unis .eps-grid table td{padding-block:.52em}
+ .ep-unis:has(.eppr-sheet)>header{min-height:8.8vw;margin-bottom:0}
+ .ep-unis button.eppr-back{padding:.35em .55em;margin:0}
+ .ep-unis .eppr-tabs{margin-bottom:.35em}
+ .ep-unis .eppr-sheet{padding:.35em;font-size:max(15px,.9em)}
+ .ep-unis .eppr-light{padding:.65em;margin-bottom:.3em}
+ .ep-unis .eppr-sheet .eppr-fields{gap:.36em}
+ .ep-unis .eppr-sheet .eppr-fields label :is(input,select){padding-block:.31em}
+ .ep-unis .eppr-sheet footer{margin:0;padding:.22em}
+ .ep-unis .eppr-sheet footer button{flex:1 auto}
+ .ep-unis .uni-info aside img{height:5.8em}
+ .uni-info aside section:last-child{margin-bottom:0}
+}
+@media(max-width:1100px){
+ .ep-unis .uni-info:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .uni-info aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+ .uni-info aside section{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .ep-unis .eps-tools{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:650px){
+ .ep-unis .eps-tools,.uni-info aside,.ep-unis .eppr-fields label{grid-template-columns:minmax(0,1fr)}
+ .ep-unis .eppr-tabs button{padding:.5em;flex:1}
+ .ep-unis .eppr-tabs svg{display:none}
+ .ep-unis .eps-register form footer button{width:100%}
+}

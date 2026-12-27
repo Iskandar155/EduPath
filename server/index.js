@@ -361,6 +361,8 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(asy
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && (existing.catalogueKey || await prisma.programmeOffering.count({where:{programmeId:id}}))) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
   const data = adminUpdateSchemas[req.params.resource].parse(req.body);
+  if(config.model==='university' && data.universityCode && data.universityCode!==existing.universityCode)
+    return res.status(409).json({message:'The university code is a permanent reference.'});
   if (config.model==='educationPathway' && data.pathwayId && data.pathwayId!==existing.pathwayId) {
     return res.status(409).json({message:'The pathway code is a permanent reference.'});
   }
@@ -456,10 +458,24 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
     if (status===404) return res.status(status).json({message:'Record not found.'});
     return res.status(status).end();
   }
-  {
-    const linkedProgrammes = config.model==='university' ? await prisma.degreeProgramme.count({ where: { universityId:id } }) : 0;
-    const favorites = config.model === 'university' ? await prisma.favorite.count({ where: { universityId: id } }) : 0;
-    if (linkedProgrammes || favorites) return res.status(409).json({ message: 'This record is in use. Set it to INACTIVE to preserve existing relationships.' });
+  if(config.model==='university'){
+    const status=await prisma.$transaction(async tx=>{
+      const [row]=await tx.$queryRaw`SELECT universityCode, JSON_LENGTH(entryRequirements) AS conditionsCount FROM University WHERE id = ${id} FOR UPDATE`;
+      if(!row)return 404;
+      // Offerings and their admission evidence belong to programmes. Some use a provider code.
+      if(row.conditionsCount || await tx.degreeProgramme.count({where:{OR:[{universityId:id},{provider:{code:row.universityCode}}]}}) ||
+         await tx.favorite.count({where:{universityId:id}}))return 409;
+      const code=row.universityCode.replace(/[!%_]/g,'!$&');
+      const history=await tx.$queryRaw`SELECT id FROM Recommendation WHERE
+        JSON_SEARCH(decisionTrace,'one',${code},'!') IS NOT NULL OR
+        JSON_CONTAINS(JSON_EXTRACT(decisionTrace,'$**.universityId'),${String(id)}) LIMIT 1`;
+      if(history.length)return 409;
+      await tx.university.delete({where:{id}});
+      return 204;
+    },{isolationLevel:'ReadCommitted'});
+    if(status===409)return res.status(status).json({message:'This record is in use. Set it to INACTIVE to preserve existing relationships.'});
+    if(status===404)return res.status(status).json({message:'Record not found.'});
+    return res.status(status).end();
   }
   await db.delete({ where: { id } }); res.status(204).end();
 }));

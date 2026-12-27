@@ -16,6 +16,7 @@ import ManageStudents from './ManageStudents';
 import ManagePackages from './ManagePackages';
 import ManagePathways from './ManagePathways';
 import ManageProgrammes from './ManageProgrammes';
+import ManageUniversities from './ManageUniversities';
 import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
@@ -353,6 +354,7 @@ function AdminResourcePage({resource}) {
   if(resource==='subject-packages')return <Shell role="ADMIN"><ManagePackages/></Shell>;
   if(resource==='pathways')return <Shell role="ADMIN"><ManagePathways/></Shell>;
   if(resource==='programmes')return <Shell role="ADMIN"><ManageProgrammes/></Shell>;
+  if(resource==='universities')return <Shell role="ADMIN"><ManageUniversities/></Shell>;
   return <ManagementTable resource={resource}/>;
 }
 function ManagementTable({resource}) {
