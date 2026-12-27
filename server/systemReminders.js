@@ -74,7 +74,7 @@ export async function syncSystemReminders(db,userId,generated){
       await tx.reminderNotification.updateMany({where:{reminder:where,readAt:null},data:{readAt:now}});
     }
     if(sequence!==past.sequence||obsolete.length||roadmap!==past.roadmap){
-      await tx.user.update({where:{id:userId},data:{reminderState:{sequence,roadmap,pending},updatedAt:user.updatedAt}});
+      await tx.user.update({where:{id:userId},data:{reminderState:{...past,sequence,roadmap,pending},updatedAt:user.updatedAt}});
     }
   });
 }

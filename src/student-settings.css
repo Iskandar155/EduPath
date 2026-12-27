@@ -1,0 +1,96 @@
+.ed-shell .main>.content:has(>.ss-page){
+ margin:0 auto;padding:0 0 54px;border:none;box-shadow:none;
+ background:url('/images/academic-results-background-waves.png') center bottom/100% 45px no-repeat,linear-gradient(#011c43,#00102c)
+}
+.ss-page{
+ --gold:linear-gradient(#ffdf39,#ffc600);--sky:#97deff;
+ display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1fr);gap:clamp(12px,1vw,20px);
+ color:white;font-size:clamp(16px,1.12vw,23px);line-height:1.3;overflow-wrap:anywhere
+}
+.ss-page :is(h1,h2,h3,p){color:inherit;line-height:1.2;margin:0}
+.ss-page :is(h1,h2,h3){font-weight:850;letter-spacing:-.03em}
+.ss-page button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+.ss-page button:disabled{opacity:.7;cursor:wait}
+.ss-page button:enabled:hover{filter:brightness(1.14)}
+.ss-page button:focus-visible{outline:3px solid #fff156;outline-offset:3px}
+.ss-page svg{flex:none;width:1.32em;height:1.32em}
+.ss-page>header,.ss-page>section{
+ border:2px solid #14d6ff;border-radius:25px;box-shadow:inset 0 3px 20px #0cf3,0 5px 15px #00103188;
+ background:linear-gradient(170deg,#075292,#002453 58%,#003471);min-width:0
+}
+.ss-page>header{
+ grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;padding:20px 4.6%;
+ display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:clamp(176px,15vw,310px);
+ background:radial-gradient(ellipse 38% 84% at 18% 44%,#001034,transparent),linear-gradient(150deg,#001b46,#006cd1 57%,#00caff)
+}
+.ss-page>header img{position:absolute;right:0;top:0;height:100%;width:56%;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 7%)}
+.ss-page>header:before{content:'';position:absolute;bottom:0;left:0;width:48%;height:32%;z-index:-2;background:linear-gradient(120deg,#0072df,#05aefe,transparent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q60 95 160 56 T340 74 T450 80 T600 75 V100 H0Z'/%3E%3C/svg%3E") center/100% 100%}
+.ss-page>header div,.ss-page h2,.ss-intro,.ss-input,.ss-lang div,.ss-page [role=switch]{display:flex;align-items:center;gap:.65em}
+.ss-page>header div{gap:2em}
+.ss-page>header svg{width:8.5%;height:auto;color:#ffdf17;fill:#ffdf17;stroke-width:1.2}
+.ss-page>header svg circle{fill:#002858}
+.ss-page h1{position:relative;font-size:clamp(40px,4.1vw,88px);border-left:2px solid;padding:0 0 .35em .45em;font-style:italic;font-weight:900}
+.ss-page h1:after{content:'';position:absolute;bottom:-.14em;left:.43em;width:73%;height:.36em;border-radius:50%;border-top:.12em solid gold;transform:rotate(-5deg)}
+.ss-page>header p{font-size:1.13em;font-weight:550;max-width:45%}
+.ss-page>section{padding:12px 4.6% 20px}
+.ss-page h2{font-size:clamp(23px,1.88vw,42px);padding-bottom:11px;border-bottom:1px solid var(--sky);margin-bottom:12px}
+.ss-page h2 svg,.ss-intro svg{color:#ffdb11}
+.ss-password{grid-row:2/span 2;display:flex;flex-direction:column}
+.ss-intro{align-items:flex-start;gap:16px;padding:0 1.5%}
+.ss-intro svg{width:2em;height:2em;margin-top:4px}
+.ss-intro h3{font-size:1.42em;margin-bottom:3px}
+.ss-password form{padding:0 3%;margin-top:22px;display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:14px}
+.ss-password label{display:block;color:white;font:inherit;font-weight:650;margin-bottom:4px}
+.ss-input{border:2px solid var(--sky);background:linear-gradient(130deg,#00215c,#004686);border-radius:13px;gap:0;padding:0 6px 0 14px}
+.ss-input:focus-within{border-color:#ffea22}
+.ed-shell .ss-page .ss-input input[name]{min-width:0;width:100%;padding:0;margin:0;min-height:46px;font:inherit;color:white;border:none;background:transparent;box-shadow:none;outline:none}
+.ss-input button{display:grid;place-items:center;width:48px;height:46px;flex:none}
+.ss-input svg{width:30px;height:30px}
+.ss-page .ss-gold,.ss-lang button{
+ display:flex;align-items:center;justify-content:center;gap:.55em;border:2px solid var(--sky);border-radius:24px;
+ box-shadow:0 6px 14px #00133066,inset 0 2px 5px #fff3;background:#00407b;
+ min-height:54px;font-size:1.24em;font-weight:820;padding:6px
+}
+.ss-page .ss-gold,.ss-lang button[aria-pressed=true]{background:var(--gold);color:#001439;border-color:#ffeb5e}
+.ss-page .ss-gold{margin:9px 0 3px}
+.ss-lang div{margin-top:18px}
+.ss-lang button{flex:1;min-height:58px}
+.ss-lang button svg{background:#031738;color:#ffda00;border-radius:50%;padding:4px;stroke-width:4}
+.ss-page button[role=switch]{width:100%;gap:4%;text-align:left;padding:1em 0}
+.ss-page button[role=switch]+button{border-top:1px solid #70c4ff}
+.ss-notes strong{display:block;font-size:1.22em;margin-bottom:2px;font-weight:800}
+.ss-notes button svg{width:2.4em;height:2.4em}
+.ss-notes i{margin-left:auto;background:#55708e;border-radius:40px;padding:3px;width:68px;flex:none;box-shadow:0 4px 9px #0005}
+.ss-notes i:after{content:'';display:block;width:30px;height:30px;background:white;border-radius:50%;box-shadow:0 2px 6px #0004}
+.ss-notes [aria-checked=true] i{background:#06d868}
+.ss-notes [aria-checked=true] i:after{margin-left:auto}
+.ss-page [role=alert]{color:#ffe192}
+.ss-page [role=status]{color:#adffdc}
+@media(max-width:1150px){
+ .ss-page>section{padding:14px}
+ .ss-password form{padding:0}
+ .ss-lang button{font-size:1em}
+ .ss-page>header div{gap:16px}
+ .ss-notes button svg{width:1.7em;height:1.7em}
+}
+@media(max-width:850px){
+ .ss-page{grid-template-columns:minmax(0,1fr)}
+ .ss-password{grid-row:auto}
+ .ss-page>header img{object-fit:cover;object-position:53% center}
+ .ss-page>header p{font-size:1em}
+ .ss-password form{margin-top:14px}
+}
+@media(max-width:560px){
+ .ss-page>header{padding:15px 16px 122px;gap:6px}
+ .ss-page>header p{max-width:none}
+ .ss-page>header img{top:auto;bottom:0;width:100%;height:118px;mask-image:linear-gradient(transparent,black 14%)}
+ .ss-page>header svg{width:47px}
+ .ss-page h1{font-size:36px}
+ .ss-page h2{font-size:21px;gap:9px}
+ .ss-intro h3{font-size:19px}
+ .ss-page>section{border-radius:18px}
+ .ss-page button[role=switch]{gap:10px}
+ .ss-notes i{width:50px}
+ .ss-notes i:after{width:24px;height:24px}
+ .ss-notes strong{font-size:1.05em}
+}

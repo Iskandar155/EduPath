@@ -17,6 +17,7 @@ import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
 import StudentDashboardContent from './StudentDashboard.jsx';
 import MyFavorites from './MyFavorites';
+import StudentSettings from './StudentSettings';
 import { useAuth } from './auth';
 import { GRADES, subjectNameKey } from '../shared/academics.js';
 import CareerAssessment from './CareerAssessment.jsx';
@@ -409,6 +410,9 @@ function ResourceModal({ config, item, token, onClose, onSaved }) {
 function ReportsPage(){return <Shell role="ADMIN"><AdminReports/></Shell>;}
 
 function SettingsPage({role="STUDENT"}) {
+  return role==='STUDENT'?<Shell role={role}><StudentSettings/></Shell>:<AdminSettings role={role}/>;
+}
+function AdminSettings({role}) {
   const [language]=useEducationLanguage(),tr=s=>adminText(language,s);
   const { token } = useAuth(); const [form, setForm] = useState({ currentPassword: '', password: '', confirmPassword: '' }); const [saving, setSaving] = useState(false); const [flash, show] = useFlash();
   async function save(e) { e.preventDefault(); setSaving(true); try { const d = await api('/auth/password', { token, method: 'PUT', body: form }); show(d.message); setForm({ currentPassword: '', password: '', confirmPassword: '' }); } catch (e) { show(e.message, 'error'); } finally { setSaving(false); } }

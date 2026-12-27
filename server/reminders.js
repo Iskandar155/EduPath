@@ -28,17 +28,35 @@ function activeNotifications(userId,now){
   return {reminder:{userId,enabled:true,completedAt:null,dueAt:{lte:now}}};
 }
 
+const preferences=state=>({
+  reminders:state?.preferences?.reminders!==false,
+  popups:state?.preferences?.popups!==false
+});
+const preferencePatch=z.object({reminders:z.boolean().optional(),popups:z.boolean().optional()})
+  .strict().refine(data=>Object.keys(data).length>0);
+
+// Serialize with system reminder evaluation and delivery for the same student.
+async function lockOwner(tx,userId){
+  await tx.$queryRaw`SELECT id FROM User WHERE id=${userId} FOR UPDATE`;
+  return tx.user.findUniqueOrThrow({where:{id:userId},select:{reminderState:true,updatedAt:true}});
+}
+
 // Claim and insert in one transaction. Deleting the inbox item never
 // clears the claim. A concurrent edit must still match the same dueAt.
 export async function processDue(db,now=new Date(),userId){
   const where={enabled:true,completedAt:null,notifiedAt:null,dueAt:{lte:now},
     user:{role:'STUDENT',status:'ACTIVE'},...(userId?{userId}:{})};
-  let sent=0;
+  let sent=0,after=0;
   for(;;){
-    const rows=await db.reminder.findMany({where,select:{id:true,dueAt:true,userId:true},
-      orderBy:[{dueAt:'asc'},{id:'asc'}],take:100});
-    for(const row of rows){
+    // Paused rows stay unclaimed. Advance past them so they cannot block other users.
+    const rows=await db.reminder.findMany({where:{...where,id:{gt:after}},
+      select:{id:true,dueAt:true,userId:true,user:{select:{reminderState:true}}},
+      orderBy:{id:'asc'},take:100});
+    for(const {user,...row} of rows){
+      after=row.id;
+      if(!preferences(user.reminderState).reminders)continue;
       sent+=await db.$transaction(async tx=>{
+        if(!preferences((await lockOwner(tx,row.userId)).reminderState).reminders)return 0;
         const {count}=await tx.reminder.updateMany({where:{...where,...row},data:{notifiedAt:now}});
         if(count)await tx.reminderNotification.create({data:{reminderId:row.id,createdAt:now}});
         return count;
@@ -78,6 +96,19 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
     }));
   }
 
+  const readPreferences=async userId=>preferences((await db.user.findUniqueOrThrow({
+    where:{id:userId},select:{reminderState:true}
+  })).reminderState);
+  route('get','/preferences',readPreferences);
+  route('patch','/preferences',async(userId,req)=>{
+    const changes=preferencePatch.parse(req.body);
+    return db.$transaction(async tx=>{
+      const {reminderState,updatedAt}=await lockOwner(tx,userId);
+      const next={...preferences(reminderState),...changes};
+      await tx.user.update({where:{id:userId},data:{updatedAt,reminderState:{...reminderState,preferences:next}}});
+      return next;
+    });
+  });
   route('get','',async userId=>{
     await sync(userId);
     const now=new Date();
@@ -98,7 +129,7 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
       db.reminderNotification.findMany({where,orderBy:{id:'desc'},take:20,
         select:{id:true,createdAt:true,readAt:true,reminder:{select:summary}}})
     ]);
-    return {count,recent:recent.map(n=>({...n,reminder:present(n.reminder)}))};
+    return {count,recent:recent.map(n=>({...n,reminder:present(n.reminder)})),popups:(await readPreferences(userId)).popups};
   });
 
   route('post','',async(userId,req)=>db.reminder.create({

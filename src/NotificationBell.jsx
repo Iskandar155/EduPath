@@ -68,10 +68,12 @@ function NotificationCenter({userId,token,onRecent}){
       const latest=notes[0]?.id||0;
       const previous=cursors.get(userId)??latest;
       cursors.set(userId,Math.max(previous,latest));
+      if(data.popups===false){setQueue([]);return;}
       setQueue(q=>q.filter(id=>notes.some(n=>n.id===id&&!n.readAt)));
       if(latest>previous&&!document.hidden){
         // If storage is blocked, keep the inbox rather than duplicate a popup.
         const ids=await claimToasts(userId,previous,notes).catch(()=>[]);
+        if(version!==serial.current)return;
         setQueue(q=>[...q,...ids]);
       }
     }catch{if(version===serial.current)setFailed(true);}
