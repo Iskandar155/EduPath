@@ -313,7 +313,7 @@ app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (
     return res.json({...result,statistics:[all.length,all.filter(p=>p.status==='ACTIVE').length,all.filter(p=>p.status==='INACTIVE').length,new Set(all.map(p=>p.universityId).filter(Boolean)).size],pagination:{page:currentPage,limit:size,total:result.total,pages:Math.max(1,Math.ceil(result.total/size))}});
   }
   const where = { ...(config.where || {}), ...(req.query.status ? { status: String(req.query.status).toUpperCase() } : {}), ...(search ? { OR: config.fields.slice(0, 4).filter((field) => !['subjects', 'careers'].includes(field)).map((field) => ({ [field]: { contains: search } })) } : {}) };
-  const orderBy = config.model === 'subjectPackage' ? [{updatedAt:'desc'},{id:'desc'}] : {updatedAt:'desc'};
+  const orderBy = ['subjectPackage','educationPathway'].includes(config.model) ? [{updatedAt:'desc'},{id:'desc'}] : {updatedAt:'desc'};
   const [total, data] = await Promise.all([db.count({ where }), db.findMany({ where, include: config.include, orderBy, skip: (currentPage - 1) * size, take: size })]);
   const all = await db.findMany({ where: config.where || {}, include: config.include });
   const extra = req.params.resource === 'students' ? all.filter((r) => r.createdAt >= new Date(Date.now() - 30 * 86400000)).length
@@ -342,6 +342,9 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(asy
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && existing.catalogueKey) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
   const data = adminUpdateSchemas[req.params.resource].parse(req.body);
+  if (config.model==='educationPathway' && data.pathwayId && data.pathwayId!==existing.pathwayId) {
+    return res.status(409).json({message:'The pathway code is a permanent reference.'});
+  }
   if (config.model === 'subjectPackage' && data.packageId && data.packageId !== existing.packageId &&
       Object.hasOwn(PACKAGE_FIELDS,existing.packageId)) {
     return res.status(409).json({message:'The roadmap package code cannot be changed.'});
@@ -394,10 +397,31 @@ app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(
     if (status===404) return res.status(status).json({message:'Record not found.'});
     return res.status(status).end();
   }
+  if (config.model==='educationPathway') {
+    // Lock before checking references: programme and recommendation FKs use SET NULL.
+    const status=await prisma.$transaction(async tx=>{
+      const [row]=await tx.$queryRaw`SELECT pathwayId FROM EducationPathway WHERE id = ${id} FOR UPDATE`;
+      if (!row) return 404;
+      // The original pathway codes also identify routes outside relational FKs.
+      if (/^PW00[1-6]$/i.test(row.pathwayId) ||
+          await tx.degreeProgramme.count({where:{pathwayId:id}}) ||
+          await tx.studentBookmark.count({where:{pathwayId:id}}) ||
+          await tx.recommendation.count({where:{pathwayId:id}})) return 409;
+      const code=row.pathwayId.replace(/[!%_]/g,'!$&');
+      const historical=await tx.$queryRaw`SELECT id FROM Recommendation
+        WHERE JSON_SEARCH(decisionTrace,'one',${code},'!','$**.pathwayId','$**.pathwayCode','$**.preferredPathway') IS NOT NULL LIMIT 1`;
+      if (historical.length) return 409;
+      await tx.educationPathway.delete({where:{id}});
+      return 204;
+    },{isolationLevel:'ReadCommitted'});
+    if (status===409) return res.status(status).json({message:'Protected or linked pathway. Set it to INACTIVE instead.'});
+    if (status===404) return res.status(status).json({message:'Record not found.'});
+    return res.status(status).end();
+  }
   {
-    const fk = { educationPathway: 'pathwayId', degreeProgramme: 'programmeId' }[config.model];
+    const fk = config.model==='degreeProgramme' ? 'programmeId' : null;
     const linkedRecommendations = fk ? await prisma.recommendation.count({ where: { [fk]: id } }) : 0;
-    const linkedProgrammes = ['university', 'educationPathway'].includes(config.model) ? await prisma.degreeProgramme.count({ where: { [config.model === 'university' ? 'universityId' : 'pathwayId']: id } }) : 0;
+    const linkedProgrammes = config.model==='university' ? await prisma.degreeProgramme.count({ where: { universityId:id } }) : 0;
     const favorites = config.model === 'university' ? await prisma.favorite.count({ where: { universityId: id } }) : 0;
     if (linkedRecommendations || linkedProgrammes || favorites) return res.status(409).json({ message: 'This record is in use. Set it to INACTIVE to preserve existing relationships.' });
   }

@@ -14,6 +14,7 @@ import {
 import AdminDashboardContent from './AdminDashboard';
 import ManageStudents from './ManageStudents';
 import ManagePackages from './ManagePackages';
+import ManagePathways from './ManagePathways';
 import { api } from './api';
 import Logo from './Logo.jsx';
 import StudentProfile from './StudentProfile.jsx';
@@ -349,6 +350,7 @@ function getValue(object, key) { return key.split('.').reduce((value, part) => v
 function AdminResourcePage({resource}) {
   if(resource==='students')return <Shell role="ADMIN"><ManageStudents/></Shell>;
   if(resource==='subject-packages')return <Shell role="ADMIN"><ManagePackages/></Shell>;
+  if(resource==='pathways')return <Shell role="ADMIN"><ManagePathways/></Shell>;
   return <ManagementTable resource={resource}/>;
 }
 function ManagementTable({resource}) {

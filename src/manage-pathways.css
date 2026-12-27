@@ -1,0 +1,39 @@
+.ep-routes header img{width:39%;mask-image:linear-gradient(90deg,transparent,#000 6%)}
+.ep-routes header h1{font-size:clamp(21px,2.72vw,54px)}
+.ep-routes header p{font-size:1.11em;max-width:61%}
+.ep-routes th:nth-child(3){width:17%}
+.ep-routes th:nth-child(4){width:36%}
+.ep-routes th:last-child{width:18%}
+.ep-routes table :is(td,th):nth-child(4){text-align:left}
+.ep-routes table :is(td,th):nth-child(5){text-align:center}
+.ep-routes .eps-grid table td{padding-block:.55em;font-size:1.05em}
+.ep-routes .eps-grid table th{padding-block:.9em;font-size:1.09em}
+.route-name{display:flex;align-items:center;gap:.6em}
+.route-name :is(img,svg){width:clamp(46px,4.1vw,76px);height:clamp(43px,3.5vw,64px);object-fit:contain;flex:none;color:#003db3}
+.route-name img{mask-image:radial-gradient(ellipse,#000 63%,transparent 77%)}
+.ep-routes .eps-body datalist+label{margin-top:.62em}
+.route-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ep-routes .eps-dialog{width:min(95%,51rem);font-size:clamp(17px,1.34vw,24px)}
+.ep-routes .eps-body input:read-only{background:#e5f1ff;color:#364c6a}
+.route-guide{margin-top:.78em}
+.route-guide p{font-size:.78em;font-weight:650;color:#345171}
+.route-guide>div{display:grid;grid-template-columns:30% minmax(0,1fr);gap:6px;align-items:center;margin-top:.55em}
+.route-guide span{font-size:.85em;font-weight:550;padding:.43em .75em;background:#f7fcff;border:1px solid #456384;border-radius:10px}
+@media(max-width:1250px){
+ .ep-routes header h1{font-size:2.47vw}
+ .ep-routes header p{font-size:.96em}
+}
+@media(max-width:1100px){
+ .ep-routes header h1{font-size:3vw}
+ .ep-routes .eps-grid table td{padding-block:.38em}
+ .ep-routes table td:first-child{float:none;display:inline-block;vertical-align:middle}
+ .ep-routes table td:nth-child(2){display:inline-block;vertical-align:middle;width:84%}
+ .ep-routes table td:nth-child(3){margin:0}
+}
+@media(max-width:700px){
+ .ep-routes header img{width:100%}
+ .ep-routes header h1{font-size:clamp(18px,5.2vw,33px)}
+ .ep-routes header p{max-width:none}
+ .route-guide>div{grid-template-columns:1fr}
+ .ep-routes .eps-dialog h2{font-size:1.11em}
+}
