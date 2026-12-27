@@ -10,7 +10,7 @@ import multer from 'multer';
 import PDFDocument from 'pdfkit';
 import {writeUnifiedReport} from './unifiedReport.js';
 import { writeCourseRoadmapReport } from './roadmapReport.js';
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { classifyEducationPath, programmeEligibility, allowedUniversities } from './decisionTree.js';
 import { emailSchema, passwordSchema, idSchema, adminSchemas, adminUpdateSchemas } from './validation.js';
@@ -264,7 +264,20 @@ app.get('/api/admin/dashboard', authenticate, allow('ADMIN'), asyncRoute(async (
   const trends = Array.from({ length: 7 }, (_, i) => { const date = dayKey(new Date(Date.now() - (6 - i) * 86400000)); const rows = registrations.filter((r) => dayKey(r.createdAt) === date); return { date, students: rows.length, active: rows.filter((r) => r.status === 'ACTIVE').length }; });
   const referenceCounts = {};
   for (const resource of ['subject-packages', 'pathways', 'programmes', 'universities']) { const { db } = adminRepo(resource); referenceCounts[resource] = { total: await db.count(), active: await db.count({ where: { status: 'ACTIVE' } }) }; }
-  res.json({ referenceCounts, metrics: { totalStudents, activeStudents, inactiveStudents, newRegistrations, academicRecords, assessments, recommendationCount, universityCount }, trends, activities: latest.map((item) => ({ activity: 'New student registered', user: item.name, time: item.createdAt, details: item.studentProfile?.formClass || 'Form 3 Student' })) });
+  // Count stored journeys, not legacy recommendation-only records.
+  const recentChanges={take:3,orderBy:[{updatedAt:'desc'},{id:'desc'}],select:{updatedAt:true}};
+  const [roadmapCount,results,programmes]=await Promise.all([
+    prisma.recommendation.count({where:{user:{role:'STUDENT'},OR:
+      ['unifiedRoadmap','courseRoadmap','roadmapSnapshot'].map(key=>({decisionTrace:{path:'$.'+key,not:Prisma.AnyNull}}))}}),
+    prisma.academicResult.findMany(recentChanges),
+    prisma.degreeProgramme.findMany(recentChanges)
+  ]);
+  const recentEvents=[
+    ...latest.map(r=>({kind:'registration',time:r.createdAt})),
+    ...results.map(r=>({kind:'academic',time:r.updatedAt})),
+    ...programmes.map(r=>({kind:'programme',time:r.updatedAt}))
+  ].sort((a,b)=>b.time-a.time).slice(0,3);
+  res.json({ recentEvents, referenceCounts, metrics: { roadmapCount, totalStudents, activeStudents, inactiveStudents, newRegistrations, academicRecords, assessments, recommendationCount, universityCount }, trends, activities: latest.map((item) => ({ activity: 'New student registered', user: item.name, time: item.createdAt, details: item.studentProfile?.formClass || 'Form 3 Student' })) });
 }));
 app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
   if (!adminModels[req.params.resource]) return next();

@@ -7,6 +7,7 @@ export const academicSections = [
   {key:'universities',en:'Universities',bm:'Universiti',description:['Urus maklumat universiti.','Manage university information.']}
 ];
 export const adminLabels = {
+  'Student Management':'Pengurusan Pelajar','Generate Reports':'Jana Laporan','Manage Universities':'Urus Universiti',
   'Admin Dashboard':'Papan Pemuka Admin','Overview of students and academic references.':'Ringkasan pelajar dan rujukan akademik.','All registered students':'Semua pelajar berdaftar','Active accounts':'Akaun aktif','Inactive accounts':'Akaun tidak aktif','Last 30 days':'30 hari terakhir',
   'Student Registration Trend':'Trend Pendaftaran Pelajar','Data Overview':'Ringkasan Data','New Students':'Pelajar Baharu','Recent Activity':'Aktiviti Terkini','View Students':'Lihat Pelajar','Activity':'Aktiviti','User':'Pengguna','Time':'Masa','Quick Actions':'Tindakan Pantas',
   'Students':'Pelajar','Academic Records':'Rekod Akademik','Completed Career Assessments':'Penilaian Kerjaya Selesai','Recommendations':'Cadangan','No recent registrations.':'Tiada pendaftaran terkini.','Loading activity…':'Memuatkan aktiviti…','New student registered':'Pelajar baharu didaftarkan',

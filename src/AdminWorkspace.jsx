@@ -11,9 +11,17 @@ export const adminNavigation=[
   {title:'Academic Management',items:[...academicSections.map(s=>[s.en,s.key,icons[s.key]]),['Entry Requirements','entry-requirements',ClipboardCheck]]},
   {title:'System',items:[['Reports','reports',FileBarChart],['Settings','settings',Settings]]}
 ];
+// Keep the route registry shared; split student management and reports visually.
+const navigationSections=[
+  {title:'Main',items:adminNavigation[0].items.filter(([,key])=>key==='dashboard')},
+  {title:'Student Management',items:adminNavigation[0].items.filter(([,key])=>key==='students')},
+  adminNavigation[1],
+  {title:'Reports',items:[['Generate Reports','reports',FileBarChart]]},
+  {title:'System',items:adminNavigation[2].items.filter(([,key])=>key!=='reports')}
+];
 export function AdminNavigation({onNavigate,onLogout}){
   const [language]=useEducationLanguage(),location=useLocation(),tr=s=>adminText(language,s);
-  return <nav className="admin-navigation" aria-label={language==='bm'?'Navigasi Admin':'Admin navigation'}>{adminNavigation.map(group=><section key={group.title} className="admin-nav-group">
+  return <nav className="admin-navigation" aria-label={language==='bm'?'Navigasi Admin':'Admin navigation'}>{navigationSections.map(group=><section key={group.title} className="admin-nav-group">
     <h2>{group.title==='Academic Management'?<NavLink to="/admin/academic-information" onClick={onNavigate}>{tr(group.title)}</NavLink>:tr(group.title)}</h2>
     {group.items.map(([label,path,Icon])=>{const active=location.pathname===`/admin/${path}`||(path==='programmes'&&location.pathname==='/admin/catalogue');return <NavLink key={path} to={'/admin/'+path} onClick={onNavigate} aria-current={active?'page':undefined} className={'side-link'+(active?' active':'')}><Icon size={19}/><span>{tr(label)}</span></NavLink>;})}
     {group.title==='System'&&<button className="side-link logout" onClick={onLogout}><LogOut size={19}/><span>{tr('Logout')}</span></button>}
