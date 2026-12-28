@@ -1,3 +1,4 @@
+import {useSearchParams} from 'react-router-dom';
 import {useEffect,useState,useRef} from 'react';
 import {Landmark,Layers,Search,Plus,Eye,Pencil,Trash2,ExternalLink,X} from 'lucide-react';
 import {api} from './api';
@@ -15,6 +16,13 @@ export default function ManageUniversities(){
  const [rows,load]=useState(null),[failed,fail]=useState(false),[revision,retry]=useState(0);
  const [query,set]=useState(defaults),[screen,open]=useState(null),[notice,notify]=useState('');
  const position=useRef(0);
+ const [params,change]=useSearchParams();
+ useEffect(()=>{
+  if(!rows||!params.has('general'))return;
+  const item=rows.find(u=>u.id===Number(params.get('general')));
+  if(item)open({mode:'edit',item:{...item,general:true}});
+  change({},{replace:true});
+ },[rows,params,change]);
  useEffect(()=>{
   let active=true;
   fail(false);

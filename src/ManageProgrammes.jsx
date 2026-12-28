@@ -7,7 +7,7 @@ import {useEducationLanguage} from './useEducationLanguage';
 import {AdminPagination,ProgrammeTools} from './AdminWorkspace';
 import {adminText} from './adminPresentation';
 import CoveragePanel from './CoveragePanel';
-import ProgrammeRequirementsViewer from './ProgrammeRequirementsViewer';
+import AdminAdmission from './AdminAdmission';
 import CourseInformationEditor from './CourseInformationEditor';
 import ReferenceProgrammeEditor from './ReferenceProgrammeEditor';
 import './manage-programmes.css';
@@ -176,12 +176,7 @@ function ProgrammePage(props){
      {sites.map(o=><option key={o.id} value={o.id}>{['#'+o.id,o.campus||t('Kampus tidak dinyatakan','Campus unspecified'),o.studyMode,o.academicSession,o.intake].filter(Boolean).join(' · ')}</option>)}
     </select></label>}
    {site&&!detail?(failed?<p role="alert">{t('Tawaran gagal dimuatkan.','Offering unavailable.')} <button onClick={()=>{fail(false);again(n=>n+1)}}>{t('Cuba lagi','Retry')}</button></p>:<p role="status">{t('Memuatkan…','Loading…')}</p>):<>
-   {tab==='requirements'&&<div className="eppr-light">
-    <h3>{p.name} · {p.institution}</h3>
-    {detail?<ProgrammeRequirementsViewer key={site} course={{...offering,facts,admission:detail.admission,requirements:detail.displayRequirements}} t={t}/>:
-      <p>{t('Tiada tawaran dipautkan.','No linked offering.')}</p>}
-    <Link to="/admin/entry-requirements">{t('Urus syarat kemasukan','Manage entry requirements')}</Link>
-   </div>}
+   {tab==='requirements'&&<AdminAdmission key={site} p={p} t={t} course={detail?{...offering,facts,admission:detail.admission,requirements:detail.displayRequirements}:null}/>}
    <div hidden={tab!=='info'}>
     {(catalogue||readonly)?<>
      <div className="eppr-light eppr-fields">

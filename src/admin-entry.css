@@ -1,0 +1,92 @@
+.req-admin header h1{font-size:clamp(23px,2.85vw,54px)}
+.req-admin .eps-heading h2{font-style:italic}
+.req-admin .eps-tools{grid-template-columns:1.7fr 1fr 1fr auto}
+.req-admin .eps-register{padding:.55em .85em}
+.req-admin .req-clear{font-size:.8em;margin-bottom:.6em}
+.req-rows{overflow:hidden;border:2px solid #63dbff;border-radius:14px;background:#001839}
+.req-rows .requirement-programme{border:0;border-radius:0;margin:0;padding:0;background:#def2ff;color:#001636}
+.req-rows .requirement-programme:nth-child(odd){background:#bce2ff}
+.req-columns,.req-rows .requirement-programme>summary{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 14% 14% 14%;text-align:center;gap:.5em;padding:.68em 1em;font-size:.92em;font-weight:800;line-height:1.15}
+.req-columns>:first-child{text-align:left}
+.req-rows .req-columns :is(strong,span){font:inherit;color:inherit;margin:0}
+.req-columns strong{padding-left:1.4em;position:relative}
+.req-columns strong:before{content:'›';position:absolute;left:0;color:#004aab;font-size:1.6em;line-height:.8}
+[open]>.req-columns strong:before{transform:rotate(90deg)}
+.req-columns small{display:block;font-weight:600;font-size:.77em;color:#17477f;margin-top:.25em}
+.req-columns span small{display:none}
+.req-admin .requirement-programme[open]>summary{background:#ffe333}
+.req-inside{padding:.7em;font-size:.84em;background:#effaff}
+.req-inside select{width:100%;color:white}
+.req-site,.req-inside [data-requirement-row]{display:flex;align-items:center;gap:.5em;padding:.55em;justify-content:space-between}
+.req-site button{flex:none}
+.req-inside [data-requirement-row]{display:grid;grid-template-columns:1fr 1.6fr 1.4fr auto;background:#d7eeff}
+.req-inside [data-requirement-row]:nth-child(odd){background:#bee2ff}
+.req-admin .eps-actions button{padding:.4em}
+.requirement-manager .requirement-advanced{background:#d9efff;color:#002354;border:2px solid cyan}
+.requirement-manager .requirement-advanced summary{font-size:16px;font-weight:bold}
+.edupath-dialog.req-modal{background:linear-gradient(130deg,#d6efff,#f4fbff);border:2px solid #39d8ff;border-radius:18px;color:#001a40;overflow-wrap:anywhere}
+.edupath-dialog.req-modal>header{background:#002554;color:white;padding:.8em 1em;border-radius:12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:1em}
+.req-modal>header :is(h2,button){color:white;font-weight:850;font-style:italic}
+.req-modal .requirement-form :is(input,textarea,select),.ed-shell .uni-general .req-line textarea{background:white;color:#001a40;border:1.5px solid #20467a;border-radius:8px;padding:.55em;width:100%;min-width:0}
+.req-modal .requirement-form-actions{background:#d8efff}
+.req-modal .requirement-form-actions button[type=submit]{background:#ffdf00;color:#001434;font-weight:800}
+.req-modal .requirement-form label{font-size:14px;font-weight:700}
+.req-modal .requirement-form .requirement-rule-editor{background:#e8f6ff}
+.req-summary>strong,.req-routes,.req-panels h3,.req-panels a{display:flex;align-items:center;gap:.48em}
+.req-summary>strong{border:2px solid #19caff;border-radius:14px;padding:.36em .7em;font-style:italic}
+.req-routes{flex-wrap:wrap;margin:.65em 0}
+.req-routes button{padding:.4em 1.4em}
+.req-routes button[aria-pressed=true]{background:#ffe500;color:#001434;border-color:#fff36a}
+.req-panels{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);gap:.65em;color:#001434;font-size:.88em;line-height:1.4}
+.req-panels>section,.req-panels>div>section{padding:1em;background:linear-gradient(120deg,#d9eeff,#fbfdff);border-radius:16px;border:2px solid #79cdff}
+.req-panels>div>section+section{margin-top:.65em}
+.req-panels h3{font-size:1.2em;font-weight:900;font-style:italic;margin:0 0 .5em}
+.req-panels mark{background:#ffdc85;padding:.12em .5em;border-radius:8px;font-weight:700;font-size:.85em}
+.req-panels a,.ep-unis .uni-general a{display:flex;margin-top:.7em;padding:.54em 1em;justify-content:center;background:#002659;color:white;border:2px solid #ffdf00;border-radius:10px;font-weight:750;text-decoration:none}
+.req-panels .requirement-record{margin:.4em 0 1em}
+.req-panels .requirement-source a{background:transparent;color:#004c99;border:none;padding:0}
+.req-panels .course-preserve-lines{white-space:pre-line}
+.ep-unis .uni-general{white-space:normal}
+.ep-unis .uni-general h2{margin-top:.45em}
+.req-line{display:grid;grid-template-columns:3em minmax(0,1fr) auto;align-items:center;padding:.32em .65em;background:#c1e3ff;gap:.4em}
+.req-line:nth-of-type(odd){background:#e2f3ff}
+.req-line:first-of-type{background:#002653;color:white;margin-top:.7em;border-radius:10px 10px 0 0}
+.req-line button{background:white;color:#ab1324;border-color:#ad1636;padding:.35em}
+.uni-general .eps-primary{margin-top:.45em}
+@media(max-width:1100px){
+ .req-admin .eps-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .req-panels{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .req-admin .eps-tools{grid-template-columns:minmax(0,1fr)}
+ .req-rows>div.req-columns{display:none}
+ .req-rows .requirement-programme>summary{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}
+ .req-columns strong{grid-column:1/-1}
+ .req-columns span small{display:inline}
+ .req-inside [data-requirement-row]{grid-template-columns:1fr 1fr}
+ .req-site{flex-wrap:wrap}
+ .req-routes button{flex:auto;padding:.5em}
+ .req-line{grid-template-columns:1.5em minmax(0,1fr) auto}
+ .ep-unis .req-line textarea{min-height:5em}
+}
+.admin-shell.ed-shell .main>.content:has(>.requirement-manager){background:none;box-shadow:none;border:0;margin:auto;padding:0 0 36px}
+.admin-shell .requirement-manager .edupath-dialog.req-modal>header h2{color:white;border:0;margin:0;padding:0}
+.admin-shell .requirement-manager .edupath-dialog.req-modal>header button.dialog-close{color:#002554;background:white}
+.req-modal .requirement-form-grid>label{justify-content:flex-start;gap:5px}
+.req-modal .requirement-form-grid>label select{margin:0}
+.req-modal .req-context{font-size:15px;font-weight:700;background:#c5e5ff;padding:.6em;border-radius:10px}
+.req-summary .req-manage{display:flex;align-items:center;gap:.35em;color:#001834;background:#ffe500;border-radius:.6em;padding:.5em .8em;font-weight:800;text-decoration:none;margin-left:auto;font-size:.9em}
+.req-summary .req-routes button[aria-pressed=true]{border-color:#ffed44}
+.ed-shell .uni-general .req-line textarea{font:inherit;font-size:.89em}
+.admin-shell .requirement-manager dialog.req-modal[open],.req-modal .requirement-form{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0}
+.admin-shell .requirement-manager dialog.req-modal[open]{max-height:92dvh;border:2px solid #40e2ff;border-radius:20px}
+.admin-shell .requirement-manager .req-modal>header,.req-modal footer:not(.requirement-source){flex:none;margin:0;padding:14px 20px;border-radius:0;background:linear-gradient(110deg,#054784,#001737);border-bottom:2px solid cyan}
+.req-modal>header h2{display:flex;align-items:center;gap:10px}
+.req-modal>header h2 svg{color:#ffe511}
+.req-modal .req-scroll{overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2vw,24px);min-height:0}
+.req-modal .req-scroll>fieldset{min-width:0;padding:0;border:none}
+.req-modal footer:not(.requirement-source){display:flex;gap:12px;border:0;border-top:2px solid cyan}
+.req-modal footer:not(.requirement-source) .button{flex:1;min-width:0;border:2px solid #abe6ff;background:#001a42;color:white;white-space:normal;padding:10px}
+.req-modal footer:not(.requirement-source) .button:last-child{color:#00173d;background:linear-gradient(#fff041,#ffd600);border-color:#fff175}
+.req-modal footer .button:disabled{opacity:.6;cursor:not-allowed}
+.req-modal footer .button:focus-visible{outline:3px solid cyan;outline-offset:3px}

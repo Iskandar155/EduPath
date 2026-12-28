@@ -13,7 +13,10 @@ export default function UniversityForm({item,token,used=[],onClose,onSaved}){
  const [form,setForm]=useState(()=>universityFormValues(item));
  const [careers,setCareers]=useState(()=>Array.isArray(item.careerOpportunities)?[...item.careerOpportunities]:[]);
  const [draft,setDraft]=useState(''),[error,setError]=useState(''),[tagError,setTagError]=useState(''),[saving,setSaving]=useState(false);
- const [general,tab]=useState(false);
+ const [general,tab]=useState(!!item.general);
+ const editable=Array.isArray(item.entryRequirements)||item.entryRequirements==null;
+ const [lines,setLines]=useState(()=>editable?item.entryRequirements||[]:[]);
+ const changed=editable&&JSON.stringify(lines)!==JSON.stringify(item.entryRequirements||[]);
  const codes=['UiTM','UTM','UTHM','UPSI'].filter(c=>!used.includes(c)||item.universityCode===c);
  const full=!item.id&&!codes.length,asset=universityAsset(form.universityCode);
  const info=t('Maklumat Universiti','University Information'),requirements=t('Syarat Kemasukan Am','General Admission Requirements');
@@ -24,8 +27,8 @@ export default function UniversityForm({item,token,used=[],onClose,onSaved}){
   if(careers.some(c=>careerKey(c)===careerKey(value))){setTagError(t('Kerjaya ini sudah ditambah.','This career has already been added.'));return null;}
   const next=[...careers,value];setCareers(next);setDraft('');setTagError('');return next;
  }
- async function submit(e){e.preventDefault();if(view||saving||full)return;const next=addCareer();if(!next)return;setSaving(true);setError('');
-  try{await api('/admin/universities'+(item.id?'/'+item.id:''),{token,method:item.id?'PUT':'POST',body:universityPayload(form,next)});onSaved(t('Maklumat universiti disimpan.','University information saved.'));}
+ async function submit(e){e.preventDefault();if(view||saving||full)return;if(changed&&lines.some(line=>!line.trim())){tab(true);setError(t('Lengkapkan setiap syarat.','Complete each requirement.'));return;}const next=addCareer();if(!next)return;setSaving(true);setError('');
+  try{await api('/admin/universities'+(item.id?'/'+item.id:''),{token,method:item.id?'PUT':'POST',body:{...universityPayload(form,next),...(changed?{entryRequirements:lines}:{})}});onSaved(t('Maklumat universiti disimpan.','University information saved.'));}
   catch(e){setError(e.message);}finally{setSaving(false);}
  }
  function field(key,bm,en,{required=false,maxLength,type='text',wide=false}={}){
@@ -39,7 +42,7 @@ export default function UniversityForm({item,token,used=[],onClose,onSaved}){
    <button aria-pressed={general} onClick={()=>tab(true)}><BookOpen/>{requirements}</button>
   </nav>
   <section className="eps-register eppr-sheet">
-   <form onSubmit={submit} aria-busy={saving}>
+   <form onInvalidCapture={()=>tab(false)} onSubmit={submit} aria-busy={saving}>
     {error&&<p role="alert">{error}</p>}
     {full&&<p role="status">{t('Semua kod universiti yang dibenarkan telah digunakan. Tiada kod tersedia untuk rekod baharu.','All four supported university codes are in use. No code is available for a new record.')}</p>}
     <div className="eppr-light uni-info" hidden={general}>
@@ -69,14 +72,23 @@ export default function UniversityForm({item,token,used=[],onClose,onSaved}){
       <section key={key}><h3><Image/>{title}</h3>{asset?<><img alt={title} src={asset[key]}/><a href={asset[key]} target="_blank" rel="noreferrer">{t('Lihat imej','View image')}</a></>:t('Tiada imej','No image')}</section>)}</aside>
     </div>
     {general&&<div className="eppr-light uni-general">
-     <h2><BookOpen/>{requirements}</h2><strong>{item.name}</strong>
-     {Array.isArray(item.entryRequirements)&&item.entryRequirements.length?
-      <ul>{item.entryRequirements.map((v,i)=><li key={i}>{typeof v==='string'?v:JSON.stringify(v)}</li>)}</ul>:t('Tiada syarat am direkodkan.','No general requirements recorded.')}
-     <NavLink to="/admin/entry-requirements">{t('Urus Syarat Kemasukan Program','Manage Programme Entry Requirements')}</NavLink>
+     <strong>{form.universityCode} · {form.name}</strong>
+     <h2><BookOpen/>{requirements}</h2>
+     <p>{t('Rujukan umum tanpa pengesahan laluan. Syarat program dan kampus diurus secara berasingan.','General reference only, not verified by route. Manage programme and campus conditions separately.')}</p>
+     {!editable?t('Rekod berstruktur dikekalkan.','Structured records preserved.'):<>
+      <div className="req-line"><b>No.</b><b>{t('Butiran syarat','Requirement details')}</b></div>
+      {!lines.length&&<p>{t('Tiada syarat am direkodkan.','No general requirements recorded.')}</p>}
+      {lines.map((line,i)=><div className="req-line" key={i}><b>{i+1}</b>
+       {view?<span>{line}</span>:<><textarea rows={1} maxLength={200} aria-label={requirements+' '+(i+1)} value={line} disabled={saving} onChange={e=>setLines(lines.map((l,j)=>i===j?e.target.value:l))}/>
+        <button type="button" disabled={saving} aria-label={t('Buang','Remove')+' '+(i+1)} onClick={()=>{if(window.confirm(t('Buang syarat ini daripada borang?','Remove this requirement from the form?')))setLines(lines.filter((_,j)=>i!==j))}}><X/></button></>}
+      </div>)}
+      {!view&&<button className="eps-primary" type="button" disabled={saving||full||lines.length>=100} onClick={()=>setLines([...lines,''])}><Plus/>{t('Tambah Syarat','Add Requirement')}</button>}
+     </>}
+     {item.id&&<NavLink to={'/admin/entry-requirements?provider='+item.universityCode}>{t('Urus Syarat Kemasukan Program','Manage Programme Entry Requirements')}</NavLink>}
     </div>}
     <footer>
      <button type="button" disabled={saving} onClick={close}>{view?t('Tutup','Close'):t('Batal','Cancel')}</button>
-     {!general&&!view&&<button className="eps-primary" type="submit" disabled={saving||full}><Save/>{saving?t('Menyimpan…','Saving…'):t('Simpan Perubahan','Save Changes')}</button>}
+     {!view&&<button className="eps-primary" type="submit" disabled={saving||full}><Save/>{saving?t('Menyimpan…','Saving…'):t('Simpan Perubahan','Save Changes')}</button>}
      <button type="button" onClick={()=>tab(!general)}>{general?info:t('Seterusnya: Syarat Am','Next: General Requirements')}<ArrowRight/></button>
     </footer>
    </form>

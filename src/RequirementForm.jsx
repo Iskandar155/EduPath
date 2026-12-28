@@ -7,8 +7,8 @@ export const scopeLabel=(s,t)=>s==='GENERAL'?t('Syarat am','General conditions')
 export const offeringLabel=(o,t)=>`#${o.id} · ${[o.campus||t('Kampus tidak dinyatakan','Campus unspecified'),o.studyMode,o.academicSession||t('Rujukan tanpa sesi','Undated reference')].filter(Boolean).join(' · ')}`;
 export default function RequirementForm({initial,token,t,onSaved,onCancel}){
  const old=initial?.requirement,c=old?.conditions||{},lock=useRef(false);
- const [provider,setProvider]=useState(initial?.programme?.provider?.code||''),[programmeId,setProgrammeId]=useState(initial?.programme?.id||''),[options,setOptions]=useState({providers:[],programmes:[],offerings:[]}),[loading,setLoading]=useState(true),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- const [form,setForm]=useState(()=>({offeringId:old?.offeringId||initial?.offering?.id||'',qualificationRoute:old?.qualificationRoute||'SPM',scope:old?.scope||'PROGRAMME_SPECIFIC',sourceUrl:old?.sourceUrl||'',officialText:c.officialText||'',rules:clone(c.rules||null),subjectGroups:clone(c.subjectGroups||[]),minimumCGPA:c.minimumCGPA??null,muet:c.muet||'',interview:c.interview||'',additional:clone(c.additional||[]),expectedVersion:old?.version||null}));
+ const [provider,setProvider]=useState(initial?.programme?.provider?.code||initial?.provider||''),[programmeId,setProgrammeId]=useState(initial?.programme?.id||''),[options,setOptions]=useState({providers:[],programmes:[],offerings:[]}),[loading,setLoading]=useState(true),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const [form,setForm]=useState(()=>({offeringId:old?.offeringId||initial?.offering?.id||'',qualificationRoute:old?.qualificationRoute||initial?.route||'SPM',scope:old?.scope||'PROGRAMME_SPECIFIC',sourceUrl:old?.sourceUrl||'',officialText:c.officialText||'',rules:clone(c.rules||null),subjectGroups:clone(c.subjectGroups||[]),minimumCGPA:c.minimumCGPA??null,muet:c.muet||'',interview:c.interview||'',additional:clone(c.additional||[]),expectedVersion:old?.version||null}));
  const field=(k,v)=>setForm(f=>({...f,[k]:v}));
  useEffect(()=>{let live=true;setLoading(true);setError('');const q=new URLSearchParams({...provider?{provider}:{},...programmeId?{programmeId}: {}});
   api('/admin/requirement-options?'+q,{token}).then(r=>{if(!live)return;setOptions(r);if(!old&&r.offerings.length===1)setForm(f=>({...f,offeringId:r.offerings[0].id,sourceUrl:f.sourceUrl||r.offerings[0].source?.url||''}));}).catch(e=>{if(live)setError(e.message);}).finally(()=>{if(live)setLoading(false);});return()=>{live=false;};
@@ -20,7 +20,8 @@ export default function RequirementForm({initial,token,t,onSaved,onCancel}){
   lock.current=true;setBusy(true);setError('');try{await api('/admin/requirement-records'+(old?'/'+old.id:''),{token,method:old?'PUT':'POST',body:{...form,offeringId:Number(form.offeringId)}});onSaved(t('Syarat disimpan. Halaman pelajar menggunakan rujukan terkini; snapshot sejarah tidak diubah.','Requirement saved. Student pages use current references; historical snapshots are unchanged.'));}
   catch(err){setError([err.message,...Object.entries(err.fields||{}).map(([k,v])=>`${k}: ${v.join(', ')}`)].join(' '));}finally{lock.current=false;setBusy(false);}
  }
- return <form className="requirement-form" onSubmit={submit}>
+ return <form className="requirement-form" onSubmit={submit}><div className="req-scroll">
+  {old&&<p className="req-context">{initial.programme.name} · {offeringLabel(initial.offering,t)}</p>}
   <p>{t('Rujukan panduan, bukan jaminan kemasukan. Pilih penawaran tepat dan gunakan syarat daripada sumber rasmi.','Guidance reference, not an admission guarantee. Select the exact offering and use conditions from an official source.')}</p>
   {error&&<p role="alert" className="form-error">{error}</p>}
   <fieldset disabled={busy}><div className="requirement-form-grid">
@@ -43,6 +44,7 @@ export default function RequirementForm({initial,token,t,onSaved,onCancel}){
   {form.additional.map((n,i)=><div className="requirement-note-row" key={i}><label>{t('Syarat tambahan','Additional requirement')} {i+1}<textarea required maxLength={2000} value={n} onChange={e=>field('additional',form.additional.map((v,j)=>i===j?e.target.value:v))}/></label><button type="button" className="button outline" onClick={()=>field('additional',form.additional.filter((_,j)=>j!==i))}>{t('Buang nota','Remove note')}</button></div>)}
   <button type="button" className="button outline" onClick={()=>field('additional',[...form.additional,''])}>{t('+ Tambah nota','+ Add note')}</button>
   <h3>{t('Rujukan sumber','Source reference')}</h3><label>{t('URL sumber rasmi','Official source URL')}<input required type="url" value={form.sourceUrl} onChange={e=>field('sourceUrl',e.target.value)}/></label><label>{t('Teks syarat sumber','Source requirement wording')}<textarea aria-label={t('Teks syarat sumber','Source requirement wording')} required rows={5} maxLength={20000} value={form.officialText} onChange={e=>field('officialText',e.target.value)}/></label>
-  <div className="requirement-form-actions"><button className="button" disabled={busy||loading||!form.offeringId}>{busy?t('Menyimpan…','Saving…'):t('Simpan Syarat','Save Requirement')}</button><button type="button" className="button outline" onClick={onCancel}>{t('Batal','Cancel')}</button></div></fieldset>
+  </fieldset></div>
+  <footer><button type="button" className="button outline" disabled={busy} onClick={onCancel}>{t('Batal','Cancel')}</button><button type="submit" className="button" disabled={busy||loading||!form.offeringId}>{busy?t('Menyimpan…','Saving…'):t('Simpan Syarat','Save Requirement')}</button></footer>
  </form>;
 }

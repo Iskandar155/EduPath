@@ -67,10 +67,13 @@ export function registerRequirementManagement(app,db,admin,asyncRoute){
   res.json({providers,programmes,offerings:offerings.map(o=>{const facts=catalogueFacts(o),{programme,identityKey,...rest}=o;return {...rest,campus:facts.campus,studyMode:facts.studyMode};})});
  }));
  app.get('/api/admin/requirement-programmes',...admin,asyncRoute(async(req,res)=>{
-  const q=z.object({search:z.string().max(200).default(''),provider:z.string().max(20).optional(),page:z.coerce.number().int().min(1).max(10000).default(1)}).strict().parse(req.query);
-  const where={...(q.provider?{provider:{code:q.provider}}:{}),...(q.search?{OR:[{name:{contains:q.search}},{officialCode:{contains:q.search}}]}:{})};
+  const q=z.object({programmeId:idSchema.optional(),sort:z.enum(['asc','desc']).default('asc'),route:z.enum(QUALIFICATION_ROUTES).optional(),search:z.string().max(200).default(''),provider:z.string().max(20).optional(),page:z.coerce.number().int().min(1).max(10000).default(1)}).strict().parse(req.query);
+  const where={
+    ...(q.programmeId?{id:q.programmeId}:{}),
+    ...(q.route?{offerings:{some:{requirements:{some:{qualificationRoute:q.route}}}}}:{}),
+    ...(q.provider?{provider:{code:q.provider}}:{}),...(q.search?{OR:[{name:{contains:q.search}},{programmeCode:{contains:q.search}},{officialCode:{contains:q.search}}]}:{})};
   const total=await db.degreeProgramme.count({where});
-  const programmes=await db.degreeProgramme.findMany({where,orderBy:[{name:'asc'},{id:'asc'}],skip:(q.page-1)*10,take:10,select:{id:true,name:true,officialCode:true,level:true,catalogueMetadata:true,duration:true,provider:{select:{code:true,name:true}},offerings:{orderBy:{id:'asc'},select:{id:true,identityKey:true,campus:true,studyMode:true,academicSession:true,requirements:{orderBy:[{qualificationRoute:'asc'},{scope:'asc'}]}}}}});
+  const programmes=await db.degreeProgramme.findMany({where,orderBy:[{name:q.sort},{id:'asc'}],skip:(q.page-1)*10,take:10,select:{id:true,name:true,officialCode:true,level:true,catalogueMetadata:true,duration:true,provider:{select:{code:true,name:true}},offerings:{orderBy:{id:'asc'},select:{id:true,identityKey:true,campus:true,studyMode:true,academicSession:true,requirements:{orderBy:[{qualificationRoute:'asc'},{scope:'asc'}]}}}}});
   res.json({total,page:q.page,pages:Math.ceil(total/10),programmes:programmes.map(p=>{const {catalogueMetadata,duration,...rest}=p;return {...rest,offerings:p.offerings.map(o=>{const facts=catalogueFacts({...o,programme:p});return {...o,campus:facts.campus,studyMode:facts.studyMode,requirements:o.requirements.map(r=>({...r,version:requirementVersion(r)}))};})};})});
  }));
  app.get('/api/admin/requirement-records/:id',...admin,asyncRoute(async(req,res)=>{const r=await db.programmeEntryRequirement.findUnique({where:{id:idSchema.parse(req.params.id)}});if(!r)throw fail('Requirement not found.',404);res.json({requirement:{...r,version:requirementVersion(r)}});}));
