@@ -1,0 +1,85 @@
+.admin-shell.ed-shell .main>.content:has(>.admin-prefs){background:none;padding:0 0 30px;margin:auto;border:0;box-shadow:none}
+.admin-prefs{
+ --paper:linear-gradient(125deg,#d6edff,#f5fbff 50%,#cce7ff);
+ --ink:#001534;
+ display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+ gap:clamp(12px,.85vw,20px);color:white;font-size:clamp(16px,1.4vw,26px);
+ line-height:1.2;overflow-wrap:anywhere
+}
+.admin-prefs>.epstudents{grid-column:1/-1}
+.admin-prefs header{margin-bottom:0}
+.admin-prefs header img{width:47%;height:100%}
+.admin-prefs header p{margin-left:0}
+.admin-prefs>section{
+ background:var(--epdash-shine);border:var(--epdash-border);border-radius:var(--epdash-radius);
+ display:flex;flex-direction:column;padding:.4em;min-width:0
+}
+.admin-prefs h2,.admin-prefs h3{display:flex;align-items:center;font-size:1.53em;font-weight:900;letter-spacing:-.035em;line-height:1.14;margin:0;color:inherit}
+.admin-prefs h2{gap:.45em;padding:.1em .4em .42em;font-style:italic}
+.admin-prefs h2 svg{color:#ffe500;flex:none;width:1.3em;height:1.3em}
+.admin-prefs .ss-password{grid-row:2/span 2}
+.admin-prefs :is(.prefs-identity,.prefs-languages,.ss-password form,.ss-intro){
+ background:var(--paper);border-radius:17px;color:var(--ink);padding:1em;flex:1
+}
+.admin-prefs .ss-password .ss-intro{flex:none;border-radius:17px 17px 0 0;padding-bottom:.25em;background:linear-gradient(110deg,#d9efff,#eff9ff)}
+.admin-prefs .ss-intro :is(svg,p){display:none}
+.admin-prefs .ss-password form{margin:0;border-radius:0 0 17px 17px;padding-top:.8em;gap:.98em;background:linear-gradient(110deg,#d9efff,#eff9ff)}
+.admin-prefs .ss-password label{color:inherit;font-weight:800;margin:0 0 .34em}
+.admin-prefs .ss-input{background:white;border:2px solid #092859;border-radius:12px}
+.admin-prefs .ss-input:focus-within{outline:3px solid #008bd6;outline-offset:1px}
+.admin-shell .admin-prefs .ss-input input[name]{
+ min-width:0;width:100%;background:transparent;color:var(--ink);border:0;outline:0;box-shadow:none;
+ font:inherit;padding:0;margin:0;min-height:2.1em
+}
+.admin-prefs button{background:none;border:none;font:inherit;color:inherit;cursor:pointer}
+.admin-prefs button:disabled{cursor:wait;opacity:.65}
+.admin-prefs button:focus-visible,.admin-prefs .prefs-languages label:focus-within{outline:3px solid #007bc6;outline-offset:2px}
+.admin-prefs .ss-password [role]{margin:0;font-weight:700;color:#075c42;font-size:.84em}
+.admin-prefs .ss-password [role=alert]{color:#9e1c21}
+.admin-prefs .prefs-languages label,.admin-prefs .ss-gold{
+ display:flex;align-items:center;gap:.65em;cursor:pointer;border:2px solid #5178ae;border-radius:16px;
+ background:#fafcff;color:var(--ink);font-size:1em;font-weight:850;min-height:3em;padding:.55em .8em
+}
+.admin-prefs .ss-gold,.admin-prefs .prefs-languages label:has(:checked){
+ background:linear-gradient(125deg,#fff535,#ffdf00);border-color:#e9c20b;box-shadow:0 2px 2px #002f7140
+}
+.admin-prefs .ss-gold{justify-content:center;margin-top:.6em;font-size:1.13em;min-height:2.65em}
+.admin-prefs .ss-gold svg{width:1.32em;height:1.32em}
+.admin-prefs button:enabled:hover,.admin-prefs .prefs-languages label:hover{box-shadow:0 0 0 2px #0874c9}
+.admin-prefs .prefs-identity{display:grid;grid-template-columns:22% minmax(0,1fr);align-items:center;gap:1em;padding:.85em;min-height:10.3em}
+.prefs-identity>svg{width:100%;height:auto;aspect-ratio:1;background:linear-gradient(135deg,#a4d5ff,#d4edff);padding:12%;border-radius:16%;fill:#003573;color:#003573;stroke-width:1}
+.prefs-identity dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6em .85em;align-items:center;margin:0;border-left:2px solid #3581dd;padding:.25em 0 .25em 1em;font-weight:800}
+.prefs-identity dd{margin:0;display:flex;align-items:center;min-width:0;gap:.45em;border:2px solid #123460;border-radius:11px;background:#fbfcff;padding:.37em .65em;font-weight:650;font-size:.96em}
+.prefs-identity dd:last-child{color:#445571;background:#e4edf7;border-color:#7a91b1}
+.prefs-identity dd svg{flex:none}
+.admin-prefs .prefs-languages{min-height:9.35em}
+.prefs-identity dd:nth-of-type(2){font-size:.88em}
+.prefs-languages p{margin:0 0 1.1em;font-weight:650;font-size:1.04em;color:inherit}
+.prefs-languages>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em}
+.admin-shell .admin-prefs .prefs-languages input[type=radio]{margin:0;width:1.28em;height:1.28em;min-height:0;flex:none;font:inherit;accent-color:#001437;cursor:pointer}
+@media(max-width:1190px){
+ .admin-prefs .prefs-identity{grid-template-columns:minmax(0,1fr)}
+ .prefs-identity>svg{display:none}
+ .prefs-identity dl{border:0;padding:0}
+ .prefs-languages>div{gap:.45em}
+ .admin-prefs .prefs-languages label{padding:.5em;gap:.4em}
+}
+@media(max-width:940px){
+ .admin-prefs{grid-template-columns:minmax(0,1fr);font-size:17px}
+ .admin-prefs .ss-password{grid-row:auto}
+ .admin-prefs .prefs-identity{grid-template-columns:20% minmax(0,1fr)}
+ .prefs-identity>svg{display:block}
+ .admin-prefs .prefs-languages{min-height:0}
+ .admin-prefs header p{max-width:52%}
+}
+@media(max-width:600px){
+ .admin-prefs header{padding:14px 10px 100px;align-items:center;text-align:center}
+ .admin-prefs header img{width:100%;object-fit:contain;top:auto;bottom:0;height:94px}
+ .admin-prefs header h1{font-size:7vw}
+ .admin-prefs header p{max-width:none;font-size:.95em}
+ .admin-prefs .prefs-identity,.prefs-languages>div{grid-template-columns:minmax(0,1fr)}
+ .prefs-identity>svg{display:none}
+ .prefs-identity dl{grid-template-columns:minmax(0,1fr);gap:.3em}
+ .admin-prefs h2,.admin-prefs h3{font-size:1.25em}
+ .admin-prefs .ss-password form{gap:.6em}
+}

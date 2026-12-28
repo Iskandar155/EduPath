@@ -23,6 +23,7 @@ import StudentProfile from './StudentProfile.jsx';
 import StudentDashboardContent from './StudentDashboard.jsx';
 import MyFavorites from './MyFavorites';
 import StudentSettings from './StudentSettings';
+import AdminSettings from './AdminSettings';
 import { useAuth } from './auth';
 import { GRADES, subjectNameKey } from '../shared/academics.js';
 import CareerAssessment from './CareerAssessment.jsx';
@@ -421,13 +422,7 @@ function ResourceModal({ config, item, token, onClose, onSaved }) {
 function ReportsPage(){return <Shell role="ADMIN"><AdminReports/></Shell>;}
 
 function SettingsPage({role="STUDENT"}) {
-  return role==='STUDENT'?<Shell role={role}><StudentSettings/></Shell>:<AdminSettings role={role}/>;
-}
-function AdminSettings({role}) {
-  const [language]=useEducationLanguage(),tr=s=>adminText(language,s);
-  const { token } = useAuth(); const [form, setForm] = useState({ currentPassword: '', password: '', confirmPassword: '' }); const [saving, setSaving] = useState(false); const [flash, show] = useFlash();
-  async function save(e) { e.preventDefault(); setSaving(true); try { const d = await api('/auth/password', { token, method: 'PUT', body: form }); show(d.message); setForm({ currentPassword: '', password: '', confirmPassword: '' }); } catch (e) { show(e.message, 'error'); } finally { setSaving(false); } }
-  return <Shell role={role}><PageHeader title={tr("Settings")} subtitle={language==='bm'?'Urus akaun EduPath anda.':'Manage your EduPath account.'} /><Flash flash={flash} /><section className="settings-card panel"><h2><ShieldCheck />{tr("Change Password")}</h2><form onSubmit={save}>{[['currentPassword', 'Current password'], ['password', 'New password'], ['confirmPassword', 'Confirm new password']].map(([key, label]) => <label className="input-label" key={key}>{tr(label)}<input type="password" name={key} autoComplete={key==='currentPassword'?'current-password':'new-password'} value={form[key]} required minLength={key === 'currentPassword' ? 1 : 8} onChange={(e) => setForm({ ...form, [key]: e.target.value })} /></label>)}<Button type="submit" disabled={saving}>{tr(saving ? 'Saving…' : 'Save Password')}</Button></form>{role==='STUDENT'&&<p>{language==='bm'?'Pemberitahuan e-mel dan kemas kini cadangan automatik belum dikonfigurasi. Pelan tersimpan boleh dilihat dalam Sejarah Cadangan.':'Email notifications and automated recommendation updates are not configured. Your saved plans remain available in Recommendation History.'}</p>}</section></Shell>;
+  return <Shell role={role}>{role==='STUDENT'?<StudentSettings/>:<AdminSettings/>}</Shell>;
 }
 
 export default function App() { return <Routes><Route path="/student/course-preview" element={<Protected role="STUDENT"><CoursePreviewPage /></Protected>} /><Route path="/" element={<Navigate to="/login" replace />} /><Route path="/login" element={<AuthPage />} /><Route path="/register" element={<AuthPage register />} /><Route path="/student/dashboard" element={<Protected role="STUDENT"><StudentDashboard /></Protected>} /><Route path="/student/profile" element={<Protected role="STUDENT"><ProfilePage /></Protected>} /><Route path="/student/academic-results" element={<Protected role="STUDENT"><AcademicPage /></Protected>} /><Route path="/student/career-assessment" element={<Protected role="STUDENT"><AssessmentPage /></Protected>} /><Route path="/student/recommendations" element={<Protected role="STUDENT"><LegacyRecommendationRedirect /></Protected>} /><Route path="/student/history" element={<Protected role="STUDENT"><HistoryPage /></Protected>} /><Route path="/student/roadmap" element={<Protected role="STUDENT"><RoadmapPage /></Protected>} /><Route path="/student/roadmap/:id" element={<Protected role="STUDENT"><RoadmapPage /></Protected>} /><Route path="/student/recommendations/:id" element={<Protected role="STUDENT"><LegacyRecommendationRedirect /></Protected>} /><Route path="/student/universities" element={<Protected role="STUDENT"><UniversitiesPage /></Protected>} /><Route path="/student/favorites" element={<Protected role="STUDENT"><FavoritesPage /></Protected>} /><Route path="/student/reminders" element={<Protected role="STUDENT"><Shell role="STUDENT"><Reminders/></Shell></Protected>} />

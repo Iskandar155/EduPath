@@ -7,7 +7,7 @@ import {useRefresh} from './useReminderRefresh';
 import {refreshReminders} from './reminderEvents';
 import './student-settings.css';
 
-function PasswordPanel({token,t}){
+export function PasswordPanel({token,t,actionIcon}){
  const [visible,setVisible]=useState({});
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
@@ -52,7 +52,7 @@ function PasswordPanel({token,t}){
     </div>;
    })}
    {message&&<p role={message==='success'?'status':'alert'}>{messages[message]}</p>}
-   <button className="ss-gold" disabled={busy}>{busy?t('Menyimpan…','Saving…'):t('Kemas Kini Kata Laluan','Update Password')}</button>
+   <button className="ss-gold" disabled={busy}>{actionIcon}{busy?t('Menyimpan…','Saving…'):t('Kemas Kini Kata Laluan','Update Password')}</button>
   </form>
  </section>;
 }
