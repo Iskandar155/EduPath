@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import jwt from 'jsonwebtoken';
 
@@ -9,8 +9,10 @@ export function credentialTag(user, secret) {
 }
 
 export function issueSession(user, secret) {
-  return jwt.sign({ sub: user.id, role: user.role, pwd: credentialTag(user, secret) },
-    secret, { algorithm: 'HS256', expiresIn: '8h' });
+  const { sessionVersion } = user;
+  if (!Number.isSafeInteger(sessionVersion) || sessionVersion < 0) throw Error('Missing session version.');
+  return jwt.sign({ sub: user.id, role: user.role, sessionVersion, pwd: credentialTag(user, secret) },
+    secret, { algorithm: 'HS256', expiresIn: '8h', jwtid: randomUUID() });
 }
 
 function setting(name, fallback, max) {

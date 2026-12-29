@@ -33,7 +33,7 @@ async function start(t, overrides={}) {
     process.env[key]=value;
     t.after(()=>{if(previous===undefined)delete process.env[key];else process.env[key]=previous;});
   }
-  const student={id:1,email:'synthetic@example.invalid',role:'STUDENT',password:randomUUID(),status:'ACTIVE'};
+  const student={id:1,email:'synthetic@example.invalid',role:'STUDENT',password:randomUUID(),status:'ACTIVE',sessionVersion:0};
   const db={$queryRaw:async()=>[],user:{findUnique:async()=>student}};
   const app=createApp(db,{jwtSecret:secret,uploadsDir:tmpdir()});
   const server=app.listen(0,'127.0.0.1');

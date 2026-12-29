@@ -12,6 +12,7 @@ model User {
   name           String           @db.VarChar(120)
   email          String           @unique @db.VarChar(191)
   password       String
+  sessionVersion Int              @default(0)
   phone          String?          @db.VarChar(30)
   role           String           @default("STUDENT") @db.VarChar(20)
   status         String           @default("ACTIVE") @db.VarChar(20)

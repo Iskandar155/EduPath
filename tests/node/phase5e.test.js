@@ -78,7 +78,7 @@ test('coverage endpoint denies unauthenticated/student access before catalogue r
   const jwtSecret=randomUUID();
   let reads=0;
   const dataset={findMany:async()=>{reads++;return [];}};
-  const db={user:{findUnique:async({where})=>({id:where.id,password:mockCredential,status:'ACTIVE',role:where.id===1?'ADMIN':'STUDENT'})},
+  const db={user:{findUnique:async({where})=>({id:where.id,sessionVersion:0,password:mockCredential,status:'ACTIVE',role:where.id===1?'ADMIN':'STUDENT'})},
     degreeProgramme:dataset,programmeOffering:dataset};
   const server=createApp(db,{jwtSecret}).listen(0,'127.0.0.1');
   await once(server,'listening');

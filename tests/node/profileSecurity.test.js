@@ -17,7 +17,7 @@ async function fixture(t) {
   t.after(()=>rm(dir,{recursive:true}));
   const secret=randomUUID(),pass=randomUUID();
   const rows=['STUDENT','STUDENT','ADMIN'].map((role,i)=>({
-    id:i+1,role,status:'ACTIVE',avatar:null,email:randomUUID()+'@example.invalid',
+    id:i+1,role,status:'ACTIVE',sessionVersion:0,avatar:null,email:randomUUID()+'@example.invalid',
     password:bcrypt.hashSync(pass,4),studentProfile:{icNumber:'private-fixture',bio:'private-fixture'}
   }));
   const find=({where})=>rows.find(r=>Object.entries(where).every(([k,v])=>r[k]===v));
@@ -25,8 +25,10 @@ async function fixture(t) {
     findUnique:async q=>structuredClone(find(q)),findFirst:async q=>structuredClone(find(q)),
     async update(q){
       if(rows.some(r=>r.email===q.data.email && r.id!==q.where.id))throw Object.assign(new Error(),{code:'P2002'});
-      const {studentProfile,...changes}=q.data;
-      return Object.assign(find(q),changes);
+      const {studentProfile,sessionVersion,...changes}=q.data;
+      const row=find(q);
+      if(sessionVersion)row.sessionVersion+=sessionVersion.increment;
+      return Object.assign(row,changes);
     }
   };
   const server=createApp({user},{jwtSecret:secret,uploadsDir:dir}).listen(0,'127.0.0.1');
@@ -129,6 +131,7 @@ test('email proof, collisions, privacy, rotated session and validation',async t=
   assert.deepEqual(rows,before);
   const result=await (await put({...body,currentPassword:pass},200)).json();
   assert.equal(result.user.email,body.email);
+  assert.equal(rows[0].sessionVersion,1);
   assert.ok(await bcrypt.compare(pass,rows[0].password));
   await request(path,401,owner);
   await request(path,200,result.token);

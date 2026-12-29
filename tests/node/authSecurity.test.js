@@ -15,7 +15,7 @@ async function fixture(t, env = {}) {
     t.after(() => { if (old === undefined) delete process.env[key]; else process.env[key] = old; });
   }
   const secret = randomUUID(), password = randomUUID();
-  const rows = ['STUDENT','ADMIN'].map((role,i) => ({id:i+1, role, status:'ACTIVE',
+  const rows = ['STUDENT','ADMIN'].map((role,i) => ({id:i+1, role, sessionVersion:0, status:'ACTIVE',
     email: randomUUID()+'@example.invalid', password:bcrypt.hashSync(password,4)}));
   const find = where => rows.find(row => Object.entries(where).every(([k,v]) => row[k] === v));
   const get = async ({where}) => structuredClone(find(where));
@@ -23,12 +23,17 @@ async function fixture(t, env = {}) {
     findUnique:get, findFirst:get,
     async create({data}) {
       if (find({email:data.email})) throw Object.assign(new Error(),{code:'P2002',meta:{target:'User_email_key'}});
-      rows.push({...data,id:rows.length+1,status:'ACTIVE'});
+      rows.push({...data,id:rows.length+1,status:'ACTIVE',sessionVersion:0});
     },
-    async update({where,data}) { return Object.assign(find(where),data); },
+    async update({where,data}) {
+      const row=find(where);
+      const {sessionVersion,...changes}=data;
+      if(sessionVersion) row.sessionVersion+=sessionVersion.increment;
+      return Object.assign(row,changes);
+    },
     async updateMany({where,data}) {
       if (!find(where)) return {count:0};
-      Object.assign(find(where),data);
+      await user.update({where,data});
       return {count:1};
     }
   };
@@ -37,7 +42,7 @@ async function fixture(t, env = {}) {
   t.after(() => new Promise(resolve => server.close(resolve)));
   async function call(path, status, body, token, ip) {
     const response = await fetch('http://127.0.0.1:'+server.address().port+'/api/'+path,{
-      method: !body ? 'GET' : token ? 'PUT' : 'POST',
+      method: !body ? 'GET' : token && path!=='auth/logout-all' ? 'PUT' : 'POST',
       headers:{'Content-Type':'application/json', ...(token && {Authorization:'Bearer '+token}), ...(ip && {'X-Forwarded-For':ip})},
       body:body ? JSON.stringify(body) : undefined
     });
@@ -61,6 +66,10 @@ test('student/admin restrictions, legacy sessions, password rotation, reset and 
   assert.equal(admin.user.role,'ADMIN');
   assert.ok(!('password' in admin.user));
   await call('auth/me',401,null,jwt.sign({sub:1},secret));
+  const claims=jwt.verify(student.token,secret);
+  assert.equal(claims.sessionVersion,0);
+  delete claims.sessionVersion;
+  await call('auth/me',401,null,jwt.sign(claims,secret));
   await call('student/profile',403,null,admin.token);
   await call('admin/students/1',403,{password:randomUUID()},student.token);
   const next = randomUUID();
@@ -68,12 +77,14 @@ test('student/admin restrictions, legacy sessions, password rotation, reset and 
   await call('auth/password',401,{...change,currentPassword:randomUUID()},student.token);
   await call('auth/me',200,null,student.token);
   const changed = await call('auth/password',200,change,student.token);
+  assert.equal(rows[0].sessionVersion,1);
   await call('auth/me',401,null,student.token);
   await call('auth/me',200,null,changed.token);
   await login(0,password,401);
   const again = await login(0,next);
   // Even restoring the same plaintext gets a fresh salt; the first JWT stays dead.
   await call('admin/students/1',200,{password},admin.token);
+  assert.equal(rows[0].sessionVersion,2);
   await call('admin/students/1',429,{password:randomUUID()},admin.token);
   for (const session of [student,changed,again]) await call('auth/me',401,null,session.token);
   await login(0,next,401);
@@ -81,11 +92,38 @@ test('student/admin restrictions, legacy sessions, password rotation, reset and 
   await call('admin/students/1',200,{status:'INACTIVE'},admin.token);
   await call('auth/me',401,null,restored.token);
   const inactive = await login(0,password,401);
+  await call('admin/students/1',200,{status:'ACTIVE'},admin.token);
+  assert.equal(rows[0].sessionVersion,3);
+  await call('auth/me',401,null,restored.token);
+  await login(0);
   assert.deepEqual(inactive, await call('auth/login',401,{email:randomUUID()+'@example.invalid',password}));
   assert.equal(rows.length,2);
   const rotated = await call('auth/password',200,change,admin.token);
   await call('auth/me',401,null,admin.token);
   await call('auth/me',200,null,rotated.token);
+});
+
+test('admin email reversal, unrelated edits and explicit logout-all',async t=>{
+  const {call,login,rows,password}=await fixture(t);
+  const original=await login(0),admin=await login(1);
+  const update=body=>call('admin/students/1',200,body,admin.token);
+  const email=rows[0].email;
+  await update({name:'Edited',sessionVersion:55});
+  assert.equal(rows[0].sessionVersion,0);
+  await update({email:randomUUID()+'@example.invalid',currentPassword:password});
+  const during=await login(0);
+  await update({email,currentPassword:password});
+  assert.equal(rows[0].sessionVersion,2);
+  for(const x of [original,during])await call('auth/me',401,null,x.token);
+  const a=await login(0),b=await login(0);
+  assert.notEqual(a.token,b.token);
+  await call('auth/logout-all',422,{userId:2},a.token);
+  await call('auth/logout-all',200,{},a.token);
+  await call('auth/logout-all',401,{},a.token);
+  assert.equal(rows[0].sessionVersion,3);
+  for(const x of [a,b])await call('auth/me',401,null,x.token);
+  await call('auth/me',200,null,admin.token);
+  await login(0);
 });
 
 test('trusted forwarding separates networks but groups addresses on one IPv6 /64', async t => {

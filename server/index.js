@@ -63,7 +63,9 @@ const authenticate = async (req, res, next) => {
     if (!idSchema.safeParse(payload.sub).success) return res.status(401).json({ message: 'Invalid session.' });
     const user = await prisma.user.findUnique({ where: { id: Number(payload.sub) }, include: { studentProfile: true } });
     if (!user || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Your account is unavailable.' });
-    if (!user.password || payload.pwd !== credentialTag(user, jwtSecret)) return res.status(401).json({ message: 'Invalid session.' });
+    if (!Number.isSafeInteger(payload.sessionVersion) || payload.sessionVersion < 0 ||
+        payload.sessionVersion !== user.sessionVersion || !user.password ||
+        payload.pwd !== credentialTag(user, jwtSecret)) return res.status(401).json({ message: 'Invalid session.' });
     req.user = user;
     next();
   } catch (error) {
@@ -98,15 +100,28 @@ app.post('/api/auth/login', limits.login, asyncRoute(async (req, res) => {
   res.json({ token: issueSession(user, jwtSecret), user: safeUser(user) });
 }));
 app.get('/api/auth/me', authenticate, (req, res) => res.json({ user: safeUser(req.user) }));
+// Deliberately separate from the browser's single-device sign-out.
+app.post('/api/auth/logout-all', authenticate, asyncRoute(async (req, res) => {
+  z.object({}).strict().parse(req.body ?? {});
+  const { count } = await prisma.user.updateMany({
+    where:{id:req.user.id, status:'ACTIVE', sessionVersion:req.user.sessionVersion},
+    data:{sessionVersion:{increment:1}}
+  });
+  if (!count) return res.status(401).json({message:'Invalid session.'});
+  res.json({message:'Signed out of all sessions.'});
+}));
 app.put('/api/auth/password', authenticate, limits.password, asyncRoute(async (req, res) => {
   const data = z.object({ currentPassword: passwordInput, password: passwordSchema, confirmPassword: passwordInput }).strict().refine((d) => d.password === d.confirmPassword, { message: 'Passwords do not match.', path: ['confirmPassword'] }).parse(req.body);
   if (!await bcrypt.compare(data.currentPassword, req.user.password)) return res.status(401).json({ code: 'CURRENT_PASSWORD_INCORRECT', message: 'Current password is incorrect.' });
   const password = await bcrypt.hash(data.password, 12);
   const { count } = await prisma.user.updateMany({
-    where: { id: req.user.id, status: 'ACTIVE', password: req.user.password }, data: { password }
+    where: { id: req.user.id, status: 'ACTIVE', password: req.user.password, sessionVersion:req.user.sessionVersion },
+    data: { password, sessionVersion:{increment:1} }
   });
   if (!count) return res.status(401).json({ message: 'Invalid session.' });
-  res.json({ message: 'Password changed successfully.', token: issueSession({ ...req.user, password }, jwtSecret) });
+  res.json({ message: 'Password changed successfully.', token: issueSession({
+    ...req.user, password, sessionVersion:req.user.sessionVersion+1
+  }, jwtSecret) });
 }));
 
 app.get('/api/student/profile', authenticate, allow('STUDENT'), (req, res) => res.json({ user: safeUser(req.user,true) }));
@@ -125,10 +140,10 @@ app.put('/api/student/profile', authenticate, allow('STUDENT'), limits.email, as
   };
   try {
     const user = await prisma.user.update({
-      where:{id:req.user.id, password:req.user.password, email:req.user.email, status:'ACTIVE',role:'STUDENT'},
+      where:{id:req.user.id, password:req.user.password, email:req.user.email, status:'ACTIVE',role:'STUDENT',sessionVersion:req.user.sessionVersion},
       data:{
         name:data.name,phone:data.phone,
-        ...(changed && {email:data.email,password:await bcrypt.hash(data.currentPassword,12)}),
+        ...(changed && {email:data.email,password:await bcrypt.hash(data.currentPassword,12),sessionVersion:{increment:1}}),
         studentProfile:{upsert:{create:{studentId:'STU'+randomUUID().replaceAll('-','').slice(0,24),...profile}, update:profile}}
       },
       include:{studentProfile:true}
@@ -398,7 +413,15 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), limits.adminRe
   }
   if(config.model==='degreeProgramme'&&data.programmeCode&&data.programmeCode!==existing.programmeCode)return res.status(409).json({message:'The internal catalogue identifier cannot be changed.'});
   if (data.password) data.password = await bcrypt.hash(data.password, 12);
-  const record = await db.update({ where: { id, ...(config.model === 'user' && {role:'STUDENT',email:existing.email}) }, data, include: config.include });
+  const isStudent = config.model === 'user';
+  if (isStudent && (changingEmail || data.password || (data.status === 'INACTIVE' && existing.status !== 'INACTIVE'))) {
+    // One increment per successful mutation, even when more than one field changes.
+    data.sessionVersion = {increment:1};
+  }
+  const record = await db.update({
+    where: {id, ...(isStudent && {role:'STUDENT',email:existing.email,status:existing.status,sessionVersion:existing.sessionVersion})},
+    data, include:config.include
+  });
   res.json({ data: config.model === 'user' ? safeUser(record) : record });
 }));
 app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
