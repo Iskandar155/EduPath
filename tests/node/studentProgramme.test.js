@@ -135,9 +135,12 @@ test('Form 3 planning shows every stored accepted route for diploma, foundation 
     for(const route of routes)assert.ok(render({course:{...c,requirements:[requirement(route)]}}).text().includes(route+' official conditions'));
   }
 });
-test('both target sections share component; admin rich cards remain unchanged', async () => {
+test('university grid preserves offering identity; roadmap and admin rich cards remain intact', async () => {
   const [university, roadmap, admin] = await Promise.all(['UniversityCourses.jsx', 'EducationRoadmap.jsx', 'ProgrammeCatalogue.jsx'].map(f => readFile(new URL('../../src/' + f, import.meta.url), 'utf8')));
-  assert.match(university, /StudentProgrammeCard key=\{o.id\} course=\{o\}/);
+  assert.match(university, /article key=\{o\.id\} data-offering-id=\{o\.id\}/);
+  assert.match(university, /target=\{courseKey\(o\.id\)\}/);
+  assert.match(university, /<h3>\{p\.name\}<\/h3>/);
+  assert.match(university, /onOpen\(o,e\.currentTarget\)/);
   assert.match(roadmap, /StudentProgrammeView course=/);
   const historical=await readFile(new URL('../../src/HistoricalEducationRoadmap.jsx',import.meta.url),'utf8');
   assert.match(historical, /StudentProgrammeCard course=\{!studentProgrammeAllowed\(o.programme\)/);

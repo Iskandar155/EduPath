@@ -185,6 +185,7 @@ try {
   await evaluate("localStorage.setItem('edupath-assessment-language','bm');window.dispatchEvent(new Event('edupath-language'))");
   check('BM labels translate standing, strengths, and improvement areas',await evaluate("document.querySelector('.academic-standing-value')?.textContent==='Baik' && document.querySelector('.academic-strength-card h3')?.textContent.includes('Kekuatan') && document.querySelector('.academic-improvement-card h3')?.textContent.includes('Bidang untuk Dipertingkat')"));
   await evaluate("localStorage.setItem('edupath-assessment-language','en');window.dispatchEvent(new Event('edupath-language'))");
+  await mkdir(screenshots, { recursive: true });
   await nativeScreenshot('academic-results-reference-1670x941.png');
   console.log('Native screenshot asset status:',await evaluate("[...document.querySelectorAll('.academic-hero-mark img,.academic-hero-art,.academic-next-step img,.standing-medal img')].map(i=>({src:i.src,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight,display:getComputedStyle(i).display,rect:i.getBoundingClientRect().toJSON()}))"));
   const referenceBytes=await readFile('docs/ui-mockups/ui-mockups/Student/03-Academic-Results.webp');
@@ -202,7 +203,6 @@ try {
   }
   await cdp('Page.navigate',{url:`http://127.0.0.1:${vitePort}/student/academic-results`});
   await waitFor(async()=>evaluate("document.querySelectorAll('.result-row').length===6"),'return from native screenshot comparison');
-  await mkdir(screenshots, { recursive: true });
   const viewports = [['desktop', 1440, 1050], ['tablet', 768, 1024], ['mobile', 390, 844]];
   for (const [name, width, height] of viewports) {
     for (const [lang, language] of [['en', 'en'], ['bm', 'bm']]) {
@@ -269,7 +269,11 @@ try {
   const savedAnalysis=await evaluate("({strengths:[...document.querySelectorAll('.academic-strength-card .academic-analysis-list li:not(.academic-analysis-empty)')].map(e=>e.textContent),improvements:[...document.querySelectorAll('.academic-improvement-card .academic-analysis-list li')].map(e=>e.textContent)})");
   check('saving a changed grade refreshes strength and improvement analysis',savedGrade?.grade==='D'&&savedAnalysis.strengths.some(name=>name.includes('Bahasa Melayu'))&&savedAnalysis.improvements.some(text=>text.includes('D')));
   await evaluate("document.getElementById('academic-history-tab').click()");
-  await waitFor(async()=>evaluate("Boolean(document.querySelector('.academic-snapshot'))"),'invalidated history refresh');
+  // The previous page can still be visible while the invalidated list reloads.
+  const latest = await db.academicResultSnapshot.findFirstOrThrow({where:{userId},orderBy:{id:'desc'}});
+  await waitFor(async()=>await evaluate("document.querySelector('.academic-snapshot time')?.dateTime")===latest.createdAt.toISOString(),'latest snapshot timestamp');
+  await evaluate("document.querySelector('.academic-snapshot').scrollIntoView({block:'center',behavior:'instant'})");
+  await waitFor(async()=>evaluate("(()=>{const e=document.querySelector('.academic-snapshot'),r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()"),'visible hit target');
   await clickNode('.academic-snapshot');
   await waitFor(async()=>evaluate("[...document.querySelectorAll('.snapshot-grade')].some(e=>e.textContent==='D')"),'refreshed snapshot details');
   check('history refresh exposes the newly saved grade and updated improvement area',await evaluate("[...document.querySelectorAll('.snapshot-grade')].some(e=>e.textContent==='D') && document.querySelector('.academic-improvement-card .academic-analysis-list li strong')?.textContent==='D'"));

@@ -68,7 +68,10 @@ export function mockRepository({ attempts = [mockAttempt()], grades = mockGrades
     return target[key];
   } });
   const db = guard('db', {
-    user: guard('user', { findUnique: async args => { calls.push(['user', args]); return studentUsers.find(u => u.id === args.where.id) ?? null; } }),
+    user: guard('user', {
+      findUnique: async args => { calls.push(['user', args]); return studentUsers.find(u => u.id === args.where.id) ?? null; },
+      count: async args => { calls.push(['user', args]); return studentUsers.filter(u => u.id === args.where.id).length; }
+    }),
     academicResult: guard('academicResult', { findMany: async args => {
       assert.ok(Number.isSafeInteger(args.where.userId)); calls.push(['academics', args]);
       return structuredClone(grades.filter(r => r.userId === args.where.userId));

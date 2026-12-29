@@ -109,10 +109,11 @@ test('Engineering recommendation creation uses reviewed pending-field catalogue 
 test('legacy Save rejects grade-only and stale evidence, then preserves a READY owned Engineering snapshot (mock database)',async()=>{
  const db=mock(academics({MATH:'A',SCI:'A',DT:'A'})),routes=new Map();let stored,response;
  db.$transaction=async f=>f(db);db.recommendation={create:async({data})=>{stored=data;return {...data,id:999};}};
- const app={get:()=>{},post:(path,...handlers)=>routes.set(path,handlers.at(-1))};
+ const register=method=>(path,...handlers)=>routes.set(method+' '+path,handlers.at(-1));
+ const app={get:register('GET'),post:register('POST'),put:register('PUT'),delete:register('DELETE')};
  registerRoadmapRoutes(app,db,()=>{},()=>()=>{},f=>f);
  const res={status(code){assert.equal(code,201);return this;},json(value){response=value;}};
- const save=revision=>routes.get('/api/student/roadmaps')({user:{id:42},body:{revision}},res);
+ const save=revision=>routes.get('POST /api/student/roadmaps')({user:{id:42},body:{revision}},res);
  const gradeOnly=await generateRoadmaps(db,42);
  await assert.rejects(save(gradeOnly.revision),{status:422});assert.equal(stored,undefined);
  const attempt=completed('ENGINEERING');

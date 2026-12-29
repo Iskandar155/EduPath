@@ -24,7 +24,14 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   const { chromium } = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
   const f = fiveFieldFixture(), saved = [], secret = 'synthetic-browser-test-only', dir = mkdtempSync(join(tmpdir(), 'edupath-4e-browser-'));
   // The roadmap header reads the owner's dashboard before generation.
-  const db = { user: f.db.user, programmeOffering: f.db.programmeOffering,
+  const db = { user: {
+    ...f.db.user,
+    async findUniqueOrThrow(args) {
+      const user = await f.db.user.findUnique(args);
+      if (!user) throw Error('Unknown synthetic user');
+      return user;
+    }
+  }, programmeOffering: f.db.programmeOffering,
     academicResult: { ...f.db.academicResult, count: async ({where}) => f.grades.filter(g => g.userId === where.userId).length },
     assessmentAttempt: { ...f.db.assessmentAttempt, findMany: async ({where}) => f.attempts.filter(a => a.userId === where.userId) },
     favorite: {count: async () => 0},
@@ -41,12 +48,14 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   const app = express();
   // Legacy data not part of this fixture; its normal navigation still exposes the new entry link.
   app.get(['/api/student/roadmaps', '/api/student/roadmaps/current'], (_req, res) => res.status(503).json({ message: 'Legacy data unavailable in isolated course-workflow fixture.' }));
+  const web = createServer();
+  web.listen(0, '127.0.0.1'); await once(web, 'listening');
+  process.env.CLIENT_ORIGIN = 'http://127.0.0.1:' + web.address().port;
   app.use(createApp(db, { jwtSecret: secret, uploadsDir: dir, courseRecommendationPreviewEnabled: true }));
   const backend = app.listen(0, '127.0.0.1'); await once(backend, 'listening');
-  const web = createServer();
   const vite = await createViteServer({ define: { 'import.meta.env.VITE_API_URL': JSON.stringify('/api') }, server: {
     middlewareMode: true, hmr: { server: web }, proxy: { '/api': { target: `http://127.0.0.1:${backend.address().port}` } } }, appType: 'spa' });
-  web.on('request', vite.middlewares).listen(0, '127.0.0.1'); await once(web, 'listening');
+  web.on('request', vite.middlewares);
   const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   t.after(async () => { await browser.close(); await vite.close(); await new Promise(r => web.close(r)); await new Promise(r => backend.close(r)); rmdirSync(dir); });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });

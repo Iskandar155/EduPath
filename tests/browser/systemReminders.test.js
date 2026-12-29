@@ -116,7 +116,7 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   await page.getByRole('link',{name:'Notification history'}).click();
   const history=page.getByRole('article',{name:'Complete Your Academic Profile'});
   await history.getByText('Completed',{exact:true}).waitFor();
-  await page.getByRole('link',{name:'Reminders',exact:true}).click();
+  await page.getByRole('link',{name:'My Reminders',exact:true}).click();
   const first=await call('reminders','POST',fields);
   await call('reminders','POST',{...fields,title:'Second task'});
   await Promise.all(pages.map(refresh));

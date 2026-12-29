@@ -27,7 +27,7 @@ test('demo CMD launchers isolate UI/API/uploads; actual login and Custom without
   });
   const start = async script => {
     const child = fork(resolve(root, script), [marker], { cwd: root, windowsHide: true,
-      env: { ...process.env, PORT: '4001', EDUPATH_DEMO_ML: 'true',
+      env: { ...process.env, CLIENT_ORIGIN: 'http://127.0.0.1:5174', PORT: '4001', EDUPATH_DEMO_ML: 'true',
         COURSE_RECOMMENDATION_CATALOGUE_ML_ENABLED:'true',COURSE_RECOMMENDATION_CATALOGUE_VERSION:'v2' }, stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
     children.push(child);
     await new Promise((yes, no) => {

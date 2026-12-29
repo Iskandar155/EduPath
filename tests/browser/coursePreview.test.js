@@ -73,6 +73,7 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   // An older result must not force its field over the latest assessment's tie.
   const resultUrl=base+'/student/career-assessment?attempt=SYNTHETIC-ATTEMPT';
   await page.goto(resultUrl);
+  await page.getByRole('link',{name:'View Education Roadmap'}).click();
   await page.getByRole('link',{name:'From Career Assessment'}).click();
   await page.getByRole('radio',{name:'ICT',exact:true}).waitFor();
   assert.equal(await page.locator('.cp-ties input:checked').count(),0);
@@ -198,7 +199,7 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   assert.equal(await page.locator('.journey-stage').count(),6);
   assert.match(await page.locator('[data-course-roadmap]').innerText(),/Campus A/);
   await page.goto(resultUrl);
-  await page.getByRole('link',{name:'Open Roadmap',exact:true}).click();
+  await page.getByRole('link',{name:'View Education Roadmap'}).click();
   await page.getByRole('button',{name:'Explore My Interest'}).waitFor();
   assert.ok(requests.some(r=>r.path.endsWith('/roadmaps/current')));
   assert.equal(await page.getByRole('link',{name:'Create Custom Roadmap'}).count(),0);

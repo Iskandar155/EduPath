@@ -60,7 +60,14 @@ test('Phase 4: Education Roadmap & Compare Pathways, real API/ML, favorites, PDF
   const dir = mkdtempSync(join(tmpdir(), 'edupath-phase4-browser-'));
 
   const db = {
-    user: f.db.user,
+    user: {
+      ...f.db.user,
+      async findUniqueOrThrow(args) {
+        const user = await f.db.user.findUnique(args);
+        if (!user) throw Error('Unknown synthetic user');
+        return user;
+      }
+    },
     academicResult: { ...f.db.academicResult, count: async ({where}) => f.grades.filter(g => g.userId === where.userId).length },
     assessmentAttempt: { ...f.db.assessmentAttempt, findMany: async ({where}) => f.attempts.filter(a => a.userId === where.userId) },
     degreeProgramme: { findMany: async () => [] }, // frozen fixture only contains courses with offerings
@@ -83,6 +90,7 @@ test('Phase 4: Education Roadmap & Compare Pathways, real API/ML, favorites, PDF
       delete: async ({ where }) => { const i = favorites.findIndex(x => x.id === where.id); if (i >= 0) favorites.splice(i, 1); },
       count: async ({ where }) => favorites.filter(x => x.userId === where.userId).length
     },
+    studentBookmark: { findMany: async () => [] },
     reminder: { findMany: async () => [] },
     reminderNotification: { count: async () => 0, findMany: async () => [] },
     $queryRaw: async sql => sql[0].includes('SELECT id FROM User') && sql.join('').includes('status=') ? [] : [{ id: 101 }],
@@ -116,6 +124,9 @@ test('Phase 4: Education Roadmap & Compare Pathways, real API/ML, favorites, PDF
   const channel = process.env.EDUPATH_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium');
   browser = await chromium.launch({ headless: true, channel });
   const app = express();
+  web.listen(0, '127.0.0.1');
+  await once(web, 'listening');
+  process.env.CLIENT_ORIGIN = 'http://127.0.0.1:' + web.address().port;
   app.use(createApp(db, { jwtSecret: secret, uploadsDir: dir, courseRecommendationPreviewEnabled: true }));
   backend = app.listen(0, '127.0.0.1');
   await once(backend, 'listening');
@@ -126,8 +137,7 @@ test('Phase 4: Education Roadmap & Compare Pathways, real API/ML, favorites, PDF
       proxy: { '/api': { target: `http://127.0.0.1:${backend.address().port}` } } },
     appType: 'spa'
   });
-  web.on('request', vite.middlewares).listen(0, '127.0.0.1');
-  await once(web, 'listening');
+  web.on('request', vite.middlewares);
 
   const shots = process.env.EDUPATH_PHASE4_SCREENSHOTS === 'true';
   if (shots) mkdirSync('tmp/phase4-ui', { recursive: true });

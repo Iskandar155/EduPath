@@ -61,7 +61,17 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
           ...(role === 'STUDENT' ? { studentProfile: { create: { studentId: 'TEST-' + randomUUID().slice(0, 20), formClass: 'Form 3' } } } : {})
         }, include: { studentProfile: true } }));
         const [student, other, admin] = users;
-        backend = createApp(db, { jwtSecret: secret, courseRecommendationPreviewEnabled: true }).listen(0, '127.0.0.1'); await once(backend, 'listening');
+        web = createServer();
+        web.listen(0, '127.0.0.1'); await once(web, 'listening');
+        const previousOrigin = process.env.CLIENT_ORIGIN;
+        process.env.CLIENT_ORIGIN = 'http://127.0.0.1:' + web.address().port;
+        try {
+          backend = createApp(db, { jwtSecret: secret, courseRecommendationPreviewEnabled: true }).listen(0, '127.0.0.1');
+          await once(backend, 'listening');
+        } finally {
+          if (previousOrigin === undefined) delete process.env.CLIENT_ORIGIN;
+          else process.env.CLIENT_ORIGIN = previousOrigin;
+        }
         const base = `http://127.0.0.1:${backend.address().port}/api`;
         let token;
         const request = async (path, body, expected = 200, auth = token) => {
@@ -92,10 +102,9 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
         report.checks.push('CUSTOM without assessment; actual Python predictions for all 13 exact live pilot offerings; JWT/role/body authorization');
 
         const { chromium } = createRequire(import.meta.url)(process.env.EDUPATH_PLAYWRIGHT_MODULE || 'playwright');
-        web = createServer();
         vite = await createViteServer({ define: { 'import.meta.env.VITE_API_URL': JSON.stringify('/api') },
           server: { middlewareMode: true, hmr: { server: web }, proxy: { '/api': { target: base.replace('/api', '') } } }, appType: 'spa' });
-        web.on('request', vite.middlewares).listen(0, '127.0.0.1'); await once(web, 'listening');
+        web.on('request', vite.middlewares);
         browser = await chromium.launch({ headless: true, channel: 'msedge' });
         const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } }); page.setDefaultTimeout(30000);
         const errors = []; page.on('pageerror', e => errors.push(e.message));
@@ -116,12 +125,12 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
           await page.getByRole('button', { name: i === 14 ? 'Review Answers' : 'Next', exact: true }).click();
         }
         await page.getByRole('button', { name: 'Submit Assessment', exact: true }).click();
-        await page.getByRole('heading', { name: 'Career Interest Results', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Your Top Career Interest', exact: true }).waitFor();
         assert.equal(await page.locator('[data-interest-field]').count(), 5);
         assert.ok(!(await request('/student/reminders/unread')).recent.some(n=>n.id===careerAlert.id));
         assert.ok((await request('/student/reminders')).reminders
           .some(r=>r.completedAt&&r.notification?.id===careerAlert.id));
-        await page.reload(); await page.getByRole('heading', { name: 'Career Interest Results', exact: true }).waitFor();
+        await page.reload(); await page.getByRole('heading', { name: 'Your Top Career Interest', exact: true }).waitFor();
         assert.doesNotMatch(await page.locator('body').innerText(), /\bV[12]\b/);
         const assessmentRequest = { mode: 'ASSESSMENT', experimentalRanking: true };
         let p = (await request(prefix + 'preview', assessmentRequest)).preview;
@@ -164,7 +173,7 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
         const downloadEvent = page.waitForEvent('download'); await page.getByRole('button', { name: 'PDF', exact: true }).click();
         const download = await downloadEvent; await download.saveAs(output + '/course-roadmap.pdf'); assert.equal(await download.failure(), null);
         await page.goto(origin + '/student/history');
-        await page.getByRole('button', { name: 'View', exact: true }).click();
+        await page.getByRole('link', { name: 'View Roadmap', exact: true }).click();
         await page.locator('.journey-stage').first().waitFor(); assert.equal(await page.locator('.journey-stage').count(), 6);
         await page.reload(); await page.locator('.journey-stage').first().waitFor();
         const frozen = JSON.stringify(stored.decisionTrace);
