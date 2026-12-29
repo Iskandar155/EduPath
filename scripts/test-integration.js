@@ -68,14 +68,16 @@ try {
       const adminLogin = await request('/auth/login', { method: 'POST', body: { email: admin.email.toUpperCase(), password } });
       const adminToken = adminLogin.token;
       const email = `student-${randomUUID()}@example.invalid`;
-      const student = await request('/auth/register', { method: 'POST', expected: 201, body: { name: 'Integration Student', email: ' ' + email.toUpperCase() + ' ', password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
-      const token = student.token;
+      const accepted = await request('/auth/register', { method: 'POST', expected: 202, body: { name: 'Integration Student', email: ' ' + email.toUpperCase() + ' ', password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
+      assert.ok(!accepted.token && !accepted.user);
+      const student = await request('/auth/login',{method:'POST',body:{email,password}});
+      let token = student.token;
       await currentCatalogueIntegrationCases({ request, db, token });
       await approveRollbackFixtures(db);
       assert.equal(student.user.email, email);
       const stored = await tx.user.findUnique({ where: { id: student.user.id } });
       assert.notEqual(stored.password, password); assert.equal(await bcrypt.compare(password, stored.password), true);
-      await request('/auth/register', { method: 'POST', expected: 409, body: { name: 'Duplicate', email, password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
+      assert.deepEqual(await request('/auth/register', { method: 'POST', expected: 202, body: { name: 'Duplicate', email, password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } }), accepted);
       await request('/auth/register', { method: 'POST', expected: 422, body: { email: 'invalid' } });
       await request('/auth/register', { method: 'POST', expected: 403, body: { name: 'No Admin', email: 'no-admin@example.invalid', password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true, role: 'ADMIN' } });
       await request('/auth/login', { method: 'POST', expected: 401, body: { email, password: 'wrong' } });
@@ -188,7 +190,9 @@ try {
       await retired();
       assert.deepEqual((await request('/student/roadmaps/'+rec.id,{token})).roadmaps,rec.roadmaps);
       const pdf = await request('/student/recommendations/' + rec.id + '/download', { token }); assert.equal(pdf.subarray(0,4).toString(), '%PDF');
-      const other = await request('/auth/register', { method: 'POST', expected: 201, body: { name: 'Other Integration Student', email: `other-${randomUUID()}@example.invalid`, password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
+      const otherEmail = `other-${randomUUID()}@example.invalid`;
+      await request('/auth/register', { method: 'POST', expected: 202, body: { name: 'Other Integration Student', email: otherEmail, password, confirmPassword: password, phone: '+12025550100', acceptedTerms: true } });
+      const other = await request('/auth/login',{method:'POST',body:{email:otherEmail,password}});
       assert.deepEqual((await request('/student/academic-results', { token: other.token })).subjects, []);
       await request('/student/academic-results/' + subjects[0].id, { token: other.token, method: 'DELETE', expected: 404 });
       await request('/student/academic-results', { token: other.token, method: 'PUT', body: { results: [{ subjectId: subjects[0].id, grade: 'F' }] }, expected: 409 });
@@ -252,7 +256,7 @@ try {
       await request('/admin/students/' + admin.id, { token: adminToken, method: 'DELETE', expected: 404 });
       const managed = (await request('/admin/students', { token: adminToken, method: 'POST', expected: 201, body: { name: 'Managed Student', email: `managed-${randomUUID()}@example.invalid`, password, phone: '+12025550100' } })).data;
       await request('/admin/students/' + managed.id, { token: adminToken, method: 'PUT', body: { status: 'INACTIVE' } });
-      await request('/auth/login', { method: 'POST', body: { email: managed.email, password }, expected: 403 });
+      await request('/auth/login', { method: 'POST', body: { email: managed.email, password }, expected: 401 });
       await request('/admin/students/' + managed.id, { token: adminToken, method: 'DELETE', expected: 204 });
       await request('/admin/students/' + student.user.id, { token: adminToken, method: 'DELETE', expected: 409 });
       for (const [resource, body] of [
@@ -274,7 +278,10 @@ try {
       await request('/admin/reports/' + report.id + '/download', { token, expected: 403 });
       await request('/admin/reports/' + report.id, { token: adminToken, method: 'DELETE', expected: 204 });
       await request('/auth/password', { token, method: 'PUT', body: { currentPassword: 'bad', password: password + '2', confirmPassword: password + '2' }, expected: 401 });
-      await request('/auth/password', { token, method: 'PUT', body: { currentPassword: password, password: password + '2', confirmPassword: password + '2' } });
+      const rotated = await request('/auth/password', { token, method: 'PUT', body: { currentPassword: password, password: password + '2', confirmPassword: password + '2' } });
+      await request('/auth/me', { token, expected: 401 });
+      token = student.token = rotated.token;
+      await request('/auth/me', { token });
       await request('/auth/login', { method: 'POST', body: { email, password }, expected: 401 });
       await request('/auth/login', { method: 'POST', body: { email, password: password + '2' } });
       await request('/health');

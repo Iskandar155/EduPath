@@ -46,8 +46,10 @@ test('dashboard: new and returning students, ties, real activity, navigation and
       }
     };
     const pass = randomUUID() + 'Aa1!';
-    const {token} = await post('auth/register', {name: 'Aina Demo', phone: '0000000000',
-      email: randomUUID() + '@example.invalid', password: pass, confirmPassword: pass, acceptedTerms: true});
+    const newEmail = randomUUID() + '@example.invalid';
+    await post('auth/register', {name: 'Aina Demo', phone: '0000000000',
+      email: newEmail, password: pass, confirmPassword: pass, acceptedTerms: true});
+    const {token} = await post('auth/login', {email:newEmail,password:pass});
     const userId = Number(jwt.verify(token, config.jwtSecret).sub);
     await page.addInitScript(value => {
       sessionStorage.setItem('edupath-token', value);

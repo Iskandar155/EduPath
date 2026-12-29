@@ -10,7 +10,7 @@ import { randomUUID, createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { PrismaClient, Prisma } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import { issueSession } from '../../server/authSecurity.js';
 import { createServer as createViteServer } from 'vite';
 import { createApp } from '../../server/index.js';
 import { V2_FIELDS, V2_QUESTIONS } from '../../shared/assessmentV2.js';
@@ -72,7 +72,7 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
         };
         token = (await request('/auth/login', { email: student.email.toUpperCase(), password })).token;
         assert.ok(token);
-        const otherToken = jwt.sign({ sub: other.id }, secret), adminToken = jwt.sign({ sub: admin.id }, secret);
+        const otherToken = issueSession(other, secret), adminToken = issueSession(admin, secret);
         const prefix = '/student/course-recommendations/';
         await request(prefix + 'preview', { mode: 'CUSTOM', selectedField: 'COMPUTING' }, 401, 'invalid-jwt');
         await request(prefix + 'preview', { mode: 'CUSTOM', selectedField: 'COMPUTING' }, 403, adminToken);

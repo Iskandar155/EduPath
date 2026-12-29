@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import express from 'express';
-import jwt from 'jsonwebtoken';
+import { mockSession } from '../fixtures/session.js';
 import { createServer as createViteServer } from 'vite';
 import { createApp } from '../../server/index.js';
 import { fiveFieldFixture, modelFlags } from '../fixtures/fiveFieldIntegration.js';
@@ -135,7 +135,7 @@ test('Phase 4: Education Roadmap & Compare Pathways, real API/ML, favorites, PDF
     if (shots) await page.screenshot({ path: `tmp/phase4-ui/${name}.png`, fullPage: true });
   };
 
-  const token = jwt.sign({ sub: 101, role: 'STUDENT' }, secret);
+  const token = mockSession(101, secret);
   const base = `http://127.0.0.1:${web.address().port}`;
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   page.setDefaultTimeout(60000);

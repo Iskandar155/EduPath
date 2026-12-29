@@ -7,7 +7,7 @@ import { once } from 'node:events';
 import { mkdtempSync, rmdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import jwt from 'jsonwebtoken';
+import { mockSession } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { fiveFieldFixture, fields, modelFlags } from '../fixtures/fiveFieldIntegration.js';
 import { mockAttempt } from '../fixtures/courseRecommendation.js';
@@ -32,7 +32,7 @@ test('live catalogue: Prisma Date evidence -> authenticated preview -> real mode
   const base = `http://127.0.0.1:${server.address().port}/api/student/course-recommendations/`;
   const post = async (path, body) => {
     const res = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + jwt.sign({ sub: 101 }, secret) }, body: JSON.stringify(body) });
+      Authorization: 'Bearer ' + mockSession(101, secret) }, body: JSON.stringify(body) });
     assert.equal(res.status, 200); return res.json();
   };
   const observations = [];

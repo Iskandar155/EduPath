@@ -26,13 +26,15 @@ function Field({name, label, icon: Icon, type = 'text', hint, bm, invalid, ...pr
   </div>;
 }
 
+import {retryMessage} from './api';
+
 // Keep the server authoritative. Translate known validation errors, never echo submitted values.
 function feedback(error, t) {
+  if (error.status === 429) return retryMessage(t, error.retryAfter);
   if (error === 'reset') return t(
     'Hubungi pentadbir sekolah untuk menetapkan semula kata laluan. Pemulihan melalui e-mel belum tersedia.',
     'Contact your school administrator to reset your password. Email recovery is not configured.');
   if (error.status === 401) return t('Alamat e-mel atau kata laluan tidak sah.', 'Invalid email address or password.');
-  if (error.status === 409) return t('Alamat e-mel ini telah didaftarkan.', 'An account already exists for this email address.');
   if (error.status === 403) return t('Akses ditolak. Sila hubungi pentadbir sekolah.', error.message);
   if (error.fields) {
     const messages = {
@@ -62,7 +64,7 @@ function AccessArt({register, t}) {
   </div>;
 }
 
-export default function AuthScreen({register, authenticate}) {
+export default function AuthScreen({register, authenticate, registrationProcessed}) {
   const [language] = useEducationLanguage();
   const bm = language === 'bm';
   const t = (malay, english) => bm ? malay : english;
@@ -84,14 +86,14 @@ export default function AuthScreen({register, authenticate}) {
       await authenticate(body, Boolean(remember));
     } catch (failure) {
       setError(failure);
-      const field = failure.status === 409 ? 'email' : Object.keys(failure.fields || {})[0];
+      const field = Object.keys(failure.fields || {})[0];
       if (field) form.elements.namedItem(field)?.focus();
     } finally {
       setSending(false);
     }
   }
 
-  const field = name => ({name, bm, invalid: Boolean(error?.fields?.[name] || (name === 'email' && error?.status === 409))});
+  const field = name => ({name, bm, invalid: Boolean(error?.fields?.[name])});
   return <main className={'auth-page access' + (register ? ' access-register' : '')} lang={bm ? 'ms' : 'en'}>
     <div className="access-layout">
       <header className="access-toolbar"><Logo compact /><LanguageSwitch /></header>
@@ -135,6 +137,7 @@ export default function AuthScreen({register, authenticate}) {
             <label><input type="checkbox" name="remember" />{t('Ingat saya', 'Remember me')}</label>
             <button type="button" onClick={() => setError('reset')}>{t('Lupa kata laluan?', 'Forgot Password?')}</button>
           </div>}
+          {!error && !register && registrationProcessed && <p role="status" className="access-feedback">{t('Permintaan pendaftaran diproses. Sila log masuk.', 'Registration request processed. Please sign in.')}</p>}
           {error && <p role="alert" className="access-feedback">{feedback(error, t)}</p>}
           <Button type="submit" className="access-submit" disabled={sending}>
             {sending ? t('Sila tunggu…', 'Please wait…') : register ? t('Daftar', 'Register') : t('Log Masuk', 'Login')}

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import jwt from 'jsonwebtoken';
+import { issueSession } from '../server/authSecurity.js';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 import { createApp } from '../server/index.js';
@@ -109,8 +109,8 @@ try {
   userId = user.id;
   const emptyUser = await db.user.create({ data: { name: 'Synthetic Empty History Student', email: `phase5d-empty-${crypto.randomUUID()}@example.invalid`, password: await bcrypt.hash(crypto.randomUUID(), 4), role: 'STUDENT', studentProfile: { create: { studentId: `P5E-${crypto.randomUUID().slice(0, 20)}`, formClass: 'Form 3' } } } });
   emptyUserId = emptyUser.id;
-  const emptyToken = jwt.sign({ sub: emptyUser.id, role: 'STUDENT', email: emptyUser.email }, tokenSecret, { expiresIn: '30m' });
-  const token = jwt.sign({ sub: user.id, role: 'STUDENT', email: user.email }, tokenSecret, { expiresIn: '30m' });
+  const emptyToken = issueSession(emptyUser, tokenSecret);
+  const token = issueSession(user, tokenSecret);
   const subjects = [];
   const referenceSubjects=['Bahasa Melayu','Bahasa Inggeris','Matematik','Sains','Sejarah','Geografi','Synthetic Subject 07'];
   for (let i = 1; i <= referenceSubjects.length; i++) {

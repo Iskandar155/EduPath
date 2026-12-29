@@ -2,16 +2,19 @@ import {useCallback,useRef,useState} from 'react';
 import {Bell,CalendarCheck,Check,Eye,EyeOff,Globe,KeyRound,LockKeyhole,Settings} from 'lucide-react';
 import {useEducationLanguage} from './useEducationLanguage';
 import {useAuth} from './auth';
-import {api} from './api';
+import {api,retryMessage} from './api';
 import {useRefresh} from './useReminderRefresh';
 import {refreshReminders} from './reminderEvents';
 import './student-settings.css';
 
 export function PasswordPanel({token,t,actionIcon}){
+ const {rotateToken}=useAuth();
+ const [seconds,setSeconds]=useState(0);
  const [visible,setVisible]=useState({});
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const messages={
+  limited:retryMessage(t,seconds),
   success:t('Kata laluan berjaya dikemas kini.','Password updated successfully.'),
   incorrect:t('Kata laluan semasa tidak betul.','Current password is incorrect.'),
   mismatch:t('Kata laluan baharu tidak sepadan.','New passwords do not match.'),
@@ -26,9 +29,10 @@ export function PasswordPanel({token,t,actionIcon}){
   if(body.password!==body.confirmPassword)return setMessage('mismatch');
   setBusy(true);setMessage('');
   try{
-   await api('/auth/password',{token,method:'PUT',body});
+   const result=await api('/auth/password',{token,method:'PUT',body});
+   rotateToken(result.token);
    form.reset();setVisible({});setMessage('success');
-  }catch(e){setMessage(e.status===401?'incorrect':e.status===422?'invalid':'error');}
+  }catch(e){setSeconds(e.retryAfter);setMessage(e.status===429?'limited':e.code==='CURRENT_PASSWORD_INCORRECT'?'incorrect':e.status===422?'invalid':'error');}
   finally{setBusy(false);}
  }
  return <section className="ss-password">

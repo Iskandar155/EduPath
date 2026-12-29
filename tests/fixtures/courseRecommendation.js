@@ -1,3 +1,4 @@
+import { mockCredential } from './session.js';
 // SYNTHETIC/MOCK ONLY. Identity fields reuse the repository's scope mapping to
 // exercise its real guards. Campuses, requirements, dates and source URLs below
 // are artificial fixtures, NOT verified university requirements or live records.
@@ -60,7 +61,7 @@ export function mockContrastingOfferings(record = mappedRecords('COMPUTING')[0],
 }
 export function mockRepository({ attempts = [mockAttempt()], grades = mockGrades(), offerings = [], users } = {}) {
   const calls = [];
-  const studentUsers = users ?? [{ id: 101, role: 'STUDENT', status: 'ACTIVE' }, { id: 202, role: 'STUDENT', status: 'ACTIVE' }, { id: 303, role: 'ADMIN', status: 'ACTIVE' }];
+  const studentUsers = (users ?? [{ id: 101, role: 'STUDENT', status: 'ACTIVE' }, { id: 202, role: 'STUDENT', status: 'ACTIVE' }, { id: 303, role: 'ADMIN', status: 'ACTIVE' }]).map(u => ({...u, password: mockCredential}));
   // All unrecognised delegates/methods throw, including mutation and transaction.
   const guard = (name, methods) => new Proxy(methods, { get(target, key) {
     if (!(key in target)) throw new Error(`Unexpected DB access: ${name}.${String(key)}`);

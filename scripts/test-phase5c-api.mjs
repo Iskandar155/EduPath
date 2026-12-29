@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { rm } from 'node:fs/promises';
-import jwt from 'jsonwebtoken';
+import { issueSession } from '../server/authSecurity.js';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 import { createApp } from '../server/index.js';
@@ -19,7 +19,7 @@ if (database === normalDatabase || database === 'edupath') throw new Error('Refu
 source.pathname = '/' + database;
 const db = new PrismaClient({ datasourceUrl: source.href });
 const secret = crypto.randomBytes(32).toString('hex');
-const tokenFor = (id) => jwt.sign({ sub: id, role: 'STUDENT' }, secret, { expiresIn: '10m' });
+
 const createdUsers = [];
 const createdSubjects = [];
 const createStudent = async (label) => {
@@ -29,7 +29,7 @@ const createStudent = async (label) => {
     password: await bcrypt.hash(testPassword, 4), role: 'STUDENT', studentProfile: { create: { studentId: `P5C${crypto.randomUUID().replaceAll('-', '').slice(0, 20)}` } }
   } });
   createdUsers.push(user.id);
-  return { ...user, testPassword, token: tokenFor(user.id) };
+  return { ...user, testPassword, token: issueSession(user, secret) };
 };
 const request = async (base, path, { method = 'GET', token, body, rawBody } = {}) => {
   const response = await fetch(base + path, {

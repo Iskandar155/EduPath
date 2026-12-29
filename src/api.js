@@ -4,6 +4,11 @@ import {refreshReminders} from './reminderEvents.js';
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
 const API_URL = configuredApiUrl ? configuredApiUrl.replace(/\/$/, '') : '/api';
 
+export const retryMessage = (t, seconds) => t(
+  `Terlalu banyak percubaan. Cuba lagi dalam ${seconds} saat.`,
+  `Too many attempts. Try again in ${seconds} seconds.`
+);
+
 export async function api(path, { token, method = 'GET', body, formData = false } = {}) {
   let response;
   try { response = await fetch(`${API_URL}${path}`, {
@@ -22,7 +27,9 @@ export async function api(path, { token, method = 'GET', body, formData = false 
     error.status = response.status;
     error.code = data?.code;
     error.fields = data?.errors?.fieldErrors;
-    if (response.status === 401 && token && !path.startsWith('/auth/password')) window.dispatchEvent(new Event('edupath-session-expired'));
+    if (response.status === 429) error.retryAfter = Number(data?.retryAfter || response.headers.get('Retry-After')) || 60;
+    if (response.status === 401 && token && error.code !== 'CURRENT_PASSWORD_INCORRECT')
+      window.dispatchEvent(new CustomEvent('edupath-session-expired', { detail: current => current === token }));
     throw error;
   }
   return data;

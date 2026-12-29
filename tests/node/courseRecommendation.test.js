@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import jwt from 'jsonwebtoken';
+import { mockSession } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { previewCourseRecommendations as preview } from '../../server/courseRecommendation.js';
 import { coursePreviewEnabled } from '../../server/courseRecommendationRoutes.js';
@@ -217,7 +217,7 @@ async function httpFixture(t, enabled) {
     fs.rmdirSync(uploadsDir);
   });
   const request = (userId, body = custom(), extra = {}) => fetch(`http://127.0.0.1:${server.address().port}/api/student/course-recommendations/${extra.endpoint || 'preview'}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', ...(userId ? { Authorization: 'Bearer ' + jwt.sign({ sub: userId }, secret) } : {}) }, body: JSON.stringify(body), ...extra
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...(userId ? { Authorization: 'Bearer ' + mockSession(userId, secret) } : {}) }, body: JSON.stringify(body), ...extra
   });
   return { request, calls };
 }

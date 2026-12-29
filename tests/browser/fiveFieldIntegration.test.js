@@ -9,7 +9,7 @@ import { mkdtempSync, rmdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import express from 'express';
-import jwt from 'jsonwebtoken';
+import { mockSession } from '../fixtures/session.js';
 import { createServer as createViteServer } from 'vite';
 import { createApp } from '../../server/index.js';
 import { fiveFieldFixture, fields, modelFlags } from '../fixtures/fiveFieldIntegration.js';
@@ -53,7 +53,7 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   page.setDefaultTimeout(45000); const errors = [], predictions = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', async res => { if (res.url().endsWith('/preview') && res.status() === 200) predictions.push((await res.json()).preview); });
-  await page.addInitScript(token => { sessionStorage.setItem('edupath-token', token); if (!localStorage.getItem('edupath-assessment-language')) localStorage.setItem('edupath-assessment-language', 'en'); }, jwt.sign({ sub: 101 }, secret));
+  await page.addInitScript(token => { sessionStorage.setItem('edupath-token', token); if (!localStorage.getItem('edupath-assessment-language')) localStorage.setItem('edupath-assessment-language', 'en'); }, mockSession(101, secret));
   const base = `http://127.0.0.1:${web.address().port}`;
   // Include the cold Vite module load before the dashboard request is sent.
   const [dashboard] = await Promise.all([
@@ -145,7 +145,7 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   await page.reload(); await page.getByRole('heading', { name: 'Teroka Pilihan Kursus', exact: true }).waitFor();
   assert.equal(await page.getByRole('checkbox').count(), 0);
   // Actual protected history and PDF endpoints still work with experimental flag OFF.
-  const auth = { Authorization: 'Bearer ' + jwt.sign({ sub: 101 }, secret) };
+  const auth = { Authorization: 'Bearer ' + mockSession(101, secret) };
   const history = await page.request.get(base + '/api/student/recommendations/1', { headers: auth });
   assert.equal(history.status(), 200); const historical = await history.json();
   assert.equal(historical.recommendation.decisionTrace.courseRoadmap.offering.offeringId, oid);
@@ -153,7 +153,7 @@ test('Phase 4E website: real ML HTTP, five fields, ties, grade changes, exact se
   const pdf = await page.request.get(base + '/api/student/recommendations/1/download', { headers: auth });
   assert.equal(pdf.status(), 200); assert.match(pdf.headers()['content-type'], /application\/pdf/);
   assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
-  assert.equal((await page.request.get(base + '/api/student/recommendations/1', { headers: { Authorization: 'Bearer ' + jwt.sign({ sub: 202 }, secret) } })).status(), 404);
+  assert.equal((await page.request.get(base + '/api/student/recommendations/1', { headers: { Authorization: 'Bearer ' + mockSession(202, secret) } })).status(), 404);
   assert.deepEqual(errors, []); assert.ok(predictions.filter(p => p.ranking?.modelInvoked).length >= 10);
   writeFileSync('docs/course-recommendation-phase4e/website-predictions.json', JSON.stringify({
     testedAt: new Date().toISOString(), dataOrigin: 'FROZEN_REAL_CATALOGUE_SYNTHETIC_STUDENT_NO_MYSQL_WRITES',

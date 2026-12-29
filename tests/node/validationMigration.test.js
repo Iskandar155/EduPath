@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
-import jwt from 'jsonwebtoken';
+import { mockSession, mockCredential } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { adminSchemas, adminUpdateSchemas, idSchema, sourceUrlSchema } from '../../server/validation.js';
 import { reportQuery } from '../../server/reportRoutes.js';
@@ -41,7 +41,7 @@ test('rejected requests retain HTTP contracts and cannot reach a write', async t
   const jwtSecret = randomBytes(32).toString('hex');
   const writes = [];
   const db = new Proxy({
-    user: {findUnique: async ({where}) => ({id:where.id,role:where.id===1?'STUDENT':'ADMIN',status:'ACTIVE'})}
+    user: {findUnique: async ({where}) => ({id:where.id,role:where.id===1?'STUDENT':'ADMIN',password:mockCredential,status:'ACTIVE'})}
   }, {get(target, key) {
     if (key in target) return target[key];
     return new Proxy({}, {get: (_, operation) => () => writes.push([key,operation])});
@@ -66,7 +66,7 @@ test('rejected requests retain HTTP contracts and cannot reach a write', async t
     ['POST','auth/login',{email:'x'.repeat(1024*1024)},413]
   ];
   for (const [method,path,data,status=422] of cases) {
-    const token = jwt.sign({sub:path.startsWith('admin/')?2:1},jwtSecret,{expiresIn:'1m'});
+    const token = mockSession(path.startsWith('admin/')?2:1,jwtSecret);
     const result = await fetch('http://127.0.0.1:'+server.address().port+'/api/'+path,{
       method,headers:{authorization:'Bearer '+token,'content-type':'application/json'},
       body:typeof data==='string'?data:JSON.stringify(data)

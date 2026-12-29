@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import jwt from 'jsonwebtoken';
+import { issueSession } from '../../server/authSecurity.js';
 import {readIsolation,connectIsolation} from '../../scripts/phase4g-isolation.mjs';
 import {V2_QUESTIONS} from '../../shared/assessmentV2.js';
 import {localMinute} from '../../shared/reminders.js';
@@ -23,7 +24,7 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   const owner=(await login.json()).token;
   assert.equal(Number(jwt.verify(owner,config.jwtSecret).sub),id);
   const user=await db.user.create({data:{name:'Test milestones',email:randomUUID()+'@example.invalid',password:randomUUID()}});
-  const token=jwt.sign({sub:user.id},config.jwtSecret,{expiresIn:'10m'});
+  const token=issueSession(user, config.jwtSecret);
   const call=async(path,method='GET',body,status=200,auth=token)=>{
     const response=await fetch(base+'/api/student/'+path,{method,
       headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},

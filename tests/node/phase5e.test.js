@@ -1,7 +1,7 @@
 import test from 'node:test';
 import {checkDraft} from '../../scripts/check-coverage-draft.mjs';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
+import { mockSession, mockCredential } from '../fixtures/session.js';
 import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {createApp} from '../../server/index.js';
@@ -78,13 +78,13 @@ test('coverage endpoint denies unauthenticated/student access before catalogue r
   const jwtSecret=randomUUID();
   let reads=0;
   const dataset={findMany:async()=>{reads++;return [];}};
-  const db={user:{findUnique:async({where})=>({id:where.id,status:'ACTIVE',role:where.id===1?'ADMIN':'STUDENT'})},
+  const db={user:{findUnique:async({where})=>({id:where.id,password:mockCredential,status:'ACTIVE',role:where.id===1?'ADMIN':'STUDENT'})},
     degreeProgramme:dataset,programmeOffering:dataset};
   const server=createApp(db,{jwtSecret}).listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(()=>server.close());
   const request=sub=>fetch('http://127.0.0.1:'+server.address().port+'/api/admin/catalogue/coverage',
-    {headers:sub?{authorization:'Bearer '+jwt.sign({sub,role:'ADMIN'},jwtSecret)}:{}});
+    {headers:sub?{authorization:'Bearer '+mockSession(sub,jwtSecret,'ADMIN')}:{}});
   assert.equal((await request()).status,401);
   assert.equal((await request(2)).status,403);
   assert.equal(reads,0);

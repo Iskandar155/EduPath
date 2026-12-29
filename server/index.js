@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import express from 'express';
 import cors from 'cors';
 import jwt from 'jsonwebtoken';
+import { authLimits, credentialTag, issueSession } from './authSecurity.js';
 import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import PDFDocument from 'pdfkit';
@@ -39,6 +40,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp(prisma, { jwtSecret = process.env.JWT_SECRET, uploadsDir = path.join(__dirname, 'uploads'), courseRecommendationPreviewEnabled = coursePreviewEnabled() } = {}) {
 if (!jwtSecret) throw new Error('JWT_SECRET must be configured.');
 const app = express();
+const limits = authLimits(app, jwtSecret);
 
 fs.mkdirSync(uploadsDir, { recursive: true });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 3 * 1024 * 1024 }, fileFilter: (_req, file, cb) => cb(null, /^image\/(jpeg|png|webp)$/.test(file.mimetype)) });
@@ -48,7 +50,6 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/uploads', express.static(uploadsDir));
 
 const safeUser = (user) => ({ id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role, status: user.status, avatar: user.avatar, createdAt: user.createdAt, studentProfile: user.studentProfile });
-const signToken = (user) => jwt.sign({ sub: user.id, role: user.role, email: user.email }, jwtSecret, { expiresIn: '8h' });
 const authenticate = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.replace(/^Bearer\s+/i, '');
@@ -57,6 +58,7 @@ const authenticate = async (req, res, next) => {
     if (!Number.isSafeInteger(Number(payload.sub)) || Number(payload.sub) <= 0) return res.status(401).json({ message: 'Invalid session.' });
     const user = await prisma.user.findUnique({ where: { id: Number(payload.sub) }, include: { studentProfile: true } });
     if (!user || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Your account is unavailable.' });
+    if (!user.password || payload.pwd !== credentialTag(user, jwtSecret)) return res.status(401).json({ message: 'Invalid session.' });
     req.user = user;
     next();
   } catch (error) {
@@ -71,29 +73,35 @@ const take = (value, fallback = 10) => z.coerce.number().int().min(1).max(100).p
 
 app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json({ status: 'ok', service: 'EduPath API', database: 'connected' }); }));
 
-app.post('/api/auth/register', asyncRoute(async (req, res) => {
+app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
   const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: z.string(), phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true) }).refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
   const data = schema.parse(req.body);
   if (data.role === 'ADMIN') return res.status(403).json({ message: 'Administrator accounts can only be created by an administrator.' });
-  const exists = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() } });
-  if (exists) return res.status(409).json({ message: 'An account already exists for this email address.' });
-  const user = await prisma.user.create({ data: { name: data.name, email: data.email.toLowerCase(), password: await bcrypt.hash(data.password, 12), phone: data.phone, role: 'STUDENT', studentProfile: { create: { studentId: `STU${randomUUID().replaceAll('-', '').slice(0, 24)}` } } }, include: { studentProfile: true } });
-  res.status(201).json({ token: signToken(user), user: safeUser(user) });
+  try {
+    await prisma.user.create({ data: { name: data.name, email: data.email, password: await bcrypt.hash(data.password, 12), phone: data.phone, role: 'STUDENT', studentProfile: { create: { studentId: `STU${randomUUID().replaceAll('-', '').slice(0, 24)}` } } }, select: { id: true } });
+  } catch (error) {
+    if (error.code !== 'P2002' || !String(error.meta?.target).toLowerCase().includes('email')) throw error;
+  }
+  res.status(202).json({ message: 'Registration request processed. Please sign in.' });
 }));
 
-app.post('/api/auth/login', asyncRoute(async (req, res) => {
+app.post('/api/auth/login', limits.login, asyncRoute(async (req, res) => {
   const data = z.object({ email: emailSchema, password: z.string().min(1) }).parse(req.body);
   const user = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() }, include: { studentProfile: true } });
-  if (!user || !(await bcrypt.compare(data.password, user.password))) return res.status(401).json({ message: 'Invalid email address or password.' });
-  if (user.status !== 'ACTIVE') return res.status(403).json({ message: 'This account is inactive. Please contact an administrator.' });
-  res.json({ token: signToken(user), user: safeUser(user) });
+  const valid = user ? await bcrypt.compare(data.password, user.password) : await bcrypt.hash(data.password, 12).then(() => false);
+  if (!valid || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Invalid email address or password.' });
+  res.json({ token: issueSession(user, jwtSecret), user: safeUser(user) });
 }));
 app.get('/api/auth/me', authenticate, (req, res) => res.json({ user: safeUser(req.user) }));
-app.put('/api/auth/password', authenticate, asyncRoute(async (req, res) => {
+app.put('/api/auth/password', authenticate, limits.password, asyncRoute(async (req, res) => {
   const data = z.object({ currentPassword: z.string().min(1), password: passwordSchema, confirmPassword: z.string() }).refine((d) => d.password === d.confirmPassword, { message: 'Passwords do not match.', path: ['confirmPassword'] }).parse(req.body);
-  if (!await bcrypt.compare(data.currentPassword, req.user.password)) return res.status(401).json({ message: 'Current password is incorrect.' });
-  await prisma.user.update({ where: { id: req.user.id }, data: { password: await bcrypt.hash(data.password, 12) } });
-  res.json({ message: 'Password changed successfully.' });
+  if (!await bcrypt.compare(data.currentPassword, req.user.password)) return res.status(401).json({ code: 'CURRENT_PASSWORD_INCORRECT', message: 'Current password is incorrect.' });
+  const password = await bcrypt.hash(data.password, 12);
+  const { count } = await prisma.user.updateMany({
+    where: { id: req.user.id, status: 'ACTIVE', password: req.user.password }, data: { password }
+  });
+  if (!count) return res.status(401).json({ message: 'Invalid session.' });
+  res.json({ message: 'Password changed successfully.', token: issueSession({ ...req.user, password }, jwtSecret) });
 }));
 
 app.get('/api/student/profile', authenticate, allow('STUDENT'), (req, res) => res.json({ user: safeUser(req.user) }));
@@ -353,7 +361,7 @@ app.post('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async 
   }
   const record = await db.create({ data, include: config.include }); res.status(201).json({ data: record });
 }));
-app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
+app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), limits.adminReset, asyncRoute(async (req, res, next) => {
   if (!adminModels[req.params.resource]) return next();
   const { config, db } = adminRepo(req.params.resource);
   const id = idSchema.parse(req.params.id);

@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {Users,ClipboardList,Search,Eye,Pencil,Trash2,Plus,X,UserPen,Lock,Save,UserPlus} from 'lucide-react';
-import {api} from './api';
+import {api,retryMessage} from './api';
 import {useAuth} from './auth';
 import {useEducationLanguage} from './useEducationLanguage';
 import {AdminPagination} from './AdminWorkspace';
@@ -105,7 +105,7 @@ function StudentDialog({mode,item,token,t,date,account,columns,statuses,close,sa
    await api('/admin/students'+(add?'':'/'+item.id),{token,method:add?'POST':remove?'DELETE':'PUT',body:remove?undefined:body});
    saved(remove?t('Pelajar dipadam.','Student deleted.'):t('Maklumat pelajar disimpan.','Student saved.'));
   }catch(e){
-   setError(remove&&e.status===409?t('Rekod tersimpan dilindungi. Nyahaktifkan akaun sebagai ganti.','Saved records are protected. Deactivate this account instead.'):
+   setError(e.status===429?retryMessage(t,e.retryAfter):remove&&e.status===409?t('Rekod tersimpan dilindungi. Nyahaktifkan akaun sebagai ganti.','Saved records are protected. Deactivate this account instead.'):
     e.status===409?t('E-mel sudah digunakan.','Email already in use.'):e.status===422?t('Semak nama, e-mel dan kata laluan.','Check name, email and password.'):e.message);
    setBusy(false);
   }

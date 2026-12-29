@@ -81,12 +81,14 @@ function Protected({ role, children }) { const { user, loading, error, retrySess
 function AuthPage({ register = false }) {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   async function authenticate(body, remember) {
     const result = await api(register ? '/auth/register' : '/auth/login', { method: 'POST', body });
+    if (register) return navigate('/login', { replace: true, state: { registrationProcessed: true } });
     login(result, remember);
     navigate(result.user.role === 'ADMIN' ? '/admin/dashboard' : '/student/dashboard');
   }
-  return <AuthScreen key={register ? 'register' : 'login'} register={register} authenticate={authenticate} />;
+  return <AuthScreen key={register ? 'register' : 'login'} register={register} registrationProcessed={location.state?.registrationProcessed} authenticate={authenticate} />;
 }
 
 function StudentDashboard(){return <Shell role="STUDENT"><StudentDashboardContent/></Shell>;}

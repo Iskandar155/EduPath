@@ -1,0 +1,128 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { tmpdir } from 'node:os';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { createApp } from '../../server/index.js';
+
+// No external DB. Exercise Express middleware, real bcrypt and token verification.
+async function fixture(t, env = {}) {
+  for (const [key,value] of Object.entries({AUTH_RATE_WINDOW_SECONDS:'60', AUTH_TRUSTED_PROXIES:'', ...env})) {
+    const old = process.env[key];
+    process.env[key] = value;
+    t.after(() => { if (old === undefined) delete process.env[key]; else process.env[key] = old; });
+  }
+  const secret = randomUUID(), password = randomUUID();
+  const rows = ['STUDENT','ADMIN'].map((role,i) => ({id:i+1, role, status:'ACTIVE',
+    email: randomUUID()+'@example.invalid', password:bcrypt.hashSync(password,4)}));
+  const find = where => rows.find(row => Object.entries(where).every(([k,v]) => row[k] === v));
+  const get = async ({where}) => structuredClone(find(where));
+  const user = {
+    findUnique:get, findFirst:get,
+    async create({data}) {
+      if (find({email:data.email})) throw Object.assign(new Error(),{code:'P2002',meta:{target:'User_email_key'}});
+      rows.push({...data,id:rows.length+1,status:'ACTIVE'});
+    },
+    async update({where,data}) { return Object.assign(find(where),data); },
+    async updateMany({where,data}) {
+      if (!find(where)) return {count:0};
+      Object.assign(find(where),data);
+      return {count:1};
+    }
+  };
+  const server = createApp({user},{jwtSecret:secret,uploadsDir:tmpdir()}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  async function call(path, status, body, token, ip) {
+    const response = await fetch('http://127.0.0.1:'+server.address().port+'/api/'+path,{
+      method: !body ? 'GET' : token ? 'PUT' : 'POST',
+      headers:{'Content-Type':'application/json', ...(token && {Authorization:'Bearer '+token}), ...(ip && {'X-Forwarded-For':ip})},
+      body:body ? JSON.stringify(body) : undefined
+    });
+    assert.equal(response.status,status,path+' expected '+status+', got '+response.status);
+    const result = await response.json();
+    if (status === 429) {
+      assert.equal(result.code,'AUTH_RATE_LIMITED');
+      assert.ok(result.retryAfter > 0 && result.retryAfter <= 60);
+      assert.equal(response.headers.get('retry-after'),String(result.retryAfter));
+    }
+    return result;
+  }
+  const login = (index, pass = password, status = 200) => call('auth/login',status,{email:rows[index].email,password:pass});
+  return {rows,password,secret,call,login};
+}
+
+test('student/admin restrictions, legacy sessions, password rotation, reset and deactivation', async t => {
+  const {call,login,rows,password,secret} = await fixture(t,{AUTH_RESET_ACCOUNT_LIMIT:'1'});
+  const student = await login(0), admin = await login(1);
+  assert.equal(student.user.role,'STUDENT');
+  assert.equal(admin.user.role,'ADMIN');
+  assert.ok(!('password' in admin.user));
+  await call('auth/me',401,null,jwt.sign({sub:1},secret));
+  await call('student/profile',403,null,admin.token);
+  await call('admin/students/1',403,{password:randomUUID()},student.token);
+  const next = randomUUID();
+  const change = {currentPassword:password,password:next,confirmPassword:next};
+  await call('auth/password',401,{...change,currentPassword:randomUUID()},student.token);
+  await call('auth/me',200,null,student.token);
+  const changed = await call('auth/password',200,change,student.token);
+  await call('auth/me',401,null,student.token);
+  await call('auth/me',200,null,changed.token);
+  await login(0,password,401);
+  const again = await login(0,next);
+  // Even restoring the same plaintext gets a fresh salt; the first JWT stays dead.
+  await call('admin/students/1',200,{password},admin.token);
+  await call('admin/students/1',429,{password:randomUUID()},admin.token);
+  for (const session of [student,changed,again]) await call('auth/me',401,null,session.token);
+  await login(0,next,401);
+  const restored = await login(0);
+  await call('admin/students/1',200,{status:'INACTIVE'},admin.token);
+  await call('auth/me',401,null,restored.token);
+  const inactive = await login(0,password,401);
+  assert.deepEqual(inactive, await call('auth/login',401,{email:randomUUID()+'@example.invalid',password}));
+  assert.equal(rows.length,2);
+  const rotated = await call('auth/password',200,change,admin.token);
+  await call('auth/me',401,null,admin.token);
+  await call('auth/me',200,null,rotated.token);
+});
+
+test('trusted forwarding separates networks but groups addresses on one IPv6 /64', async t => {
+  const {call,rows} = await fixture(t,{AUTH_LOGIN_IP_LIMIT:'1',AUTH_TRUSTED_PROXIES:'127.0.0.1'});
+  const attempt = (ip,status) => call('auth/login',status,{email:rows[0].email,password:randomUUID()},null,ip);
+  await attempt('2001:db8::1',401);
+  await attempt('2001:db8::2',429);
+  await attempt('2001:db8:1::1',401);
+});
+
+test('normalized account spans trusted IPs; failures expire without extending cooldown', async t => {
+  const before = Date.now();
+  t.mock.method(Date,'now',()=>before);
+  const {rows,call,password,login} = await fixture(t,{AUTH_LOGIN_ACCOUNT_LIMIT:'2', AUTH_TRUSTED_PROXIES:'127.0.0.1'});
+  const email = rows[0].email;
+  await Promise.all([email,' '+email.toUpperCase()+' '].map((value,i) =>
+    call('auth/login',401,{email:value,password:randomUUID()},null,'192.0.2.'+(i+1))));
+  await login(1);
+  await login(0,password,429);
+  Date.now.mock.mockImplementation(()=>before+59000);
+  assert.equal((await login(0,password,429)).retryAfter,1);
+  Date.now.mock.mockImplementation(()=>before+60000);
+  for(let i=0;i<3;i++) await login(0);
+});
+
+test('untrusted forwarding cannot bypass IP limit; signup and change limits are independent', async t => {
+  const {rows,call,password,login} = await fixture(t,{AUTH_LOGIN_IP_LIMIT:'2',AUTH_REGISTER_ACCOUNT_LIMIT:'2',AUTH_PASSWORD_ACCOUNT_LIMIT:'1'});
+  const student = await login(0);
+  for(let i=0;i<3;i++) await call('auth/login',i===2?429:401,{email:rows[i%2].email,password:randomUUID()},null,'192.0.2.'+(i+1));
+  const signup = {name:'Synthetic Test',phone:'0000000000',password,confirmPassword:password,email:randomUUID()+'@example.invalid',acceptedTerms:true};
+  const first = await call('auth/register',202,signup);
+  assert.ok(!first.token && !first.user);
+  assert.deepEqual(first,await call('auth/register',202,signup));
+  await call('auth/register',429,signup);
+  assert.equal(rows.length,3);
+  const change = {currentPassword:randomUUID(),password,confirmPassword:password};
+  await call('auth/password',401,change,student.token);
+  await call('auth/password',429,change,student.token);
+  await call('auth/me',200,null,student.token);
+});

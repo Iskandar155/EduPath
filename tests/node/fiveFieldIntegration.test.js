@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { mkdtempSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import jwt from 'jsonwebtoken';
+import { mockSession } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { previewCourseRecommendations as preview } from '../../server/courseRecommendation.js';
 import { generateCourseRoadmap, saveCourseRoadmap } from '../../server/courseRoadmap.js';
@@ -53,7 +53,7 @@ test('five-field: actual authenticated Express -> Python model for both workflow
   const server = createApp(f.db, { jwtSecret: secret, uploadsDir: dir, courseRecommendationPreviewEnabled: true }).listen(0, '127.0.0.1');
   await once(server, 'listening'); t.after(async () => { await new Promise(r => server.close(r)); rmdirSync(dir); });
   const post = (body, owner = 101) => fetch(`http://127.0.0.1:${server.address().port}/api/student/course-recommendations/preview`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', ...(owner ? { Authorization: 'Bearer ' + jwt.sign({ sub: owner }, secret) } : {}) }, body: JSON.stringify(body) });
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...(owner ? { Authorization: 'Bearer ' + mockSession(owner, secret) } : {}) }, body: JSON.stringify(body) });
   assert.equal((await post(request('COMPUTING'), null)).status, 401);
   assert.equal((await post(request('COMPUTING'), 303)).status, 403);
   assert.equal((await post({ ...request('COMPUTING'), userId: 202 })).status, 422);

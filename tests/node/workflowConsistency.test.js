@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { randomBytes } from 'node:crypto';
-import jwt from 'jsonwebtoken';
+import { mockSession, mockCredential } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { dashboardProgress } from '../../server/studentDashboard.js';
 import { dashboardRecommendation, dashboardProgrammeTitle } from '../../src/dashboardPresentation.js';
@@ -21,7 +21,7 @@ test('A1: authenticated admin dashboard and system report count submitted curren
   const empty = {count:async()=>0, findMany:async()=>[]};
   const queries = [];
   const db = {
-    user:{...empty,findUnique:async()=>({id:1,role:'ADMIN',status:'ACTIVE'})},
+    user:{...empty,findUnique:async()=>({id:1,role:'ADMIN',password:mockCredential,status:'ACTIVE'})},
     academicResult:empty, recommendation:empty, university:empty, degreeProgramme:empty,
     educationPathway:empty, subjectPackage:empty,
     assessmentAttempt:{count:async({where})=>{
@@ -34,7 +34,7 @@ test('A1: authenticated admin dashboard and system report count submitted curren
   t.after(()=>new Promise(resolve=>server.close(resolve)));
   await once(server,'listening');
   const response=await fetch('http://127.0.0.1:'+server.address().port+'/api/admin/dashboard',
-    {headers:{Authorization:'Bearer '+jwt.sign({sub:1},jwtSecret)}});
+    {headers:{Authorization:'Bearer '+mockSession(1,jwtSecret)}});
   assert.equal(response.status,200);
   const expected=dashboardProgress({user:{id:101},attempts}).assessmentCompleted;
   assert.equal(expected,2);
