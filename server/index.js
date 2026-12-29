@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import express from 'express';
-import cors from 'cors';
+import { secureHttp, productionFrontend } from './productionSecurity.js';
 import jwt from 'jsonwebtoken';
 import { authLimits, credentialTag, issueSession } from './authSecurity.js';
 import bcrypt from 'bcryptjs';
@@ -40,16 +40,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp(prisma, { jwtSecret = process.env.JWT_SECRET, uploadsDir = path.join(__dirname, 'uploads'), courseRecommendationPreviewEnabled = coursePreviewEnabled() } = {}) {
 if (!jwtSecret) throw new Error('JWT_SECRET must be configured.');
 const app = express();
+const production = secureHttp(app, jwtSecret);
 const limits = authLimits(app, jwtSecret);
 
 fs.mkdirSync(uploadsDir, { recursive: true });
 const passwordInput = z.string().min(1).max(72).refine(value => Buffer.byteLength(value) <= 72);
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') || true, credentials: true }));
-app.use('/api', (_req,res,next) => {
-  res.set({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});
-  next();
-});
 app.use(express.json({ limit: '1mb' }));
 
 const safeUser = (user, personal = false) => {
@@ -80,7 +76,7 @@ const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next
 const page = (value, fallback = 1) => z.coerce.number().int().min(1).max(100000).parse(value ?? fallback);
 const take = (value, fallback = 10) => z.coerce.number().int().min(1).max(100).parse(value ?? fallback);
 
-app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json({ status: 'ok', service: 'EduPath API', database: 'connected' }); }));
+app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json(production ? {status:'ok'} : { status: 'ok', service: 'EduPath API', database: 'connected' }); }));
 
 app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
   const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: passwordInput, phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true) }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
@@ -514,6 +510,7 @@ registerReportRoutes(app,prisma,authenticate,allow,asyncRoute);
 registerReminders(app,prisma,authenticate,allow,asyncRoute,syncReminders);
 
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
+if (production) productionFrontend(app);
 app.use((err, _req, res, _next) => {
   if (res.headersSent) return res.end();
   if (err instanceof z.ZodError) {
@@ -526,7 +523,10 @@ app.use((err, _req, res, _next) => {
     });
   }
   const codes = { P2002: [409, 'This email or reference code is already in use.'], P2003: [422, 'The linked record does not exist or is still in use.'], P2025: [404, 'Record not found.'], P1001: [503, 'Database unavailable. Check that MySQL is running.'], P1002: [503, 'Database connection timed out.'] };
-  if (codes[err.code]) return res.status(codes[err.code][0]).json({ message: codes[err.code][1] });
+  if (Object.hasOwn(codes,err.code)) {
+    const [status,message] = codes[err.code];
+    return res.status(status).json({message: production && status >= 500 ? 'Service temporarily unavailable.' : message});
+  }
   if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Request body must contain valid JSON.' });
   const status = Number.isInteger(err.status) && err.status >= 400 && err.status <= 599 ? err.status : 500;
   // Never log request bodies, Prisma queries, credentials, or tokens.
@@ -539,7 +539,7 @@ return app;
 export function startApi(host) {
   const prisma = new PrismaClient();
   const app = createApp(prisma);
-  const server = app.listen(Number(process.env.PORT || 4000), host, () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
+  const server = app.listen(Number(process.env.PORT || 4000), host || '127.0.0.1', () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
   server.once('close',startReminderWorker(prisma));
   const close = () => server.close(() => prisma.$disconnect().finally(() => process.exit(0)));
   process.once('SIGTERM', close); process.once('SIGINT', close);

@@ -75,8 +75,12 @@ test('legacy photo, owner and admin reads, replacement, removal, no static acces
     await request(rows[0].avatar,404);
   }
   await request(photo,403,admin,'DELETE');
+  const detached=rows[0].avatar;
   await request(photo,200,owner,'DELETE');
   assert.equal(rows[0].avatar,null);
+  await request(detached,404);
+  await request('/api'+previous,401);
+  for (const actor of [owner,other,admin]) await request('/api'+previous,404,actor);
   await request(read,404,owner);
 });
 

@@ -33,13 +33,6 @@ function network(ip) {
 }
 
 export function authLimits(app, secret, now = Date.now) {
-  const proxies = process.env.AUTH_TRUSTED_PROXIES?.split(',').map(s => s.trim()).filter(Boolean) || [];
-  for (const proxy of proxies) {
-    const [ip, mask, ...extra] = proxy.split('/');
-    if (!isIP(ip) || extra.length || (mask !== undefined && !/^[1-9]\d*$/.test(mask)))
-      throw new Error('Invalid AUTH_TRUSTED_PROXIES');
-  }
-  if (proxies.length) app.set('trust proxy', proxies);
   const windowMs = setting('AUTH_RATE_WINDOW_SECONDS', 900, 86400) * 1000;
   const buckets = new Map();
   let sweep = 0;

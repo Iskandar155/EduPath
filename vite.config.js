@@ -9,11 +9,11 @@ export default defineConfig({
   plugins: [react()],
   // Test runs share the repository with private HTML research captures.
   // The SPA has one entry; do not crawl those captures as Vite applications.
-  ...(isolated && { optimizeDeps: { entries: ['index.html'] } }),
+  optimizeDeps: { entries: ['index.html'] },
 
   server: {
-    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/uploads/**'] },
-    host: '0.0.0.0',
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/uploads/**', '**/tmp/**', '**/docs/ui-mockups/**'] },
+    host: '127.0.0.1',
     port: isolated ? 5275 : 5173,
     strictPort: true,
     allowedHosts: ['edupath.test'],

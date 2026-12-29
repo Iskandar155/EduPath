@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"node --watch scripts/local-dev.mjs\"",
-    "client": "vite --host 0.0.0.0",
+    "client": "vite --host 127.0.0.1",
     "server": "node server/index.js",
     "build": "vite build",
-    "start": "node server/index.js",
+    "start": "node scripts/start-production.mjs",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "node prisma/seed.js",
@@ -24,7 +24,6 @@
   "dependencies": {
     "@prisma/client": "^6.7.0",
     "bcryptjs": "^3.0.2",
-    "cheerio": "^1.1.2",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
@@ -42,6 +41,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.4.1",
     "autoprefixer": "^10.4.21",
+    "cheerio": "^1.1.2",
     "concurrently": "9.2.5",
     "postcss": "^8.5.3",
     "prisma": "^6.7.0",
