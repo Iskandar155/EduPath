@@ -35,7 +35,7 @@ test('Phase 4F: real browser/Express/Prisma/MySQL rollback-only assessment, ML, 
     const hash = createHash('sha256');
     for (const model of Prisma.dmmf.datamodel.models) {
       const key = model.name[0].toLowerCase() + model.name.slice(1);
-      hash.update(JSON.stringify(await prisma[key].findMany({ orderBy: { id: 'asc' } })));
+      hash.update(JSON.stringify(await prisma[key].findMany({ orderBy: { [model.fields.find(field => field.isId).name]: 'asc' } })));
     }
     return hash.digest('hex'); // Never log records, hashes, identifiers or credentials.
   };

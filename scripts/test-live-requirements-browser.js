@@ -1,15 +1,14 @@
 // Real database/API browser smoke. GET requests only; no fixtures or mutations.
 import 'dotenv/config';
 import assert from 'node:assert/strict';
-import { PrismaClient } from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import { pathToFileURL } from 'node:url';
 import { mkdir } from 'node:fs/promises';
 const {chromium}=await import(process.env.EDUPATH_PLAYWRIGHT_MODULE?pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href:'playwright');
-const db=new PrismaClient();let browser;
+const {db, fixtureKey} = await fixtureDatabase();let browser;
 try {
   const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);
-  const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'5m'});
+  const token=await fixtureSession(db,user.id,fixtureKey);
   browser=await chromium.launch({headless:true,channel:'msedge'});const page=await browser.newPage(), errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},token);
@@ -27,7 +26,7 @@ try {
     ['UTHM','UB6481003',['STAM','Jayyid','Matematik Tambahan','pengukuhan']]
   ]) {
     await page.setViewportSize({width,height:1000});
-    await page.goto('http://edupath.test:8080/student/universities?code='+provider);
+    await page.goto('http://127.0.0.1:5275/student/universities?code='+provider);
     await page.getByRole('button',{name:'Programmes and Entry Requirements',exact:true}).click();
     await Promise.all([
       page.waitForResponse(r=>r.url().includes('/api/courses?')&&new URL(r.url()).searchParams.get('search')===search&&r.status()===200),

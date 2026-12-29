@@ -3,15 +3,16 @@ import 'dotenv/config';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {PrismaClient,Prisma} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {Prisma} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {pathToFileURL} from 'node:url';
 import {adminProgrammeCode} from '../server/adminProgrammeCodes.js';
-const db=new PrismaClient(),dir='docs/admin-programme-codes-2026-11-22',base='http://edupath.test:8080';let browser;
-async function fingerprint(){const h=createHash('sha256');for(const m of Prisma.dmmf.datamodel.models)h.update(JSON.stringify(await db[m.name[0].toLowerCase()+m.name.slice(1)].findMany({orderBy:{id:'asc'}})));return h.digest('hex');}
+const {db, fixtureKey} = await fixtureDatabase();
+const dir='docs/admin-programme-codes-2026-11-22',base='http://127.0.0.1:5275';let browser;
+async function fingerprint(){const h=createHash('sha256');for(const m of Prisma.dmmf.datamodel.models)h.update(JSON.stringify(await db[m.name[0].toLowerCase()+m.name.slice(1)].findMany({orderBy:{[m.fields.find(field => field.isId).name]:'asc'}})));return h.digest('hex');}
 try{
  await fs.mkdir(dir,{recursive:true});const before=await fingerprint();const programmes=await db.degreeProgramme.findMany({include:{university:true},orderBy:{id:'asc'}});
- const admin=await db.user.findFirst({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}}),token=jwt.sign({sub:admin.id},process.env.JWT_SECRET,{expiresIn:'10m'});
+ const admin=await db.user.findFirst({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}}),token=await fixtureSession(db,admin.id,fixtureKey);
  let apiChecks=0;async function get(search='',page=1){const r=await fetch(base+'/api/admin/programmes?limit=100&page='+page+'&search='+encodeURIComponent(search),{headers:{Authorization:'Bearer '+token}});assert.equal(r.status,200);apiChecks++;return r.json();}
  const all=[];let pages=1;for(let i=1;i<=pages;i++){const result=await get('',i);pages=result.pagination.pages;all.push(...result.data);}assert.equal(all.length,programmes.length);
  for(const r of all){const original=programmes.find(p=>p.id===r.id);assert.equal(r.programmeCode,original.programmeCode);assert.equal(r.officialCode,original.officialCode);assert.equal(r.displayOfficialCode,adminProgrammeCode(original,programmes).displayOfficialCode);assert.doesNotMatch(r.displayOfficialCode||'',/^CAT-/);}

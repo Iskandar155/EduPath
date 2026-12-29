@@ -1,20 +1,19 @@
 // Live GET-only UI checks. No real account, programme or requirement is edited.
 import 'dotenv/config';
 import assert from 'node:assert/strict';
-import {PrismaClient} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {pathToFileURL} from 'node:url';
 const {chromium}=await import(process.env.EDUPATH_PLAYWRIGHT_MODULE?pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href:'playwright');
-const db=new PrismaClient();let browser;
+const {db, fixtureKey} = await fixtureDatabase();let browser;
 try{
   const admin=await db.user.findFirst({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}});assert.ok(admin);
-  const token=jwt.sign({sub:admin.id},process.env.JWT_SECRET,{expiresIn:'5m'});
+  const token=await fixtureSession(db,admin.id,fixtureKey);
   browser=await chromium.launch({headless:true,channel:'msedge'});const page=await browser.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},token);
   await page.route('**/api/**',async route=>{assert.equal(route.request().method(),'GET');await route.continue();});
   for(const width of [360,768,1440]){
-    await page.setViewportSize({width,height:1000});await page.goto('http://edupath.test:8080/admin/catalogue');
+    await page.setViewportSize({width,height:1000});await page.goto('http://127.0.0.1:5275/admin/catalogue');
     await page.getByRole('button',{name:'Add programme',exact:true}).waitFor();
     assert.equal(await page.getByText('Display approval',{exact:true}).count(),0);
     await page.getByRole('button',{name:'Add programme',exact:true}).click();

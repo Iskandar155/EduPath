@@ -3,13 +3,12 @@ import 'dotenv/config';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 const {chromium}=await import(process.env.EDUPATH_PLAYWRIGHT_MODULE?pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href:'playwright');
-const db=new PrismaClient();let browser;
+const {db, fixtureKey} = await fixtureDatabase();let browser;
 try{
  const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);
- const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'10m'});
+ const token=await fixtureSession(db,user.id,fixtureKey);
  browser=await chromium.launch({headless:true,channel:'msedge'});const page=await browser.newPage(),errors=[],checks=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(t=>{sessionStorage.setItem('edupath-token',t);localStorage.setItem('edupath-assessment-language','en');},token);
@@ -26,7 +25,7 @@ try{
  ];
  await fs.mkdir('docs/course-completion/ui',{recursive:true});
  for(const width of [360,768,1440])for(const [provider,search,facts,requirements] of cases){
-  await page.setViewportSize({width,height:1100});await page.goto('http://edupath.test:8080/student/universities?code='+provider);
+  await page.setViewportSize({width,height:1100});await page.goto('http://127.0.0.1:5275/student/universities?code='+provider);
   await page.getByRole('button',{name:'Programmes and Entry Requirements',exact:true}).click();
   await Promise.all([page.waitForResponse(r=>r.url().includes('/api/courses?')&&new URL(r.url()).searchParams.get('search')===search&&r.status()===200),page.getByLabel('Search course name or code',{exact:true}).fill(search)]);
   const card=page.locator('.student-programme-card').first();await card.waitFor();for(const text of facts)assert.ok((await card.innerText()).includes(text),provider+'/'+search+': '+text);

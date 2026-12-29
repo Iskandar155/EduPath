@@ -4,10 +4,9 @@ import assert from 'node:assert/strict';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { PrismaClient } from '@prisma/client';
-import jwt from 'jsonwebtoken';
-const db = new PrismaClient();
-const base = process.env.EDUPATH_TEST_URL || 'http://edupath.test:8080';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
+const {db, fixtureKey} = await fixtureDatabase();
+const base = 'http://127.0.0.1:5275';
 const dir = 'docs/branding-2026-11-22';
 const { chromium } = await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);
 let browser;
@@ -56,7 +55,7 @@ try {
   };
   for (const [role,paths] of Object.entries(routes)) {
     const user=await db.user.findFirst({where:{role,status:'ACTIVE'},select:{id:true}});assert.ok(user,`${role} fixture needed`);
-    const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'15m'});
+    const token=await fixtureSession(db,user.id,fixtureKey);
     const ctx=await context(token),page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
     for (const width of [360,768,1440]) for (const route of paths) {
       await page.setViewportSize({width,height:1000});await page.goto(`${base}/${role.toLowerCase()}/${route}`);await page.locator('.topbar').waitFor();

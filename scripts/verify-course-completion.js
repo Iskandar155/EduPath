@@ -2,11 +2,11 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {auditCatalogue,protectedState,universities} from './catalogue-audit-lib.js';
 import {hash} from '../server/catalogue.js';
-const db=new PrismaClient(),base='http://edupath.test:8080';
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275';
 try{
  const before=JSON.parse(await fs.readFile('docs/course-completion/before.json','utf8'));
  const previews=await Promise.all(['dry-run.json','followup-dry-run.json'].map(async f=>JSON.parse(await fs.readFile('docs/course-completion/'+f,'utf8'))));
@@ -23,7 +23,7 @@ try{
   for(const r of preview.requirements){const o=after.offerings.find(o=>o.id===r.offeringId);affected.add(o.id);const matches=o.requirements.filter(n=>n.qualificationRoute===r.requirement.qualificationRoute&&n.scope===r.requirement.scope);assert.equal(matches.length,1);assert.deepEqual(matches[0].conditions,r.requirement.conditions);}
  }
  const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);
- const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'10m'});
+ const token=await fixtureSession(db,user.id,fixtureKey);
  const get=async url=>{const r=await fetch(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)});assert.equal(r.status,200,url);return r.json();};
  const endpointChecks=[];
  for(const url of ['http://localhost:5173','http://localhost:4000/api/health',base,base+'/api/health']){const r=await fetch(url);assert.equal(r.status,200);const body=await r.text();if(!url.endsWith('health')){assert.ok(body.includes('id="root"'));assert.ok(body.includes('/src/main.jsx'));assert.ok(!body.includes('Laravel'));}endpointChecks.push({url,status:r.status});}

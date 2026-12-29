@@ -2,8 +2,7 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {createServer} from 'vite';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -13,7 +12,9 @@ import {hash} from '../server/catalogue.js';
 import {publicCourse} from '../server/courseDetails.js';
 import {legacyReference} from '../server/catalogueVisibility.js';
 import {programmeDuration} from '../src/studentProgramme.js';
-const dir='docs/bulk-completion-2026-11-07',db=new PrismaClient(),base='http://edupath.test:8080';let vite;
+const dir='docs/bulk-completion-2026-11-07';
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275';let vite;
 const read=async f=>JSON.parse(await fs.readFile(dir+'/'+f,'utf8'));
 try{
  const before=await read('before.json'),m=await read('bulk-preview.json');
@@ -33,7 +34,7 @@ try{
  for(const row of m.mapping){const os=after.offerings.filter(o=>o.programmeId===row.programmeId);for(const route of row.routes)assert.ok(os.some(o=>o.requirements.some(r=>r.qualificationRoute===route&&r.scope==='PROGRAMME_SPECIFIC')),`Extracted route missing ${row.programmeId}/${route}`);}
  assert.equal(await db.programmeImportLog.count({where:{mode:'CATALOGUE_SAFE_ENRICHMENT',manifestHash:m.manifestHash}}),1);
  const student=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(student);
- const token=jwt.sign({sub:student.id},process.env.JWT_SECRET,{expiresIn:'30m'});
+ const token=await fixtureSession(db,student.id,fixtureKey);
  const get=async path=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});assert.equal(r.status,200,path);return r.json();};
  const endpoints=[];for(const url of ['http://localhost:5173','http://localhost:4000/api/health',base,base+'/api/health']){const r=await fetch(url);assert.equal(r.status,200);if(!url.endsWith('health')){const body=await r.text();assert.match(body,/id="root"/);assert.doesNotMatch(body,/Laravel/);}endpoints.push({url,status:r.status});}
  vite=await createServer({server:{middlewareMode:true},appType:'custom'});const View=(await vite.ssrLoadModule('/src/StudentProgrammeView.jsx')).default;

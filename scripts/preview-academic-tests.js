@@ -19,7 +19,7 @@ const rollback = new Error('ROLLBACK_BROWSER_QA');
 let apiServer, vite, input, timer;
 async function fingerprint() {
   const hash = createHash('sha256');
-  for (const model of Prisma.dmmf.datamodel.models) hash.update(JSON.stringify(await prisma[model.name[0].toLowerCase() + model.name.slice(1)].findMany({ orderBy: { id: 'asc' } })));
+  for (const model of Prisma.dmmf.datamodel.models) hash.update(JSON.stringify(await prisma[model.name[0].toLowerCase() + model.name.slice(1)].findMany({ orderBy: { [model.fields.find(field => field.isId).name]: 'asc' } })));
   return hash.digest('hex');
 }
 try {

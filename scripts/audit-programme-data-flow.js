@@ -2,8 +2,7 @@
 // Read-only, includes programmes with no offerings. No user fields/tokens exported.
 import 'dotenv/config';
 import fs from 'node:fs/promises';
-import { PrismaClient } from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import { createServer } from 'vite';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -11,14 +10,15 @@ import { load } from 'cheerio';
 import { offeringInclude, hash } from '../server/catalogue.js';
 import { publicCourse } from '../server/courseDetails.js';
 import { isApproved, approvalState } from '../server/catalogueApproval.js';
-const db=new PrismaClient(), providers=['UiTM','UPSI','UTHM','UTM'];let vite;
+const {db, fixtureKey} = await fixtureDatabase();
+const  providers=['UiTM','UPSI','UTHM','UTM'];let vite;
 const tag=process.argv.find(a=>a.startsWith('--tag='))?.slice(6)||'current';
 if(!/^[a-z0-9-]+$/.test(tag))throw Error('Invalid report tag');
 try {
   const programmes=await db.degreeProgramme.findMany({where:{OR:[{provider:{code:{in:providers}}},{university:{universityCode:{in:providers}}}]},include:{provider:true,university:true},orderBy:{id:'asc'}});
   const offerings=await db.programmeOffering.findMany({where:{programmeId:{in:programmes.map(p=>p.id)}},include:offeringInclude,orderBy:{id:'asc'}});
   const user=await db.user.findFirst({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}});if(!user)throw Error('Read-only live audit needs existing active admin');
-  const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'10m'});
+  const token=await fixtureSession(db,user.id,fixtureKey);
   vite=await createServer({server:{middlewareMode:true},appType:'custom'});
   const View=(await vite.ssrLoadModule('/src/StudentProgrammeView.jsx')).default;
   const rows=[],counts={apiChecked:0,apiMismatches:0,relationshipErrors:0,rendered:0};
@@ -27,7 +27,7 @@ try {
     if(!os.length)rows.push({university:p.provider?.code||p.university?.universityCode,programmeId:p.id,programmeName:p.name,officialCode:p.officialCode,offeringId:null,level:p.level,programmeStatus:p.status,campusStatus:'NO_OFFERING',durationStatus:'NO_OFFERING',requirementsStatus:'NO_OFFERING',approvalStatus:'NOT_APPLICABLE',verificationStatus:p.verificationStatus,missingFields:['campus','duration','requirements'],officialSource:null,reason:'Legacy programme requires reliable identity reconciliation before attaching offerings.'});
     for(const o of os) {
       const c=publicCourse(o), saved=p.catalogueMetadata?.offeringDetails?.[o.identityKey]||{};
-      const response=await fetch(`http://127.0.0.1:4000/api/admin/course-details/${o.id}`,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)});
+      const response=await fetch(`http://127.0.0.1:4105/api/admin/course-details/${o.id}`,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw Error('Live admin API audit failed: '+response.status);
       const live=await response.json();counts.apiChecked++;
       const ordered=rs=>[...rs].sort((a,b)=>a.id-b.id);

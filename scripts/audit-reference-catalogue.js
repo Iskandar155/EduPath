@@ -1,15 +1,14 @@
 import 'dotenv/config';
 import assert from 'node:assert/strict';
-import {PrismaClient} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import fs from 'node:fs/promises';
 import {offeringInclude,hash} from '../server/catalogue.js';
 import {isReferenceVisible,referenceProgrammeWhere,legacyReference} from '../server/catalogueVisibility.js';
-const db=new PrismaClient();
+const {db, fixtureKey} = await fixtureDatabase();
 try{
   const student=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(student);
-  const token=jwt.sign({sub:student.id},process.env.JWT_SECRET,{expiresIn:'5m'});
-  const get=async route=>{const response=await fetch('http://edupath.test:8080/api'+route,{headers:{Authorization:'Bearer '+token}});assert.equal(response.status,200);return response.json();};
+  const token=await fixtureSession(db,student.id,fixtureKey);
+  const get=async route=>{const response=await fetch('http://127.0.0.1:5275/api'+route,{headers:{Authorization:'Bearer '+token}});assert.equal(response.status,200);return response.json();};
   const all=await db.programmeOffering.findMany({include:offeringInclude,orderBy:{id:'asc'}});
   const legacy=await db.degreeProgramme.findMany({where:{...referenceProgrammeWhere,offerings:{none:{}}},include:{provider:true,university:true},orderBy:{id:'asc'}});
   all.push(...legacy.map(legacyReference));const summary={},rows=[];

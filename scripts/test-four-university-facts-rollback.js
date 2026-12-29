@@ -10,7 +10,7 @@ async function fingerprint() {
   const rows = {};
   for (const model of Prisma.dmmf.datamodel.models) {
     const key = model.name[0].toLowerCase() + model.name.slice(1);
-    rows[key] = await db[key].findMany({ orderBy: { id:'asc' } });
+    rows[key] = await db[key].findMany({ orderBy: { [model.fields.find(field => field.isId).name]:'asc' } });
   }
   return hash(rows);
 }

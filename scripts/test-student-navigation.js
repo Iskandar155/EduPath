@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
-const db=new PrismaClient(),base='http://edupath.test:8080',dir='docs/student-navigation',checks=[],errors=[],blocked=[];
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275',dir='docs/student-navigation',checks=[],errors=[],blocked=[];
 let browser;
 try{
  await mkdir(dir,{recursive:true});const logoBefore=createHash('sha256').update(await readFile('public/images/edupath-logo.jpg')).digest('hex');
- const student=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(student);const token=jwt.sign({sub:student.id},process.env.JWT_SECRET,{expiresIn:'15m'});
+ const student=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(student);const token=await fixtureSession(db,student.id,fixtureKey);
  const {chromium}=await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext();
  await context.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},token);
  await context.route('**/api/**',route=>{if(route.request().method()==='GET')return route.continue();blocked.push(route.request().method());return route.abort();});

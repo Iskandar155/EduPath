@@ -17,7 +17,7 @@ const report={apiChecks:0,browserChecks:[],dataUnchanged:false,errors:[]};
 let server,browser;
 async function fingerprint(){
  const hash=createHash('sha256');
- for(const model of Prisma.dmmf.datamodel.models){const key=model.name[0].toLowerCase()+model.name.slice(1);hash.update(JSON.stringify(await prisma[key].findMany({orderBy:{id:'asc'}})));}
+ for(const model of Prisma.dmmf.datamodel.models){const key=model.name[0].toLowerCase()+model.name.slice(1);hash.update(JSON.stringify(await prisma[key].findMany({orderBy:{[model.fields.find(field => field.isId).name]:'asc'}})));}
  return hash.digest('hex');
 }
 const allAnswers=values=>Object.fromEntries(V2_QUESTIONS.map(q=>[q.id,values[V2_FIELDS.indexOf(q.field)]]));

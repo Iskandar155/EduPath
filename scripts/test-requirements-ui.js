@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {PrismaClient,Prisma} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {Prisma} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {predictAcademicDirection} from '../server/academicTree.js';
 import {programmeRequirements} from '../src/studentProgramme.js';
-const db=new PrismaClient(),dir='docs/ui-redesign-2026-11-22',base='http://edupath.test:8080';
+const {db, fixtureKey} = await fixtureDatabase();
+const dir='docs/ui-redesign-2026-11-22',base='http://127.0.0.1:5275';
 const checks=[],errors=[];let browser;
-async function fingerprint(){const h=createHash('sha256');for(const m of Prisma.dmmf.datamodel.models)h.update(JSON.stringify(await db[m.name[0].toLowerCase()+m.name.slice(1)].findMany({orderBy:{id:'asc'}})));return h.digest('hex');}
+async function fingerprint(){const h=createHash('sha256');for(const m of Prisma.dmmf.datamodel.models)h.update(JSON.stringify(await db[m.name[0].toLowerCase()+m.name.slice(1)].findMany({orderBy:{[m.fields.find(field => field.isId).name]:'asc'}})));return h.digest('hex');}
 async function sourceHash(){const h=createHash('sha256');for(const p of ['server/academicTree.js','server/decisionTree.js','server/roadmapEngine.js','prisma/schema.prisma'])h.update(await fs.readFile(p));return h.digest('hex');}
 const check=(name,detail={})=>{checks.push({name,...detail,passed:true});console.log('PASS',name,JSON.stringify(detail));};
 try{
@@ -19,7 +20,7 @@ try{
  assert.match(identity[0].dataDirectory,/laragon/i,'Must use original Laragon database');
  const users=await db.user.findMany({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true,_count:{select:{academicResults:true}}}});
  const user=users.sort((a,b)=>b._count.academicResults-a._count.academicResults)[0];assert.ok(user);
- const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'30m'});
+ const token=await fixtureSession(db,user.id,fixtureKey);
  async function get(path){const r=await fetch(base+'/api'+path,{headers:{Authorization:'Bearer '+token}});assert.equal(r.status,200,path);return r.json();}
  const initial=(await get('/student/roadmaps/current')).roadmaps;assert.deepEqual(initial.prediction,predictAcademicDirection(initial.academics));
  const {chromium}=await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);browser=await chromium.launch({channel:'msedge',headless:true});
@@ -77,7 +78,7 @@ try{
   if(path==='dashboard')await page.screenshot({path:`${dir}/ui/dashboard-${width}.png`});check('Existing student page smoke test',{path,width});
  }}
  const admin=await db.user.findFirst({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}});assert.ok(admin);
- const adminPage=await browser.newPage();adminPage.on('pageerror',e=>errors.push(e.message));await adminPage.addInitScript(token=>sessionStorage.setItem('edupath-token',token),jwt.sign({sub:admin.id},process.env.JWT_SECRET,{expiresIn:'15m'}));
+ const adminPage=await browser.newPage();adminPage.on('pageerror',e=>errors.push(e.message));await adminPage.addInitScript(token=>sessionStorage.setItem('edupath-token',token),await fixtureSession(db,admin.id,fixtureKey));
  for(const path of ['dashboard','students','catalogue','reports']){await adminPage.goto(base+'/admin/'+path);await adminPage.locator('.content').waitFor();await adminPage.waitForLoadState('networkidle');assert.ok((await adminPage.locator('.content').innerText()).trim());check('Existing admin page smoke test',{path});}
  assert.deepEqual((await get('/student/roadmaps/current')).roadmaps.prediction,initial.prediction);assert.equal(await sourceHash(),codeBefore);assert.deepEqual(errors,[]);
  await db.$disconnect();await db.$connect();const after=await fingerprint();assert.equal(after,before,'All database records must remain byte-for-byte unchanged');

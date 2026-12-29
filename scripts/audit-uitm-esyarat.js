@@ -2,8 +2,7 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {createServer} from 'vite';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -13,7 +12,9 @@ import {uitmProtectedState} from './uitm-enrichment-safety.js';
 import {hash} from '../server/catalogue.js';
 import {publicCourse} from '../server/courseDetails.js';
 import {legacyReference} from '../server/catalogueVisibility.js';
-const dir='docs/uitm-esyarat-2026-11-08',db=new PrismaClient(),base='http://edupath.test:8080';let vite;
+const dir='docs/uitm-esyarat-2026-11-08';
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275';let vite;
 const read=async f=>JSON.parse(await fs.readFile(dir+'/'+f,'utf8'));
 try{
  const before=await read('before.json'),m=await read('preview.json'),after=JSON.parse(JSON.stringify(await auditCatalogue(db)));
@@ -28,7 +29,7 @@ try{
  for(const r of m.campusOfferings){const rows=after.offerings.filter(o=>o.identityKey===r.identityKey);assert.equal(rows.length,1);assert.equal(rows[0].facts.campus,r.campus);assert.equal(rows[0].facts.duration,r.duration);if(r.duration)assert.equal(rows[0].provenance.duration.sourceUrl,r.durationSource.url);}
  for(const r of m.campusMapping){const rows=after.offerings.filter(o=>o.programmeId===r.programmeId);assert.ok(rows.some(o=>r.existingOfferingId?o.id===r.existingOfferingId:o.facts.campus===r.name),'Missing extracted campus '+r.code+'/'+r.name);}
  for(const r of m.mapping){const rows=after.offerings.filter(o=>o.programmeId===r.programmeId);for(const route of r.routes)assert.ok(rows.some(o=>o.requirements.some(q=>q.qualificationRoute===route&&q.scope==='PROGRAMME_SPECIFIC')),'Missing extracted route '+r.code+'/'+route);}
- const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}}),token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'40m'});
+ const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}}),token=await fixtureSession(db,user.id,fixtureKey);
  const get=async path=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(60000)});assert.equal(r.status,200,path);return r.json();};
  const endpoints=[];for(const url of ['http://localhost:5173','http://localhost:4000/api/health',base,base+'/api/health']){const r=await fetch(url);assert.equal(r.status,200);if(!url.endsWith('health')){const text=await r.text();assert.match(text,/id="root"/);assert.doesNotMatch(text,/Laravel/);}endpoints.push({url,status:r.status});}
  const courses=[];let page=1,pages=1;do{const r=await get('/api/courses?provider=UiTM&view=planning&page='+page);pages=r.pages;courses.push(...r.courses);page++;}while(page<=pages);

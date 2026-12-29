@@ -1,0 +1,308 @@
+# EduPath formal testing plan — C.1
+
+**Preparation only.** No formal cases executed. 54 cases: 36 UI workflows (2 authentication, 19 student, 15 admin), 8 Decision Tree, 3 integration, 2 cross-role journeys, 2 combined security, 1 regression gate and 2 UAT scenarios. The 218 control checkpoints below belong to the 36 UI cases; do not add them to 54 as independent tests.
+
+## Requirements and procedure
+
+- Numeric references are actual entries of the [approved inventory](../interface-implementation-inventory.md) and matching [Stage A.2 named use cases and routes](../functionality-audit/README.md). Follow the referenced route/dialog. A1–A6 refer to the [original security findings and verification matrix](../security-assessment/final-verification.md); A.2 refers to the interaction audit. Scope = [enabled student fields](../../shared/studentScope.js); V2 = [documented tree policy](../phase5f/README.txt), [roadmap contract](../../README.md), [grade scale](../../shared/academics.js) and [existing automatic ranking expectations](../../tests/node/automaticRoadmap.test.js).
+- No standalone SRS or numbered use-case register located in this workspace. These are provisional, traceable use-case references, **not SRS IDs**. Reconcile the authoritative SRS and use cases with the supervisor before claiming requirements coverage. UI/DT/etc. are new test IDs only.
+- Start on the pinned candidate, with [qualified isolation](environment-qualification.md), synthetic data and the recorded role. For each UI workflow execute its named checkpoints below, compare the displayed outcome to the expected API response and an independent read where applicable. For writes capture before/after, reload, verify scope and roll back or remove only disposable records. Check cancellation and failed submissions leave data unchanged. For visible state variants cover loading, empty and controlled failure/retry, keyboard focus, BM/EN and desktop/tablet/mobile widths. Do not contact real applicants or submit to external portals.
+- Capture sanitized observations under a private run directory keyed by build and case ID; evidence paths below are **planned**. Include timestamps, versions, route/status, redacted screenshots and DB comparisons; no tokens, identifiable data, private mockups or passwords. Record every variant separately. Never use historical passes as actual results. Mark a case passed only if all applicable checks pass. Track failed/blocked/skipped separately with reason, severity, owner and retest evidence. Keep 10 intentionally disabled and 8 unsupported groups as scope notes, not passing tests.
+- Sequence: isolated UI and data workflows, integration, journeys, regression/ML and focused security evidence review, then consented UAT after defects are triaged. Stop on unintended writes, wrong target, access violations or sensitive output. Release is separate: require explicit risk decisions and evidence on the real target.
+
+## Fixture key
+
+[Formal input factory](../../tests/fixtures/formalData.mjs) supplies disposable data, not expected outputs. Create fresh per case and never serialize returned credentials. Use [existing isolation fixtures](../../scripts/phase4g-isolation.mjs) only after inspecting their schema and source requirements.
+
+- S = synthetic owner, S2 second session, peer distinct student, A/A2 administrator and second login. Guest has fresh browser state. Disposable = otherwise empty synthetic student; add only snapshot history for guard case.
+- H = real isolated subject IDs resolved by code through academicInputs. Save baseline then mathOnly, repeat, remove all through actual CRUD, not a fabricated history insert. Check internal 75% bands in priority order: three A of four excellent, A/B/B/D good, A/B/C/D satisfactory, C/C/D/E needs improvement, empty unavailable. Missing subjects are omitted, not zero. Keep prior snapshot ID, name and grade for comparison.
+- Q = V2 15 answers, three per field; leaders get 5 per item (15), others 2 (6), explicit Computing/ICT tie. Repeat each field: COMPUTING, ICT, BUSINESS_STUDIES, ACCOUNTING, ENGINEERING. Health is not an additional enabled field. Preserve historical-only evidence separately.
+- C = approved frozen catalogue rows and offering identities, reviewed mapping and available real pathways in isolation. Select one visible offering and same-university target, including distinct campuses when available. Pass to bookmarkTargets with a valid pathway. Do not infer missing source mappings. R = save two actual generated journeys with distinct interests and record returned IDs, not hand-entered recommendations.
+- N = factory near/future Asia/Kuala_Lumpur inputs; use an isolated worker and genuine due events. Prepare completed/read/disabled/snoozed examples and more than one page via supported actions. No invented notifications.
+- M = administrator and disposable copies of one linked and one unlinked permitted entity, use supported catalogue values. Use only reviewed source material for admission operations, preserving nested alternatives. If reference fixtures lack a relationship, provenance or an unused supported university code, block that variant rather than invent data or alter scope.
+- P = nine report types from shared/reports.js, empty range, valid and inverted ranges, matching role and supported filters only. Use known synthetic roster before changes; count independently at preview time.
+- Grade strings use MATH/SCI/BI/BM/HIST. Freeze hashes and compute expected policy from documented central/support groups independently of prediction code. Do not treat an absent support group as F. Include B+ (7), C (5), D (3), adjacent lower grades and unsupported/missing mappings. Separate the subject-sensitivity comparisons from an actual change of career field or generation mode. Compare only mapped items, not arbitrary favourite titles. A policy mismatch is a research discrepancy to investigate, not evidence of actual student aptitude. No training, model changes or predictive accuracy claim.
+
+## Cases
+
+| Test ID | Use case / source | Module | Objective | Preconditions | Data | Steps | Expected | Actual | Status | Evidence ref |
+|---|---|---|---|---|---|---|---|---|---|---|
+| UI-01 | 1 | Login | Check sign-in and recovery | Guest | S/A | Submit empty and wrong passwords; toggle visibility; sign in each role with Remember Me on/off; reload | Errors generic; matching dashboard and storage; no recovery dispatch | Pending | Pending | UI-01/ |
+| UI-02 | 2 | Student registration | Check signup privacy | Guest | fresh and duplicate S | Try mismatch, missing consent and admin role; register valid student twice then sign in | Student only; no extra account; same generic 202 for accepted and duplicate | Pending | Pending | UI-02/ |
+| UI-03 | 3 | Student dashboard | Check personalized guidance | S | empty then active | Compare progress before and after H/Q; navigate all shortcuts and sign out | Only own saved milestones; correct links and sign-out | Pending | Pending | UI-03/ |
+| UI-04 | 4 | My Roadmap | Inspect journey and saving | S | H/Q/C | Generate assessment and custom journeys; inspect all stages, details, alternatives and PDF; save twice | Valid scoped ranked items only, at most three per supported group; no duplicate snapshot | Pending | Pending | UI-04/ |
+| UI-05 | 5 | My Profile | Maintain private profile | S | peer and image | Cancel edit; save phone; change email with proof; upload, replace and detach raster | Only confirmed changes persist; protected avatar follows current reference | Pending | Pending | UI-05/ |
+| UI-06 | 6 | Academic Results | Maintain grades and standing | S | H | Add and edit supported grades; try duplicate and invalid subjects; cancel then confirm deletion | Current rows match valid saves only; no invented marks; internal bands per H | Pending | Pending | UI-06/ |
+| UI-07 | 7 | Career Assessment | Complete assessment | S | Q | Answer partly, go back, reload, try incomplete submit, finish all 15 | Draft resumes; incomplete rejected; one completed attempt | Pending | Pending | UI-07/ |
+| UI-08 | 8 | Universities overview | Browse approved providers | S | C | Switch each university; toggle heart; open official links and listing | Correct provider, domain, favourite and catalogue context | Pending | Pending | UI-08/ |
+| UI-09 | 9 | Recommendation History | Recover original recommendations | S | R | Check empty state then search, sort and select older save after changing grades; open PDF | Dates, groups, offering IDs and PDF match original save | Pending | Pending | UI-09/ |
+| UI-10 | 10 | My Favorites | Persist favourite targets | S | C and peer | Star university, offering and pathway twice; refresh; open and remove; compare peer | Unique owned references, correct details, no loss of roadmap history | Pending | Pending | UI-10/ |
+| UI-11 | 11 | My Reminders | Manage reminder lifecycle | S | N | Activate template; edit, snooze, complete, disable and delete separate tasks; resolve system condition | Statuses and list filters agree with saved Malaysia times; no duplicate system task | Pending | Pending | UI-11/ |
+| UI-12 | 12 | Student Settings | Update student settings | S | S2 | Reject invalid current password; save valid change; switch language and notification options | Replacement session persists; old login rejected; preferences and header synchronize | Pending | Pending | UI-12/ |
+| UI-13 | 13 | Compare Pathways | Compare pathways | S | two supported options | Choose two distinct options; switch one and compare again; return | Updated strengths, weaknesses, challenges and alignment; no scores or automatic winner | Pending | Pending | UI-13/ |
+| UI-14 | 14 | Programme details & requirements | Check admission evidence | S | C | Select one offering then switch recorded routes, expand evidence, inspect links and return | General and specific conditions separated; unsupported evidence labelled; campus retained | Pending | Pending | UI-14/ |
+| UI-15 | 15 | Programme listing | Find offerings | S | C | Change provider, level and field; search, clear, page and open a long title | Correct visible subset and offering ID; no hidden entries | Pending | Pending | UI-15/ |
+| UI-16 | 16 | Assessment result | Interpret actual scores | S | Q | Inspect result and tie; switch language and explicitly choose leader for roadmap | Totals match answer sums; no forced tie winner | Pending | Pending | UI-16/ |
+| UI-17 | 17 | Assessment history | Read older attempt | S | Q two attempts | Sort, search, select older attempt, reset and inspect latest | Selected scores preserved without changing active latest assessment | Pending | Pending | UI-17/ |
+| UI-18 | 18 | Academic Result History | Protect immutable history | S | H and peer | Check empty; create versions including empty; load next cursor, retry error and inspect earlier record | Newest first with stable tie-break, no duplicates; earlier version unchanged; no peer access | Pending | Pending | UI-18/ |
+| UI-19 | 19 | Add/Edit Reminder | Validate reminder dialog | S | N | Try invalid schedule and cancel; add then edit a future task | Validation and cancel cause no write; single saved task updated | Pending | Pending | UI-19/ |
+| UI-20 | 20 | Notifications | Check active notifications | S | N two tabs | Trigger due event; inspect bell and toast; read, mark all, follow and dismiss | One delivery; reading alone retains active task; unread count synchronized | Pending | Pending | UI-20/ |
+| UI-21 | 21 | Notification history | Inspect historical events | S | N completed rows | Search and filter by date/category, sort, page, open linked task, dismiss | Only genuine historical events and matching statuses; task preserved | Pending | Pending | UI-21/ |
+| UI-22 | 22 | Admin dashboard | Inspect overview | A | S denied | Compare cards, chart and recent entries to DB counts; follow shortcuts, change language and log out | Matching aggregates and role-only access | Pending | Pending | UI-22/ |
+| UI-23 | 23 | Manage Students | Manage student accounts | A | disposable S and H | Search, sort, add and view; cancel deletion, try snapshot-only deletion, delete empty fixture | 409 and history retained for protected account; empty deletion succeeds | Pending | Pending | UI-23/ |
+| UI-24 | 24 | Manage Subject Packages | Find and protect packages | A | M packages | Filter, sort, page, view; cancel, confirm disposable deletion; try linked deletion | Only unreferenced synthetic package removed | Pending | Pending | UI-24/ |
+| UI-25 | 25 | Manage Education Pathways | Check route safeguards | A | M pathways | Search, filter, view and delete disposable vs linked route | Referenced routes protected; original codes intact | Pending | Pending | UI-25/ |
+| UI-26 | 26 | Manage Programmes | Manage programme directory | A | M/C | Search by university and level; sort, page and select two campuses; test deletion guard | Offerings remain distinct; linked programme protected | Pending | Pending | UI-26/ |
+| UI-27 | 27 | Manage Universities | Manage university directory | A | C | Filter location, sort counts, view selected provider, cancel and attempt linked removal | Four scoped providers; matching counts and protected references | Pending | Pending | UI-27/ |
+| UI-28 | 28 | Generate Reports and Report Results | Generate and export reports | A | P | Run supported filters per type; reset, empty range, preview, back, export PDF/CSV; test expired key | Totals match independent query; same filters and owner; stale preview refused | Pending | Pending | UI-28/ |
+| UI-29 | 29 | Admin Settings | Maintain admin account | A | A2 | Inspect read-only values; try invalid password then valid rotation; reload, change language | Authenticated identity unchanged, old session rejected, new one valid | Pending | Pending | UI-29/ |
+| UI-30 | 30 | Edit Student | Validate student edits | A | disposable S | Try malformed fields, cancel, then change name; attempt email update with and without admin proof | Only authorized validated fields persist | Pending | Pending | UI-30/ |
+| UI-31 | 31 | Add/Edit Subject Package | Maintain subject membership | A | M packages | Add unique package; add duplicate then remove subject; edit and save | Unique supported subjects; invalid inputs rejected | Pending | Pending | UI-31/ |
+| UI-32 | 32 | Add/Edit Education Pathway | Maintain route identity | A | M pathways | Create disposable route with required fields; edit description; try protected code change | Only allowed edits persist | Pending | Pending | UI-32/ |
+| UI-33 | 33 | Programme information | Maintain programme identity | A | M/C | Validate relationships, edit synthetic record, compare campus rows; inspect sourced workflow | No cross-campus overwrite, internal code and links preserved | Pending | Pending | UI-33/ |
+| UI-34 | 34 | Programme admission requirements | Maintain requirement routes | A | M/C evidence | Follow offering link; filter, view, validate nested alternatives, edit and confirm deletion only in disposable copy | Route, provenance, verification and AND/OR semantics preserved; invalid or linked changes rejected | Pending | Pending | UI-34/ |
+| UI-35 | 35 | University information | Check supported provider fields | A | M university | Try missing fields and occupied code; edit disposable copy and return | No fifth scoped university; saved legal changes only | Pending | Pending | UI-35/ |
+| UI-36 | 36 | General university requirements | Keep general rules separate | A | M university | Read list, cancel then save changes to copied text; follow manager link | Correct university context; no general rule misclassified as programme-specific | Pending | Pending | UI-36/ |
+| DT-01 | 4; V2 | Classification | Check independent tier oracle | S | H/C reviewed profile | Map central/support codes; calculate means manually; compare recorded label and model version | Strong when central ≥7 and support absent or ≥5; priority if central <5 or present support <3; else developing. Investigate deviations, never train to fit | Pending | Pending | DT-01/ |
+| DT-02 | 4,7; scope | Five fields | Verify interest coverage | S | Q/C | Run custom and assessment for each Q field; compare eligible reference set and trace | Correct field in each mode; only reviewed references; no assumed fixed count | Pending | Pending | DT-02/ |
+| DT-03 | 4; V2 | Grade sensitivity | Isolate mathematics effect | S | H/C | Hold mode and catalogue fixed; compare AACCB then EACCB and revert | Mapped CS110 mathematics tier changes where supported; no blanket rejection; restored inputs reproduce original | Pending | Pending | DT-03/ |
+| DT-04 | 4; V2 | Subject specificity | Distinguish mappings | S | H/C | Compare AECCB and EACCB with same field and comparable mapped candidates | EE112 follows Science, CS110 Mathematics, EM110 uses both where mapped; unsupported mappings abstain | Pending | Pending | DT-04/ |
+| DT-05 | 4; V2 | Missing grades | Verify abstention | S | H | Repeat with incomplete then empty grades; inspect trace | No inferred missing grades; affected mapping abstains; empty reference-only with no invocation | Pending | Pending | DT-05/ |
+| DT-06 | 4; scope | Unsupported input | Reject unsupported field | S | Q | Supply unlisted field to current exploration schema; compare saved rows | Validation rejection, no generated save or silent substitution | Pending | Pending | DT-06/ |
+| DT-07 | 4,14; V2 | Evidence integrity | Check eligibility boundary | S | C | Join displayed items to frozen source and offering IDs; inject mismatched fingerprint only in in-memory fixture | No unverified predictions or campus transfer; tiers are not eligibility or probability | Pending | Pending | DT-07/ |
+| DT-08 | 4,9,13; V2 | Consistency | Check repeatability and isolation | S | R | Generate identical requests twice, compare ordered IDs and labels excluding times, switch comparison and read earlier save | Deterministic results with fixed bundle; saved payload unchanged | Pending | Pending | DT-08/ |
+| INT-01 | 6,18; A6 | Atomic snapshot | Exercise rollback and concurrency | S | H | Force failed snapshot insert in disposable harness; race two valid saves on independent connections | Failed change leaves neither write; successful states coherent; no duplicate consecutive snapshots | Pending | Pending | INT-01/ |
+| INT-02 | 11,20,21; A.2 concurrent refresh | Scheduler | Confirm idempotent delivery | S | N | Close clients before due time, run worker, open two tabs and refresh concurrently; snooze and redeliver | One current notification per task; no lost state; record unexpected conflicts separately | Pending | Pending | INT-02/ |
+| INT-03 | 9,10,23; A2 | Ownership | Verify API and persistence boundaries | S | peer; R | Try peer IDs for snapshots, favourites and saved reports; restart isolated API and reread owner data | No cross-owner data; committed records survive restart | Pending | Pending | INT-03/ |
+| E2E-01 | 2–10,16,18 | Student journey | Connect modules end to end | Guest | C | Register, sign in, save grades, submit Q, save and favourite roadmap, reload and export | Single identity throughout; stored references and downloaded contents match | Pending | Pending | E2E-01/ |
+| E2E-02 | 22–28,33–36 | Administrator journey | Check management propagation | A | M/P | Edit disposable programme through authorised route; inspect corresponding offering, report and student scope | Only permitted records change; no unapproved offering becomes public | Pending | Pending | E2E-02/ |
+| SEC-01 | 1,5,12,29; A1/A2/A5 | Auth integration | Combine rate and revocation controls | S/S2 and A | Role fixture | Review B.5; check cooldown, rotate credentials, revert email, cycle account status and compare two devices after logout/restart | 429 recovery works; revoked or stale sessions never regain access; independent session survives ordinary logout | Pending | Pending | SEC-01/ |
+| SEC-02 | 5,23,28; A3/A4/A6 | Privacy boundary | Review deployment-dependent risks | Isolated staging | synthetic media | Inspect actual proxy HTTPS, origin allowlist, private headers, upload rejection and export field allowlists | No raw photo URLs or secrets; fail closed. Block if approved staging target unavailable | Pending | Pending | SEC-02/ |
+| REG-01 | 1–36; audit | Release regression | Detect regressions beyond workflow cases | Qualified pinned runner | Role fixture | Run approved suites in isolation; compare failures and skips with baseline and integrity receipts | No unexplained failure, hidden skips, accidental writes or evidence drift | Pending | Pending | REG-01/ |
+| UAT-01 | 1–21; audit | Student acceptance | Assess task comprehension | Consenting participants | S | Observe independent journey, ask users to explain recommendation limits, record obstacles and decision | Participant can distinguish guidance from official admission; capture explicit acceptance or concerns | Pending | Pending | UAT-01/ |
+| UAT-02 | 22–36; audit | Admin acceptance | Assess safe administration | Authorized reviewer | A/M | Observe filter, protected deletion and report interpretation without coaching | Reviewer recognizes guard and correct report scope; record explicit sign-off or concerns | Pending | Pending | UAT-02/ |
+
+## UI checkpoints by case
+
+Derived from the applicable A.2 controls. Check current security contracts even where historical messaging differs. For the notification concurrency check use independent database connections; a shared rollback connection is not equivalent.
+
+| Parent | Control / action | Expected checkpoint |
+|---|---|---|
+| UI-01 | Empty submit | Reject missing credentials |
+| UI-01 | Show password | Reveal password |
+| UI-01 | Forgot password | Explain recovery |
+| UI-01 | Registration link | Open registration |
+| UI-01 | Login / redirect | Match authenticated role |
+| UI-01 | Remember Me | Keep browser login on refresh |
+| UI-01 | Invalid password feedback | Show rejection |
+| UI-02 | Back to login | Return to login |
+| UI-02 | Name, email, password and confirmation | Reject mismatch |
+| UI-02 | Terms checkbox and Register | Create student after acceptance |
+| UI-02 | Terms and privacy notice buttons | Show notices |
+| UI-02 | Password eyes / duplicate email | Toggle both; identical public 202 for new and duplicate, only one account |
+| UI-03 | Sidebar destinations | Navigate to all ten student routes |
+| UI-03 | Account menu / logout | Return to login |
+| UI-03 | Account shortcuts | Open profile and settings |
+| UI-03 | Desktop rail | Collapse and reopen |
+| UI-03 | Dashboard links: explore, academics, assessment and reminders | Reach each target |
+| UI-03 | Progress and next-step links | Use correct action per state |
+| UI-03 | Activity expand / collapse | Show older activity |
+| UI-03 | Existing interest shortcut | Open matching attempt |
+| UI-03 | Skip link / mobile overlay | Focus main or close drawer |
+| UI-04 | Assessment generation | Use saved results and assessment |
+| UI-04 | Journey and Why bar | Show full plan |
+| UI-04 | Form 4/5 details and Escape | Open and close package |
+| UI-04 | Save to Favorites dialog | Persist selected target |
+| UI-04 | Download PDF | Export saved plan |
+| UI-04 | Compare and return | Keep saved selection |
+| UI-04 | Change Interest and Explore | Switch field |
+| UI-04 | Standalone save / saved link | Persist or reopen directly |
+| UI-04 | Custom generation, alternatives, Next Options, course details | Open correct contextual choices |
+| UI-04 | Missing prerequisites / retry | Provide recovery |
+| UI-05 | Edit and cancel | Discard draft |
+| UI-05 | Email validation | Reject malformed input |
+| UI-05 | Name and phone save | Keep changes |
+| UI-05 | Photo validation and upload | Reject text and store image |
+| UI-05 | Avatar reload | Restore saved photo |
+| UI-05 | Other personal fields | Validate and persist individually |
+| UI-05 | BM / EN | Switch labels |
+| UI-06 | Add subject / select grade / submit | Create current result |
+| UI-06 | Edit and reset | Discard draft |
+| UI-06 | Save grades | Update current state |
+| UI-06 | Delete cancel / confirm | Keep then remove |
+| UI-06 | Results and History tabs | Change view only |
+| UI-06 | Custom subject / duplicate validation | Accept only valid additions |
+| UI-06 | Standing / next-step link | Reflect grade and open roadmap |
+| UI-07 | Start and answer | Record selected choices |
+| UI-07 | Next, Previous and resume | Restore draft |
+| UI-07 | Review and submit | Finish questionnaire |
+| UI-07 | Language | Translate question controls |
+| UI-07 | Unanswered question / review edit | Reject incomplete submission and revise |
+| UI-08 | University switcher / overview | Display selected provider |
+| UI-08 | Heart | Update favorite |
+| UI-08 | Official websites | Reach university |
+| UI-08 | Programmes tab | Open courses |
+| UI-09 | Empty history | Explain no saved plans |
+| UI-09 | Select record | Bind detail to saved ID |
+| UI-09 | Search | Filter by interest |
+| UI-09 | Sort ascending | Oldest first |
+| UI-09 | BM download | Export selected report |
+| UI-09 | View Roadmap | Open saved plan |
+| UI-10 | Category tabs | Separate three types |
+| UI-10 | Search / clear | Hide nonmatches and restore |
+| UI-10 | Name sort and clear search | Restore and alphabetize |
+| UI-10 | View Details links | Open saved item |
+| UI-10 | Star toggles | Unsave then save |
+| UI-10 | Remove and refresh | Persist removal |
+| UI-10 | Ownership and duplicate checks | Reject invalid targets and isolate users |
+| UI-11 | Agenda search | Filter tasks, including no matches |
+| UI-11 | Completed filter / status reset | Show finished tasks then return |
+| UI-11 | Sort by name | Order titles |
+| UI-11 | Template and complete | Populate and complete task |
+| UI-11 | Edit schedule | Update due state |
+| UI-11 | Snooze | Defer due task |
+| UI-11 | Disable / enable | Switch state |
+| UI-11 | Delete and confirm | Remove task |
+| UI-11 | Reload and timed redelivery | Retain changes and notify again |
+| UI-12 | Password eye | Show current password |
+| UI-12 | Mismatch / incorrect old password | Block update |
+| UI-12 | Update password | Authenticate with replacement |
+| UI-12 | Language and header switch | Persist preference |
+| UI-12 | Reminder switch | Pause and resume delivery |
+| UI-12 | Popup switch | Suppress only toasts |
+| UI-13 | Compare tab | Load comparison |
+| UI-13 | Two selectors and Compare | Update both columns |
+| UI-13 | Pathway heart | Store association |
+| UI-13 | Return to roadmap | Preserve saved selection |
+| UI-13 | Assessment shortcut / retry | Open assessment or reload |
+| UI-14 | Offering detail | Preserve selected campus |
+| UI-14 | STPM tab | Show matching evidence |
+| UI-14 | Matriculation tab | Filter by route |
+| UI-14 | Foundation tab | Filter by route |
+| UI-14 | Diploma tab | Filter by route |
+| UI-14 | Back | Return to grid |
+| UI-14 | Bookmark | Reflect current offering |
+| UI-14 | Source, application and expandable evidence | Reach correct documents |
+| UI-15 | Provider switch | Change university scope |
+| UI-15 | Programme search and clear | Filter names |
+| UI-15 | Field and level filters | Restrict results |
+| UI-15 | Next page | Advance grid |
+| UI-15 | Details action | Open correct record |
+| UI-15 | Heart | Synchronize with details |
+| UI-16 | Scores and language | Show submitted result |
+| UI-16 | History navigation | Open attempt list |
+| UI-16 | Retake | Restart |
+| UI-16 | View roadmap | Enter planning |
+| UI-16 | Custom and alternate mode links | Use correct planning mode |
+| UI-17 | Select attempt | Use historical scores |
+| UI-17 | Tie display | Preserve equal leaders |
+| UI-17 | Oldest sort | Update selected item |
+| UI-17 | Interest search | Narrow records |
+| UI-17 | No matches / latest shortcut | Restore list |
+| UI-18 | No snapshots | Truthful empty state |
+| UI-18 | Select snapshots | Show immutable grades |
+| UI-18 | Empty version | Represent final deletion |
+| UI-18 | Load more | Fetch next cursor |
+| UI-18 | Load failure and retry | Recover without writing |
+| UI-19 | Title, description and category | Populate custom task |
+| UI-19 | Date, time and Save | Schedule in local time |
+| UI-19 | Cancel | Dismiss dialog |
+| UI-19 | Invalid time / server error | Keep draft and explain |
+| UI-20 | Bell and Escape | Open without redirect and close |
+| UI-20 | Bell mark read | Keep actionable row |
+| UI-20 | Bell delete | Dismiss notification |
+| UI-20 | View all | Reach inbox |
+| UI-20 | Select and mark read | Show status |
+| UI-20 | Mark all | Clear unread |
+| UI-20 | Open reminder | Select linked task |
+| UI-20 | Toast preference | Deliver new alert |
+| UI-20 | Toast close / follow / cross-tab dedup | Dismiss independently or navigate |
+| UI-20 | Inbox filters / detail delete / bell open and read all | Act on correct subset |
+| UI-20 | Concurrent unread refresh | Return current unread count |
+| UI-21 | Next page | Display remaining records |
+| UI-21 | Search and linked task | Find and open completed item |
+| UI-21 | Date and category filters | Restrict events |
+| UI-21 | Oldest first | Reverse timeline |
+| UI-21 | Previous page / record dismissal | Return or dismiss where offered |
+| UI-22 | Role gate | Admin only |
+| UI-22 | Overview, bars and recent activity | Reflect database |
+| UI-22 | More analytics | Reveal expanded chart |
+| UI-22 | Four shortcuts | Navigate to management |
+| UI-22 | Mobile drawer / Escape | Open then close |
+| UI-22 | BM / EN | Translate dashboard |
+| UI-22 | Admin account menu, logout, rail, chart tooltips | Expose account and chart details |
+| UI-23 | Search / page | Filter synthetic accounts |
+| UI-23 | Assessment filter | Separate completion states |
+| UI-23 | Sort name | Reorder roster |
+| UI-23 | Add student | Save user |
+| UI-23 | View and Escape | Inspect record |
+| UI-23 | Delete cancel / confirm | Keep then remove empty account |
+| UI-23 | Snapshot guard | Reject linked deletion |
+| UI-24 | Package search and pagination | Find exact package |
+| UI-24 | Field and status | Narrow packages |
+| UI-24 | Sort | Order by name |
+| UI-24 | View / cancel | Read saved subjects |
+| UI-24 | Delete / cancel | Keep or remove synthetic row |
+| UI-24 | Protection fixture | Block referenced packages |
+| UI-25 | Search / page | Locate route by code |
+| UI-25 | Type and status filters | Narrow routes |
+| UI-25 | Sort | Order by name |
+| UI-25 | View / close | Inspect saved data |
+| UI-25 | Cancel and confirm delete | Remove only disposable row |
+| UI-25 | Linked deletion | Reject referenced route |
+| UI-26 | Search and pagination | Find programme |
+| UI-26 | University filter | Limit provider |
+| UI-26 | Level, page size and recent sort | Reshape results |
+| UI-26 | View and campus selection | Preserve offering identity |
+| UI-26 | Delete cancel / confirm | Remove test programme only |
+| UI-26 | Linked deletion | Protect offering and history |
+| UI-26 | Other status / field filters | Combine filters |
+| UI-27 | List and location search | Show four providers |
+| UI-27 | Status, count sort and page size | Filter and order rows |
+| UI-27 | View / edit / back | Open identity panel |
+| UI-27 | Delete / Escape | Cancel without writing |
+| UI-27 | Referenced university delete | Reject linked removal |
+| UI-28 | Report access | Require admin |
+| UI-28 | Date validation and reset | Block inverted interval |
+| UI-28 | Generate empty range | Show zero |
+| UI-28 | Type and university | Scope totals |
+| UI-28 | Preview and Back | Return to same result |
+| UI-28 | PDF | Download preview |
+| UI-28 | CSV | Download tabular output |
+| UI-28 | Saved report View / PDF | Reopen from list |
+| UI-28 | Delete record | Remove report only |
+| UI-28 | BM / EN | Change result language |
+| UI-28 | Other report types, status, description, pagination and expired preview | Respect all filters and expiry |
+| UI-29 | Sidebar / identity | Show signed-in admin |
+| UI-29 | Password eye | Reveal and hide |
+| UI-29 | Mismatch / length / incorrect current | Reject invalid change |
+| UI-29 | Change and reload | Replace credentials |
+| UI-29 | Language | Persist locally |
+| UI-29 | Student navigation guard | Deny settings |
+| UI-30 | Edit name and save | Retain changed name |
+| UI-30 | Other fields, invalid values and cancel | Preserve valid record |
+| UI-31 | Add and validate | Require subject |
+| UI-31 | Edit / add subject | Retain name and subject |
+| UI-31 | Remove subject / duplicate subject | Maintain unique list |
+| UI-32 | Add / validation | Require name |
+| UI-32 | Edit and save | Keep details |
+| UI-33 | Add / required fields | Require valid identity |
+| UI-33 | University, pathway and status | Accept existing links |
+| UI-33 | Edit / save / back | Persist changed name |
+| UI-33 | Open sourced editor | Use catalogue workflow |
+| UI-33 | Sourced edits, approval, imports and visibility changes | Keep official data intact |
+| UI-34 | Programme tab, campus and STPM | Keep offering and route |
+| UI-34 | Manager search, university and qualification | Find requirement set |
+| UI-34 | Sort and pagination | Change result order or page |
+| UI-34 | View / close | Inspect evidence |
+| UI-34 | Add / nested conditions | Persist rules |
+| UI-34 | Edit | Update test rule |
+| UI-34 | Validation and authorization | Reject bad source, grade and duplicates |
+| UI-34 | Delete cancel / confirm | Remove only test evidence |
+| UI-34 | Bulk import, approval, exception combinations | Protect reviewed content |
+| UI-35 | Add / back | Show supported codes |
+| UI-35 | University API validation | Reject bad website and student writes |
+| UI-35 | Edit and save in browser | Persist provider details |
+| UI-36 | General tab and manager link | Scope by university |
+| UI-36 | General list API | Validate, save, clear |
+| UI-36 | UI add, change, remove, confirm and save | Maintain text rows |

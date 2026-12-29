@@ -1,15 +1,16 @@
 // Real Prisma + Express + browser CRUD inside one rolled-back transaction.
 import 'dotenv/config';
 import assert from 'node:assert/strict';
-import {PrismaClient,Prisma} from '@prisma/client';
+import {Prisma} from '@prisma/client';
 import {createHash,randomUUID} from 'node:crypto';
 import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {createApp} from '../server/index.js';
-const db=new PrismaClient(),secret=randomUUID(),rollback=new Error('ROLLBACK'),dir='docs/admin-requirements-2026-11-22';
+const {db} = await fixtureDatabase();
+const secret=randomUUID(),rollback=new Error('ROLLBACK'),dir='docs/admin-requirements-2026-11-22';
 let browser,server,checks=0;const browserChecks=[];
-async function fingerprint(){const h=createHash('sha256');for(const m of Prisma.dmmf.datamodel.models)h.update(JSON.stringify(await db[m.name[0].toLowerCase()+m.name.slice(1)].findMany({orderBy:{id:'asc'}})));return h.digest('hex');}
+async function fingerprint(){const h=createHash('sha256');for(const m of Prisma.dmmf.datamodel.models)h.update(JSON.stringify(await db[m.name[0].toLowerCase()+m.name.slice(1)].findMany({orderBy:{[m.fields.find(field => field.isId).name]:'asc'}})));return h.digest('hex');}
 try{
  const identity=await db.$queryRaw`SELECT @@datadir AS directory`;assert.match(identity[0].directory,/laragon/i);
  const before=await fingerprint();await fs.mkdir(dir+'/ui',{recursive:true});
@@ -17,7 +18,7 @@ try{
   const client=new Proxy(tx,{get(target,key){if(key==='$transaction')return fn=>typeof fn==='function'?fn(client):Promise.all(fn);const v=target[key];return typeof v==='function'?v.bind(target):v;}});
   const admin=await tx.user.create({data:{name:'Requirement Test Admin',email:randomUUID()+'@example.invalid',password:'unused',role:'ADMIN'}}),student=await tx.user.create({data:{name:'Requirement Test Student',email:randomUUID()+'@example.invalid',password:'unused'}});
   const subjects=await tx.subject.findMany({where:{code:{in:['MATH','SCI','CS','BM']}}});await tx.academicResult.createMany({data:subjects.map(s=>({userId:student.id,subjectId:s.id,grade:'A'}))});
-  const adminToken=jwt.sign({sub:admin.id},secret),studentToken=jwt.sign({sub:student.id},secret);
+  const adminToken=await fixtureSession(tx,admin.id,secret),studentToken=await fixtureSession(tx,student.id,secret);
   server=createApp(client,{jwtSecret:secret}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port+'/api';
   async function req(path,{auth=adminToken,method='GET',body,status=200}={}){const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},body:body?JSON.stringify(body):undefined});assert.equal(r.status,status,path+' '+method+' '+await r.clone().text().then(t=>r.status===status?'':t.slice(0,300)));checks++;return r.json();}
   await req('/admin/requirement-options',{auth:null,status:401});await req('/admin/requirement-options',{auth:studentToken,status:403});
@@ -61,7 +62,7 @@ try{
    const {chromium}=await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('Browser runtime:',e.message);});
    await page.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},adminToken);
    await page.route('**/api/**',async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:base+u.pathname.slice(4)+u.search});await route.fulfill({response});});
-   await page.goto('http://localhost:5173/admin/entry-requirements');await page.getByRole('heading',{name:'Manage Entry Requirements',exact:true}).waitFor();
+   await page.goto('http://127.0.0.1:5275/admin/entry-requirements');await page.getByRole('heading',{name:'Manage Entry Requirements',exact:true}).waitFor();
    await page.getByLabel('Search programme or code',{exact:true}).fill(p.officialCode||p.name);await page.locator('.requirement-programme').first().waitFor();
    await page.locator('.requirement-programme').filter({hasText:p.name}).first().locator(':scope > summary').click();
    const row=page.locator(`[data-requirement-row="${saved.id}"]`);await row.getByRole('button',{name:'View',exact:true}).click();await page.locator('dialog .requirements-full > summary').click();assert.ok((await page.locator('dialog').innerText()).includes('A-'));await page.getByRole('button',{name:'Close requirements',exact:true}).click();

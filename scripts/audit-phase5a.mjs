@@ -1,6 +1,6 @@
 // Read-only audit: catalogue queries + synthetic grade inputs. Never writes SQL.
 import 'dotenv/config';
-import { PrismaClient, Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { offeringInclude } from '../server/catalogue.js';
 import { programmeCompleteness } from '../shared/catalogueCompleteness.js';
@@ -11,10 +11,10 @@ import { publicCourse } from '../server/courseDetails.js';
 import { recommendationFacts } from '../server/reportData.js';
 import { readIsolation, connectIsolation } from './phase4g-isolation.mjs';
 import { randomBytes } from 'node:crypto';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 const output = 'docs/phase5a'; mkdirSync(output, { recursive: true });
 const report = { scope: 'READ_ONLY_DATABASE_AUDIT_WITH_SYNTHETIC_GRADE_INFERENCE', sqlWrites: 0, endpoints: [], catalogue: {} };
-const db = new PrismaClient();
+const {db} = await fixtureDatabase(process.env.EDUPATH_AUDIT_DEMO_ENV);
 try {
   report.flags = Object.fromEntries(['COURSE_RECOMMENDATION_PREVIEW_ENABLED','COURSE_RECOMMENDATION_ML_EXPERIMENT_ENABLED','COURSE_RECOMMENDATION_MODEL'].map(k => [k, process.env[k] || 'UNSET']));
   for (const url of ['http://localhost:5173','http://localhost:4000/api/health','http://edupath.test:8080','http://edupath.test:8080/api/health']) {
@@ -25,8 +25,9 @@ try {
   for (const model of Prisma.dmmf.datamodel.models) {
     const delegate = model.name[0].toLowerCase() + model.name.slice(1);
     // Select the mapped columns with a contradictory predicate: no personal rows.
-    const id = model.fields.find(f => f.isId).type === 'String' ? '' : 0;
-    await db[delegate].findFirst({ where: { id: { equals: id, not: id } } });
+    const key = model.fields.find(f => f.isId);
+    const id = key.type === 'String' ? '' : 0;
+    await db[delegate].findFirst({ where: { [key.name]: { equals: id, not: id } } });
     report.schemaChecks.push(model.name);
   }
   const rows = await db.programmeOffering.findMany({include:offeringInclude});
@@ -83,7 +84,7 @@ try {
         };
       });
       for(const role of ['STUDENT','ADMIN']){
-        const owner=config.accounts.find(a=>a.role===role),token=jwt.sign({sub:owner.id},secret);
+        const owner=config.accounts.find(a=>a.role===role),token=await fixtureSession(isolated,owner.id,secret);
         const paths=role==='STUDENT'?['/student/dashboard','/student/profile','/student/academic-results','/student/assessments','/student/roadmaps/current','/student/recommendations','/student/favorites','/universities','/catalogue','/admin/dashboard']:['/admin/dashboard','/admin/students?search=demo','/admin/programmes?search=computer','/admin/catalogue/offerings','/admin/requirement-options','/admin/requirement-programmes','/admin/reports','/admin/subject-packages','/admin/pathways','/admin/universities'];
         for(const path of paths){const response=await fetch(`http://127.0.0.1:${server.address().port}/api${path}`,{headers:{Authorization:`Bearer ${token}`}});const body=await response.json();report.isolatedReadOnlyApi.push({role,path,status:response.status,...(path==='/admin/dashboard'?{reportedAssessments:body.metrics?.assessments,currentCompletedAttempts:await isolated.assessmentAttempt.count({where:{completedAt:{not:null}}})}:{})});}
       }

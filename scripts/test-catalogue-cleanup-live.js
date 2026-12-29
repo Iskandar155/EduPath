@@ -2,18 +2,18 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {protectedState} from './catalogue-audit-lib.js';
 import {verifiedOptions} from '../server/catalogue.js';
-const db=new PrismaClient(),base='http://edupath.test:8080';
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275';
 try{
   const original=JSON.parse(await fs.readFile('docs/catalogue-cleanup/before-audit.json','utf8'));
   const before=await protectedState(db);assert.deepEqual(before,original.protectedState);
   const old=await db.degreeProgramme.findUnique({where:{id:22}}),keep=await db.degreeProgramme.findUnique({where:{id:326}});
   assert.equal(old.status,'INACTIVE');assert.equal(old.catalogueMetadata.catalogueReview.retainedProgrammeId,326);assert.equal(keep.status,'ACTIVE');assert.equal(keep.officialCode,'UB6526001');
   const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);
-  const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'5m'});
+  const token=await fixtureSession(db,user.id,fixtureKey);
   const get=(url,authenticated=false)=>fetch(url,{signal:AbortSignal.timeout(12000),headers:authenticated?{Authorization:'Bearer '+token}:{}});
   const urls=[];
   for(const url of ['http://localhost:5173','http://localhost:4000/api/health',base,base+'/api/health']){

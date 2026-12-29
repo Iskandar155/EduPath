@@ -4,19 +4,19 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {PrismaClient} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {ACTIVE_STUDENT_FIELDS,REVIEWED_PROGRAMME_SCOPE,programmeSubfield} from '../shared/studentScope.js';
 import {generateRoadmaps} from '../server/roadmapEngine.js';
 import {predictAcademicDirection} from '../server/academicTree.js';
 import {roadmapAssessment} from '../server/roadmapAssessment.js';
-const db=new PrismaClient(),base=process.env.EDUPATH_TEST_URL||'http://edupath.test:8080',dir='docs/engineering-scope/live',checks=[],errors=[];
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275',dir='docs/engineering-scope/live',checks=[],errors=[];
 let browser;
 async function fingerprint(){const h=createHash('sha256');for(const model of ['user','studentProfile','academicResult','careerAnswer','assessmentAttempt','university','degreeProgramme','programmeOffering','programmeEntryRequirement','recommendation','favorite','subjectPackage','educationPathway'])h.update(JSON.stringify(await db[model].findMany({orderBy:{id:'asc'}})));return h.digest('hex');}
 try{
  await mkdir(dir,{recursive:true});const before=await fingerprint();
  const student=await db.user.findFirstOrThrow({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}}),admin=await db.user.findFirstOrThrow({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}});
- const token=jwt.sign({sub:student.id},process.env.JWT_SECRET,{expiresIn:'30m'}),adminToken=jwt.sign({sub:admin.id},process.env.JWT_SECRET,{expiresIn:'30m'});
+ const token=await fixtureSession(db,student.id,fixtureKey),adminToken=await fixtureSession(db,admin.id,fixtureKey);
  async function api(path,body,auth=token,status=200){const r=await fetch(base+'/api'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});assert.equal(r.status,status,path);return r.json();}
  const programmes=await db.degreeProgramme.findMany({include:{provider:true,university:true},orderBy:{id:'asc'}});
  const mapped=programmes.filter(p=>programmeSubfield(p));assert.equal(mapped.length,REVIEWED_PROGRAMME_SCOPE.length,'Reviewed mappings drifted: review identities before extending scope.');

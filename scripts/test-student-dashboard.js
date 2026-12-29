@@ -5,12 +5,12 @@ import assert from 'node:assert/strict';
 import {createHash,randomUUID} from 'node:crypto';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {createApp} from '../server/index.js';
 import {V2_VERSION as ASSESSMENT_VERSION,V2_QUESTIONS} from '../shared/assessmentV2.js';
 import {scoreVersion} from '../server/assessmentVersions.js';
-const db=new PrismaClient(),dir='tmp/student-dashboard',secret=randomUUID()+randomUUID(),rollback=new Error('ROLLBACK_DASHBOARD_TEST'),checks=[];
+const {db} = await fixtureDatabase();
+const dir='tmp/student-dashboard',secret=randomUUID()+randomUUID(),rollback=new Error('ROLLBACK_DASHBOARD_TEST'),checks=[];
 let server,browser;
 async function fingerprint(){const h=createHash('sha256');for(const model of ['user','studentProfile','academicResult','careerAnswer','assessmentAttempt','recommendation','favorite'])h.update(JSON.stringify(await db[model].findMany({orderBy:{id:'asc'}})));h.update(await readFile('public/images/edupath-logo.jpg'));return h.digest('hex');}
 try{
@@ -18,7 +18,7 @@ try{
  try{await db.$transaction(async tx=>{
   const makeUser=(name,role='STUDENT')=>tx.user.create({data:{name,email:randomUUID()+'@example.invalid',password:crypto.randomUUID(),role,phone:'+12025550130',studentProfile:role==='STUDENT'?{create:{studentId:'TEST-'+randomUUID().slice(0,18)}}:undefined}});
   const student=await makeUser('Dashboard Test Student'),other=await makeUser('Empty Test Student'),admin=await makeUser('Dashboard Test Admin','ADMIN');
-  const token=jwt.sign({sub:student.id},secret,{expiresIn:'15m'}),otherToken=jwt.sign({sub:other.id},secret,{expiresIn:'15m'}),adminToken=jwt.sign({sub:admin.id},secret,{expiresIn:'15m'});
+  const token=await fixtureSession(tx,student.id,secret),otherToken=await fixtureSession(tx,other.id,secret),adminToken=await fixtureSession(tx,admin.id,secret);
   const facade=new Proxy(tx,{get:(obj,key)=>key==='$transaction'?async fn=>typeof fn==='function'?fn(tx):Promise.all(fn):obj[key]});server=createApp(facade,{jwtSecret:secret}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port;
   async function get(path,auth=token,status=200){const r=await fetch(base+'/api'+path,{headers:auth?{authorization:'Bearer '+auth}:{}});assert.equal(r.status,status,path);return r.json();}
   await get('/student/dashboard',null,401);await get('/student/dashboard',adminToken,403);
@@ -43,7 +43,7 @@ try{
    if(url.pathname==='/api/student/dashboard'&&delayDashboard)await new Promise(r=>setTimeout(r,500));
    const auth=req.headers().authorization;const r=await fetch(base+url.pathname+url.search,{headers:auth?{authorization:auth}:{}});assert.ok(r.status<500,url.pathname);await route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:Buffer.from(await r.arrayBuffer())});
   });
-  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));const url='http://edupath.test:8080/student/dashboard';
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));const url='http://127.0.0.1:5275/student/dashboard';
   const totals=async()=> (await page.locator('.hub-strip:has(a[href="/student/favorites"]) a').allTextContents()).map(t=>t.match(/\d+/)[0]);
   await page.goto(url);await page.locator('.hub-progress a').first().waitFor();
   for(const language of ['en','bm'])for(const width of [360,768,1024,1440]){
@@ -72,7 +72,7 @@ try{
   for(const href of destinations){
    const more=page.locator('.hub-activity button[aria-expanded=false]');
    if(href.startsWith('/student/roadmap/') && await more.count())await more.click();
-   await page.locator(`.student-dashboard a[href="${href}"]`).first().click();await page.waitForURL('http://edupath.test:8080'+href);await page.locator('.content h1').waitFor();await page.goto(url);await page.locator('.hub-progress a').first().waitFor();}
+   await page.locator(`.student-dashboard a[href="${href}"]`).first().click();await page.waitForURL('http://127.0.0.1:5275'+href);await page.locator('.content h1').waitFor();await page.goto(url);await page.locator('.hub-progress a').first().waitFor();}
   // Real empty state, no fictional totals; then API failure + retry + loading.
   await page.evaluate(otherToken=>sessionStorage.setItem('edupath-token',otherToken),otherToken);await page.reload();await page.locator('.hub-empty').waitFor();assert.deepEqual(await totals(),['0','0','0']);
   failDashboard=true;await page.reload();await page.getByRole('alert').filter({hasText:'Unable to load dashboard information'}).waitFor();assert.equal(await page.locator('.hub-progress a').count(),0);

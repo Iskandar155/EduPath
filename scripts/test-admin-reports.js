@@ -4,22 +4,22 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {createApp} from '../server/index.js';
 import {REPORT_TYPES} from '../shared/reports.js';
 import {buildReportModel} from '../server/reportData.js';
 import {reportPdf} from '../server/reportExport.js';
-const db=new PrismaClient(),dir='docs/admin-reports',checks=[],rollback=new Error('ROLLBACK_REPORT_TESTS');let server,browser;
+const {db, fixtureKey} = await fixtureDatabase();
+const dir='docs/admin-reports',checks=[],rollback=new Error('ROLLBACK_REPORT_TESTS');let server,browser;
 const models=['user','studentProfile','academicResult','assessmentAttempt','recommendation','report','degreeProgramme','programmeOffering','programmeEntryRequirement'];
 const fingerprint=async()=>{const h=createHash('sha256');for(const m of models)h.update(JSON.stringify(await db[m].findMany({orderBy:{id:'asc'}})));return h.digest('hex');};
 try{
  await mkdir(dir,{recursive:true});const before=await fingerprint();
  const admin=await db.user.findFirst({where:{role:'ADMIN',status:'ACTIVE'},select:{id:true}}),student=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(admin&&student);
- const token=jwt.sign({sub:admin.id},process.env.JWT_SECRET,{expiresIn:'20m'}),studentToken=jwt.sign({sub:student.id},process.env.JWT_SECRET,{expiresIn:'20m'});
+ const token=await fixtureSession(db,admin.id,fixtureKey),studentToken=await fixtureSession(db,student.id,fixtureKey);
  try{await db.$transaction(async tx=>{
   const facade=new Proxy(tx,{get:(target,key)=>key==='$transaction'?async fn=>fn(tx):target[key]});
-  server=createApp(facade).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port;
+  server=createApp(facade,{jwtSecret:fixtureKey}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port;
   const request=(url,{method='GET',body,auth=token}={})=>fetch(base+'/api'+url,{method,headers:{...(auth?{Authorization:'Bearer '+auth}:{}),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
   const json=async(url,opts)=>{const r=await request(url,opts);assert.ok(r.ok,`${url}: ${r.status} ${await (r.ok?Promise.resolve(''):r.text())}`);return r.json();};
   const ids={},modelsByType={};
@@ -48,7 +48,7 @@ try{
   const {chromium}=await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext();
   await context.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},token);
   await context.route('**/api/**',async route=>{const req=route.request(),url=new URL(req.url());if(url.pathname.startsWith('/api/admin/reports')){const response=await fetch(base+url.pathname+url.search,{method:req.method(),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(req.postData()?{body:req.postData()}:{})});return route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:Buffer.from(await response.arrayBuffer())});}if(req.method()!=='GET')throw new Error('Unexpected database write');return route.continue();});
-  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://edupath.test:8080/admin/reports');await page.locator('.report-history tbody button[title=View]').first().waitFor();
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:5275/admin/reports');await page.locator('.report-history tbody button[title=View]').first().waitFor();
   for(const type of REPORT_TYPES){await page.locator(`[data-report-id="${ids[type.id]}"] button[title=View]`).click();await page.locator('.report-document').waitFor();assert.equal(await page.locator('.report-document .report-section').count(),modelsByType[type.id].sections.length);assert.equal(await page.locator('.report-document pre').count(),0);await page.keyboard.press('Escape');}
   checks.push({allNineCategoriesRenderedInBrowser:true});
   for(const language of ['en','bm'])for(const width of [360,768,1440]){

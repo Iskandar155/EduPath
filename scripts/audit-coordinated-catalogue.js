@@ -2,14 +2,14 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {auditCatalogue,universities} from './catalogue-audit-lib.js';
 import {hash} from '../server/catalogue.js';
 import {publicCourse} from '../server/courseDetails.js';
 import {legacyReference} from '../server/catalogueVisibility.js';
 import {upsiFpm,upsiFpmRoutes} from './coordinated-requirements-reviewed.js';
-const db=new PrismaClient(),dir='docs/coordinated-catalogue',base='http://edupath.test:8080';
+const {db, fixtureKey} = await fixtureDatabase();
+const dir='docs/coordinated-catalogue',base='http://127.0.0.1:5275';
 const read=async name=>JSON.parse(await fs.readFile(dir+'/'+name,'utf8'));
 const unique=rows=>[...new Set(rows.filter(Boolean))];
 try{
@@ -53,7 +53,7 @@ try{
  });
  assert.equal(programmeRows.length,466,'Audit must cover the existing entire baseline');
  const summary=Object.fromEntries(universities.map(u=>{const rows=programmeRows.filter(r=>r.university===u);return[u,{programmes:rows.length,withCampus:rows.filter(r=>r.campuses.length).length,missingCampus:rows.filter(r=>!r.campuses.length).length,withDuration:rows.filter(r=>r.durations.length).length,missingDuration:rows.filter(r=>!r.durations.length).length,withRequirements:rows.filter(r=>r.requirementCount).length,withoutRequirements:rows.filter(r=>!r.requirementCount).length,allDocumentedRoutesPresent:rows.filter(r=>r.allDocumentedRoutesPresent).length,routeCoverageNotEstablished:rows.filter(r=>!r.acceptedRoutesReviewed).length,completeRequirements:0,incompleteRequirements:rows.length}];}));
- const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'20m'});
+ const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);const token=await fixtureSession(db,user.id,fixtureKey);
  const get=async path=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});assert.equal(r.status,200,path);return r.json();};
  const endpointChecks=[];for(const url of ['http://localhost:5173','http://localhost:4000/api/health',base,base+'/api/health']){const r=await fetch(url,{signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);const text=await r.text();if(!url.endsWith('/health')){assert.ok(text.includes('id="root"'));assert.ok(text.includes('/src/main.jsx'));assert.ok(!text.includes('Laravel'));}endpointChecks.push({url,status:r.status});}
  const apiChecks=[];

@@ -2,8 +2,7 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {createServer} from 'vite';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -11,14 +10,15 @@ import {load} from 'cheerio';
 import {offeringInclude,hash,verifiedOptions} from '../server/catalogue.js';
 import {programmeCompleteness,studentVisibleOffering,displayRequirements,catalogueFacts,meaningfulText,meaningfulDuration} from '../shared/catalogueCompleteness.js';
 import {protectedState} from './catalogue-audit-lib.js';
-const db=new PrismaClient(),dir='docs/catalogue-finalisation-2026-11-17',base='http://edupath.test:8080';let vite;
+const {db, fixtureKey} = await fixtureDatabase();
+const dir='docs/catalogue-finalisation-2026-11-17',base='http://127.0.0.1:5275';let vite;
 try{
  const baseline=JSON.parse(await fs.readFile(dir+'/before.json','utf8')),old=JSON.parse(await fs.readFile(dir+'/baseline-requirements.json','utf8'));
  assert.deepEqual(await protectedState(db),baseline.protected,'Student data/history changed');
  const existing=await db.programmeEntryRequirement.findMany({where:{id:{in:old.map(r=>r.id)}},orderBy:{id:'asc'}});
  assert.equal(hash(JSON.parse(JSON.stringify(existing))),hash(old),'Existing entry requirements changed');
  const all=await db.programmeOffering.findMany({include:offeringInclude,orderBy:{id:'asc'}}),visible=all.filter(studentVisibleOffering);
- const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}}),token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'45m'});
+ const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}}),token=await fixtureSession(db,user.id,fixtureKey);
  let requests=0;const get=async(path,status=200)=>{const r=await fetch(base+'/api'+path,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(60000)});requests++;assert.equal(r.status,status,path);return r.json();};
  const courses=[],summary=[];
  for(const provider of ['UiTM','UPSI','UTHM','UTM']){

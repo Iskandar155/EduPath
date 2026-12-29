@@ -3,13 +3,12 @@ import 'dotenv/config';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import jwt from 'jsonwebtoken';
-import {PrismaClient} from '@prisma/client';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 const {chromium}=await import(process.env.EDUPATH_PLAYWRIGHT_MODULE?pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href:'playwright');
-const db=new PrismaClient();let browser;
+const {db, fixtureKey} = await fixtureDatabase();let browser;
 try{
  const student=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(student);
- const token=jwt.sign({sub:student.id},process.env.JWT_SECRET,{expiresIn:'20m'}),base='http://edupath.test:8080';
+ const token=await fixtureSession(db,student.id,fixtureKey),base='http://127.0.0.1:5275';
  browser=await chromium.launch({headless:true,channel:'msedge'});const page=await browser.newPage(),errors=[],checks=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('requestfailed',r=>console.error('Request failed:',new URL(r.url()).pathname,r.failure()?.errorText));

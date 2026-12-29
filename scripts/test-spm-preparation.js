@@ -4,17 +4,17 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {PrismaClient} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {spmPreparation,compareSpmTargets} from '../src/spmPreparation.js';
 import {ROADMAP_FIELDS} from '../shared/roadmap.js';
 import {roadmapAssessment} from '../server/roadmapAssessment.js';
-const db=new PrismaClient(),base=process.env.EDUPATH_TEST_URL||'http://edupath.test:8080',dir='docs/spm-academic-targets',checks=[],errors=[],blocked=[];
+const {db, fixtureKey} = await fixtureDatabase();
+const base='http://127.0.0.1:5275',dir='docs/spm-academic-targets',checks=[],errors=[],blocked=[];
 let browser;
 async function fingerprint(){const h=createHash('sha256');for(const model of ['user','studentProfile','academicResult','assessmentAttempt','university','degreeProgramme','programmeOffering','programmeEntryRequirement','recommendation'])h.update(JSON.stringify(await db[model].findMany({orderBy:{id:'asc'}})));return h.digest('hex');}
 try{
  await mkdir(dir,{recursive:true});const before=await fingerprint(),user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);
- const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'20m'});
+ const token=await fixtureSession(db,user.id,fixtureKey);
  async function get(path,body){const r=await fetch(base+'/api'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});assert.equal(r.status,200,path);return r.json();}
  const data=(await get('/student/roadmaps/current')).roadmaps,plan=data.recommended;assert.ok(plan.postSpm.length,'Live student needs Post-SPM recommendations');
  const storedAssessment=JSON.parse(JSON.stringify(await roadmapAssessment(db,user.id)));assert.deepEqual(data.careerAssessment,storedAssessment);checks.push({completedAssessmentMatchesOwnedDatabaseRecord:true,assessmentStatus:storedAssessment.status});

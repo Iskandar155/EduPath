@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {PrismaClient} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {fixtureDatabase, fixtureSession} from '../tests/fixtures/isolatedSession.mjs';
 import {universityAssets} from '../src/universityAssets.js';
-const base='http://edupath.test:8080',dir='docs/university-images',db=new PrismaClient(),errors=[],checks=[];
+const base='http://127.0.0.1:5275',dir='docs/university-images';
+const {db, fixtureKey} = await fixtureDatabase();
+const errors=[],checks=[];
 let browser;
 const unchanged={
   'src/Logo.jsx':'26897a87306d4bbee61d85ff1f1b45b9b780710350f29ff89f4e6415a03b391f',
@@ -22,7 +23,7 @@ try {
     const r=await fetch(base+path);assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/^image\//);assert.ok((await r.arrayBuffer()).byteLength>100);checks.push({asset:path,passed:true});
   }
   const user=await db.user.findFirst({where:{role:'STUDENT',status:'ACTIVE'},select:{id:true}});assert.ok(user);
-  const token=jwt.sign({sub:user.id},process.env.JWT_SECRET,{expiresIn:'15m'});
+  const token=await fixtureSession(db,user.id,fixtureKey);
   const {chromium}=await import(pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href);browser=await chromium.launch({channel:'msedge',headless:true});
   const context=await browser.newContext();await context.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},token);
   await context.route('**/api/**',r=>{assert.equal(r.request().method(),'GET');return r.continue();});
