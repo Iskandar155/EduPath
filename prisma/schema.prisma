@@ -13,6 +13,7 @@ model User {
   email          String           @unique @db.VarChar(191)
   password       String
   sessionVersion Int              @default(0)
+  revokedSessions RevokedSession[]
   phone          String?          @db.VarChar(30)
   role           String           @default("STUDENT") @db.VarChar(20)
   status         String           @default("ACTIVE") @db.VarChar(20)
@@ -30,6 +31,17 @@ model User {
   reminders       Reminder[]
   reminderState   Json?
   reports         Report[]        @relation("GeneratedReports")
+}
+
+model RevokedSession {
+  digest    String   @id @db.Char(64)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revokedAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([expiresAt])
+  @@index([userId])
 }
 
 model Reminder {

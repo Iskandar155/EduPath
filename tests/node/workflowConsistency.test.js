@@ -21,7 +21,7 @@ test('A1: authenticated admin dashboard and system report count submitted curren
   const empty = {count:async()=>0, findMany:async()=>[]};
   const queries = [];
   const db = {
-    user:{...empty,findUnique:async()=>({id:1,role:'ADMIN',sessionVersion:0,password:mockCredential,status:'ACTIVE'})},
+    user:{...empty,findUnique:async()=>({id:1,role:'ADMIN',sessionVersion:0,revokedSessions:[],password:mockCredential,status:'ACTIVE'})},
     academicResult:empty, recommendation:empty, university:empty, degreeProgramme:empty,
     educationPathway:empty, subjectPackage:empty,
     assessmentAttempt:{count:async({where})=>{

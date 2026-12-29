@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import express from 'express';
 import { secureHttp, productionFrontend } from './productionSecurity.js';
 import jwt from 'jsonwebtoken';
-import { authLimits, credentialTag, issueSession } from './authSecurity.js';
+import { authLimits, credentialTag, issueSession, sessionDigest, pruneRevocations } from './authSecurity.js';
 import bcrypt from 'bcryptjs';
 import { avatarReference, registerPhotos } from './profilePhotos.js';
 import PDFDocument from 'pdfkit';
@@ -55,17 +55,30 @@ const safeUser = (user, personal = false) => {
       icNumber:p.icNumber,dateOfBirth:p.dateOfBirth,gender:p.gender,race:p.race,nationality:p.nationality,bio:p.bio
     })}};
 };
-const authenticate = async (req, res, next) => {
+const checkSession = (forLogout = false) => async (req, res, next) => {
   try {
     const token = req.headers.authorization?.replace(/^Bearer\s+/i, '');
     if (!token) return res.status(401).json({ message: 'Authentication required.' });
     const payload = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] });
-    if (!idSchema.safeParse(payload.sub).success) return res.status(401).json({ message: 'Invalid session.' });
-    const user = await prisma.user.findUnique({ where: { id: Number(payload.sub) }, include: { studentProfile: true } });
+    if (!idSchema.safeParse(payload.sub).success || !z.uuidv4().safeParse(payload.jti).success ||
+        !Number.isSafeInteger(payload.exp) || !Number.isFinite(new Date(payload.exp*1000).getTime()))
+      return res.status(401).json({ message: 'Invalid session.' });
+    const digest = sessionDigest(payload.jti);
+    const user = await prisma.user.findUnique({
+      where: { id: Number(payload.sub) },
+      include: { studentProfile:true, revokedSessions:{where:{digest},select:{userId:true}} }
+    });
     if (!user || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Your account is unavailable.' });
     if (!Number.isSafeInteger(payload.sessionVersion) || payload.sessionVersion < 0 ||
         payload.sessionVersion !== user.sessionVersion || !user.password ||
         payload.pwd !== credentialTag(user, jwtSecret)) return res.status(401).json({ message: 'Invalid session.' });
+    if (!Array.isArray(user.revokedSessions)) throw new Error('Session lookup unavailable.');
+    if (user.revokedSessions.length) {
+      // An already completed sign-out is a no-op, never an authenticated request.
+      if (forLogout) return res.status(204).end();
+      return res.status(401).json({message:'Invalid session.'});
+    }
+    if (forLogout) req.revocation = {digest, userId:user.id, expiresAt:new Date(payload.exp*1000)};
     req.user = user;
     next();
   } catch (error) {
@@ -73,6 +86,7 @@ const authenticate = async (req, res, next) => {
     next(error);
   }
 };
+const authenticate = checkSession();
 const allow = (...roles) => (req, res, next) => roles.includes(req.user.role) ? next() : res.status(403).json({ message: 'You do not have permission to perform this action.' });
 const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const page = (value, fallback = 1) => z.coerce.number().int().min(1).max(100000).parse(value ?? fallback);
@@ -100,7 +114,17 @@ app.post('/api/auth/login', limits.login, asyncRoute(async (req, res) => {
   res.json({ token: issueSession(user, jwtSecret), user: safeUser(user) });
 }));
 app.get('/api/auth/me', authenticate, (req, res) => res.json({ user: safeUser(req.user) }));
-// Deliberately separate from the browser's single-device sign-out.
+app.post('/api/auth/logout', checkSession(true), asyncRoute(async (req,res) => {
+  z.object({}).strict().parse(req.body ?? {});
+  try {
+    await prisma.revokedSession.create({data:req.revocation});
+  } catch (error) {
+    // The digest primary key is the only unique constraint. Concurrent
+    // sign-outs of this same token may both have passed checkSession.
+    if (error.code !== 'P2002') throw error;
+  }
+  res.status(204).end();
+}));
 app.post('/api/auth/logout-all', authenticate, asyncRoute(async (req, res) => {
   z.object({}).strict().parse(req.body ?? {});
   const { count } = await prisma.user.updateMany({
@@ -564,6 +588,10 @@ export function startApi(host) {
   const app = createApp(prisma);
   const server = app.listen(Number(process.env.PORT || 4000), host || '127.0.0.1', () => console.log('EduPath API listening on port ' + (process.env.PORT || 4000)));
   server.once('close',startReminderWorker(prisma));
+  const prune = () => pruneRevocations(prisma).catch(() => console.error('Session cleanup unavailable.'));
+  const cleanup = setInterval(prune, 3600000);
+  cleanup.unref();
+  server.once('close', () => clearInterval(cleanup));
   const close = () => server.close(() => prisma.$disconnect().finally(() => process.exit(0)));
   process.once('SIGTERM', close); process.once('SIGINT', close);
 }

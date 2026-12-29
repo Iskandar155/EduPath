@@ -1,4 +1,4 @@
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import jwt from 'jsonwebtoken';
 
@@ -13,6 +13,16 @@ export function issueSession(user, secret) {
   if (!Number.isSafeInteger(sessionVersion) || sessionVersion < 0) throw Error('Missing session version.');
   return jwt.sign({ sub: user.id, role: user.role, sessionVersion, pwd: credentialTag(user, secret) },
     secret, { algorithm: 'HS256', expiresIn: '8h', jwtid: randomUUID() });
+}
+
+export function sessionDigest(jti) {
+  return createHash('sha256').update(jti).digest('hex');
+}
+
+// Retain an extra day for clock skew. JWT expiry is mandatory and verified
+// independently of this table before any protected request is authorized.
+export function pruneRevocations(db) {
+  return db.revokedSession.deleteMany({where:{expiresAt:{lt:new Date(Date.now()-86400000)}}});
 }
 
 function setting(name, fallback, max) {

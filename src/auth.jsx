@@ -1,10 +1,12 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api, getToken } from './api';
+import { useEducationLanguage } from './useEducationLanguage';
 
 const AuthContext = createContext(null);
 export function useAuth() { return useContext(AuthContext); }
 
 export function AuthProvider({ children }) {
+  const [language] = useEducationLanguage();
   const [token, setToken] = useState(getToken());
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(Boolean(token));
@@ -37,7 +39,21 @@ export function AuthProvider({ children }) {
     api('/auth/me', { token }).then(({ user: currentUser }) => { if (!cancelled) setUser(currentUser); }).catch((e) => { if (!cancelled) { if (e.status === 401) clearSession(); else setError(e.message); } }).finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [token, retry]);
-  const value = useMemo(() => ({ token, user, loading, error, retrySession: () => setRetry((n) => n + 1), setUser, login: ({ token: nextToken, user: nextUser }, remember = false) => { localStorage.removeItem('edupath-token'); sessionStorage.removeItem('edupath-token'); (remember ? localStorage : sessionStorage).setItem('edupath-token', nextToken); setToken(nextToken); setUser(nextUser); }, logout: clearSession }), [token, user, loading, error]);
+  const logout = async () => {
+    // Always clear this browser, including offline. Never clear another login
+    // sharing localStorage, or report a network failure as remote revocation.
+    clearSession();
+    if (!token) return;
+    try {
+      const result = await api('/auth/logout', {token, method:'POST', signal:AbortSignal.timeout(10000)});
+      if (result !== null) throw new Error('Unexpected logout response');
+    } catch (failure) {
+      if (failure.status !== 401) window.alert(language === 'bm'
+        ? 'Anda telah log keluar pada pelayar ini. Pelayan tidak dapat mengesahkan penamatan sesi. Tukar kata laluan apabila talian pulih jika perlu.'
+        : 'Signed out in this browser. The server could not confirm session revocation. If needed, change your password when connected.');
+    }
+  };
+  const value = useMemo(() => ({ token, user, loading, error, retrySession: () => setRetry((n) => n + 1), setUser, login: ({ token: nextToken, user: nextUser }, remember = false) => { localStorage.removeItem('edupath-token'); sessionStorage.removeItem('edupath-token'); (remember ? localStorage : sessionStorage).setItem('edupath-token', nextToken); setToken(nextToken); setUser(nextUser); }, logout }), [token, user, loading, error, language]);
   return <AuthContext.Provider value={{...value, rotateToken}}>{children}</AuthContext.Provider>;
 }
 

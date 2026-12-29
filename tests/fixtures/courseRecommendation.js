@@ -61,7 +61,7 @@ export function mockContrastingOfferings(record = mappedRecords('COMPUTING')[0],
 }
 export function mockRepository({ attempts = [mockAttempt()], grades = mockGrades(), offerings = [], users } = {}) {
   const calls = [];
-  const studentUsers = (users ?? [{ id: 101, role: 'STUDENT', status: 'ACTIVE' }, { id: 202, role: 'STUDENT', status: 'ACTIVE' }, { id: 303, role: 'ADMIN', status: 'ACTIVE' }]).map(u => ({...u, sessionVersion:0,password:mockCredential}));
+  const studentUsers = (users ?? [{ id: 101, role: 'STUDENT', status: 'ACTIVE' }, { id: 202, role: 'STUDENT', status: 'ACTIVE' }, { id: 303, role: 'ADMIN', status: 'ACTIVE' }]).map(u => ({...u, sessionVersion:0,revokedSessions:[],password:mockCredential}));
   // All unrecognised delegates/methods throw, including mutation and transaction.
   const guard = (name, methods) => new Proxy(methods, { get(target, key) {
     if (!(key in target)) throw new Error(`Unexpected DB access: ${name}.${String(key)}`);

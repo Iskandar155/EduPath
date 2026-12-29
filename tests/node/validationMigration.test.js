@@ -41,7 +41,7 @@ test('rejected requests retain HTTP contracts and cannot reach a write', async t
   const jwtSecret = randomBytes(32).toString('hex');
   const writes = [];
   const db = new Proxy({
-    user: {findUnique: async ({where}) => ({id:where.id,role:where.id===1?'STUDENT':'ADMIN',sessionVersion:0,password:mockCredential,status:'ACTIVE'})}
+    user: {findUnique: async ({where}) => ({id:where.id,role:where.id===1?'STUDENT':'ADMIN',sessionVersion:0,revokedSessions:[],password:mockCredential,status:'ACTIVE'})}
   }, {get(target, key) {
     if (key in target) return target[key];
     return new Proxy({}, {get: (_, operation) => () => writes.push([key,operation])});

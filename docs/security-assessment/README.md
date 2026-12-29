@@ -1,4 +1,34 @@
-# EduPath security assessment — Stage B.4.2
+# EduPath security assessment — Stage B.4.3
+
+**Production release: HOLD.** B.4.2 checkpoint `2ebae4e80625d2306c899ffcdce8ce0f8d5b188b` on main: 13 approved files, staged whitespace, public-stage privacy/secret and local identity checks passed, four local-only files excluded. No push. B.4.3 is uncommitted pending approval. Prior sections record earlier states; the client-only logout limitation below is superseded for successful online logout.
+
+## B.4.3 — Individual session revocation
+
+### Migration and preservation
+
+- Private development backup: `%LOCALAPPDATA%\EduPath\backups\edupath-2026-12-29T02-58-29-897Z.sql`, 48,215,737 bytes. Verified receipt age, size, completion marker and SHA-256 `4b50c18fb98dd408aa59d7330e1dce996084a577d6de6e1ad407c63ea9f783dc`. This rehearsal used a clean isolated schema, not a second copy of student data or a full restore test of this new dump.
+- Captured counts and SHA-256 fingerprints of sorted row digests across all 25 original tables (15,849 rows including eight prior migration receipts). Aggregate `75097d3413c9d1c0b5109bf18b384e9b77d64741bbdd740561d321b7887ae86d` identical before deployment, after deployment and after focused checks, excluding only the new table and new migration receipt. Detailed evidence stays outside the repository.
+- Prisma diff reviewed: `20261229110000_revoked_session` creates only RevokedSession and its owner FK. First deployed the eight prior migrations in an empty isolated MySQL database, deployed the ninth there and checked the resulting keys, indexes and empty table. Rechecked the SQL digest and development fingerprint before development migrate deploy. Nine migrations current; schema validation and Prisma Client 6.19.3 generation passed. A Windows DLL lock cleared during normal watched restart.
+
+### Behaviour and lifecycle
+
+- The bearer must have a signed UUIDv4 jti, valid expiry, active account, matching sessionVersion and credential tag. Authentication queries the user's matching revocation and fails closed on lookup errors. No raw token or reusable credential stored. An already authorized request may finish before a subsequent check rejects the session.
+- POST /api/auth/logout takes no target ID. It writes the SHA-256 digest of the presented jti as the unique primary key, authenticated userId, database revocation time and signed expiration time. Only a completed write or already recorded logout returns 204, including duplicate concurrent writes. A repeated sign-out is a no-op; the token cannot authorize protected actions including logout-all. Other sessions remain independent. POST /api/auth/logout-all still increments the account version. Password changes, administrative resets, email changes and deactivation retain the monotonic invalidation rules.
+- Hourly API maintenance removes only entries more than 24 hours past JWT expiry using the expiresAt index. Signed expiry checks remain mandatory without a row. Keep host clocks synchronized and rotate signing keys on database rollback or recovery to avoid resurrecting old sessions. Indexed owner FK cascades on authorized account deletion; educational retention checks remain unchanged.
+- Ordinary Logout clears only the matching browser token, keeps existing navigation and sends a keepalive request with a ten-second timeout. A failed or unconfirmed request warns in BM/English (401 means already unauthorized). Local clearance alone cannot invalidate a copied bearer during an outage. No design, dependency, decision model or catalogue changes.
+
+### Focused evidence
+
+- Node auth/profile/production/validation checks: 17/17 passed, no skips. Covered student and administrator roles, missing claims, unauthenticated rejection, credential changes and replacement tokens, administrator resets and email reversal, deactivation/reactivation, logout and logout-all.
+- Isolated MySQL + loopback API: four concurrent logouts plus repeat created one row. A new server process with the same signing key and database rejected the revoked session and accepted the independent session. Verified logout-all, expired-row pruning with expired JWT still rejected and active revocation retained, student deletion forbidden to student but allowed to administrator for empty educational history, cascade and admin logout. First test worker was stopped by a development-only connection guard; corrected the temporary worker to assert its exact isolated target. All 25 isolated application tables empty after cleanup; no database dropped.
+- Edge against built login and student navigation: both Remember Me storage modes after reload, successful server logout and redirect, simulated 503 with BM and English warnings, local token cleared but server token still valid until explicit cleanup. Laragon login and health, API 4000 health and Vite 5173 returned HTTP 200. Build and whitespace checks passed. Existing Vite bundle-size and Prisma configuration deprecation warnings remain.
+- Changed: prisma/schema.prisma, prisma/migrations/20261229110000_revoked_session/migration.sql, server/{authSecurity,index}.js, src/{api.js,auth.jsx}, tests/fixtures/courseRecommendation.js, tests/node/{authSecurity,phase5e,productionSecurity,profileSecurity,validationMigration,workflowConsistency}.test.js and this document.
+
+### Release constraints
+
+JavaScript-readable tokens remain an XSS risk; HttpOnly and CSRF redesign deferred. One instance only: process-local rate limits reset on restart. Email ownership remains unverified; detached photographs remain protected under the existing policy. Dependency isolation still requires actual artifact verification, not a claim of patched advisories. Deployment remains blocked on final security verification, residual risk decisions and formal system testing. None started here.
+
+## Stage B.4.2 — historical checkpoint
 
 **Production release: HOLD.** Local B.4 checkpoint `50ab7a92ee7ae0fee78e531560544fcaef794153` (11 files; staged whitespace, privacy, secret and local identity checks passed). B.4.2 remains uncommitted. Earlier sections below are dated evidence, not current rollout instructions.
 

@@ -9,10 +9,10 @@ export const retryMessage = (t, seconds) => t(
   `Too many attempts. Try again in ${seconds} seconds.`
 );
 
-export async function api(path, { token, method = 'GET', body, formData = false } = {}) {
+export async function api(path, { token, method = 'GET', body, formData = false, signal } = {}) {
   let response;
   try { response = await fetch(`${API_URL}${path}`, {
-    method,
+    method, signal, keepalive: path === '/auth/logout',
     headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body && !formData ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? (formData ? body : JSON.stringify(body)) : undefined
   }); } catch { throw new Error('Cannot reach EduPath. Check your connection and that the frontend and API are running.'); }

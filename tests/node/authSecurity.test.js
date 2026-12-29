@@ -18,7 +18,15 @@ async function fixture(t, env = {}) {
   const rows = ['STUDENT','ADMIN'].map((role,i) => ({id:i+1, role, sessionVersion:0, status:'ACTIVE',
     email: randomUUID()+'@example.invalid', password:bcrypt.hashSync(password,4)}));
   const find = where => rows.find(row => Object.entries(where).every(([k,v]) => row[k] === v));
-  const get = async ({where}) => structuredClone(find(where));
+  const revocations = new Map();
+  const get = async ({where,include}) => {
+    const user=structuredClone(find(where));
+    if (user && include?.revokedSessions) {
+      const row=revocations.get(include.revokedSessions.where.digest);
+      user.revokedSessions=row?.userId===user.id ? [{userId:user.id}] : [];
+    }
+    return user;
+  };
   const user = {
     findUnique:get, findFirst:get,
     async create({data}) {
@@ -37,16 +45,21 @@ async function fixture(t, env = {}) {
       return {count:1};
     }
   };
-  const server = createApp({user},{jwtSecret:secret,uploadsDir:tmpdir()}).listen(0,'127.0.0.1');
+  const revokedSession={async create({data}){
+    if (revocations.has(data.digest)) throw Object.assign(new Error(),{code:'P2002'});
+    revocations.set(data.digest,data);
+  }};
+  const server = createApp({user,revokedSession},{jwtSecret:secret,uploadsDir:tmpdir()}).listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
   async function call(path, status, body, token, ip) {
     const response = await fetch('http://127.0.0.1:'+server.address().port+'/api/'+path,{
-      method: !body ? 'GET' : token && path!=='auth/logout-all' ? 'PUT' : 'POST',
+      method: !body ? 'GET' : token && !path.startsWith('auth/logout') ? 'PUT' : 'POST',
       headers:{'Content-Type':'application/json', ...(token && {Authorization:'Bearer '+token}), ...(ip && {'X-Forwarded-For':ip})},
       body:body ? JSON.stringify(body) : undefined
     });
     assert.equal(response.status,status,path+' expected '+status+', got '+response.status);
+    if (status === 204) return;
     const result = await response.json();
     if (status === 429) {
       assert.equal(result.code,'AUTH_RATE_LIMITED');
@@ -56,8 +69,33 @@ async function fixture(t, env = {}) {
     return result;
   }
   const login = (index, pass = password, status = 200) => call('auth/login',status,{email:rows[index].email,password:pass});
-  return {rows,password,secret,call,login};
+  return {rows,password,secret,call,login,revocations};
 }
+
+test('logout is idempotent, scoped to one signed jti, and stores only its digest',async t=>{
+  const {login,call,secret,revocations,rows}=await fixture(t);
+  const a=await login(0),b=await login(0);
+  const claims=jwt.verify(a.token,secret);
+  await call('auth/logout',401,{});
+  await call('auth/logout',422,{userId:2},a.token);
+  for(const key of ['jti','exp']){
+    const copy={...claims};
+    delete copy[key];
+    await call('auth/me',401,null,jwt.sign(copy,secret));
+  }
+  const logout=()=>call('auth/logout',204,{},a.token);
+  await Promise.all([logout(),logout()]);
+  await logout();
+  assert.equal(revocations.size,1);
+  const [record]=revocations.values();
+  assert.match(record.digest,/^[a-f0-9]{64}$/);
+  assert.equal(record.userId,1);
+  assert.equal(record.expiresAt.getTime(),claims.exp*1000);
+  assert.equal(rows[0].sessionVersion,0);
+  await call('auth/me',401,null,a.token);
+  await call('auth/logout-all',401,{},a.token);
+  await call('auth/me',200,null,b.token);
+});
 
 test('student/admin restrictions, legacy sessions, password rotation, reset and deactivation', async t => {
   const {call,login,rows,password,secret} = await fixture(t,{AUTH_RESET_ACCOUNT_LIMIT:'1'});

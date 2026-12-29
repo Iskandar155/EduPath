@@ -17,7 +17,7 @@ async function fixture(t) {
   t.after(()=>rm(dir,{recursive:true}));
   const secret=randomUUID(),pass=randomUUID();
   const rows=['STUDENT','STUDENT','ADMIN'].map((role,i)=>({
-    id:i+1,role,status:'ACTIVE',sessionVersion:0,avatar:null,email:randomUUID()+'@example.invalid',
+    id:i+1,role,status:'ACTIVE',sessionVersion:0,revokedSessions:[],avatar:null,email:randomUUID()+'@example.invalid',
     password:bcrypt.hashSync(pass,4),studentProfile:{icNumber:'private-fixture',bio:'private-fixture'}
   }));
   const find=({where})=>rows.find(r=>Object.entries(where).every(([k,v])=>r[k]===v));
