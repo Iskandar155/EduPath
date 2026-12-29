@@ -2,15 +2,16 @@ import { z } from 'zod';
 import { GRADES } from '../shared/academics.js';
 export const emailSchema = z.string().trim().toLowerCase().email().max(191);
 export const passwordSchema = z.string().min(8).refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Password must be at most 72 UTF-8 bytes.');
-export const idSchema = z.coerce.number().int().positive().max(2147483647);
+export const idSchema = z.union([z.number(), z.string().regex(/^\d{1,10}$/).transform(Number)])
+  .pipe(z.number().int().positive().max(2147483647));
 const text = (max) => z.string().trim().min(1).max(max);
 const status = z.enum(['ACTIVE', 'INACTIVE']);
 const list = z.array(text(200)).max(100);
 // Zod 4's URL parser trims its output. Preserve the submitted evidence
 // and run subsequent protocol checks against the original string.
-export const sourceUrlSchema = z.string().refine(value => URL.canParse(value), 'Invalid url');
-const url = sourceUrlSchema.refine((value) => /^https?:\/\//i.test(value), 'Use an HTTP or HTTPS URL.');
-const requirements = z.union([list, z.object({ programmes: z.array(z.object({ programmeCode: text(30), verified: z.boolean(), sourceUrl: sourceUrlSchema.startsWith('https://'), subjects: z.array(z.object({ code: text(30), minimumGrade: z.enum(GRADES) })).min(1) })) })]);
+export const sourceUrlSchema = z.string().max(65535).refine(value => URL.canParse(value), 'Invalid url');
+const url = sourceUrlSchema.max(255).refine((value) => /^https?:\/\//i.test(value), 'Use an HTTP or HTTPS URL.');
+const requirements = z.union([list, z.object({ programmes: z.array(z.object({ programmeCode: text(30), verified: z.boolean(), sourceUrl: sourceUrlSchema.startsWith('https://'), subjects: z.array(z.object({ code: text(30), minimumGrade: z.enum(GRADES) })).min(1).max(100) })).max(3000) })]);
 export const adminSchemas = {
   students: z.object({ name: text(120), email: emailSchema, phone: z.string().trim().max(30).optional(), status: status.default('ACTIVE'), password: passwordSchema.optional() }),
   'subject-packages': z.object({ packageId: text(30), name: text(120), description: z.string().max(10000).optional(), formLevel: text(50), subjects: list.min(1), status: status.default('ACTIVE') }),

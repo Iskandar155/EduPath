@@ -38,8 +38,8 @@ export const requirementSchema=z.object({
   verificationStatus:z.enum(['VERIFIED','PENDING_VERIFICATION','UNVERIFIED','OUTDATED']).default('PENDING_VERIFICATION'),
   sourceUrl:requirementSourceUrl,academicSession:nullable(80),verifiedAt:z.string().datetime().refine(v=>new Date(v)<=new Date(),'Verification date is in the future.').nullable().default(null),
   conditions:z.object({officialText:text(20000),
-    subjectGroups:z.array(z.object({operator:z.enum(['ALL','ANY']),minimumCount:z.number().int().positive().optional(),subjects:z.array(z.object({name:text(100),minimumGrade:text(20)})).min(1)})).default([]),
-    minimumCGPA:z.number().min(0).max(4).nullable().default(null),muet:nullable(100),interview:nullable(1000),additional:z.array(text(2000)).default([]),
+    subjectGroups:z.array(z.object({operator:z.enum(['ALL','ANY']),minimumCount:z.number().int().positive().optional(),subjects:z.array(z.object({name:text(100),minimumGrade:text(20)})).min(1).max(100)})).max(100).default([]),
+    minimumCGPA:z.number().min(0).max(4).nullable().default(null),muet:nullable(100),interview:nullable(1000),additional:z.array(text(2000)).max(100).default([]),
     sourceTitle:nullable(300),sourcePages:nullable(100),sourceHash:z.string().regex(/^[a-f0-9]{64}$/).nullable().default(null),
     programmeCode:nullable(80),sessionBasis:z.enum(['EXPLICIT_SESSION','UNDATED_OFFICIAL_POLICY','HISTORICAL_SOURCE']).default('EXPLICIT_SESSION'),
     completeness:z.enum(['COMPLETE','PARTIAL']).default('PARTIAL'),rules:ruleSchema.nullable().default(null)

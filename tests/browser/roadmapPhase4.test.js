@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import express from 'express';
-import { mockSession } from '../fixtures/session.js';
+import { fieldSession as mockSession } from '../fixtures/session.js';
 import { createServer as createViteServer } from 'vite';
 import { createApp } from '../../server/index.js';
 import { fiveFieldFixture, modelFlags } from '../fixtures/fiveFieldIntegration.js';

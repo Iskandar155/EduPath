@@ -112,7 +112,8 @@ try {
       const profileBody = { name: 'Updated Integration Student', email, phone: '+12025550101', dateOfBirth: '2011-03-15', gender: 'Female', nationality: 'Malaysia', bio: 'I enjoy technology and programming.' };
       await request('/student/profile', { token, method: 'PUT', body: { ...profileBody, dateOfBirth: 'not-a-date' }, expected: 422 });
       await request('/student/profile', { token, method: 'PUT', body: profileBody });
-      assert.equal((await request('/auth/me', { token })).user.studentProfile.bio, profileBody.bio);
+      assert.ok(!('bio' in (await request('/auth/me', { token })).user.studentProfile));
+      assert.equal((await request('/student/profile', { token })).user.studentProfile.bio, profileBody.bio);
       assert.equal((await tx.studentProfile.findUnique({ where: { userId: student.user.id } })).bio, profileBody.bio);
       const initialAcademic = await request('/student/academic-results', { token });
       assert.deepEqual(initialAcademic.subjects, [], 'A new student must not be enrolled into the global catalogue');
@@ -238,10 +239,14 @@ try {
       await request('/student/favorites/' + universities[0].id, { token, method: 'POST', expected: 201 });
       assert.equal((await request('/student/favorites', { token })).favorites.length, 1);
       await request('/student/favorites/' + universities[0].id, { token, method: 'POST' });
-      const photo = new FormData(); photo.append('photo', new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64')], { type: 'image/png' }), 'photo.png');
+      const photo = new FormData(); photo.append('photo', new Blob([await (await import('sharp')).default({create:{width:4,height:4,channels:3,background:'navy'}}).png().toBuffer()], { type: 'image/png' }), 'photo.png');
       const uploaded = await request('/student/profile/photo', { token, method: 'POST', raw: photo });
-      assert.match(uploaded.user.avatar, /\.png$/);
-      const image = await fetch(base.replace('/api', '') + uploaded.user.avatar); assert.equal(image.headers.get('content-type'), 'image/png');
+      assert.match(uploaded.user.avatar, /^\/profile-photos\/\d+\?v=[a-f0-9]+$/);
+      const photoUrl = base + uploaded.user.avatar;
+      assert.equal((await fetch(photoUrl)).status,401);
+      const image = await fetch(photoUrl,{headers:{Authorization:'Bearer '+token}});
+      assert.equal(image.status,200);
+      assert.equal(image.headers.get('content-type'), 'image/webp');
       const fakePhoto = new FormData(); fakePhoto.append('photo', new Blob(['not-image'], { type: 'image/png' }), 'fake.png');
       await request('/student/profile/photo', { token, method: 'POST', raw: fakePhoto, expected: 400 });
       const dashboard = await request('/student/dashboard', { token }); assert.equal(dashboard.statistics.assessmentProgress, 100); assert.equal(dashboard.statistics.recommendations, 2); assert.equal(dashboard.statistics.results, await tx.academicResult.count({where:{userId:student.user.id}}));

@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { mkdtempSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { mockSession } from '../fixtures/session.js';
+import { fieldSession as mockSession } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { previewCourseRecommendations as preview } from '../../server/courseRecommendation.js';
 import { generateCourseRoadmap, saveCourseRoadmap } from '../../server/courseRoadmap.js';

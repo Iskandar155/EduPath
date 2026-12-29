@@ -86,6 +86,7 @@ export default function ManageStudents(){
 function StudentDialog({mode,item,token,t,date,account,columns,statuses,close,saved}){
  const ref=useRef(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const view=mode==='view',remove=mode==='delete',add=mode==='add';
+ const [email,setEmail]=useState(item.email||'');
  useEffect(()=>{
   const node=ref.current;node.showModal();
   return ()=>node.close();
@@ -106,6 +107,7 @@ function StudentDialog({mode,item,token,t,date,account,columns,statuses,close,sa
    saved(remove?t('Pelajar dipadam.','Student deleted.'):t('Maklumat pelajar disimpan.','Student saved.'));
   }catch(e){
    setError(e.status===429?retryMessage(t,e.retryAfter):remove&&e.status===409?t('Rekod tersimpan dilindungi. Nyahaktifkan akaun sebagai ganti.','Saved records are protected. Deactivate this account instead.'):
+    e.code==='EMAIL_CHANGE_FAILED'?t('Semak e-mel dan kata laluan pentadbir.','Check email and administrator password.'):
     e.status===409?t('E-mel sudah digunakan.','Email already in use.'):e.status===422?t('Semak nama, e-mel dan kata laluan.','Check name, email and password.'):e.message);
    setBusy(false);
   }
@@ -121,7 +123,10 @@ function StudentDialog({mode,item,token,t,date,account,columns,statuses,close,sa
        [columns[4],item.subjectCount+' '+t('subjek','subjects')],[columns[5],statuses[item.assessment]]].map(([label,value])=>
        <div key={label}><dt>{label}</dt><dd>{value||'—'}</dd></div>)}</dl>:<>
      <label>{columns[1]}<input name="name" defaultValue={item.name} required maxLength={120} pattern=".*\S.*"/></label>
-     <label>{columns[2]}<input type="email" name="email" defaultValue={item.email} required/></label>
+     <label>{columns[2]}<input type="email" name="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={191} required/></label>
+     {!add&&email.trim().toLowerCase()!==item.email.toLowerCase()&&<label>{t('Kata laluan anda','Your password')}
+      <input type="password" name="currentPassword" autoComplete="current-password" required maxLength={72}/>
+      <small>{t('Sahkan dengan kata laluan pentadbir semasa.','Confirm with your current admin password.')}</small></label>}
      <label>{t('Peranan','Role')}<span><Lock/>{t('Pelajar','Student')}</span>
       <small>{t('Peranan akaun tidak boleh diubah di sini.','Account role cannot be changed here.')}</small></label>
      {add&&<label>{password}<input name="password" type="password" minLength={8} required autoComplete="new-password"/></label>}

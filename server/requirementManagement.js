@@ -12,7 +12,7 @@ export const requirementFormSchema=z.object({
  sourceUrl:requirementSourceUrl,officialText:z.string().trim().min(1).max(20000),
  rules:ruleSchema.nullable(),minimumCGPA:z.number().min(0).max(4).nullable(),
  muet:z.string().trim().max(100),interview:z.string().trim().max(1000),additional:z.array(z.string().trim().min(1).max(2000)).max(100),
- subjectGroups:z.array(z.object({operator:z.enum(['ALL','ANY']),minimumCount:z.number().int().positive().optional(),subjects:z.array(z.object({name:z.string().trim().min(1).max(100),minimumGrade:z.string().trim().min(1).max(20)}).strict()).min(1)}).strict()).max(100),
+ subjectGroups:z.array(z.object({operator:z.enum(['ALL','ANY']),minimumCount:z.number().int().positive().optional(),subjects:z.array(z.object({name:z.string().trim().min(1).max(100),minimumGrade:z.string().trim().min(1).max(20)}).strict()).min(1).max(100)}).strict()).max(100),
  expectedVersion:z.string().length(64).nullable()
 }).strict();
 export function requirementContentKey(c={}){

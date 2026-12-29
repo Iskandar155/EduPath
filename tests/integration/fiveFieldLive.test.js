@@ -7,7 +7,7 @@ import { once } from 'node:events';
 import { mkdtempSync, rmdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { mockSession } from '../fixtures/session.js';
+import { fieldSession as mockSession } from '../fixtures/session.js';
 import { createApp } from '../../server/index.js';
 import { fiveFieldFixture, fields, modelFlags } from '../fixtures/fiveFieldIntegration.js';
 import { mockAttempt } from '../fixtures/courseRecommendation.js';

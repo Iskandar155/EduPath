@@ -1,4 +1,5 @@
 import Shell from './AppShell';
+import ProfilePhoto from './ProfilePhoto';
 import {Badge, Button, EmptyState, IconButton, PageHeader} from './Interface';
 import AuthScreen from './AuthScreen';
 import CoveragePanel from './CoveragePanel';
@@ -53,7 +54,7 @@ function useFlash() {
   return [flash, show];
 }
 function Flash({ flash }) { return flash ? <div className={`flash ${flash.type}`}><CheckCircle2 size={18} />{flash.message}</div> : null; }
-function Avatar({ user, admin = false }) { return user?.avatar ? <img className="avatar" src={user.avatar} alt={user.name} /> : <div className={`avatar avatar-art ${admin ? 'admin' : ''}`}>{admin ? '👨🏻‍💼' : '👩🏻‍🎓'}</div>; }
+function Avatar({ user, admin = false }) { return <ProfilePhoto user={user||{}} alt={user?.name} fallback={<div className={`avatar avatar-art ${admin ? 'admin' : ''}`}>{admin ? '👨🏻‍💼' : '👩🏻‍🎓'}</div>}/>; }
 function StatCard({ icon: Icon, label, value, sub, tone = 'blue' }) { return <div className={`stat-card ${tone}`}><div className="stat-icon"><Icon size={31} /></div><div><strong className="stat-label">{label}</strong><div className="stat-value">{value}</div>{sub && <small>{sub}</small>}</div></div>; }
 function Pagination({ page = 1, pages = 1, onPage }) { return <div className="pagination"><IconButton title="First" onClick={() => onPage(1)}><ChevronLeft size={18} /></IconButton><IconButton title="Previous" onClick={() => onPage(Math.max(1, page - 1))}><ArrowLeft size={17} /></IconButton>{Array.from({ length: Math.min(pages, 3) }, (_, i) => i + 1).map((number) => <button key={number} className={page === number ? 'current' : ''} onClick={() => onPage(number)}>{number}</button>)}{pages > 3 && <><button>…</button><button onClick={() => onPage(pages)}>{pages}</button></>}<IconButton title="Next" onClick={() => onPage(Math.min(pages, page + 1))}><ArrowRight size={17} /></IconButton></div>; }
 

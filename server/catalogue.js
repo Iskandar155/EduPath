@@ -30,7 +30,7 @@ export const recordSchema = z.object({
   nameBm: nullable(300), nameEn: nullable(300), officialCode: nullable(80),
   level: z.enum(LEVELS), faculty: nullable(200), fieldOfStudy: text(100).default('Pending classification'),
   categories: z.array(z.enum(CATEGORIES)).max(6).default([]), categoryEvidence: nullable(2000),
-  duration: nullable(100), careers: z.array(text(200)).default([]),
+  duration: nullable(100), careers: z.array(text(200)).max(100).default([]),
   academicSession: nullable(80), intake: nullable(100), campus: nullable(200), studyMode: nullable(50),
   managingUnit: nullable(100), applicationRoute: nullable(150),
   verificationStatus: z.enum(['VERIFIED', 'PENDING_VERIFICATION']).default('PENDING_VERIFICATION'),

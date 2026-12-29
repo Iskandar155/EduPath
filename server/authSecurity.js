@@ -5,11 +5,11 @@ import jwt from 'jsonwebtoken';
 // Bind a signed session to this specific salted credential, without exposing it.
 export function credentialTag(user, secret) {
   if (!user.password) throw new Error('Missing session credential.');
-  return createHmac('sha256', secret).update('edupath:session:v1:' + user.id + ':' + user.password).digest('base64url');
+  return createHmac('sha256', secret).update('edupath:session:v2:' + JSON.stringify([user.id,user.email,user.password])).digest('base64url');
 }
 
 export function issueSession(user, secret) {
-  return jwt.sign({ sub: user.id, role: user.role, email: user.email, pwd: credentialTag(user, secret) },
+  return jwt.sign({ sub: user.id, role: user.role, pwd: credentialTag(user, secret) },
     secret, { algorithm: 'HS256', expiresIn: '8h' });
 }
 
@@ -94,11 +94,17 @@ export function authLimits(app, secret, now = Date.now) {
     };
   }
   const reset = limit('RESET', 20, 100);
+  const email = limit('EMAIL', 5, 100);
   return {
+    email: (req,res,next) => typeof req.body?.email === 'string' && req.body.email.trim().toLowerCase() !== req.user.email?.trim().toLowerCase()
+      ? email(req,res,next) : next(),
     login: limit('LOGIN', 10, 150),
     register: limit('REGISTER', 5, 60),
     password: limit('PASSWORD', 5, 100),
-    adminReset: (req, res, next) => req.params.resource === 'students' && req.body?.password !== undefined
-      ? reset(req, res, next) : next()
+    adminReset: (req, res, next) => {
+      if (req.params.resource !== 'students') return next();
+      const checkPassword = () => req.body?.password !== undefined ? reset(req,res,next) : next();
+      return req.body?.email !== undefined ? email(req,res,checkPassword) : checkPassword();
+    }
   };
 }

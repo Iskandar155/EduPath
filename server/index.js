@@ -7,7 +7,7 @@ import cors from 'cors';
 import jwt from 'jsonwebtoken';
 import { authLimits, credentialTag, issueSession } from './authSecurity.js';
 import bcrypt from 'bcryptjs';
-import multer from 'multer';
+import { avatarReference, registerPhotos } from './profilePhotos.js';
 import PDFDocument from 'pdfkit';
 import {writeUnifiedReport} from './unifiedReport.js';
 import { writeCourseRoadmapReport } from './roadmapReport.js';
@@ -43,19 +43,28 @@ const app = express();
 const limits = authLimits(app, jwtSecret);
 
 fs.mkdirSync(uploadsDir, { recursive: true });
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 3 * 1024 * 1024 }, fileFilter: (_req, file, cb) => cb(null, /^image\/(jpeg|png|webp)$/.test(file.mimetype)) });
+const passwordInput = z.string().min(1).max(72).refine(value => Buffer.byteLength(value) <= 72);
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') || true, credentials: true }));
+app.use('/api', (_req,res,next) => {
+  res.set({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
-app.use('/uploads', express.static(uploadsDir));
 
-const safeUser = (user) => ({ id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role, status: user.status, avatar: user.avatar, createdAt: user.createdAt, studentProfile: user.studentProfile });
+const safeUser = (user, personal = false) => {
+  const {id,name,email,phone,role,status,createdAt,studentProfile:p} = user;
+  return {id,name,email,phone,role,status,createdAt,avatar:avatarReference(user),
+    studentProfile:p && {studentId:p.studentId,formClass:p.formClass,...(personal && {
+      icNumber:p.icNumber,dateOfBirth:p.dateOfBirth,gender:p.gender,race:p.race,nationality:p.nationality,bio:p.bio
+    })}};
+};
 const authenticate = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.replace(/^Bearer\s+/i, '');
     if (!token) return res.status(401).json({ message: 'Authentication required.' });
     const payload = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] });
-    if (!Number.isSafeInteger(Number(payload.sub)) || Number(payload.sub) <= 0) return res.status(401).json({ message: 'Invalid session.' });
+    if (!idSchema.safeParse(payload.sub).success) return res.status(401).json({ message: 'Invalid session.' });
     const user = await prisma.user.findUnique({ where: { id: Number(payload.sub) }, include: { studentProfile: true } });
     if (!user || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Your account is unavailable.' });
     if (!user.password || payload.pwd !== credentialTag(user, jwtSecret)) return res.status(401).json({ message: 'Invalid session.' });
@@ -74,7 +83,7 @@ const take = (value, fallback = 10) => z.coerce.number().int().min(1).max(100).p
 app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json({ status: 'ok', service: 'EduPath API', database: 'connected' }); }));
 
 app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
-  const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: z.string(), phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true) }).refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
+  const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: passwordInput, phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true) }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
   const data = schema.parse(req.body);
   if (data.role === 'ADMIN') return res.status(403).json({ message: 'Administrator accounts can only be created by an administrator.' });
   try {
@@ -86,7 +95,7 @@ app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
 }));
 
 app.post('/api/auth/login', limits.login, asyncRoute(async (req, res) => {
-  const data = z.object({ email: emailSchema, password: z.string().min(1) }).parse(req.body);
+  const data = z.object({ email: emailSchema, password: passwordInput }).strict().parse(req.body);
   const user = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() }, include: { studentProfile: true } });
   const valid = user ? await bcrypt.compare(data.password, user.password) : await bcrypt.hash(data.password, 12).then(() => false);
   if (!valid || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Invalid email address or password.' });
@@ -94,7 +103,7 @@ app.post('/api/auth/login', limits.login, asyncRoute(async (req, res) => {
 }));
 app.get('/api/auth/me', authenticate, (req, res) => res.json({ user: safeUser(req.user) }));
 app.put('/api/auth/password', authenticate, limits.password, asyncRoute(async (req, res) => {
-  const data = z.object({ currentPassword: z.string().min(1), password: passwordSchema, confirmPassword: z.string() }).refine((d) => d.password === d.confirmPassword, { message: 'Passwords do not match.', path: ['confirmPassword'] }).parse(req.body);
+  const data = z.object({ currentPassword: passwordInput, password: passwordSchema, confirmPassword: passwordInput }).strict().refine((d) => d.password === d.confirmPassword, { message: 'Passwords do not match.', path: ['confirmPassword'] }).parse(req.body);
   if (!await bcrypt.compare(data.currentPassword, req.user.password)) return res.status(401).json({ code: 'CURRENT_PASSWORD_INCORRECT', message: 'Current password is incorrect.' });
   const password = await bcrypt.hash(data.password, 12);
   const { count } = await prisma.user.updateMany({
@@ -104,24 +113,35 @@ app.put('/api/auth/password', authenticate, limits.password, asyncRoute(async (r
   res.json({ message: 'Password changed successfully.', token: issueSession({ ...req.user, password }, jwtSecret) });
 }));
 
-app.get('/api/student/profile', authenticate, allow('STUDENT'), (req, res) => res.json({ user: safeUser(req.user) }));
-app.put('/api/student/profile', authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
-  const data = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, phone: z.string().trim().min(7).max(30), icNumber: z.string().max(30).nullable().optional(), dateOfBirth: z.string().refine((v) => !v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v && new Date(v) <= new Date()), 'Enter a valid date of birth in the past.').nullable().optional(), gender: z.string().max(20).nullable().optional(), race: z.string().max(50).nullable().optional(), nationality: z.string().max(50).nullable().optional(), bio: z.string().max(1000).nullable().optional() }).parse(req.body);
-  const emailOwner = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() } });
-  if (emailOwner && emailOwner.id !== req.user.id) return res.status(409).json({ message: 'Another account is already using this email address.' });
-  const user = await prisma.user.update({ where: { id: req.user.id }, data: { name: data.name, email: data.email.toLowerCase(), phone: data.phone, studentProfile: { upsert: { create: { studentId: `STU${Date.now()}`, icNumber: data.icNumber || null, gender: data.gender || null, race: data.race || null, nationality: data.nationality || null, bio: data.bio || null, dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null }, update: { icNumber: data.icNumber || null, gender: data.gender || null, race: data.race || null, nationality: data.nationality || null, bio: data.bio || null, dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null } } } }, include: { studentProfile: true } });
-  res.json({ user: safeUser(user), message: 'Profile updated successfully.' });
-}));
-app.post('/api/student/profile/photo', authenticate, allow('STUDENT'), upload.single('photo'), asyncRoute(async (req, res) => {
-  if (!req.file) return res.status(400).json({ message: 'Upload a JPG, PNG, or WebP image under 3 MB.' });
-  const bytes = req.file.buffer;
-  const extension = bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? 'png' : bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'jpg' : bytes.subarray(0,4).toString() === 'RIFF' && bytes.subarray(8,12).toString() === 'WEBP' ? 'webp' : null;
-  if (!extension) return res.status(400).json({ message: 'The uploaded file is not a supported image.' });
-  const filename = `${randomUUID()}.${extension}`;
-  await fs.promises.writeFile(path.join(uploadsDir, filename), bytes);
-  const avatar = `/uploads/${filename}`;
-  const user = await prisma.user.update({ where: { id: req.user.id }, data: { avatar }, include: { studentProfile: true } });
-  res.json({ user: safeUser(user), message: 'Profile picture updated.' });
+app.get('/api/student/profile', authenticate, allow('STUDENT'), (req, res) => res.json({ user: safeUser(req.user,true) }));
+registerPhotos(app, prisma, {uploadsDir, authenticate, allow, asyncRoute, safeUser});
+const emailFailure = res => res.status(409).json({code:'EMAIL_CHANGE_FAILED', message:'Unable to update the email address.'});
+const reauthenticate = async (req, password) => Boolean(password) && bcrypt.compare(password, req.user.password);
+
+app.put('/api/student/profile', authenticate, allow('STUDENT'), limits.email, asyncRoute(async (req, res) => {
+  const data = z.object({ currentPassword: passwordInput.optional(), name: z.string().trim().min(3).max(120), email: emailSchema, phone: z.string().trim().min(7).max(30), icNumber: z.string().max(30).nullable().optional(), dateOfBirth: z.string().refine((v) => !v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v && new Date(v) <= new Date()), 'Enter a valid date of birth in the past.').nullable().optional(), gender: z.string().max(20).nullable().optional(), race: z.string().max(50).nullable().optional(), nationality: z.string().max(50).nullable().optional(), bio: z.string().max(1000).nullable().optional() }).strict().parse(req.body);
+  const changed = data.email !== req.user.email.trim().toLowerCase();
+  if (changed && !await reauthenticate(req, data.currentPassword)) return emailFailure(res);
+  const profile = {
+    icNumber:data.icNumber || null, gender:data.gender || null, race:data.race || null,
+    nationality:data.nationality || null, bio:data.bio || null,
+    dateOfBirth:data.dateOfBirth ? new Date(data.dateOfBirth) : null
+  };
+  try {
+    const user = await prisma.user.update({
+      where:{id:req.user.id, password:req.user.password, email:req.user.email, status:'ACTIVE',role:'STUDENT'},
+      data:{
+        name:data.name,phone:data.phone,
+        ...(changed && {email:data.email,password:await bcrypt.hash(data.currentPassword,12)}),
+        studentProfile:{upsert:{create:{studentId:'STU'+randomUUID().replaceAll('-','').slice(0,24),...profile}, update:profile}}
+      },
+      include:{studentProfile:true}
+    });
+    res.json({user:safeUser(user,true),message:'Profile updated successfully.',...(changed && {token:issueSession(user,jwtSecret)})});
+  } catch (error) {
+    if (changed && ['P2002','P2025'].includes(error.code)) return emailFailure(res);
+    throw error;
+  }
 }));
 
 const syncReminders=(userId,snapshot)=>syncSystemReminders(prisma,userId,snapshot);
@@ -347,7 +367,7 @@ app.get('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (
     : req.params.resource === 'subject-packages' ? new Set(all.flatMap((r) => Array.isArray(r.subjects) ? r.subjects : [])).size
     : req.params.resource === 'programmes' ? new Set(all.map((r) => r.universityId).filter(Boolean)).size
     : req.params.resource === 'pathways' ? await prisma.degreeProgramme.count({ where: { pathwayId: { not: null } } }) : await prisma.degreeProgramme.count();
-  res.json({ data: config.model === 'user' ? data.map(safeUser) : data, statistics: [all.length, all.filter((r) => r.status === 'ACTIVE').length, all.filter((r) => r.status === 'INACTIVE').length, extra], pagination: { page: currentPage, limit: size, total, pages: Math.max(1, Math.ceil(total / size)) } });
+  res.json({ data: config.model === 'user' ? data.map(row => safeUser(row)) : data, statistics: [all.length, all.filter((r) => r.status === 'ACTIVE').length, all.filter((r) => r.status === 'INACTIVE').length, extra], pagination: { page: currentPage, limit: size, total, pages: Math.max(1, Math.ceil(total / size)) } });
 }));
 app.post('/api/admin/:resource', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
   if (!adminModels[req.params.resource]) return next();
@@ -369,6 +389,8 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), limits.adminRe
   if (!existing) return res.status(404).json({ message: 'Record not found.' });
   if (config.model === 'degreeProgramme' && (existing.catalogueKey || await prisma.programmeOffering.count({where:{programmeId:id}}))) return res.status(409).json({ message: 'Use Verified Programme Catalogue to review this sourced record; legacy editing/deletion is blocked.' });
   const data = adminUpdateSchemas[req.params.resource].parse(req.body);
+  const changingEmail = config.model === 'user' && data.email && data.email !== existing.email;
+  if (changingEmail && !await reauthenticate(req, passwordInput.optional().parse(req.body.currentPassword))) return emailFailure(res);
   if(config.model==='university' && data.universityCode && data.universityCode!==existing.universityCode)
     return res.status(409).json({message:'The university code is a permanent reference.'});
   if (config.model==='educationPathway' && data.pathwayId && data.pathwayId!==existing.pathwayId) {
@@ -380,7 +402,7 @@ app.put('/api/admin/:resource/:id', authenticate, allow('ADMIN'), limits.adminRe
   }
   if(config.model==='degreeProgramme'&&data.programmeCode&&data.programmeCode!==existing.programmeCode)return res.status(409).json({message:'The internal catalogue identifier cannot be changed.'});
   if (data.password) data.password = await bcrypt.hash(data.password, 12);
-  const record = await db.update({ where: { id }, data, include: config.include });
+  const record = await db.update({ where: { id, ...(config.model === 'user' && {role:'STUDENT',email:existing.email}) }, data, include: config.include });
   res.json({ data: config.model === 'user' ? safeUser(record) : record });
 }));
 app.delete('/api/admin/:resource/:id', authenticate, allow('ADMIN'), asyncRoute(async (req, res, next) => {
@@ -494,15 +516,23 @@ registerReminders(app,prisma,authenticate,allow,asyncRoute,syncReminders);
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
 app.use((err, _req, res, _next) => {
   if (res.headersSent) return res.end();
-  if (err instanceof z.ZodError) return res.status(422).json({ message: err.issues.map((issue) => (issue.path.join('.') || 'Input') + ': ' + issue.message).join(' '), errors: z.flattenError(err) });
-  if (err instanceof multer.MulterError) return res.status(400).json({ message: err.code === 'LIMIT_FILE_SIZE' ? 'Image must be under 3 MB.' : 'Invalid upload.' });
+  if (err instanceof z.ZodError) {
+    const issues = err.issues.slice(0,20).map(issue => ({
+      ...issue, message: issue.code === 'unrecognized_keys' ? 'Unexpected fields.' : issue.message.slice(0,300)
+    }));
+    return res.status(422).json({
+      message: issues.map(issue => (issue.path.join('.') || 'Input') + ': ' + issue.message).join(' '),
+      errors: z.flattenError(new z.ZodError(issues))
+    });
+  }
   const codes = { P2002: [409, 'This email or reference code is already in use.'], P2003: [422, 'The linked record does not exist or is still in use.'], P2025: [404, 'Record not found.'], P1001: [503, 'Database unavailable. Check that MySQL is running.'], P1002: [503, 'Database connection timed out.'] };
   if (codes[err.code]) return res.status(codes[err.code][0]).json({ message: codes[err.code][1] });
   if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Request body must contain valid JSON.' });
-  const status = err.status || 500;
+  const status = Number.isInteger(err.status) && err.status >= 400 && err.status <= 599 ? err.status : 500;
   // Never log request bodies, Prisma queries, credentials, or tokens.
   if (status >= 500) console.error('API error:', err.code || err.name || 'Error');
-  res.status(status).json({ message: status >= 500 ? 'An unexpected server error occurred. Please try again.' : err.message });
+  res.status(status).json({ message: status >= 500 ? 'An unexpected server error occurred. Please try again.' :
+    status === 413 ? 'Request is too large.' : 'Invalid request.' });
 });
 return app;
 }

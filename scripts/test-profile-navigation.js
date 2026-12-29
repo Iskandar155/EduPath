@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {PrismaClient} from '@prisma/client';
-import jwt from 'jsonwebtoken';
+import {issueSession} from '../server/authSecurity.js';
+import sharp from 'sharp';
 import bcrypt from 'bcryptjs';
 import {createApp} from '../server/index.js';
 const db=new PrismaClient(),dir='tmp/personal-profile',checks=[],rollback=new Error('ROLLBACK_PROFILE_TEST'),secret=randomUUID()+randomUUID();
@@ -18,13 +19,13 @@ try{
  try{await db.$transaction(async tx=>{
   const password='T1!'+randomUUID(),nextPassword='T1!'+randomUUID(),email='profile-'+randomUUID()+'@example.invalid';
   const student=await tx.user.create({data:{name:'Profile Test Student',email,phone:'+12025550110',password:await bcrypt.hash(password,12),studentProfile:{create:{studentId:'TEST-'+randomUUID().slice(0,18),formClass:'Preserved Form 3 Class',icNumber:'TEST-ID',dateOfBirth:new Date('2011-04-05'),gender:'Existing gender',nationality:'Existing nationality',race:'Existing race',bio:'Existing interests and aspirations'}}},include:{studentProfile:true}});
-  const token=jwt.sign({sub:student.id},secret,{expiresIn:'15m'}),facade=new Proxy(tx,{get:(obj,key)=>key==='$transaction'?async fn=>typeof fn==='function'?fn(tx):Promise.all(fn):obj[key]});
+  const token=issueSession(student,secret),facade=new Proxy(tx,{get:(obj,key)=>key==='$transaction'?async fn=>typeof fn==='function'?fn(tx):Promise.all(fn):obj[key]});
   server=createApp(facade,{jwtSecret:secret,uploadsDir}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port;
   const {chromium}=await import(process.env.EDUPATH_PLAYWRIGHT_MODULE ? pathToFileURL(process.env.EDUPATH_PLAYWRIGHT_MODULE).href : 'playwright');browser=await chromium.launch({...(process.env.EDUPATH_BROWSER_PATH?{executablePath:process.env.EDUPATH_BROWSER_PATH}:{channel:'msedge'}),headless:true});const context=await browser.newContext();
   await context.addInitScript(token=>{sessionStorage.setItem('edupath-token',token);localStorage.setItem('edupath-assessment-language','en');},token);
   const writes=[];
   await context.route('**/api/**',async route=>{const req=route.request(),url=new URL(req.url());if(req.method()!=='GET'){assert.ok(['/api/student/profile','/api/student/profile/photo','/api/auth/password'].includes(url.pathname),'Unexpected mutation');if(url.pathname==='/api/student/profile'){const body=req.postDataJSON();assert.ok(!('formClass' in body)&&!('studentId' in body)&&!('password' in body));writes.push(body);}}
-   const headers={...req.headers(),authorization:'Bearer '+token};delete headers.host;delete headers['content-length'];const r=await fetch(base+url.pathname+url.search,{method:req.method(),headers,...(req.postDataBuffer()?{body:req.postDataBuffer()}:{})});await route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:Buffer.from(await r.arrayBuffer())});
+   const headers={...req.headers()};delete headers.host;delete headers['content-length'];const r=await fetch(base+url.pathname+url.search,{method:req.method(),headers,...(req.postDataBuffer()?{body:req.postDataBuffer()}:{})});await route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:Buffer.from(await r.arrayBuffer())});
   });
   await context.route('**/uploads/**',async route=>{const r=await fetch(base+new URL(route.request().url()).pathname);await route.fulfill({status:r.status,contentType:r.headers.get('content-type'),body:Buffer.from(await r.arrayBuffer())});});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://edupath.test:8080/student/profile');await page.locator('.personal-profile form').waitFor();
@@ -47,15 +48,15 @@ try{
   assert.ok((await page.locator('.profile-card').innerText()).includes(saved.phone));await page.reload();await page.locator('.profile-form').waitFor();assert.equal(await form.locator('[name=name]').inputValue(),saved.name);assert.equal(await form.locator('[name=phone]').inputValue(),saved.phone);
   // File upload uses only an isolated temporary upload directory.
   await page.locator('.profile-card input[type=file]').setInputFiles({name:'test.txt',mimeType:'text/plain',buffer:Buffer.from('not an image')});await page.getByRole('alert').filter({hasText:'Choose a JPG'}).waitFor();
-  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6xGkAAAAASUVORK5CYII=','base64');
+  const png=await sharp({create:{width:4,height:4,channels:3,background:'navy'}}).png().toBuffer();
   await page.locator('.profile-card input[type=file]').setInputFiles({name:'profile-test.png',mimeType:'image/png',buffer:png});await page.getByRole('button',{name:'Upload Image',exact:true}).click();await page.getByText('Profile picture updated.',{exact:true}).waitFor();assert.ok((await tx.user.findUniqueOrThrow({where:{id:student.id}})).avatar.startsWith('/uploads/'));
   await page.waitForFunction(()=>document.querySelector('.profile-card .avatar')?.naturalWidth>0);
   checks.push({realProfileSave:true,refreshPersistence:true,classAndIdAndBioPreserved:true,passwordUnchangedByProfile:true,cancelAndValidation:true,photoUploadAndValidation:true});
-  await page.goto('http://edupath.test:8080/student/settings');await page.locator('.settings-card').waitFor();
+  await page.goto('http://edupath.test:8080/student/settings');await page.locator('.ss-password').waitFor();
   for(const language of ['en','bm']){await page.evaluate(language=>{localStorage.setItem('edupath-assessment-language',language);window.dispatchEvent(new Event('edupath-language'));},language);await page.getByRole('heading',{name:language==='en'?'Change Password':'Tukar Kata Laluan',exact:true}).waitFor();}
   await page.evaluate(()=>{localStorage.setItem('edupath-assessment-language','en');window.dispatchEvent(new Event('edupath-language'));});
-  await page.locator('[name=currentPassword]').fill('wrong password');await page.locator('[name=password]').fill(nextPassword);await page.locator('[name=confirmPassword]').fill(nextPassword);await page.getByRole('button',{name:'Save Password',exact:true}).click();await page.getByText('Current password is incorrect.',{exact:true}).waitFor();assert.ok(page.url().endsWith('/student/settings'));
-  await page.locator('[name=currentPassword]').fill(password);await page.getByRole('button',{name:'Save Password',exact:true}).click();await page.getByText('Password changed successfully.',{exact:true}).waitFor();const updated=await tx.user.findUniqueOrThrow({where:{id:student.id}});assert.ok(await bcrypt.compare(nextPassword,updated.password));
+  await page.locator('[name=currentPassword]').fill('wrong password');await page.locator('[name=password]').fill(nextPassword);await page.locator('[name=confirmPassword]').fill(nextPassword);await page.getByRole('button',{name:'Update Password',exact:true}).click();await page.getByText('Current password is incorrect.',{exact:true}).waitFor();assert.ok(page.url().endsWith('/student/settings'));
+  await page.locator('[name=currentPassword]').fill(password);await page.getByRole('button',{name:'Update Password',exact:true}).click();await page.getByText('Password updated successfully.',{exact:true}).waitFor();const updated=await tx.user.findUniqueOrThrow({where:{id:student.id}});assert.ok(await bcrypt.compare(nextPassword,updated.password));
   const login=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:nextPassword})});assert.equal(login.status,200);const logged=await login.json();assert.equal(logged.user.phone,'+12025550111');assert.equal(logged.user.studentProfile.formClass,student.studentProfile.formClass);assert.ok(!('password' in logged.user));
   await page.goto('http://edupath.test:8080/student/academic-results');await page.getByRole('heading',{name:'Academic Results',exact:true}).waitFor();assert.deepEqual(errors,[]);checks.push({settingsSecurityBilingual:true,wrongPasswordRejected:true,passwordChangeRealApi:true,reloginSavedData:true,academicResultsRouteUnchanged:true,noBrowserErrors:true});
   await browser.close();browser=null;await new Promise(r=>server.close(r));server=null;throw rollback;

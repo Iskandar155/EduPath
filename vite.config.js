@@ -12,6 +12,7 @@ export default defineConfig({
   ...(isolated && { optimizeDeps: { entries: ['index.html'] } }),
 
   server: {
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/uploads/**'] },
     host: '0.0.0.0',
     port: isolated ? 5275 : 5173,
     strictPort: true,

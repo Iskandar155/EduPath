@@ -3,6 +3,7 @@ import {NavLink,useLocation} from 'react-router-dom';
 import {ChevronDown,LogOut,Settings,UserCircle2} from 'lucide-react';
 import {useEducationLanguage} from './useEducationLanguage';
 import './account-menu.css';
+import ProfilePhoto from './ProfilePhoto';
 
 // These are existing routes. There is intentionally no invented Admin Profile page.
 export function accountMenuItems(role) {
@@ -46,7 +47,7 @@ export default function AccountMenu({user,onLogout,role=user?.role||'STUDENT'}) 
  }
  return <div className="account" ref={root} onKeyDown={keyDown}>
   <button ref={trigger} id={`${id}-trigger`} type="button" className="profile-menu account-trigger" aria-label={`${t('Menu akaun','Account menu')}: ${name}, ${formClass}`} aria-haspopup="menu" aria-expanded={open} aria-controls={open?`${id}-menu`:undefined} onClick={()=>{initialFocus.current=0;setOpen(v=>!v);}}>
-   {user?.avatar?<img className="avatar" src={user.avatar} alt=""/>:<span className="avatar account-placeholder" aria-hidden="true"><UserCircle2 size={30}/></span>}
+   <ProfilePhoto user={user||{}} fallback={<span className="avatar account-placeholder" aria-hidden="true"><UserCircle2 size={30}/></span>}/>
    <span className="account-identity"><strong>{name}</strong><small>{formClass}</small></span>
    <ChevronDown size={18} className={`account-chevron${open?' is-open':''}`} aria-hidden="true"/>
   </button>
