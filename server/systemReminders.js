@@ -41,10 +41,14 @@ async function roadmapEvidence(tx,userId,previous,generated){
   return {savedId,version:'saved:'+savedId,grades:gradeSignature(data?.grades)};
 }
 
-export async function syncSystemReminders(db,userId,generated){
+export async function syncSystemReminders(db,userId,generated,{poll=false}={}){
   await db.$transaction(async tx=>{
     // Same lock order as course saves. One evaluation at a time per owner, even across tabs/processes.
-    const owner=await tx.$queryRaw`SELECT id FROM User WHERE id=${userId} AND role='STUDENT' AND status='ACTIVE' FOR UPDATE`;
+    // A roadmap save can outlast the polling transaction. Read committed inbox
+    // data now and reconcile on the post-save refresh or next poll instead.
+    const owner=poll
+      ? await tx.$queryRaw`SELECT id FROM User WHERE id=${userId} AND role='STUDENT' AND status='ACTIVE' FOR UPDATE SKIP LOCKED`
+      : await tx.$queryRaw`SELECT id FROM User WHERE id=${userId} AND role='STUDENT' AND status='ACTIVE' FOR UPDATE`;
     if(!owner.length)return;
     const user=await tx.user.findUniqueOrThrow({where:{id:userId},select:{reminderState:true,updatedAt:true}});
     const past=user.reminderState??{};

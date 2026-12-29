@@ -1,5 +1,13 @@
 # C.5 — System and end-to-end testing
 
+## C.5.1 disposition — 2026-12-29 UTC
+
+**C5-01 resolved in focused retest; E2E-01 PASS.** Three fresh overlapping saves retained authentication, persisted the correct snapshots and reopened after refresh. Confirmed notification recovery and single delivery. Unaffected Student steps and E2E-02 retained, with fresh Administrator authentication and role smoke verification. [Investigation, evidence and limitations](defect-C5-01-resolution.md).
+
+Current: 2/2 executed, 2 PASS, 0 FAIL, 0 BLOCKED; coverage 100%, pass rate 100%. Production HOLD. No C.6 or UAT started.
+
+## Original C.5 execution (historical, not overwritten)
+
 2026-12-29 UTC, 12:57–13:10. Local C.4 checkpoint d01a84f30326626997082c6c554559d4cd870a5c. [Plan](test-plan.md) IDs and outcomes retained. References are provisional [inventory](../interface-implementation-inventory.md) numbers and [audit](../functionality-audit/README.md) workflows, not authoritative SRS/use-case IDs.
 
 2 planned, 2 executed (100% coverage), 1 PASS, 1 FAIL, 0 BLOCKED. Pass rate 1/2 = 50%. Both journeys reached logout; the Student needed recovery. No automatic sign-off or production clearance. SEC-01/02, REG-01 and UAT-01/02 remain pending.

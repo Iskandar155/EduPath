@@ -1,9 +1,48 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reminderInput} from '../../server/reminders.js';
+import {reminderInput,processDue} from '../../server/reminders.js';
+import {syncSystemReminders} from '../../server/systemReminders.js';
+import {withCourseSave} from '../../server/courseRoadmap.js';
 import {localMinute,reminderGroup,notificationGroup} from '../../shared/reminders.js';
 
 const input={title:' Study ',description:'Practise science',category:'PREPARATION',enabled:true,date:'2027-01-01',time:'00:05'};
+test('C5-01: polling and due delivery defer behind a roadmap owner lock and claim once after release',async()=>{
+  let busy=false,claimed=false,delivered=0,deferrals=0;
+  const dueAt=new Date(0);
+  const db={
+    $transaction:fn=>fn(db),
+    $queryRaw:async sql=>{
+      assert.match(sql.join('?'),/FOR UPDATE/);
+      if(!busy)return [{id:1}];
+      assert.match(sql.join('?'),/SKIP LOCKED/);
+      deferrals++;
+      return [];
+    },
+    recommendation:{findFirst:async()=>null},
+    user:{findUniqueOrThrow:async()=>({reminderState:null})},
+    reminder:{
+      findMany:async()=>claimed?[]:[{id:2,userId:1,user:{},dueAt}],
+      updateMany:async({where})=>{
+        assert.equal(where.notifiedAt,null);
+        const count=Number(!claimed);
+        claimed=true;
+        return {count};
+      }
+    },
+    reminderNotification:{create:async()=>{delivered++;}}
+  };
+  await withCourseSave(db,1,'revision',async()=>{
+    busy=true;
+    await syncSystemReminders(db,1,undefined,{poll:true});
+    assert.equal(await processDue(db,new Date(),1),0);
+    assert.equal(deferrals,2);
+    assert.equal(claimed,false);
+    busy=false;
+  });
+  const totals=await Promise.all([processDue(db),processDue(db)]);
+  assert.equal(totals[0]+totals[1],1);
+  assert.equal(delivered,1);
+});
 test('notification activity depends on the task, not read status or origin',()=>{
   const now=new Date('2027-01-01T00:00:00Z');
   for(const systemType of [null,'ACADEMIC_PROFILE']){

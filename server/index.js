@@ -68,6 +68,10 @@ const checkSession = (forLogout = false) => async (req, res, next) => {
       where: { id: Number(payload.sub) },
       include: { studentProfile:true, revokedSessions:{where:{digest},select:{userId:true}} }
     });
+    // C5-01: after a transaction error a lookup can spuriously return null.
+    // Confirm absence with a different query. Never authorize on this fallback.
+    if (!user && await prisma.user.count({where:{id:Number(payload.sub)}}) !== 0)
+      return res.status(503).json({message:'Service temporarily unavailable.'});
     if (!user || user.status !== 'ACTIVE') return res.status(401).json({ message: 'Your account is unavailable.' });
     if (!Number.isSafeInteger(payload.sessionVersion) || payload.sessionVersion < 0 ||
         payload.sessionVersion !== user.sessionVersion || !user.password ||
@@ -179,7 +183,7 @@ app.put('/api/student/profile', authenticate, allow('STUDENT'), limits.email, as
   }
 }));
 
-const syncReminders=(userId,snapshot)=>syncSystemReminders(prisma,userId,snapshot);
+const syncReminders=(userId,snapshot,options)=>syncSystemReminders(prisma,userId,snapshot,options);
 // A reminder outage must not turn a committed grade/assessment change into a failed submission.
 async function activity(userId,snapshot){
   try{await syncReminders(userId,snapshot);}
@@ -570,6 +574,10 @@ app.use((err, _req, res, _next) => {
     });
   }
   const codes = { P2002: [409, 'This email or reference code is already in use.'], P2003: [422, 'The linked record does not exist or is still in use.'], P2025: [404, 'Record not found.'], P1001: [503, 'Database unavailable. Check that MySQL is running.'], P1002: [503, 'Database connection timed out.'] };
+  if (['P1017','P2023','P2024','P2028'].includes(err.code)) {
+    console.error('Database operation unavailable:',err.code);
+    return res.status(503).json({message:'Service temporarily unavailable.'});
+  }
   if (Object.hasOwn(codes,err.code)) {
     const [status,message] = codes[err.code];
     return res.status(status).json({message: production && status >= 500 ? 'Service temporarily unavailable.' : message});

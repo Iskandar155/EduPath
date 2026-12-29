@@ -29,6 +29,7 @@ async function fixture(t, env = {}) {
   };
   const user = {
     findUnique:get, findFirst:get,
+    count:async ({where})=>Number(Boolean(find(where))),
     async create({data}) {
       if (find({email:data.email})) throw Object.assign(new Error(),{code:'P2002',meta:{target:'User_email_key'}});
       rows.push({...data,id:rows.length+1,status:'ACTIVE',sessionVersion:0});
@@ -69,8 +70,35 @@ async function fixture(t, env = {}) {
     return result;
   }
   const login = (index, pass = password, status = 200) => call('auth/login',status,{email:rows[index].email,password:pass});
-  return {rows,password,secret,call,login,revocations};
+  return {rows,password,secret,call,login,revocations,user};
 }
+
+test('C5-01: an uncertain lookup fails closed without expiring a valid session',async t=>{
+  const {login,user,call,secret,rows}=await fixture(t);
+  const {token}=await login(0);
+  const lookup=user.findUnique;
+  for(const code of [null,'P2028','P2023','P1017','P2024']){
+    user.findUnique=async()=>{
+      if(!code)return null;
+      throw Object.assign(new Error('private diagnostic'),{code});
+    };
+    assert.deepEqual(await call('auth/me',503,null,token),{message:'Service temporarily unavailable.'});
+    user.findUnique=lookup;
+    assert.equal((await call('auth/me',200,null,token)).user.id,rows[0].id);
+  }
+  const expired=jwt.sign({...jwt.verify(token,secret),exp:1},secret);
+  await call('auth/me',401,null,expired);
+  rows[0].status='INACTIVE';
+  await call('auth/me',401,null,token);
+  rows[0].status='ACTIVE';
+  rows[0].sessionVersion++;
+  await call('auth/me',401,null,token);
+  const fresh=await login(0);
+  await call('auth/logout',204,{},fresh.token);
+  await call('auth/me',401,null,fresh.token);
+  rows.shift();
+  await call('auth/me',401,null,token);
+});
 
 test('logout is idempotent, scoped to one signed jti, and stores only its digest',async t=>{
   const {login,call,secret,revocations,rows}=await fixture(t);

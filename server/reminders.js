@@ -56,7 +56,12 @@ export async function processDue(db,now=new Date(),userId){
       after=row.id;
       if(!preferences(user.reminderState).reminders)continue;
       sent+=await db.$transaction(async tx=>{
-        if(!preferences((await lockOwner(tx,row.userId)).reminderState).reminders)return 0;
+        // Never wait behind a long save. An unclaimed task stays due for
+        // the next worker tick or refresh; preferences still require the lock.
+        const [owner]=await tx.$queryRaw`SELECT id FROM User WHERE id=${row.userId} FOR UPDATE SKIP LOCKED`;
+        if(!owner)return 0;
+        const current=await tx.user.findUniqueOrThrow({where:{id:row.userId},select:{reminderState:true}});
+        if(!preferences(current.reminderState).reminders)return 0;
         const {count}=await tx.reminder.updateMany({where:{...where,...row},data:{notifiedAt:now}});
         if(count)await tx.reminderNotification.create({data:{reminderId:row.id,createdAt:now}});
         return count;
@@ -110,7 +115,7 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
     });
   });
   route('get','',async userId=>{
-    await sync(userId);
+    await sync(userId,undefined,{poll:true});
     const now=new Date();
     await processDue(db,now,userId);
     const reminders=await db.reminder.findMany({where:{userId},orderBy:[{dueAt:'asc'},{id:'asc'}],
@@ -120,7 +125,7 @@ export function registerReminders(app,db,authenticate,allow,asyncRoute,sync){
   });
 
   route('get','/unread',async userId=>{
-    await sync(userId);
+    await sync(userId,undefined,{poll:true});
     const now=new Date();
     await processDue(db,now,userId);
     const where=activeNotifications(userId,now);
