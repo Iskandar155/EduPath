@@ -5,6 +5,7 @@ import {
 import { useEffect, useState, useId, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from './api';
+import { aiGuidance } from '../shared/aiGuidance';
 import { useAuth } from './auth';
 import { useEducationLanguage } from './useEducationLanguage';
 import { ACTIVE_STUDENT_FIELDS, scopeName } from '../shared/studentScope.js';
@@ -137,7 +138,7 @@ function Options({ items, degrees, field, t, preference, onPrefer, numbered = fa
             </div>
           </div>
           <small>{[...new Set([...(p.general || []), ...(p.national || [])].map(n => n.provider?.code))].join(' · ')}</small>
-          <small>{t('Teroka pilihan kelayakan ini. Semak syarat setiap ijazah secara berasingan.',
+          <small>{aiGuidance(p,t)||t('Teroka pilihan kelayakan ini. Semak syarat setiap ijazah secara berasingan.',
             'Explore this qualification route. Check each degree’s conditions separately.')}</small>
         </> : <>
           <div className="ep-row-head">
@@ -149,7 +150,7 @@ function Options({ items, degrees, field, t, preference, onPrefer, numbered = fa
           </div>
           <small data-offer={main.offeringId}><MapPin size={13} aria-hidden /> {main.facts.campus || t('Kampus tidak dinyatakan', 'Campus unspecified')}
             {p.offerings.length > 1 && ' · ' + p.offerings.length + t(' penawaran', ' offerings')}</small>
-          <small>{t('Bidang sepadan', 'Field match')} · {ml?.ranked ? <strong data-prediction={ml.label}>{experimentLabel(ml.label, t)}</strong> :
+          <small>{p.aiReason ? 'AI' : t('Bidang sepadan', 'Field match')} · {p.aiReason ? aiGuidance(p,t) : ml?.ranked ? <strong data-prediction={ml.label}>{experimentLabel(ml.label, t)}</strong> :
             t('Rujukan tanpa ranking', 'Unranked reference')}</small>
           {ml?.equalPredictionCount > 1 && <small>{t('Ramalan seri', 'Tied prediction')}</small>}
           {selected && <strong>{t('Pilihan saya', 'My preference')}</strong>}
@@ -186,7 +187,7 @@ function GroupInfo({ s, t, onPage, post = false }) {
   const pages = Math.ceil(total / 3);
   return <>
     <p className="ep-stage-meta">{post ? t('Pilihan', 'Options') : t('Program', 'Programmes')}: {total}
-      {ranking && <> · {t('Dengan ramalan', 'With predictions')}: {ranking.rankableProgrammes || 0}</>}
+      {ranking && <> · {s.recommendationBasis==='DEEPSEEK'?t('Pilihan AI','AI picks'):t('Dengan ramalan', 'With predictions')}: {ranking.rankableProgrammes || 0}</>}
       {pages > 1 && <> · {t('Halaman', 'Page')} {page + 1}/{pages}</>}
     </p>
     {ranking?.top3BoundaryTie && <small className="ep-stage-meta">{t('Seri merentasi tiga teratas. Urutan paparan sahaja.', 'The tie extends beyond three. Order within a tie is for display only.')}</small>}
@@ -249,6 +250,7 @@ function SubjectPackageList({ snapshot, t }) {
             <span className={`ep-rank-badge${idx === 1 ? ' is-2' : idx === 2 ? ' is-3' : ''}`} aria-hidden="true">{idx + 1}</span>
             <span className="ep-row-copy">
               <h4>{pkg.name}</h4>
+              {pkg.aiReason && <small>{aiGuidance(pkg,t)}</small>}
               {Array.isArray(pkg.subjects) && pkg.subjects.length > 0 && (
                 <small>{pkg.subjects.length} {t('subjek', 'subjects')}</small>
               )}
@@ -463,7 +465,7 @@ function WhyRoadmapBar({ snapshot, t, onDownloadPdf, pdfBusy, pdfLabel, savedId,
   const bullets = [
     hasGrades
       ? t('Berdasarkan keputusan akademik Tingkatan 3 yang direkodkan.', 'Based on your recorded Form 3 academic results.')
-      : t('Belum ada gred direkodkan; pilihan dipaparkan sebagai rujukan tanpa ranking.', 'No grades recorded yet; options are shown as unranked references.'),
+      : t('Belum ada gred direkodkan; panduan berdasarkan minat sahaja.', 'No grades recorded; guidance is based on interests only.'),
     fromAssessment
       ? t('Diselaraskan dengan minat kerjaya pilihan daripada penilaian anda.', 'Aligned with your career interest from your assessment.')
       : t('Dibina mengikut bidang pilihan sendiri untuk penerokaan anda.', 'Built around your self-selected field for exploration.'),
@@ -532,6 +534,7 @@ export function UnifiedJourney({
     }] : [];
   }));
   const props = { t, preference, onPrefer, degrees: s.degrees, field: s.selection.field, numbered: true };
+  const ai=s.recommendationBasis==='DEEPSEEK';
   const predicted = [s.postRanking, s.ranking].some(r => r?.modelInvoked && r.rankableProgrammes > 0);
   const chosen = [...s.postSpm, ...s.degrees, ...explore, s.preferredExtra].find(p => preference && p?.programmeId === preference.programmeId);
   const ranked = s.degrees.some(p => p.experimental?.ranked);
@@ -569,8 +572,8 @@ export function UnifiedJourney({
             <small className="ep-stage-meta">{t('Bukti katalog tidak mencukupi untuk tiga pilihan.', 'Insufficient catalogue evidence for three options.')}</small>
           )}
           <Options items={s.postSpm} {...props} />
-          <small className="ep-stage-meta" data-basis={predicted ? 'DECISION_TREE' : 'REFERENCE_ONLY'}>
-            {predicted
+          <small className="ep-stage-meta" data-basis={ai?'DEEPSEEK':predicted ? 'DECISION_TREE' : 'REFERENCE_ONLY'}>
+            {ai?t('Susunan AI untuk perancangan sahaja.','AI ordering for planning only.'):predicted
               ? t('Decision Tree digunakan untuk program bertanda sahaja. Ramalan berasaskan label sintetik.', 'Decision Tree predictions use synthetic labels and apply only to marked programmes.')
               : t('Tiada ramalan untuk pelan ini. Semua pilihan ialah rujukan tanpa ranking.', 'No predictions for this plan. All options are unranked references.')}
           </small>
@@ -583,7 +586,7 @@ export function UnifiedJourney({
           )}
           <Options items={s.degrees} {...props} />
           <small className="ep-stage-meta">
-            {ranked
+            {ai?t('Gred Tingkatan 3 tidak mengesahkan kelayakan masuk.','Form 3 grades do not confirm admission eligibility.'):ranked
               ? t('Eksperimen FYP: label sintetik bagi penawaran bertanda sahaja.', 'FYP experiment: synthetic labels for marked offerings only.')
               : t('Rujukan katalog tanpa ranking akademik.', 'Catalogue references without academic ranking.')}
           </small>
@@ -714,10 +717,24 @@ function SavePlan({ snapshot, explore, browseOnly, t, token, language, setPages 
     />
     {error && (
       <p role="alert" className="ep-compare-alert">
-        {error === 409 ? t('Bukti berubah. Jana semula.', 'Evidence changed. Generate again.') : t('Gagal menyimpan. Cuba lagi.', 'Could not save. Please retry.')}
+        {error === 409 ? t('Pratonton tamat tempoh atau bukti berubah. Jana semula.', 'Preview expired or evidence changed. Generate again.') : t('Gagal menyimpan. Cuba lagi.', 'Could not save. Please retry.')}
       </p>
     )}
   </>;
+}
+
+function generationError(code,t){
+  const messages={
+    AI_BALANCE:['Kredit AI tidak mencukupi. Hubungi pentadbir.','AI credit is insufficient. Contact the administrator.'],
+    AI_CONFIG:['Perkhidmatan AI belum tersedia. Hubungi pentadbir.','AI service is not configured. Contact the administrator.'],
+    AI_LIMIT:['Had permintaan dicapai. Cuba sebentar lagi.','Request limit reached. Retry later.'],
+    AI_TIMEOUT:['Masa permintaan tamat. Cuba jana semula.','Request timed out. Please generate again.'],
+    AI_INVALID:['Cadangan tidak dapat disahkan. Cuba jana semula.','Recommendations could not be verified. Please generate again.'],
+    AI_EMPTY:['Tiada cadangan yang dapat disahkan. Cuba bidang lain.','No verifiable recommendations. Try another field.'],
+    AI_SIZE:['Terlalu banyak data untuk dianalisis. Hubungi pentadbir.','Too much data to analyse. Contact the administrator.'],
+    AI_NETWORK:['Perkhidmatan AI tergendala. Cuba sebentar lagi.','AI service is unavailable. Retry later.']
+  };
+  return t(...(messages[code]||['Tidak dapat menjana pelan. Cuba jana semula.', 'Unable to generate a plan. Please try again.']));
 }
 
 export default function UnifiedRoadmap({ mode, initialField = '', onSelectionChange, embedded = false }) {
@@ -738,7 +755,7 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
         setResult({ key, ...data });
         onSelectionChange?.(data.snapshot?.selection || data.selection || null);
       })
-      .catch(() => { if (active) setResult({ key, status: 'ERROR' }); });
+      .catch(error => { if (active) setResult({ key, status: 'ERROR',code:error.code }); });
     return () => { active = false; };
   }, [key, token, custom, mode, field, pages]);
 
@@ -806,8 +823,8 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
 
         <p className="ep-rm-model-note">
           {t(
-            'Cadangan menggunakan model Decision Tree eksperimen bagi program yang disokong. Keputusan ini bertujuan membantu perancangan pendidikan dan tidak menentukan kelayakan kemasukan universiti.',
-            'Recommendations use an experimental Decision Tree model where supported. Results are for educational planning and do not determine university admission.'
+            'Susunan AI hanya untuk akaun ujian. Rujukan katalog bukan pengesahan kelayakan masuk.',
+            'AI ranking is restricted to test accounts. Catalogue guidance does not confirm admission eligibility.'
           )}
         </p>
         <div className="ep-rm-links-row">
@@ -821,7 +838,7 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
       )}
       {data?.status === 'ERROR' && (
         <div className="ep-rm-panel ep-rm-state" role="alert">
-          {t('Tidak dapat menjana pelan. Cuba jana semula.', 'Unable to generate a plan. Please try again.')}
+          {generationError(data.code,t)}
         </div>
       )}
       {['ASSESSMENT_REQUIRED', 'ASSESSMENT_UNAVAILABLE'].includes(data?.status) && (

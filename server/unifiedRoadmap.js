@@ -4,7 +4,7 @@ import { PACKAGE_FIELDS } from '../shared/roadmap.js';
 import { recordedCareerExamples, recordedQualificationRoutes } from '../shared/courseRoadmapPresentation.js';
 import { preparationEvidence } from '../src/coursePreparation.js';
 import { academicEvidence, resolveSelection } from './courseRecommendation.js';
-import { automaticCatalogueRanking, collectCandidates, rankGroups, types, levels } from './roadmapCandidates.js';
+import { collectCandidates, types, levels } from './roadmapCandidates.js';
 import { courseCareers, withCourseSave } from './courseRoadmap.js';
 import { hash, offeringInclude } from './catalogue.js';
 import { referenceOfferingWhere, referenceProgrammeWhere } from './catalogueVisibility.js';
@@ -14,8 +14,8 @@ import {planOffering} from './planningEvidence.js';
 const version = 'unified-v1';
 const requestSchema = z.object({
   mode:z.enum(['CUSTOM','ASSESSMENT']), selectedField:z.enum(ACTIVE_STUDENT_FIELDS).optional(),
-  // Resolve once on the server. Preserve explicit requests for legacy replays.
-  experimentalRanking:z.boolean().default(()=>automaticCatalogueRanking()),
+  // A client cannot select the retired classifier or authorize external access.
+  experimentalRanking:z.literal(false).optional(),
   degreePage:z.number().int().min(0).max(10000).optional(),
   postPage:z.number().int().min(0).max(10000).optional()
 }).strict().refine(r=>r.mode!=='CUSTOM'||r.selectedField, 'Choose a field.');
@@ -65,11 +65,11 @@ function alternatives(programmes,degrees,national,general) {
     .map(p=>p.routeOnly?{...p,routeId:'route:'+p.level}:p);
 }
 
-export async function generateUnifiedRoadmap(db,userId,input) {
+export async function generateUnifiedRoadmap(db,userId,input,engine=null,cacheOnly=false) {
   const {request}=generateInput.parse(input);
-  const selection=await resolveSelection(db,userId,request);
+  const selection=await resolveSelection(db,userId,request,!!engine);
   if(!selection.field)return {status:selection.status,selection};
-  // School planning options, not programme admission evidence or model inputs.
+  // School planning options, not programme admission evidence.
   const packages=Object.keys(PACKAGE_FIELDS).filter(id=>PACKAGE_FIELDS[id].includes(scopeParent(selection.field)));
   const [grades,rows,withoutOffers,rawPackages]=await Promise.all([
     db.academicResult.findMany({where:{userId},orderBy:{id:'asc'},include:{subject:true}}),
@@ -83,25 +83,38 @@ export async function generateUnifiedRoadmap(db,userId,input) {
       select:{packageId:true,name:true,description:true,formLevel:true,subjects:true}}) : []
   ]);
   const parent=scopeParent(selection.field);
-  const schoolPackages=[...rawPackages].sort((a,b)=>
+  let schoolPackages=[...rawPackages].sort((a,b)=>
     (PACKAGE_FIELDS[a.packageId]?.indexOf(parent)??99)-(PACKAGE_FIELDS[b.packageId]?.indexOf(parent)??99)||
     String(a.packageId).localeCompare(String(b.packageId)));
   const academic=academicEvidence(grades);
   const pool=collectCandidates(rows,selection.field,withoutOffers);
-  const groups=await rankGroups(pool,academic,request.experimentalRanking);
-  const {ranking,postRanking}=groups;
-  // Preserve the original exact ML fingerprint; add guidance only after inference.
   const byId=new Map(rows.map(r=>[r.id,r]));
-  for(const p of [...groups.post,...groups.degrees,...pool.general,...pool.national]){
+  for(const p of [...pool.post,...pool.degrees,...pool.general,...pool.national]){
     for(const o of p.offerings)o.planning=planOffering(byId.get(o.offeringId),o,academic);
     if(pool.references[p.programmeId])p.guidance=pool.references[p.programmeId];
   }
-  const degrees=pageOf(groups.degrees,request.degreePage);
-  const options=alternatives(groups.post,degrees,pool.national,pool.general);
+  // Broad pathways are context, not additional programme offerings. Degree-only
+  // references stay tied to the degrees displayed on this page.
+  const ranked=engine && await engine.rank({userId,selection,academic,packages:schoolPackages,
+    degrees:pool.degrees,post:alternatives(pool.post,[],pool.national,pool.general),cacheOnly});
+  const ranking=ranked?.ranking??null,postRanking=ranked?.postRanking??null;
+  if(ranked)schoolPackages=ranked.packages;
+  const ordered=ranked?.degrees??pool.degrees;
+  const degrees=pageOf(ordered,request.degreePage);
+  const options=alternatives(pool.post,degrees,pool.national,pool.general);
+  if(ranked){
+    const priority=new Map(ranked.post.map((p,i)=>[p.routeId??p.programmeId,i]));
+    const index=p=>priority.get(p.routeId??p.programmeId)??Infinity;
+    options.sort((a,b)=>index(a)-index(b));
+    for(const option of options){
+      const reason=ranked.post[index(option)]?.aiReason;
+      if(reason)option.aiReason=reason;
+    }
+  }
   const postSpm=pageOf(options,request.postPage);
   const shown=[...postSpm.filter(p=>!p.routeOnly),...degrees];
-  const explore=[...groups.post,...groups.degrees].filter(p=>!shown.some(s=>s.programmeId===p.programmeId));
-  const coverage={degrees:groups.degrees.length,postProgrammes:groups.post.length,postOptions:options.length};
+  const explore=[...pool.post,...ordered].filter(p=>!shown.some(s=>s.programmeId===p.programmeId));
+  const coverage={degrees:ordered.length,postProgrammes:pool.post.length,postOptions:options.length};
   const preparation=[],careers=[];
   for(const p of shown){
     const provider=p.university?.code||p.provider?.code;
@@ -118,20 +131,19 @@ export async function generateUnifiedRoadmap(db,userId,input) {
     }
   }
   // Use the same JSON representation for API, hashing and Prisma JSON fields.
-  const recommendationBasis=[ranking,postRanking].some(r=>r?.modelInvoked && r.rankableProgrammes>0)
-    ? 'DECISION_TREE' : 'REFERENCE_ONLY';
+  const recommendationBasis=ranked?'DEEPSEEK':'REFERENCE_ONLY';
   const snapshot=JSON.parse(JSON.stringify({version,request,selection,recommendationBasis,academicEvidence:academic,preparation,schoolPackages,postSpm,degrees,
     ranking,postRanking,coverage,careers,preference:null,explorerRevision:hash(explore)}));
   snapshot.revision=hash(snapshot);
   return {status:'READY',snapshot,explore,browseOnly:pool.browseOnly};
 }
 
-export function saveUnifiedRoadmap(db,userId,input) {
+export function saveUnifiedRoadmap(db,userId,input,engine=null) {
   const {format,request,revision,preference}=saveInput.parse(input);
   const key=hash({format,request,revision,preference});
   return withCourseSave(db,userId,key,async(tx,previous)=>{
     if(previous?.decisionTrace.unifiedRoadmap)return {id:previous.id,snapshot:previous.decisionTrace.unifiedRoadmap,reused:true};
-    const {snapshot,explore}=await generateUnifiedRoadmap(tx,userId,{format,request}).catch(error=>{
+    const {snapshot,explore}=await generateUnifiedRoadmap(tx,userId,{format,request},engine,true).catch(error=>{
       if(error.code==='COURSE_PREVIEW_FIELD_NOT_TOP_INTEREST')throw stale();
       throw error;
     });

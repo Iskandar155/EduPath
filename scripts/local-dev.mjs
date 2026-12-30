@@ -38,7 +38,7 @@ export async function configureLocal(env,check=available) {
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
-  await configureLocal(process.env);
+  process.env.COURSE_RECOMMENDATION_PREVIEW_ENABLED??='true';
   const {startApi}=await import('../server/index.js');
   startApi('127.0.0.1');
 }

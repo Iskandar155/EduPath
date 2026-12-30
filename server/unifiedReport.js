@@ -1,4 +1,5 @@
 import {scopeName} from '../shared/studentScope.js';
+import {aiGuidance} from '../shared/aiGuidance.js';
 import {preparationGroups} from '../shared/schoolPreparation.js';
 import {qualificationRouteName, officialCourseSource} from '../shared/courseRoadmapPresentation.js';
 
@@ -38,6 +39,7 @@ export function writeUnifiedReport(doc,s,language='en'){
     if(p.routeOnly){
       const r=p.reference;
       text(level(p)+' · '+t('Laluan kelayakan sahaja','Qualification route only'),'title');
+      if(p.aiReason)text(aiGuidance(p,t),'note');
       if(p.general){
         text(t('Laluan umum, semak aliran berkaitan.','General pathway, check the relevant stream.'),'note');
         p.general.forEach(programme);
@@ -52,6 +54,7 @@ export function writeUnifiedReport(doc,s,language='en'){
     }
     const provider=p.university?.code||p.provider?.code;
     text([p.level==='BACHELOR_DEGREE'?null:level(p),provider,p.officialCode,p.name].filter(Boolean).join(' · '),'title');
+    if(p.aiReason)text(aiGuidance(p,t),'note');
     if(p.guidance)text(t('Sumber panduan bidang','Field guidance source'),'note',officialCourseSource(p.guidance.sources[0],provider));
     for(const o of p.offerings){
       const records=admissionRecords(o,provider,p.officialCode);
@@ -67,7 +70,7 @@ export function writeUnifiedReport(doc,s,language='en'){
       text([chosen?t('Pilihan saya','Preferred'):null,p.programmeId+'/'+o.offeringId,
         o.facts.campus||t('Kampus tidak dinyatakan','Campus unspecified'),
         o.facts.campus&&o.factEvidence?.campus?.status!=='VERIFIED_REFERENCE'?t('Kampus rujukan','Campus reference'):null,o.facts.studyMode,o.academicSession,o.facts.duration,
-        prediction?t('Eksperimen: ','Experimental: ')+prediction:t('Tanpa ranking','Unranked')].filter(Boolean).join(' · '));
+        prediction?t('Eksperimen: ','Experimental: ')+prediction:p.aiReason?t('Pilihan program AI','AI programme choice'):t('Tanpa ranking','Unranked')].filter(Boolean).join(' · '));
       text((o.verificationStatus==='VERIFIED'?t('Disahkan','Verified'):t('Rujukan','Reference'))+' | '+
         (routes.length?t('Syarat mengikut laluan: ','Conditions by route: ')+routes.join(' / '):
           notes.length?t('Lihat nota sumber','See source notes'):t('Syarat kemasukan belum disahkan.','Requirements not yet verified.')),
@@ -90,6 +93,7 @@ export function writeUnifiedReport(doc,s,language='en'){
   text('2   '+t('Persediaan Tingkatan 4 & 5','Form 4 & 5 preparation'),'heading');
   if(s.degrees.some(p=>p.offerings.some(o=>o.planning)))text(streamAdvice(t),'note');
   if(s.schoolPackages){
+    for(const p of s.schoolPackages.filter(p=>p.aiReason))text(p.name+' · '+aiGuidance(p,t));
     const {core,relevant,other,practice}=preparationGroups(s,t);
     if(core.length)text(t('Subjek teras: ','Core subjects: ')+core.join(', '));
     if(relevant.length)text(t('Pilihan subjek berkaitan: ','Relevant subject options: ')+relevant.join(', '));
@@ -107,13 +111,13 @@ export function writeUnifiedReport(doc,s,language='en'){
   text(t('Pilihan berasingan. Tiada jaminan kemasukan atau pemindahan kredit.',
     'Separate alternatives. No guaranteed progression, admission or credit transfer.'));
   if(s.coverage)text(t('Pilihan selepas SPM: ','Post-SPM options: ')+s.coverage.postOptions+' · '+t('Halaman ','Page ')+((s.request.postPage||0)+1)+
-    (s.postRanking?.modelInvoked?t('. Ramalan eksperimen menggunakan label sintetik.','. Experimental predictions use synthetic labels.'):
+    (s.recommendationBasis==='DEEPSEEK'?t('. Panduan AI sahaja.','. AI guidance only.'):s.postRanking?.modelInvoked?t('. Ramalan eksperimen menggunakan label sintetik.','. Experimental predictions use synthetic labels.'):
     t('. Rujukan tanpa ranking.','. Unranked references.')),'note');
   if(!s.coverage&&s.postSpm.length<3)text(t('Bukti terhad untuk pilihan lain.','Insufficient evidence for three options.'),'note');
   s.postSpm.forEach(programme);
   text('4   '+t('Sarjana Muda · Sehingga 3 program','Degree · Up to 3 programmes'),'heading');
   if(s.coverage)text(t('Program ijazah: ','Degree programmes: ')+s.coverage.degrees+' · '+t('Halaman ','Page ')+((s.request.degreePage||0)+1),'note');
-  text(s.ranking?.modelInvoked?t('Eksperimen FYP: label sintetik, penawaran bertanda sahaja. Ramalan sama bermakna seri.',
+  text(s.recommendationBasis==='DEEPSEEK'?t('Pilihan AI bukan jaminan kemasukan.','AI choices do not guarantee admission.'):s.ranking?.modelInvoked?t('Eksperimen FYP: label sintetik, penawaran bertanda sahaja. Ramalan sama bermakna seri.',
     'FYP experiment: synthetic labels, marked offerings only. Equal predictions are tied.'):
     t('Rujukan tanpa ranking atau ramalan.','Unranked references, no predictions.'));
   if(!s.degrees.length)text(t('Tiada ijazah bersumber.','No supported degrees.'));
