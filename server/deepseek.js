@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { hash } from './catalogue.js';
 import { GRADES } from '../shared/academics.js';
 import { subjectKey } from '../shared/entryRequirements.js';
+import { productionDemo } from './demoBudget.js';
 
 const model = 'deepseek-flash';
 const layers = ['packages', 'post', 'degrees'];
@@ -11,8 +12,13 @@ const response = z.strictObject({packages:z.array(choice).max(3),post:z.array(ch
 const failure = (code,status=502) => Object.assign(new Error('Recommendation unavailable.'),{code:'AI_'+code,status});
 
 // No browser opt-in. Verify the connected database, not just a URL or email suffix.
-export async function syntheticAccess(db,user,env=process.env) {
-  if(env.NODE_ENV==='production' || user.role!=='STUDENT' ||
+export async function syntheticAccess(db,user,env=process.env,demo=productionDemo(env)) {
+  if(env.NODE_ENV==='production'){
+    if(!demo?.allows(user))return false;
+    const [row]=await db.$queryRaw`SELECT DATABASE() AS target`;
+    return row?.target==='edupath_fyp';
+  }
+  if(user.role!=='STUDENT' ||
      !env.DEEPSEEK_SYNTHETIC_USER_IDS?.split(',').includes(String(user.id)) ||
      !/^[a-f0-9-]{36}@example\.invalid$/i.test(user.email))return false;
   const [row]=await db.$queryRaw`SELECT DATABASE() AS target`;
@@ -57,15 +63,18 @@ function validate(content,lists){
 }
 
 export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
+  const production=env.NODE_ENV==='production';
+  const demo=productionDemo(env);
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
-  async function call(payload){
+  async function call(payload,userId){
     if(!env.DEEPSEEK_API_KEY?.trim() || env.DEEPSEEK_MODEL!==model ||
        !/^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(env.DEEPSEEK_BASE_URL))throw failure('CONFIG',503);
     const body=JSON.stringify({model,stream:false,thinking:{type:'disabled'},temperature:0,max_tokens:600,
       response_format:{type:'json_object'},messages:[{role:'system',content:instructions},
         {role:'user',content:JSON.stringify(payload)}]});
     if(Buffer.byteLength(body)>24000)throw failure('SIZE',422);
+    demo?.reserve(userId);
     const signal=AbortSignal.timeout(timeout);
     let reply,data;
     try{
@@ -109,7 +118,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       if(cacheOnly)throw failure('STALE',409);
       if(!pending.has(key)){
         if(pending.size>=3)throw failure('LIMIT',429);
-        pending.set(key,call(payload).then(value=>{
+        pending.set(key,call(payload,userId).then(value=>{
           cache.delete(key);
           if(cache.size>=64)cache.delete(cache.keys().next().value);
           cache.set(key,{picks:value,until:Date.now()+15*60_000});
@@ -132,5 +141,14 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     const summary=layer=>({modelVersion:model,modelInvoked:!!picks[layer].length,rankableProgrammes:picks[layer].length});
     return {...result,ranking:summary('degrees'),postRanking:summary('post')};
   }
-  return {rank,usage:()=>({...usage})};
+  async function forStudent(db,user){
+    if(!await syntheticAccess(db,user,env,demo))return null;
+    const owner=user.id;
+    return {rank(input){
+      if(input.userId!==owner)throw failure('CONFIG',503);
+      return rank(input);
+    }};
+  }
+  // Production callers must obtain a capability scoped to the authenticated owner.
+  return {forStudent,...(!production&&{rank}),usage:()=>({...usage})};
 }

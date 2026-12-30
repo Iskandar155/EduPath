@@ -1,4 +1,4 @@
-# E.4 | Restricted EduPath demonstration on one Linux VM
+# E.4.1 | Restricted EduPath demonstration on one Linux VM
 
 **Preparation only. Do not run provisioning, migration or release commands until authorized.** E.3 evidence checkpoint: 779cd3f. No server, DNS, certificate, database transfer, DeepSeek request or GitHub push was made for E.4.
 
@@ -6,7 +6,7 @@
 
 Browser → Caddy HTTPS with examiner IP allowlist → one Express process on 127.0.0.1:4000 serving Vite's React build and authenticated API → local MySQL 8.4 via Prisma. Photos use persistent private storage, not a Caddy file server. PDF/CSV generation stays local. Reboot recovery uses systemd, not a shell session.
 
-**Online AI budget: USD 0.** Show the genuine E.3 Computing and Engineering outputs via Recommendation History → View Roadmap. New plans are catalogue references only. The [server guard](../../server/deepseek.js) rejects production even with an allowlist. The unit removes both secret and allowlist and restricts networking to localhost on supported systems. Do not put a DeepSeek key on this VM, disable production mode or mislabel replay as live inference. Real-student processing remains blocked. Live synthetic staging would require a separately approved policy change, privacy review, outbound access, per-user quotas and durable budget enforcement. Existing lab controls: deepseek-flash, official HTTPS endpoint, 24,000 request bytes, 600 output tokens, 20 seconds, three simultaneous calls, duplicate coalescing and 64 cached results for 15 minutes. These are not a financial cap. Keep one process because authentication counters are in memory.
+**Default: saved AI only, USD 0.** Show the E.3 Computing and Engineering outputs via Recommendation History → View Roadmap. New plans are catalogue references until the optional [restricted live mode](#restricted-live-mode) is deliberately enabled for a dedicated synthetic Student. Real-student processing remains blocked. Do not disable production mode.
 
 **No Python inference runtime.** Unified generation calls the Node adapter or returns unranked references; HTTP entry points reject experimental ranking. The separate classic comparison uses JS rules. The only Python spawn is in the inactive course-ranking adapter. Admin coverage can inspect optional historical files but handles their absence as unchecked, not validated. Keep the research files in Git/history and private evidence offline. Do not ship joblib, private source data, Python packages or a venv. See [historical testing](../formal-testing/decision-tree-testing-report.md) and [current verification](../formal-testing/final-testing-report.md#e3-deepseek-verification).
 
@@ -162,7 +162,33 @@ sudo systemctl reload caddy
 
 - From allowed and denied networks verify access boundaries, certificate chain, renewal, HTTP redirects, no direct backend exposure and denied registration. Require HTTPS /api/health 200, correct SPA deep links, exact origin allowlist, rejected foreign origin, trusted proxy handling, HSTS, CSP, anti-framing, nosniff and private no-store responses.
 - Complete SEC-02 on the actual staging artifact: anonymous, peer, revoked and detached photo access denied; validate upload limits, export authorization and fields, no private assets, tokens or secrets. Check package isolation, Linux report fonts and PDF/CSV output. A successful build or local check is not this evidence.
-- Inspect both frozen synthetic plans in History and verify no inference calls. Test service recovery after authorized reboot, persistence of MySQL and private synthetic media, and restore a backup only into a separate disposable target. Keep encrypted off-host backups before changes. On failure restrict traffic and stop the service; use only a reviewed schema-compatible prior release. No automatic DB restore.
+- Inspect both frozen synthetic plans in History and verify no inference calls on saved records. For live mode use the additional checklist below. Test service recovery after authorized reboot, persistence of MySQL and private synthetic media, and restore a backup only into a separate disposable target. Keep encrypted off-host backups before changes. On failure restrict traffic and stop the service; use only a reviewed schema-compatible prior release. No automatic DB restore.
 - Shut access after the demo. Keep public release on HOLD pending security, privacy, advisory, risk and updated testing decisions.
 
 **E.4 local evidence:** Windows production build passed (existing chunk warning); Bash syntax and application configuration checks passed. WSL, Linux systemd and Caddy were unavailable locally. No native release assembly, export/import, migration, cloud action, DeepSeek call or staging validation was performed.
+
+## Restricted live mode
+
+**Optional E.4.1 procedure for the dedicated edupath_fyp schema only, after host approval.** Leave the base unit, production HTTPS, trusted proxy, application login, examiner IP restrictions and registration block intact. Never use a real account, genuine school records or a mixed database. Review catalogue titles and package subject labels as public data. Instruct examiners to enter synthetic grades and questionnaire responses only. Identity checks cannot determine whether someone manually entered genuine grades.
+
+1. Provision each disposable ACTIVE STUDENT with a unique, lowercase UUIDv4 followed by @example.invalid and a separate password. Verify its numeric ID in the target database. Use a different account for each examiner. No Admin or ordinary lab-only ID grants production AI access.
+2. Create private persistent quota storage once, outside all releases. In Bash on the host:
+
+```bash
+sudo install -d -m 0700 -o edupath -g edupath /var/lib/edupath/ai
+sudo -u edupath bash -c 'set -C; umask 077; echo edupath-ai-cents-v1 > /var/lib/edupath/ai/spend.log'
+```
+
+   If the file exists, never overwrite it. Keep it across restarts, upgrades and rollbacks. Missing or malformed storage blocks billing. Preserve and reconcile it privately before recovery; a lost or restored older ledger could reset usage. The file records timestamps and synthetic numeric IDs only. Run **one** service process on one host with a local filesystem; not a distributed quota.
+3. In the root-only /etc/edupath/runtime.env set DEEPSEEK_DEMO_ENABLED=true, DEEPSEEK_DEMO_ACCOUNTS to comma-separated `numericID:uuid-v4` pairs (UUID only, omit @example.invalid; no spaces), and DEEPSEEK_API_KEY to a dedicated restricted project key. Keep the template model and endpoint unchanged. Do not set the lab allowlist or use VITE variables. Only the exact string true enables the mode. Invalid enabled configuration blocks startup. Verify the actual database is edupath_fyp, not just the URL.
+4. Review the [optional drop-in](../../deploy/linux/live-demo.conf.example) with the host operator. Install as /etc/systemd/system/edupath.service.d/live-demo.conf, replacing the reserved example address with narrowly approved current API host addresses and any required resolver addresses. Keep the unit's default IP deny, loopback access and all hardening. The drop-in clears the base unit's key removal and reinstates removal of the lab variable. Restrict host egress to necessary DNS and HTTPS; validate systemd BPF support, DNS changes and TLS. Do not grant unrestricted Internet access if addresses rotate.
+5. Run sudo systemctl daemon-reload and sudo systemctl restart edupath. Check sanitized service status without dumping environment values. Confirm HTTPS, login, unauthorized accounts remaining reference-only, and the saved plans first. Only after separate spending approval, use the designated account to edit synthetic grades, complete a synthetic assessment, select From Career Assessment or Create Custom Roadmap and inspect the result. Choosing a field or opening an assessment can trigger generation immediately. Do not interpret a catalogue-only page as an AI result.
+6. After the demo, set the flag false, clear the key and account list, move the optional drop-in outside the service directory, reload and restart. Revoke the dedicated key, retain the ledger and verify restricted egress and saved-plan access.
+
+### Quotas and cost
+
+Positive integers 1–9999 are required when enabled. Defaults: DEEPSEEK_DEMO_PER_MINUTE=3 outbound attempts per student per rolling 60 seconds, DEEPSEEK_DEMO_PER_STUDENT=10 total attempts per student, DEEPSEEK_DEMO_BUDGET_CENTS=20 shared cents for the whole demonstration, not per day. The first exhausted limit wins. Each outbound attempt reserves one cent durably before sending, even if it fails or times out. No automatic retries. Quota exhaustion returns 429; storage failure returns sanitized 503. Cache hits, coalesced duplicates and saved reads consume no further allowance. Cache: 15 minutes, 64 rankings in memory; three simultaneous calls maximum. Restart clears cached results, not quota.
+
+The one-cent charge is a **conservative local reservation**, not provider metering. With 24,000 request bytes, estimating 25,000 uncached input tokens including framing and 600 maximum output at [Flash peak rates](https://api-docs.deepseek.com/quick_start/pricing) gives USD 0.00822 per attempt. Recheck pricing and token assumptions before enabling. This limits requests and reserved spend, not the vendor invoice if prices change. Use a separately capped or low-balance account, no automatic top-ups, and reconcile provider usage. If pricing or the budget cannot be bounded, keep live mode off.
+
+E.4.1 evidence: 13 focused Node checks with mocked provider responses, including both workflows, account and schema restrictions, cooldown enforcement, duplicate coalescing, durable quotas and production HTTP controls. No provider calls, Linux deployment or actual HTTPS staging verification. SEC-02 remains blocked.

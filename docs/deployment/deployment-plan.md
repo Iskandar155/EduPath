@@ -1,12 +1,12 @@
-# EduPath deployment plan — E.4 restricted FYP preparation
+# EduPath deployment plan — E.4.1 restricted FYP preparation
 
-**Start with the [operator walkthrough](linux-demo.md)** and [Linux templates](../../deploy/linux/). The walkthrough supersedes the generic sequence below for this demo. Use the assembler once instead of separately building and packaging. This is a restricted replay of the two saved synthetic E.3 AI plans, not online inference. Public deployment and SEC-02 remain on hold.
+**Start with the [operator walkthrough](linux-demo.md)** and [Linux templates](../../deploy/linux/). The walkthrough supersedes the generic sequence below for this demo. Use the assembler once instead of separately building and packaging. Saved replay is the default; [restricted live inference](linux-demo.md#restricted-live-mode) requires an explicit switch, exact synthetic accounts, a persistent quota and a reviewed egress drop-in. Public deployment and SEC-02 remain on hold.
 
 **Planning only · 30 December 2026 · main d944180a0fff05648de4d0fe4621ff6b87466b4c.** [Formal results](../formal-testing/final-testing-report.md): 53/54 passed including simulated UAT. SEC-02 is BLOCKED. Technical acceptance and public deployment remain **HOLD**. No resources provisioned, credentials created, files transferred, migrations applied or staging tests executed.
 
 ## Recommendation and cost
 
-Run **one Linux VM**, one Node process, local MySQL and Caddy on one origin. The [E.2 recommendation adapter](deepseek-integration.md) uses server-side HTTPS, not a local Python process. External ranking remains disabled in production. Only isolated synthetic verification incurs model charges; hosting estimates below exclude them.
+Run **one Linux VM**, one Node process, local MySQL and Caddy on one origin. The [E.2 recommendation adapter](deepseek-integration.md) uses server-side HTTPS, not a local Python process. Production ranking is off by default. Only approved synthetic lab or restricted FYP demo traffic may incur model charges; hosting estimates below exclude them.
 
 | Option | Expected cost (USD) | Practical limits |
 |---|---|---|
@@ -19,7 +19,7 @@ VM storage survives ordinary service restarts, not guaranteed instance loss. Nei
 
 ## Readiness and decisions before implementation
 
-1. **Real-student AI is blocked.** Production serves catalogue references and historical snapshots, never a ranked AI demo. Do not override production mode. Require separate privacy, child-safety, data processing, spend and release approval before enabling any real use. SEC-02 and deployment verification are still outstanding.
+1. **Real-student AI is blocked.** Non-allowlisted accounts receive only catalogue references and historical snapshots. Do not override production mode. Require separate privacy, child-safety, data processing, spend and release approval before enabling any real use. SEC-02 and deployment verification are still outstanding.
 2. **Keep rollback evidence private.** Preserve historical research assets locally. Do not ship private training inputs, Python environments or model binaries to enable recommendations.
 3. **Infrastructure configuration, not a redesign:** configure target-native packages, fonts, persistent storage, secrets, DNS, service supervision, proxy and backups below. No schema change or dependency upgrade proposed. No target-native install, resource benchmark, restore, TLS or runtime certification yet.
 
@@ -41,9 +41,11 @@ Use an access-controlled service environment outside the repository. Only the fi
 | DATABASE_URL | Private mysql URL with encoded nonempty credentials and staging schema. Separate temporary migration/import credentials from least-privileged runtime credentials. |
 | JWT_SECRET | Unique cryptographically random 32+ bytes, canonical unpadded base64url within the validator's 43–256 character and diversity limits. Keep stable across restarts; never reuse local secrets. |
 | COURSE_RECOMMENDATION_PREVIEW_ENABLED | true for Roadmap capability |
-| DEEPSEEK_MODEL / DEEPSEEK_BASE_URL | Synthetic lab server only: deepseek-flash / https://api.deepseek.com |
-| DEEPSEEK_API_KEY | Lab backend secret only, never VITE, browser or Git. Omit from deployed process. |
-| DEEPSEEK_SYNTHETIC_USER_IDS | Lab-only ID allowlist. Leave unset outside controlled testing. |
+| DEEPSEEK_MODEL / DEEPSEEK_BASE_URL | Synthetic lab or opt-in FYP server only: deepseek-flash / https://api.deepseek.com |
+| DEEPSEEK_API_KEY | Server-only secret, never VITE, browser or Git. Omit unless explicitly authorized for synthetic inference. |
+| DEEPSEEK_SYNTHETIC_USER_IDS | Local lab only. Ignored in production. |
+| DEEPSEEK_DEMO_ENABLED / DEEPSEEK_DEMO_ACCOUNTS | Default false / empty. Restricted production only: match ID plus UUID on edupath_fyp. |
+| DEEPSEEK_DEMO_PER_MINUTE / PER_STUDENT / BUDGET_CENTS / LEDGER | See the [template](../../deploy/linux/edupath.env.example) for full variable names and persistent spending controls. |
 | EDUPATH_REPORT_FONT / EDUPATH_REPORT_BOLD_FONT | Absolute readable Linux regular and bold TTF files, e.g. licensed DejaVu Sans pair; Windows Arial defaults are not portable |
 
 Leave legacy preview off. Preserve [authentication limits](../../server/authSecurity.js) and one process: counters reset on restart and are not shared. Use UTC database sessions and verify Asia/Kuala_Lumpur scheduling. Keep development configuration separate.
@@ -80,7 +82,7 @@ Use a new, nonexistent release directory and a dedicated, versioned venv for eac
 
    Do not merge, remap, replace or ignore duplicate rows. Compare all 11 source/target table digests, 29 FK mappings and all nine completed migrations. Reference baseline: four universities, 473 programmes, 1,043 offerings and 7,118 requirements. Check mapped site IDs against evidence, not merely totals. No real accounts, personal rows or imported user media. Create disposable Student and Admin fixtures through an approved restricted provisioning procedure; startup creates neither an administrator nor a catalogue.
 7. **Assemble the runtime** in the new candidate, preserving relative paths. Include package.json, scripts/start-production.mjs, audited server and shared modules/data, src/coursePreparation.js, docs/phase5d/programmes.json, public/images/edupath-logo.jpg for PDFKit and reviewed dist output. Keep private content out of dist. Use an independently writable persistent mount at server/uploads (no public static alias); back it up with the database. Keep detached images private pending an approved retention decision. Do not import genuine photos. Test authenticated image handling, 3 MiB file limit, PDFKit fonts/logo and CSV downloads.
-8. **Verify runtime boundaries.** Confirm native Prisma queries, sharp and local catalogue/coverage metadata work from the packaged release. Preserve reviewed JS/JSON dependencies and historical snapshot rendering; Python inference is not part of this build. In staging verify reference-only plans, no provider requests and no exposed keys. In the separate authorized synthetic lab, allow outbound TLS to api.deepseek.com only for recommendation inference. Confirm generation, validated IDs, re-open, bilingual PDFs and no external calls for saved records.
+8. **Verify runtime boundaries.** Confirm native Prisma queries, sharp and local catalogue/coverage metadata work from the packaged release. Preserve reviewed JS/JSON dependencies and historical snapshot rendering; Python inference is not part of this build. In default staging verify reference-only plans, no provider requests and no exposed keys. In the authorized synthetic lab or explicitly enabled isolated demo, allow outbound TLS to api.deepseek.com only for recommendation inference. Confirm generation, validated IDs, re-open, bilingual PDFs and no external calls for saved records.
 9. **Run and supervise.** From the assembled release root, use `npm start` (node scripts/start-production.mjs) under a single systemd service with restart-on-failure, private environment file and writable media mount. Do not use npm run dev, the Vite server or clustering. Express serves the allowlisted SPA and /api, starts reminder processing and schedules revocation cleanup. Persist MySQL data and Caddy certificate state outside releases. Check actual imports, missing assets, cold requests, restart persistence and sanitized logs.
 10. **Configure the staging edge.** Point a controlled DNS name to the VM. Route the entire site through Caddy to 127.0.0.1:4000. Example only, replace the reserved hostname:
 

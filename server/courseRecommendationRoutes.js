@@ -1,6 +1,6 @@
 import { previewCourseRecommendations } from './courseRecommendation.js';
 import { generateCourseRoadmap, saveCourseRoadmap } from './courseRoadmap.js';
-import { createDeepSeek,syntheticAccess } from './deepseek.js';
+import { createDeepSeek } from './deepseek.js';
 import { generateUnifiedRoadmap,saveUnifiedRoadmap } from './unifiedRoadmap.js';
 
 export const coursePreviewEnabled = (env = process.env) => env.COURSE_RECOMMENDATION_PREVIEW_ENABLED === 'true';
@@ -16,7 +16,7 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
         if(req.body?.request?.experimentalRanking===true)return res.status(422).json({message:'Legacy ranking is unavailable.'});
         const result = unified
           ? await (path==='save'?saveUnifiedRoadmap:generateUnifiedRoadmap)(db,req.user.id,req.body,
-            await syntheticAccess(db,req.user)?engine:null)
+            await engine.forStudent(db,req.user))
           : await operation(db,req.user.id,req.body);
         const snapshot=result.snapshot??result;
         if(path==='generate'&&snapshot.revision&&snapshot.academicEvidence?.results)

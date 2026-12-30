@@ -1,0 +1,8 @@
+# Optional systemd service drop-in, never installed by default.
+[Service]
+UnsetEnvironment=
+UnsetEnvironment=DEEPSEEK_SYNTHETIC_USER_IDS
+ReadWritePaths=/var/lib/edupath/ai
+# Retain IPAddressDeny=any and localhost. Replace the documentation address
+# with approved api.deepseek.com addresses and the exact DNS resolver if needed.
+IPAddressAllow=192.0.2.1/32
