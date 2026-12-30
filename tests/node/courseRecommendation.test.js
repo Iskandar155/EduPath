@@ -244,6 +244,23 @@ test('disabled route returns 404 after auth and makes no academic/catalogue/asse
   assert.ok(calls.every(([name]) => name === 'user'));
 });
 
+test('unified student planning stays available without legacy preview or AI permission', async t => {
+  for (const enabled of [false, true]) {
+    const { request } = await httpFixture(t, enabled);
+    const generate = id => request(id, {format:'unified-v1', request:custom()}, {endpoint:'generate'});
+    assert.equal((await generate(null)).status, 401);
+    assert.equal((await generate(303)).status, 403);
+    for (const [id, grade] of [[101, 'B'], [202, 'A+']]) {
+      const response = await generate(id);
+      assert.equal(response.status, 200);
+      const {snapshot} = await response.json();
+      assert.equal(snapshot.recommendationBasis, 'REFERENCE_ONLY');
+      assert.equal(snapshot.academicEvidence.results[0].grade, grade);
+      assert.ok(snapshot.degrees.length);
+    }
+  }
+});
+
 test('capability discovery uses the same flag and existing student auth, without evidence reads', async t => {
   for (const enabled of [false, true]) {
     const { request, calls } = await httpFixture(t, enabled);

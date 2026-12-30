@@ -8,7 +8,7 @@ import {V2_VERSION,V2_FIELDS,V2_QUESTIONS,LIKERT_OPTIONS,V2_THEMES,validLikert} 
 import {scopeName} from '../shared/studentScope.js';
 import {CATEGORY_NAMES} from '../shared/assessment.js';
 import AssessmentHistoryResult from './AssessmentHistoryResult';
-import {CoursePreviewLink,useCoursePreviewCapability} from './CoursePreviewEntry';
+import {CoursePreviewLink} from './CoursePreviewEntry';
 import './assessment.css';
 import './interest-v2.css';
 import './career-interface.css';
@@ -37,8 +37,6 @@ function FieldArt({top,history}){
 }
 
 export function InterestV2Results({result,language,onRetake,busy=false,history=false}){
- const {token}=useAuth()||{};
- const capability=useCoursePreviewCapability(history?null:token);
  const t=(bm,en)=>language==='bm'?bm:en,top=result.analysis?.primaryTies||[],rows=result.analysis?.ranking||[];
  const answered=result.questions?.filter(q=>validLikert(q.value)).length;
  const title=top.map(f=>scopeName(f,language)).join(' · ')||t('Tidak tersedia','Not available');
@@ -91,8 +89,7 @@ export function InterestV2Results({result,language,onRetake,busy=false,history=f
    </div>
    <Link className="ca-gold" to="/student/roadmap">{t('Lihat Peta Laluan Pendidikan','View Education Roadmap')} <ArrowRight/></Link>
   </section>
-  <div className="ca-links">{capability.enabled?<><CoursePreviewLink enabled mode="ASSESSMENT" t={t}/><CoursePreviewLink enabled mode="CUSTOM" t={t}/></>:
-   !capability.loading&&!capability.error&&top.map(f=><Link key={f} to={'/student/roadmap?interest='+f}>{scopeName(f,language)}</Link>)}</div>
+  <div className="ca-links"><CoursePreviewLink enabled mode="ASSESSMENT" t={t}/><CoursePreviewLink enabled mode="CUSTOM" t={t}/></div>
   {answers}
  </div>;
 }

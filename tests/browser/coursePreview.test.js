@@ -200,6 +200,10 @@ test('browser: navigation, modes, ties, course/offering selection, mobile and fe
   assert.match(await page.locator('[data-course-roadmap]').innerText(),/Campus A/);
   await page.goto(resultUrl);
   await page.getByRole('link',{name:'View Education Roadmap'}).click();
+  await page.getByRole('link',{name:'Create Custom Roadmap'}).waitFor();
+  await page.locator('#ep-tab-compare').waitFor();
+  // The classic experience remains available by explicit choice only.
+  await page.locator('a[href="/student/roadmap?workflow=legacy"]').click();
   await page.getByRole('button',{name:'Explore My Interest'}).waitFor();
   assert.ok(requests.some(r=>r.path.endsWith('/roadmaps/current')));
   assert.equal(await page.getByRole('link',{name:'Create Custom Roadmap'}).count(),0);

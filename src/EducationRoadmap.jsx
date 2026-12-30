@@ -21,7 +21,6 @@ import {historyOutsideScope,isActiveStudentField} from '../shared/studentScope.j
 import './assessment.css';
 import './roadmap.css';
 import './education-roadmap-v2.css';
-import { useCoursePreviewCapability } from './CoursePreviewEntry';
 import { coursePreviewPath } from './coursePreviewModel.js';
 import UnifiedRoadmap from './UnifiedRoadmap';
 import ComparePathwaysPanel from './ComparePathwaysPanel';
@@ -153,9 +152,8 @@ export default function EducationRoadmap(){
  return <RoadmapEntry/>;
 }
 function RoadmapEntry(){
- const {token}=useAuth(),[search,setSearch]=useSearchParams(),[retry,setRetry]=useState(0);
+ const {token}=useAuth(),[search,setSearch]=useSearchParams();
  const [language]=useEducationLanguage(),t=(bm,en)=>language==='bm'?bm:en;
- const capability=useCoursePreviewCapability(token,retry);
  const [changingInterest,setChangingInterest]=useState(false);
  const [assessmentInfo,setAssessmentInfo]=useState(null);
  const [activeSelection,setActiveSelection]=useState(null);
@@ -173,13 +171,6 @@ function RoadmapEntry(){
    .catch(()=>{});
   return()=>{active=false;};
  },[token]);
-
- if(capability.loading)return <div className="ep-roadmap-shell"><div className="ep-rm-panel ep-rm-state" role="status">{t('Memuatkan…','Loading…')}</div></div>;
- if(capability.error)return <div className="ep-roadmap-shell"><div role="alert" className="ep-rm-panel ep-rm-state">
-  <p>{t('Pilihan roadmap tidak dapat dimuatkan.','Unable to load roadmap options.')}</p>
-  <button type="button" className="ep-rm-btn-primary" onClick={()=>setRetry(n=>n+1)}>{t('Cuba lagi','Retry')}</button>
- </div></div>;
- if(!capability.enabled)return <CurrentRoadmap/>;
 
  const assessmentTies=assessmentInfo?.version===V2_VERSION&&assessmentInfo.status==='COMPLETED'
   ?(assessmentInfo.primaryTies||[]).filter(isActiveStudentField):[];

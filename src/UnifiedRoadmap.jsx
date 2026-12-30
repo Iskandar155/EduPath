@@ -824,8 +824,8 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
 
         <p className="ep-rm-model-note">
           {t(
-            'Susunan AI hanya untuk akaun ujian. Rujukan katalog bukan pengesahan kelayakan masuk.',
-            'AI ranking is restricted to test accounts. Catalogue guidance does not confirm admission eligibility.'
+            'Semua pelajar boleh merancang menggunakan katalog. Susunan AI memerlukan kebenaran berasingan. Kelayakan masuk tidak dijamin.',
+            'All students can plan using the catalogue. AI ranking requires separate authorization. Admission is not guaranteed.'
           )}
         </p>
         <div className="ep-rm-links-row">

@@ -10,13 +10,15 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
   for (const [path, operation] of [['generate', generateCourseRoadmap], ['save', saveCourseRoadmap]]) {
     app.post('/api/student/course-recommendations/' + path, authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
       res.set('Cache-Control', 'private, no-store');
-      if (enabled !== true) return res.status(404).json({ code: 'COURSE_PREVIEW_DISABLED', message: 'Course workflow is not enabled.' });
+      // The student planner is independent of the legacy preview. Turning
+      // preview off must not open a new path to external inference.
+      const unified=req.body?.format==='unified-v1';
+      if (!unified && enabled !== true) return res.status(404).json({ code: 'COURSE_PREVIEW_DISABLED', message: 'Course workflow is not enabled.' });
       try {
-        const unified=req.body?.format==='unified-v1';
         if(req.body?.request?.experimentalRanking===true)return res.status(422).json({message:'Legacy ranking is unavailable.'});
         const result = unified
           ? await (path==='save'?saveUnifiedRoadmap:generateUnifiedRoadmap)(db,req.user.id,req.body,
-            await engine.forStudent(db,req.user))
+            enabled === true ? await engine.forStudent(db,req.user) : null)
           : await operation(db,req.user.id,req.body);
         const snapshot=result.snapshot??result;
         if(path==='generate'&&snapshot.revision&&snapshot.academicEvidence?.results)
@@ -32,7 +34,7 @@ export function registerCourseRecommendationRoutes(app, db, authenticate, allow,
       }
     }));
   }
-  // Read-only capability discovery keeps navigation behind the same server flag.
+  // Capability discovery is only for the separate legacy course preview.
   // No second Vite flag and no academic/catalogue queries are needed.
   app.get('/api/student/course-recommendations/capabilities', authenticate, allow('STUDENT'), (_req, res) => {
     res.set('Cache-Control', 'private, no-store');
