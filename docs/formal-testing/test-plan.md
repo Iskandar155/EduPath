@@ -1,4 +1,22 @@
-# EduPath formal testing plan — C.1 to C.7
+# EduPath formal testing plan — C.1 through D.1, with E.3 engine verification
+
+## E.3 current recommendation checkpoints
+
+30 December 2026 MYT · implementation 50d076c. This versioned update takes precedence for the active engine. The original 54-row register below is the **historical** C/D baseline. Preserve its IDs, outcomes and retests; DT-01–08 apply only to the retired fitted classifier. Do not transfer a tier threshold, model agreement rate or historical group PASS to DeepSeek. These are focused checkpoints under existing case references, not new SRS IDs or a new 54-case run.
+
+Use S in the isolated synthetic schema, C and five grades AACCB in H order. Record the V2 questionnaire Q with Computing 15 and the others 6. Use the authenticated browser for live tasks; verify provider usage, saved revisions and catalogue joins independently. See the [E.3 results and evidence](final-testing-report.md#e3-deepseek-verification) and [E.2 controls](../deployment/deepseek-integration.md).
+
+| Affected case / historical analogue | Current steps and expected result | E.3 outcome (checkpoint only) |
+|---|---|---|
+| UI-04, UI-16; DT-01/02 | Generate from Q, then compare with manual Engineering on the same grades. Require field-scoped options, validated choices, at most three per layer, local facts and no eligibility assertion. | PASS live: Computing and Engineering, each 2 packages / 3 post-SPM / 3 degrees. All five fields exercised in both modes with mock transport, not five live pairs. |
+| UI-04; DT-03/04/05 | Change Mathematics A to E in memory, then omit grades. Check provider inputs, cache separation and explanations; do not require an invented tier or a forced order change. | PASS for controlled inputs: revised grade and explanation, different revision, empty grades and no invented Mathematics reason. Live grade-only ranking sensitivity not measured. |
+| UI-04, UI-16; DT-06 | Reject unsupported field and require a choice for tied leaders before inference. | PASS offline: HEALTH rejected, Computing/ICT tie unresolved, no model calls for either. |
+| UI-04, UI-14; DT-07 | Validate saved names, campuses, scopes, routes, source URLs, nested conditions and verification status by offering. Compare BM/EN reasons with permitted codes. | PASS: 9 and 25 offering references, 39 and 147 applicable requirement rows respectively; 16 bilingual card checks. No admission guarantee. |
+| UI-04, UI-09, UI-13; DT-08 | Save, revisit in a separate session, export, change the compared pathway and open classic comparison. Check no further inference; check coalescing with a mock. | PASS: two distinct saved plans reopened, PDF signature verified, comparison changed, classic view accessible. No deterministic promise across fresh calls. |
+| INT-03, E2E-01, REG-01, UAT-01 | Recheck changed boundaries before renewed full acceptance. | Focused persistence and Student workflow steps passed. Peer/restart checks on AI saves, C5-01 with provider latency, full candidate regression and repeated simulated acceptance are not credited here. |
+| SEC-02 | Retain HTTPS/proxy criteria and evaluate provider data flows separately before real use. | BLOCKED for staging. Synthetic-only gate tested; no clearance for minors or deployment. |
+
+## Original formal register and procedures (pre-migration)
 
 **C.2, C.3, C.4 and C.5 executed.** See [functional evidence](functional-testing-report.md), [integration evidence](integration-testing-report.md) and [Decision Tree evidence](decision-tree-testing-report.md). [System evidence](system-testing-report.md): originally one pass and one failure; [C.5.1 retest](defect-C5-01-resolution.md) brings the current total to two passes. [C.6 regression](regression-testing-report.md) original REG-01 FAIL; [C.6.1 retest](regression-defect-resolution.md) PASS. [C.7 security](security-testing-report.md): SEC-01 PASS; SEC-02 BLOCKED pending approved staging. [C.7 baseline](final-testing-report.md) predates [D.1 simulated UAT](uat-testing-report.md). 54 cases: 36 UI workflows (2 authentication, 19 student, 15 admin), 8 Decision Tree, 3 integration, 2 cross-role journeys, 2 combined security, 1 regression gate and 2 UAT scenarios. The 218 control checkpoints below belong to the 36 UI cases; do not add them to 54 as independent tests.
 

@@ -1,5 +1,35 @@
 # EduPath — consolidated technical testing report
 
+## E.3 DeepSeek verification
+
+**Focused synthetic verification passed on 30 December 2026 MYT. Real-student inference and public deployment remain on HOLD.** The [updated case checkpoints](test-plan.md#e3-current-recommendation-checkpoints) apply to 50d076c. The 53/54 figure below describes the previous engine only. No new full-suite pass rate is claimed. SEC-02 remains BLOCKED pending actual isolated HTTPS staging.
+
+### Method and observed results
+
+Edge 159.0.4402.78, desktop 1645 × 928. The existing Laragon frontend and health endpoint were available on edupath.test:8080. Only the test browser forwarded API requests to a separate loopback instance of the real Express app on port 4105 with isolated MySQL, not the ordinary port 4000 database. No artificial HTTP responses for these browser journeys. Manual inspection also used the built UI directly on the isolated origin. This is not an edge/proxy certification.
+
+One synthetic Form 3 Student entered Mathematics A, Science A, English C, Bahasa Melayu C and History B, then submitted the 15-item assessment. The highest score was Computing (15/15). Each generation returned HTTP 200 with DEEPSEEK and deepseek-flash; each save returned 201 with matching persisted revision.
+
+| Live workflow | Options submitted: packages / post-SPM / degrees | Displayed | Offering / requirement joins | Provider tokens: input (cached) / output |
+|---|---:|---:|---:|---:|
+| Custom: Engineering | 2 / 19 / 24 | 2 / 3 / 3 | 9 / 39 | 2,564 (0) / 90 |
+| Assessment: Computing | 2 / 8 / 23 | 2 / 3 / 3 | 25 / 147 | 1,938 (1,792) / 97 |
+
+- The manual field changed the candidate pool without changing the student's grades. Engineering included UTHM UB6521001 and UiTM EC222/EM222; Computing included CS110, CS250 and CS251. The model selected Mathematics (A) for six Engineering cards and one Computing package. Every displayed reason on both plans matched its local English and BM rendering. Reasons are constrained templates, not free-form career advice. Neither plan had sourced career examples; the interface reported the gap.
+- Compared saved packages and subjects, level, programme identity, offering and campus, applicable requirement IDs, route, scope, session, verification status, source link and nested conditions to isolated records. This verifies fidelity to catalogue data, not independent verification of official policies or admission eligibility. Only a bounded shortlist is ranked, not every programme.
+- Switching to Matriculation versus Diploma changed the comparison rows. Both pathway names matched active database entries. Compare Pathways uses catalogue and assessment context, not a second model verdict. The explicit classic link still supports Explore My Interest → Engineering → Compare Roadmaps, using academic-form3-tree-v1 and hybrid-interest-academics-v1. It is not the retired fitted catalogue-tree-v2 or a DeepSeek fallback.
+- A fresh login opened both saved Roadmaps from History. The Engineering download was a 41,192-byte file with PDF signature; no claim of complete PDF text verification. [E.2](../deployment/deepseek-integration.md) supplies retained bilingual download and custom duplicate-request evidence.
+- Fresh offline checks: six adapter tests passed. With the isolated catalogue, in-memory synthetic answer vectors and mocked transport, both modes produced matching field-specific options for all five fields. Mathematics A → E changed the outgoing grade, revision and grade-linked guidance; empty input did not impute grades. Unsupported HEALTH and tied leaders did not invoke the provider. These checks establish signal handling, **not** live grade-only causal ranking changes, ranking quality, predictive accuracy or real user acceptance.
+- Two generation calls, two balance reads. Total 4,502 prompt tokens including 1,792 cache hits, 187 generated. At [published Flash peak rates](https://api-docs.deepseek.com/quick_start/pricing), estimated USD 0.001048 (2,710 misses × 0.30 + 1,792 hits × 0.006 + 187 output × 1.20, divided by one million). Balance USD 2.99 before and after at displayed precision; this does not imply free usage. No more paid calls allowed by the local verification harness.
+- Development: 26 tables, 15,857 rows; identical before/after digest b7bb0c28a352fd82ef7381227d04adef5af508518293da4c056529b598ac5430. All 11 isolated reference sets matched, 29 FK mappings checked, nine completed migrations. Retained only the requested synthetic demo account and its associated lab records for inspection. Retire them before any test requiring an empty lab. Credentials and private evidence are not Git assets.
+- Local evidence in tmp/e3/: check.log, service.log, interest.png, assessment-en.png, assessment-bm.png, custom-en.png, custom-bm.png, assessment-details.png, custom-details.png, compare.png, classic.png and history.png. Screenshots use synthetic data. The prior [Decision Tree report](decision-tree-testing-report.md) remains separate.
+
+### Remaining acceptance work
+
+Do not carry forward the classifier's eight historical case passes as AI results. Peer isolation and restart tests with new AI snapshots, concurrent saves under provider latency, adapted regression and simulated Student acceptance remain outside this short check. Resolve minors' privacy, processing and retention conditions before real access. No production infrastructure or deployment was tested.
+
+## Historical C.7 and D.1 baseline
+
 30 December 2026 (MYT) · C.7 technical baseline 877197be189928c15c90f5dc63b06227511cb331 · updated with D.1 simulated UAT on e8b5876
 
 **51 of 52 technical cases passed. SEC-02 is blocked, not failed.** The plan requires an approved staging target. Local HTTP and simulated production checks do not establish how a real HTTPS proxy serves private data. Technical sign-off and public deployment remain **HOLD**.
@@ -36,9 +66,9 @@ UI-01–36 passed: two authentication, 19 Student and 15 Administrator interface
 
 INT-01–03 passed across 25 fresh C.3 checkpoints. Forced snapshot failure rolled back both writes; concurrent valid saves retained coherent history. Competing workers delivered once per due time, with snooze and two-tab state verified. Peer access was denied or owner-scoped; owner records and revocation survived API restart.
 
-## 9. Decision Tree testing results
+## 9. Historical Decision Tree testing results (not DeepSeek)
 
-DT-01–08 passed. Active catalogue-tree-v2 evaluated Computing, ICT, Business, Accounting and Engineering. Interest selects candidates; the classifier uses mapped grade-group means, counts and degree indicator. Missing mapped inputs cause abstention rather than an invented failing grade. Site evidence checks, ordering and saved-history handling are separate from classification.
+DT-01–08 passed on the then-active catalogue-tree-v2 for Computing, ICT, Business, Accounting and Engineering. Interest selects candidates; the classifier uses mapped grade-group means, counts and degree indicator. Missing mapped inputs cause abstention rather than an invented failing grade. Site evidence checks, ordering and saved-history handling are separate from classification.
 
 | Independent comparison design | Result |
 |---|---:|
@@ -82,7 +112,7 @@ The original C.6 discrepancy was one UPDATE after the diagnostic window, no inse
 
 C.7 verified the distinct lab target, 11 reference sets, 29 foreign keys and nine matching migration checksums in both schemas. Synthetic records were cleaned up. All 26 development tables (15,857 rows) matched before and after, including catalogue data. See the security receipt below. No migration or model changes. Tree SHA-256: 12d182570a49149d934c926737b81d03240305ff918fd3fccbe9466374ceeb23.
 
-## 15. Overall technical testing summary
+## 15. Overall technical testing summary (historical, before E.2)
 
 Coverage = (pass + fail) / planned. Pass rate = pass / (pass + fail). A blocked attempt contributes to neither conclusive decisions nor passes.
 
