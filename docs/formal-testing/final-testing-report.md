@@ -1,6 +1,6 @@
 # EduPath — consolidated technical testing report
 
-30 December 2026 (MYT) · C.7 · local main 877197be189928c15c90f5dc63b06227511cb331
+30 December 2026 (MYT) · C.7 technical baseline 877197be189928c15c90f5dc63b06227511cb331 · updated with D.1 simulated UAT on e8b5876
 
 **51 of 52 technical cases passed. SEC-02 is blocked, not failed.** The plan requires an approved staging target. Local HTTP and simulated production checks do not establish how a real HTTPS proxy serves private data. Technical sign-off and public deployment remain **HOLD**.
 
@@ -10,7 +10,7 @@ Determine whether the approved workflows operate together, preserve ownership an
 
 ## 2. Testing scope
 
-The plan covers 36 interfaces, three integration boundaries, eight classifier and recommendation cases, two role journeys, one regression gate, two security cases and two future acceptance studies. This consolidation does not repeat accepted suites or alter the application.
+The plan covers 36 interfaces, three integration boundaries, eight classifier and recommendation cases, two role journeys, one regression gate, two security cases and two simulated acceptance journeys. This consolidation does not repeat accepted suites or alter the application.
 
 ## 3. Testing methodology
 
@@ -95,10 +95,10 @@ Coverage = (pass + fail) / planned. Pass rate = pass / (pass + fail). A blocked 
 | Regression | 1 | 1 | 1 | 0 | 0 | 0 | 100% | 100% |
 | Security | 2 | 2 | 1 | 0 | 1 | 0 | 50% | 1/1 |
 | Technical subtotal | 52 | 52 | 51 | 0 | 1 | 0 | 98.1% | 51/51 |
-| UAT | 2 | 0 | 0 | 0 | 0 | 2 | 0% | N/A |
-| All formal cases | 54 | 52 | 51 | 0 | 1 | 2 | 94.4% | 51/51 |
+| UAT (simulated) | 2 | 2 | 2 | 0 | 0 | 0 | 100% | 2/2 |
+| All formal cases | 54 | 54 | 53 | 0 | 1 | 0 | 98.1% | 53/53 |
 
-52/54 (96.3%) is the attempted proportion only. The 100% rate among conclusive decisions is not full completion.
+At C.7, 52/54 had been attempted and 51/54 passed. After D.1, all 54 have been attempted, 53/54 passed and SEC-02 remains blocked. The 100% pass rate among conclusive decisions is not full completion.
 
 ## 16. Testing limitations
 
@@ -110,9 +110,11 @@ Final local checks: Laragon on 8080 and Vite on 5173 returned the EduPath page (
 
 Accept the recorded passing cases within scope. Keep final technical approval on hold until SEC-02 has a conclusive passing result. The production build passed with a large-chunk warning. No C.7 interface or Decision Tree edits; this is a change check, not a new visual audit.
 
-## 18. Pending UAT and release requirements
+## 18. Simulated UAT and remaining release requirements
 
-Obtain an approved isolated HTTPS staging origin and matching artifact, exercise the SEC-02 edge checks and attach sanitized results. UAT-01 and UAT-02 require separate approval, genuine participants and recorded decisions. Neither UAT nor release audit has begun. Public production remains HOLD.
+[D.1 simulated UAT](uat-testing-report.md) used synthetic accounts in Edge against an isolated copy. UAT-01 Student passed 14/14 tasks and UAT-02 Administrator passed 10/10. Completion and final task pass rate were both 24/24 (100%). These represent two formal cases, not independent participant feedback or human sign-off. History required explicit navigation after saving; a temporary badge/inbox mismatch resolved within one polling interval (28.5 s observed on follow-up).
+
+Obtain an approved isolated HTTPS staging origin and matching artifact, exercise the SEC-02 edge checks and attach sanitized results. Public production remains HOLD.
 
 ## 19. Evidence and report references
 
