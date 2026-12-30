@@ -1,5 +1,9 @@
 # Railway Trial • EduPath F.1
 
+**Registered Students:** the IP-restricted demo below is not the visitor workflow. See
+[Student consent and release gates](student-ai.md) before enabling registration or
+processing any real data. The two modes are mutually exclusive. No clearance is implied.
+
 **Runbook for after approval.** No resources, migration, upload, paid API call or live HTTPS test performed in F.1. Use a private project containing only these two trusted services. No genuine accounts, uploaded photos, saved student data or public registration. Do not use the development database or its backup.
 
 ## 1. Check the trial before spending

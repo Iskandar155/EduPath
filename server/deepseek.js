@@ -17,7 +17,7 @@ export async function syntheticAccess(db,user,env=process.env) {
   return studentAccess(db,user,env);
 }
 async function studentAccess(db,user,env,policy) {
-  if(env.NODE_ENV==='production'){
+  if(env.NODE_ENV==='production'||policy?.students){
     if(!policy?.allows(user))return false;
     const [row]=await db.$queryRaw`SELECT DATABASE() AS target`;
     return row?.target===policy.database;
@@ -122,7 +122,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     if(first?.finish_reason!=='stop'||typeof first.message?.content!=='string')throw failure('INVALID');
     return validate(first.message.content,payload.options);
   }
-  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false}){
+  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt){
     const grades=academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
     const groups={packages,post,degrees};
     const options={};
@@ -135,7 +135,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       {field:selection.field,mode:selection.source,interests:selection.topFields,scores:selection.assessment?.scores,
       grades:grades.map(g=>[g.subjectCode,g.grade]),options};
     // Include full local evidence in the digest, but never in the external request.
-    const key=hash([userId,model,selection,academic,groups]);
+    const key=hash([userId,model,selection,academic,groups,receipt]);
     const entry=cache.get(key);
     let picks=entry?.until>Date.now()?entry.picks:null;
     if(!picks){
@@ -170,11 +170,21 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
   async function forStudent(db,user){
     if(!await studentAccess(db,user,env,policy))return null;
     const owner=user.id;
+    const receipt=policy?.consent?.active(user);
+    if(policy?.students&&!receipt)return null;
     return {rank(input){
       if(input.userId!==owner)throw failure('CONFIG',503);
-      return rank(input);
+      if(!receipt)return rank(input);
+      return authorizedRank(input);
     }};
+    async function authorizedRank(input){
+      // A withdrawal during catalogue lookup must also block cache hits.
+      if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
+      const result=await rank(input,receipt);
+      if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
+      return result;
+    }
   }
   // Production callers must obtain a capability scoped to the authenticated owner.
-  return {forStudent,...(!production&&{rank}),usage:()=>({...usage})};
+  return {forStudent,...(!production&&!policy&&{rank}),usage:()=>({...usage})};
 }

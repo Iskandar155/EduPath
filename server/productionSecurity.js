@@ -34,7 +34,7 @@ export function securityConfig(env, secret) {
   })) throw Error('Configure CLIENT_ORIGIN with explicit canonical origins');
 
   const proxies = list(env.AUTH_TRUSTED_PROXIES);
-  const railway = env.EDUPATH_RAILWAY_DEMO==='true' ? railwayConfig(env) : null;
+  const railway = env.EDUPATH_RAILWAY_DEMO==='true'||env.EDUPATH_RAILWAY_STUDENTS==='true' ? railwayConfig(env) : null;
   for (const proxy of proxies) {
     const [ip,mask,...extra] = proxy.split('/');
     const family = isIP(ip);

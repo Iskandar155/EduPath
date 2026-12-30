@@ -76,6 +76,30 @@ test('Railway demo requires private MySQL, persistent storage and a single HTTPS
   assert.equal((await get('/api/auth/me')).statusCode,401);
   assert.equal((await get('/readyz',{Host:'healthcheck.railway.app','X-Real-IP':''})).statusCode,200);
 });
+test('Railway student mode admits new IPs and registration only behind the existing secure edge',async t=>{
+  const domain='school.up.railway.app';
+  const env={...config,EDUPATH_RAILWAY_DEMO:'false',EDUPATH_RAILWAY_STUDENTS:'true',
+    AUTH_TRUSTED_PROXIES:'',CLIENT_ORIGIN:'https://'+domain,RAILWAY_PUBLIC_DOMAIN:domain,
+    DATABASE_URL:'mysql://edupath_app:'+randomUUID()+'@mysql.railway.internal:3306/edupath_fyp?connection_limit=3&pool_timeout=10',
+    RAILWAY_VOLUME_MOUNT_PATH:'/var/lib/edupath',DEEPSEEK_STUDENT_DATABASE:'edupath_fyp',
+    DEEPSEEK_CONSENT_DIR:'/var/lib/edupath/ai/consent',DEEPSEEK_DEMO_LEDGER:'/var/lib/edupath/ai/spend.log',
+    DEEPSEEK_STUDENT_ENABLED:'false',DEEPSEEK_DEMO_ENABLED:'false'};
+  for(const change of [{EDUPATH_RAILWAY_DEMO:'true'},{EDUPATH_DEMO_IPS:'*'},{DEEPSEEK_DEMO_ENABLED:'true'},
+    {DATABASE_URL:config.DATABASE_URL},{DEEPSEEK_CONSENT_DIR:'/tmp'},{AUTH_TRUSTED_PROXIES:'127.0.0.1'}])
+    assert.throws(()=>securityConfig({...env,...change},secret));
+  const {call}=await start(t,env);
+  const address=(await call('/')).url;
+  const {request}=await import('node:http');
+  const send=(ip,proto='https')=>new Promise((resolve,reject)=>{
+    request(new URL('/api/auth/register',address),{method:'POST',headers:{
+      Host:domain,'X-Real-IP':ip,'X-Railway-Edge':'fixture','X-Forwarded-Proto':proto,
+      'Content-Type':'application/json'}},res=>{res.resume();resolve(res.statusCode);}).on('error',reject).end('{}');
+  });
+  for(const ip of ['192.0.2.42','2001:db8::1'])assert.equal(await send(ip),422);
+  assert.equal(await send('192.0.2.42','http'),403);
+  assert.equal(await send('not-an-ip'),403);
+});
+
 test('only the configured TLS proxy may assert HTTPS',async t=>{
   const {call}=await start(t,{AUTH_TRUSTED_PROXIES:'192.0.2.1'});
   assert.equal((await call('/api/auth/me',tls)).status,403);

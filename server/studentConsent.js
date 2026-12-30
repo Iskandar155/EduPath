@@ -1,0 +1,123 @@
+import {createHash,randomUUID} from 'node:crypto';
+import {closeSync,constants,fsyncSync,openSync,readFileSync,writeFileSync,renameSync,statSync} from 'node:fs';
+import {join,isAbsolute} from 'node:path';
+import {z} from 'zod';
+
+const reference=z.uuidv4();
+const date=z.iso.datetime();
+const notice=z.string().regex(/^[a-zA-Z0-9._-]{1,64}$/);
+const receipt=z.strictObject({
+  id:reference, binding:z.string().regex(/^[a-f0-9]{64}$/), notice, approval:reference,
+  kind:z.enum(['PERSONAL','GUARDIAN']), evidence:reference, verifier:reference,
+  verifiedAt:date, expiresAt:date
+});
+const proof=z.strictObject({
+  verifiedBirthDate:z.iso.date(), identityChecked:z.literal(true),
+  notice, evidence:reference, verifier:reference, expiresAt:date,
+  permission:z.discriminatedUnion('kind',[
+    z.strictObject({kind:z.literal('PERSONAL'),adultSigned:z.literal(true)}),
+    z.strictObject({kind:z.literal('GUARDIAN'),guardianIdentityChecked:z.literal(true),
+      parentalResponsibilityChecked:z.literal(true),guardianSigned:z.literal(true)})
+  ])
+});
+function birth(user){
+  const value=user.studentProfile?.dateOfBirth;
+  return value instanceof Date && Number.isFinite(value.getTime()) && value.getTime()<Date.now()
+    ? value.toISOString().slice(0,10) : null;
+}
+function kind(user){
+  const day=birth(user);
+  if(!day)return null;
+  const adult=new Date(day);
+  adult.setUTCFullYear(adult.getUTCFullYear()+18);
+  return Date.now()>=adult.getTime()?'PERSONAL':'GUARDIAN';
+}
+function writeOnce(path,row){
+  const fd=openSync(path,'wx',0o600);
+  try {writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);} finally {closeSync(fd);}
+}
+function read(path){
+  try{
+    const fd=openSync(path,constants.O_RDONLY|(constants.O_NOFOLLOW??0));
+    try{
+      const record=JSON.parse(readFileSync(fd,'utf8'));
+      if(!record||typeof record!=='object')throw Error('Invalid consent record');
+      return record;
+    }finally{closeSync(fd);}
+  }catch(e){if(e.code==='ENOENT')return null;throw e;}
+}
+
+// Private single-instance storage. Only the trusted operator CLI records
+// verified evidence. A student can opt in or veto, never issue a receipt.
+export function consentRegistry(env){
+  const dir=env.DEEPSEEK_CONSENT_DIR, database=env.DEEPSEEK_STUDENT_DATABASE;
+  const url=new URL(env.DEEPSEEK_NOTICE_URL);
+  if(!isAbsolute(dir||'')||!statSync(dir).isDirectory()||!database ||
+     url.protocol!=='https:'||url.username||url.password||url.search||url.hash)
+    throw Error('Invalid consent configuration');
+  const version=notice.parse(env.DEEPSEEK_NOTICE_VERSION);
+  const approval=reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL);
+  const minors=env.DEEPSEEK_MINOR_APPROVAL ? reference.parse(env.DEEPSEEK_MINOR_APPROVAL) : null;
+  if(minors===approval)throw Error('Separate child processing approval required');
+  const account=user=>join(dir,z.number().int().positive().parse(user.id)+'.json');
+  const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
+  const binding=user=>createHash('sha256').update(JSON.stringify([
+    'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
+    birth(user),version,env.DEEPSEEK_NOTICE_URL,approval,kind(user)==='GUARDIAN'?minors:null
+  ])).digest('hex');
+  function current(user){
+    if(user.role!=='STUDENT'||user.status!=='ACTIVE'||!kind(user)||
+       (kind(user)==='GUARDIAN'&&!minors))return null;
+    const raw=read(account(user));
+    if(!raw)return null;
+    const r=receipt.parse(raw);
+    if(r.binding!==binding(user)||r.kind!==kind(user)||r.notice!==version||r.approval!==approval||
+       Date.parse(r.verifiedAt)>Date.now()||Date.parse(r.expiresAt)<=Date.now()||
+       read(marker(r.id,'withdrawn'))!==null)return null;
+    return r;
+  }
+  function status(user){
+    const r=current(user);
+    if(!r)return {state:'UNVERIFIED'};
+    const opt=read(marker(r.id,'accepted'));
+    return {state:opt?.id===r.id&&opt.notice===version&&date.safeParse(opt.at).success?'ACTIVE':'VERIFIED',
+      kind:r.kind,id:r.id,expiresAt:r.expiresAt};
+  }
+  function withdraw(id,actor){
+    const path=marker(id,'withdrawn');
+    if(read(path)===null)writeOnce(path,{id,actor,at:new Date(Date.now()).toISOString()});
+  }
+  return {
+    status, notice:version, url:env.DEEPSEEK_NOTICE_URL,
+    active(user){
+      try{const s=status(user);return s.state==='ACTIVE'?s.id:null;}catch{return null;}
+    },
+    choose(user,id,action){
+      const r=current(user);
+      if(!r||id!==r.id)throw Object.assign(Error('Consent changed'),{status:409});
+      if(action==='withdraw')withdraw(id,'student');
+      else if(action==='accept'&&status(user).state==='VERIFIED')
+        writeOnce(marker(id,'accepted'),{id,notice:version,at:new Date(Date.now()).toISOString()});
+      else throw Object.assign(Error('Invalid consent choice'),{status:409});
+      return status(user);
+    },
+    // Not registered as web actions. Requires operator access to the host.
+    verify(user,input){
+      const p=proof.parse(input);
+      if(user.role!=='STUDENT'||user.status!=='ACTIVE'||p.notice!==version||
+         p.verifiedBirthDate!==birth(user)||kind(user)!==p.permission.kind||
+         (p.permission.kind==='GUARDIAN'&&!minors)||Date.parse(p.expiresAt)<=Date.now())
+        throw Error('Verification mismatch');
+      const row=receipt.parse({id:randomUUID(),binding:binding(user),notice:version,approval,
+        kind:p.permission.kind,evidence:p.evidence,verifier:p.verifier,
+        verifiedAt:new Date(Date.now()).toISOString(),expiresAt:p.expiresAt});
+      const temp=marker(row.id,'new');
+      writeOnce(temp,row);
+      renameSync(temp,account(user));
+    },
+    revoke(user){
+      const r=receipt.parse(read(account(user)));
+      withdraw(r.id,'operator');
+    }
+  };
+}

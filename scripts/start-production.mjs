@@ -1,7 +1,7 @@
 // npm run dev remains the separate Laragon launcher.
 process.env.NODE_ENV = 'production';
 const { startApi } = await import('../server/index.js');
-const railway = process.env.EDUPATH_RAILWAY_DEMO==='true';
+const railway = process.env.EDUPATH_RAILWAY_DEMO==='true'||process.env.EDUPATH_RAILWAY_STUDENTS==='true';
 if (railway) {
   const {securityConfig} = await import('../server/productionSecurity.js');
   securityConfig(process.env,process.env.JWT_SECRET);

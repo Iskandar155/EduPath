@@ -28,6 +28,7 @@ import { publishedUniversities } from './universityCatalogue.js';
 import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
 import { registerRoadmapRoutes } from './roadmapRoutes.js';
 import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
+import {consentRegistry} from './studentConsent.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
@@ -193,6 +194,31 @@ registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
 registerAssessmentRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
 registerCatalogueRoutes(app, prisma, authenticate, allow, asyncRoute);
 registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
+if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
+  const consent=consentRegistry(process.env);
+  const path='/api/student/roadmap-consent';
+  const target=async()=>{
+    const [row]=await prisma.$queryRaw`SELECT DATABASE() AS target`;
+    if(row.target!==process.env.DEEPSEEK_STUDENT_DATABASE)throw Error('Consent target mismatch');
+  };
+  app.get(path,authenticate,allow('STUDENT'),asyncRoute(async(req,res)=>{
+    await target();
+    res.json({...consent.status(req.user),notice:consent.notice,url:consent.url});
+  }));
+  app.post(path,authenticate,allow('STUDENT'),(req,res,next)=>
+    req.body?.action==='withdraw'?next():limits.password(req,res,next),asyncRoute(async(req,res)=>{
+    const choice=z.discriminatedUnion('action',[
+      z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput}),
+      z.strictObject({action:z.literal('withdraw'),id:z.uuidv4()})
+    ]).parse(req.body);
+    if(choice.action==='accept'&&(choice.notice!==consent.notice||
+      !await reauthenticate(req,choice.currentPassword)))return res.status(403).json({code:'CONSENT_NOT_CONFIRMED'});
+    await target();
+    res.json({...consent.choose(req.user,choice.id,choice.action),notice:consent.notice,url:consent.url});
+  }));
+}else{
+  app.get('/api/student/roadmap-consent',authenticate,allow('STUDENT'),(_req,res)=>res.json({state:'OFF'}));
+}
 registerCourseRecommendationRoutes(app, prisma, authenticate, allow, asyncRoute, { enabled: courseRecommendationPreviewEnabled, activity });
 
 // Retired question bank is retained in MySQL for historical compatibility only.

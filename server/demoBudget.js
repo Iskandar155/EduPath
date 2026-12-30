@@ -1,5 +1,6 @@
 import { closeSync, constants, fsyncSync, openSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
+import { consentRegistry } from './studentConsent.js';
 import { z } from 'zod';
 
 const invalid = () => { throw new Error('Invalid restricted AI demo configuration'); };
@@ -32,34 +33,15 @@ function reservations(file, append) {
   }
 }
 
-const grantSchema = z.array(z.strictObject({
-  id:z.number().int().positive(), createdAt:z.iso.datetime(), sessionVersion:z.number().int().nonnegative(),
-  expiresAt:z.iso.datetime()
-}));
-
-function clearedAdult(file,user) {
-  const dob=user.studentProfile?.dateOfBirth;
-  if (!(dob instanceof Date) || !Number.isFinite(dob.getTime())) return false;
-  const adult=new Date(dob);
-  adult.setUTCFullYear(adult.getUTCFullYear()+18);
-  if (!(adult.getTime()<=Date.now())) return false;
-  // A self-declared date alone is never authority. Re-read independent
-  // operator attestations on every request, including access to cached ranks.
-  try {
-    const grants=grantSchema.parse(JSON.parse(readFileSync(file,'utf8')));
-    return grants.some(g=>g.id===user.id && g.createdAt===user.createdAt.toISOString() &&
-      g.sessionVersion===user.sessionVersion && Date.parse(g.expiresAt)>Date.now());
-  } catch { return false; }
-}
 
 export function productionAccess(env) {
   const students=env.DEEPSEEK_STUDENT_ENABLED==='true';
   const demo=env.DEEPSEEK_DEMO_ENABLED==='true';
-  if (env.NODE_ENV !== 'production' || (!students && !demo)) return null;
+  if (!students && (env.NODE_ENV !== 'production' || !demo)) return null;
   if (students && demo) invalid();
   const database=students ? env.DEEPSEEK_STUDENT_DATABASE : 'edupath_fyp';
-  const grants=env.DEEPSEEK_ADULT_GRANTS;
-  if (students && (!isAbsolute(grants || '') || !database || database==='edupath_fyp' ||
+  if (students && (env.DEEPSEEK_SYNTHETIC_USER_IDS || env.DEEPSEEK_DEMO_ACCOUNTS || env.DEEPSEEK_ADULT_GRANTS ||
+      env.EDUPATH_RAILWAY_DEMO==='true' || !database ||
       !/^[a-zA-Z0-9_]{1,64}$/.test(database))) invalid();
   const file = env.DEEPSEEK_DEMO_LEDGER;
   if (!file || !isAbsolute(file) || !env.DEEPSEEK_API_KEY?.trim() ||
@@ -77,12 +59,12 @@ export function productionAccess(env) {
   const cents = integer(students ? env.DEEPSEEK_STUDENT_BUDGET_CENTS ?? '200' : env.DEEPSEEK_DEMO_BUDGET_CENTS);
   try { reservations(file); } catch { invalid(); }
   return {
-    students,database,
+    students,database,consent:students?consentRegistry(env):null,
     concurrency:integer(env.DEEPSEEK_MAX_CONCURRENT ?? '3'),
     cacheMs:integer(env.DEEPSEEK_CACHE_MINUTES ?? (students?'1440':'15'))*60000,
     allows(user) {
       return user.role === 'STUDENT' && user.status === 'ACTIVE' &&
-        (students ? clearedAdult(grants,user) : accounts.has(user.id) && accounts.get(user.id) === user.email);
+        (students ? !!this.consent.active(user) : accounts.has(user.id) && accounts.get(user.id) === user.email);
     },
     reserve(id) {
       // No await between check and durable append. Single instance only.

@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {mkdtempSync,writeFileSync,readFileSync,unlinkSync,rmdirSync,existsSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,readFileSync,unlinkSync,rmdirSync,readdirSync} from 'node:fs';
+import {consentRegistry} from '../../server/studentConsent.js';
+import {createApp} from '../../server/index.js';
+import {issueSession} from '../../server/authSecurity.js';
+import {once} from 'node:events';
+import bcrypt from 'bcryptjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createDeepSeek} from '../../server/deepseek.js';
@@ -11,7 +16,7 @@ import {mockRepository,mappedRecords,mockContrastingOfferings} from '../fixtures
 function lab(t){
   const dir=mkdtempSync(join(tmpdir(),'edupath-limit-')),file=join(dir,'ledger');
   writeFileSync(file,'edupath-ai-cents-v1\n');
-  t.after(()=>{if(existsSync(file+'.json'))unlinkSync(file+'.json');unlinkSync(file);rmdirSync(dir);});
+  t.after(()=>{for(const name of readdirSync(dir))unlinkSync(join(dir,name));rmdirSync(dir);});
   const uuid=randomUUID(),student={id:101,status:'ACTIVE',role:'STUDENT',email:uuid+'@example.invalid'};
   const env={NODE_ENV:'production',DATABASE_URL:'mysql://localhost/edupath_fyp',
     DEEPSEEK_BASE_URL:'https://api.deepseek.com',DEEPSEEK_MODEL:'deepseek-flash',DEEPSEEK_API_KEY:randomUUID(),
@@ -26,7 +31,7 @@ function lab(t){
       [k,v.slice(0,3).map(({id})=>({id,reason:'FIELD'}))]));
     return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify(result)}}]});
   };
-  return {file,env,db,student,sent,send};
+  return {file,dir,env,db,student,sent,send};
 }
 
 test('production defaults off and never accepts lab ID alone, wrong address, role, status or schema',async t=>{
@@ -69,15 +74,22 @@ const plan=(grade,userId=101)=>({userId,selection:{field:'COMPUTING',source:'MAN
 
 function adults(t){
   const fixture=lab(t),{env,student,db,file}=fixture;
-  const grants=file+'.json';
+  const grants=join(fixture.dir,'101.json');
   Object.assign(env,{DEEPSEEK_DEMO_ENABLED:'false',DEEPSEEK_STUDENT_ENABLED:'true',
-    DATABASE_URL:'mysql://localhost/test_school',DEEPSEEK_STUDENT_DATABASE:'test_school',DEEPSEEK_ADULT_GRANTS:grants});
+    DEEPSEEK_DEMO_ACCOUNTS:'',DEEPSEEK_NOTICE_URL:'https://school.example.invalid/privacy',
+    DEEPSEEK_NOTICE_VERSION:'v1',DEEPSEEK_PRIVACY_APPROVAL:randomUUID(),
+    DATABASE_URL:'mysql://localhost/test_school',DEEPSEEK_STUDENT_DATABASE:'test_school',DEEPSEEK_CONSENT_DIR:fixture.dir});
   db.$queryRaw=async()=>[{target:'test_school'}];
   Object.assign(student,{email:'student@example.org',sessionVersion:2,createdAt:new Date(),
     studentProfile:{dateOfBirth:new Date('1990-01-01')}});
-  const grant={id:student.id,sessionVersion:2,createdAt:student.createdAt,expiresAt:new Date(Date.now()+3*86400000)};
-  writeFileSync(grants,JSON.stringify([grant]));
-  return {...fixture,grants,grant};
+  const proof={verifiedBirthDate:'1990-01-01',identityChecked:true,notice:'v1',evidence:randomUUID(),
+    verifier:randomUUID(),expiresAt:new Date(Date.now()+3*86400000).toISOString(),
+    permission:{kind:'PERSONAL',adultSigned:true}};
+  const registry=consentRegistry(env);
+  registry.verify(student,proof);
+  registry.choose(student,registry.status(student).id,'accept');
+  const grant=JSON.parse(readFileSync(grants));
+  return {...fixture,grants,grant,proof,registry};
 }
 
 test('student mode requires an independent, current adult grant and matching authenticated account',async t=>{
@@ -89,11 +101,90 @@ test('student mode requires an independent, current adult grant and matching aut
     {studentProfile:null},{studentProfile:{dateOfBirth:new Date()}},{studentProfile:{dateOfBirth:new Date(NaN)}}])
     assert.equal(await engine.forStudent(db,{...student,...change}),null);
   assert.equal(await engine.forStudent({$queryRaw:async()=>[{target:'other'}]},student),null);
-  for(const body of ['[]','bad',JSON.stringify([{...grant,expiresAt:new Date(0)}])]){
+  for(const body of ['[]','bad',JSON.stringify({...grant,expiresAt:new Date(0)})]){
     writeFileSync(grants,body);
     assert.equal(await engine.forStudent(db,student),null);
   }
   assert.equal(sent.length,0);
+});
+
+test('guardian authority, signed permission, child clearance and student assent are separate gates',async t=>{
+  const {env,student,db,send,sent,proof}=adults(t);
+  const dob=new Date('2012-05-01');
+  t.mock.method(Date,'now',()=>Date.parse('2029-05-01'));
+  const child={...student,studentProfile:{dateOfBirth:dob}};
+  const parental={...proof,verifiedBirthDate:'2012-05-01',expiresAt:'2031-01-01T00:00:00.000Z',
+    permission:{kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,guardianSigned:true}};
+  assert.throws(()=>consentRegistry(env).verify(child,parental));
+  env.DEEPSEEK_MINOR_APPROVAL=randomUUID();
+  const registry=consentRegistry(env);
+  const engine=createDeepSeek({env,send});
+  assert.throws(()=>registry.verify(child,{...parental,permission:proof.permission}));
+  for(const key of ['guardianIdentityChecked','parentalResponsibilityChecked','guardianSigned'])
+    assert.throws(()=>registry.verify(child,{...parental,permission:{...parental.permission,[key]:false}}));
+  registry.verify(child,parental);
+  assert.equal(await engine.forStudent(db,child),null);
+  registry.choose(child,registry.status(child).id,'accept');
+  const client=await engine.forStudent(db,child);
+  await client.rank(plan('A'));
+  assert.equal(sent.length,1);
+  assert.doesNotMatch(JSON.stringify(sent),/2012|GUARDIAN|@|parent|identity|consent/);
+  Date.now.mock.mockImplementation(()=>Date.parse('2030-05-01'));
+  assert.equal(await engine.forStudent(db,child),null);
+  await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
+  assert.equal(sent.length,1);
+});
+
+test('withdrawal, evidence renewal, operator revocation and notice changes invalidate even cached access',async t=>{
+  const {env,db,student,registry,grant,proof,send,sent}=adults(t);
+  const engine=createDeepSeek({env,send});
+  const client=await engine.forStudent(db,student);
+  await client.rank(plan('B'));
+  registry.choose(student,grant.id,'withdraw');
+  assert.throws(()=>registry.choose(student,grant.id,'accept'));
+  await assert.rejects(client.rank(plan('B')),{code:'AI_STALE'});
+  assert.equal(await createDeepSeek({env,send}).forStudent(db,student),null);
+  registry.verify(student,{...proof,evidence:randomUUID()});
+  assert.throws(()=>registry.choose(student,grant.id,'accept'));
+  registry.choose(student,registry.status(student).id,'accept');
+  assert.equal(consentRegistry({...env,DEEPSEEK_NOTICE_VERSION:'v2'}).active(student),null);
+  registry.revoke(student);
+  assert.equal(await engine.forStudent(db,student),null);
+  assert.equal(sent.length,1);
+});
+
+test('authenticated student API cannot self-verify, redeem a peer receipt or skip password confirmation',async t=>{
+  const {env,db,student,registry,proof,dir}=adults(t);
+  const password=randomUUID(),secret=randomUUID();
+  Object.assign(student,{password:await bcrypt.hash(password,10),revokedSessions:[]});
+  const peer={...student,id:202},admin={...student,id:303,role:'ADMIN'};
+  db.user={findUnique:async({where})=>[student,peer,admin].find(u=>u.id===where.id)};
+  registry.verify(student,proof);
+  const {id}=registry.status(student);
+  for(const [key,value] of Object.entries({...env,NODE_ENV:'test'})){
+    const old=process.env[key];
+    process.env[key]=value;
+    t.after(()=>{if(old===undefined)delete process.env[key];else process.env[key]=old;});
+  }
+  const server=createApp(db,{jwtSecret:secret,uploadsDir:dir}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const call=(user,body)=>fetch('http://127.0.0.1:'+server.address().port+'/api/student/roadmap-consent',{
+    method:body?'POST':'GET',headers:{'Content-Type':'application/json',
+      ...(user&&{Authorization:'Bearer '+issueSession(user,secret)})},body:body&&JSON.stringify(body)});
+  const accept={action:'accept',id,notice:proof.notice,currentPassword:password};
+  assert.equal((await call(null)).status,401);
+  assert.equal((await call(admin)).status,403);
+  assert.equal((await call(peer,accept)).status,409);
+  assert.equal((await call(student,{...accept,proof})).status,422);
+  assert.equal((await call(student,{...accept,currentPassword:randomUUID()})).status,403);
+  assert.equal((await call(student,{...accept,notice:'old'})).status,403);
+  assert.equal((await (await call(student)).json()).state,'VERIFIED');
+  const result=await (await call(student,accept)).json();
+  assert.equal(result.state,'ACTIVE');
+  assert.doesNotMatch(JSON.stringify(result),/verifier|evidence|birth|password|email/i);
+  assert.equal((await (await call(student,{action:'withdraw',id})).json()).state,'UNVERIFIED');
+  assert.equal((await call(student,accept)).status,409);
 });
 
 test('ordinary account: only selected field and bounded bands leave local assessment/custom generation',async t=>{
@@ -140,8 +231,10 @@ test('rolling student quotas, 24h cache and persistent shared reservation ceilin
 });
 
 test('three simultaneous dispatches maximum across accounts; duplicate joins in flight',async t=>{
-  const {env,student,db,send,sent,grant,grants}=adults(t);
-  writeFileSync(grants,JSON.stringify([grant,{...grant,id:202}]));
+  const {env,student,db,send,sent,registry,proof}=adults(t);
+  const peer={...student,id:202};
+  registry.verify(peer,{...proof,evidence:randomUUID()});
+  registry.choose(peer,registry.status(peer).id,'accept');
   const engine=createDeepSeek({env,send});
   const a=await engine.forStudent(db,student),b=await engine.forStudent(db,{...student,id:202});
   const running=Promise.all([a.rank(plan('A')),a.rank(plan('B')),b.rank(plan('C',202)),a.rank(plan('A'))]);
