@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
+import { railwayConfig,railwayEdge } from './railway.js';
 
 const developmentOrigins = [
   'http://edupath.test:8080', 'http://localhost:5173',
@@ -33,6 +34,7 @@ export function securityConfig(env, secret) {
   })) throw Error('Configure CLIENT_ORIGIN with explicit canonical origins');
 
   const proxies = list(env.AUTH_TRUSTED_PROXIES);
+  const railway = env.EDUPATH_RAILWAY_DEMO==='true' ? railwayConfig(env) : null;
   for (const proxy of proxies) {
     const [ip,mask,...extra] = proxy.split('/');
     const family = isIP(ip);
@@ -42,7 +44,7 @@ export function securityConfig(env, secret) {
       throw Error('Invalid AUTH_TRUSTED_PROXIES');
   }
   if (production) {
-    if (!proxies.length) throw Error('Configure the exact TLS proxy address in AUTH_TRUSTED_PROXIES');
+    if (!railway && !proxies.length) throw Error('Configure the exact TLS proxy address in AUTH_TRUSTED_PROXIES');
     // Require at least 32 random bytes in canonical unpadded base64url form.
     if (!secret || !/^[A-Za-z0-9_-]{43,256}$/.test(secret) ||
         Buffer.from(secret,'base64url').toString('base64url') !== secret ||
@@ -54,13 +56,14 @@ export function securityConfig(env, secret) {
     if (env.PORT !== undefined && (!/^[1-9]\d{0,4}$/.test(env.PORT) || Number(env.PORT)>65535))
       throw Error('Invalid PORT');
   }
-  return { production, origins:new Set(origins), proxies };
+  return { production, origins:new Set(origins), proxies, railway };
 }
 
 export function secureHttp(app, secret, env = process.env) {
-  const {production,origins,proxies} = securityConfig(env,secret);
+  const {production,origins,proxies,railway} = securityConfig(env,secret);
   app.disable('x-powered-by');
   if (proxies.length) app.set('trust proxy',proxies);
+  if (railway) railwayEdge(app,railway);
   app.use((req,res,next) => {
     res.set({
       'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff',

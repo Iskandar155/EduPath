@@ -44,6 +44,38 @@ async function start(t, overrides={}) {
   return {call,db,token:issueSession(student,secret)};
 }
 const tls={'X-Forwarded-Proto':'https',Origin:origin};
+test('Railway demo requires private MySQL, persistent storage and a single HTTPS edge',async t=>{
+  const domain='test-only.up.railway.app';
+  const railway={...config,EDUPATH_RAILWAY_DEMO:'true',AUTH_TRUSTED_PROXIES:'',
+    CLIENT_ORIGIN:'https://'+domain,RAILWAY_PUBLIC_DOMAIN:domain,EDUPATH_DEMO_IPS:'192.0.2.41',
+    DATABASE_URL:'mysql://edupath_app:'+randomUUID()+'@mysql.railway.internal:3306/edupath_fyp?connection_limit=3&pool_timeout=10',
+    PORT:'19874',RAILWAY_VOLUME_MOUNT_PATH:'/var/lib/edupath',
+    DEEPSEEK_STUDENT_ENABLED:'false',DEEPSEEK_DEMO_ENABLED:'false',DEEPSEEK_SYNTHETIC_USER_IDS:'',
+    DEEPSEEK_DEMO_LEDGER:'/var/lib/edupath/ai/spend.log'};
+  for(const changes of [{DEEPSEEK_STUDENT_ENABLED:'true'},{RAILWAY_VOLUME_MOUNT_PATH:''},
+    {DATABASE_URL:config.DATABASE_URL},{CLIENT_ORIGIN:origin},{EDUPATH_DEMO_IPS:'*'},{PORT:''}])
+    assert.throws(()=>securityConfig({...railway,...changes},secret));
+  const {call}=await start(t,railway);
+  const edge={'X-Real-IP':'192.0.2.41','X-Railway-Edge':'test','X-Forwarded-Proto':'https',Origin:railway.CLIENT_ORIGIN};
+  // Use native HTTP: fetch does not consistently allow overriding Host.
+  const {request}=await import('node:http');
+  const address=(await call('/')).url;
+  const get=(path,headers={},method='GET')=>new Promise((resolve,reject)=>{
+    request(new URL(path,address),{method,headers:{Host:domain,...edge,...headers}},res=>{
+      res.resume();resolve(res);
+    }).on('error',reject).end();
+  });
+  const ok=await get('/api/health');
+  assert.equal(ok.statusCode,200);
+  assert.match(ok.headers['strict-transport-security'],/max-age/);
+  assert.equal(ok.headers['access-control-allow-origin'],railway.CLIENT_ORIGIN);
+  for(const bad of [{Host:'other.invalid'},{Origin:origin},{'X-Forwarded-Proto':'http'},
+    {'X-Railway-Edge':''},{'X-Real-IP':'192.0.2.42','X-Forwarded-For':'192.0.2.41'}])
+    assert.equal((await get('/api/health',bad)).statusCode,403);
+  assert.equal((await get('/api/auth/register',{},'POST')).statusCode,403);
+  assert.equal((await get('/api/auth/me')).statusCode,401);
+  assert.equal((await get('/readyz',{Host:'healthcheck.railway.app','X-Real-IP':''})).statusCode,200);
+});
 test('only the configured TLS proxy may assert HTTPS',async t=>{
   const {call}=await start(t,{AUTH_TRUSTED_PROXIES:'192.0.2.1'});
   assert.equal((await call('/api/auth/me',tls)).status,403);

@@ -1,4 +1,8 @@
-# EduPath deployment plan — E.4.1 restricted FYP preparation
+# EduPath deployment plan — F.1 Railway preparation
+
+**Current target: [Railway Trial guide](railway.md).** Use its container, private MySQL tunnel and Railway TLS edge instead of the VM instructions below. Preparation only; real-student AI, public release and SEC-02 remain on hold.
+
+## Earlier standalone Linux option (not Railway)
 
 **Start with the [operator walkthrough](linux-demo.md)** and [Linux templates](../../deploy/linux/). The walkthrough supersedes the generic sequence below for this demo. Use the assembler once instead of separately building and packaging. Saved replay is the default; [restricted live inference](linux-demo.md#restricted-live-mode) requires an explicit switch, exact synthetic accounts, a persistent quota and a reviewed egress drop-in. Public deployment and SEC-02 remain on hold.
 
