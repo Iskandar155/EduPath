@@ -59,6 +59,12 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
   await tick();
   assert.equal((await row()).notification,null);
   await call(path,'PUT',{...fields,time:'00:11'});
+  const edited=await row();
+  assert.equal(edited.dueAt.toISOString(),'2098-03-01T16:11:00.000Z');
+  assert.equal(edited.templateKey,null);
+  await call(path,'PUT',{...fields,templateKey:'ACADEMIC'},0,422);
+  await call(path,'PUT',{...fields,title:' '},0,422);
+  assert.deepEqual(await row(),edited);
   await call(path,'PATCH',command);
   await tick();
   assert.equal((await row()).notification,null);
@@ -152,7 +158,17 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
   await page.keyboard.press('Escape');
   await button('Edit',card).click();
   await form.getByLabel('Description').fill('Updated reminder');
+  const update=page.waitForResponse(r=>r.request().method()==='PUT'&&r.url().endsWith('/reminders/'+personal.id));
   await button('Save reminder').click();
+  const response=await update;
+  assert.equal(response.status(),204);
+  assert.equal(Object.hasOwn(response.request().postDataJSON(),'templateKey'),false);
+  await form.waitFor({state:'detached'});
+  const stored=await db.reminder.findUniqueOrThrow({where:{id:personal.id}});
+  assert.equal(stored.templateKey,'ACADEMIC');
+  assert.equal(stored.description,'Updated reminder');
+  assert.equal(stored.dueAt.toISOString(),personal.dueAt);
+  await page.reload();
   await card.getByText('Updated reminder').waitFor();
   await button('Disable',card).click();
   await button('Enable',card).click();
@@ -161,10 +177,20 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
   const dueAt=new Date(Date.now()-1000);
   const changed=await db.reminder.updateMany({where:{id:personal.id,userId,notifiedAt:null},data:{dueAt}});
   assert.equal(changed.count,1);
+  // A concurrent poll may defer behind the owner lock. Require convergence
+  // on the next worker cycle and check every observed delivery identity.
+  const initial=await Promise.all([feed(),feed()]);
+  await processDue(db,new Date(),userId);
   const [a,b]=await Promise.all([feed(),feed()]);
   const redelivery=a.recent.find(n=>n.reminder.id===personal.id);
   assert.ok(redelivery&&!redelivery.readAt);
   assert.equal(b.recent.find(n=>n.reminder.id===personal.id).id,redelivery.id);
+  for(const result of [...initial,a,b]){
+    const matches=result.recent.filter(n=>n.reminder.id===personal.id);
+    assert.ok(matches.length<=1);
+    for(const n of matches)assert.equal(n.id,redelivery.id);
+  }
+  assert.equal(await db.reminderNotification.count({where:{reminderId:personal.id,readAt:null}}),1);
   await page.evaluate(()=>window.dispatchEvent(new Event('edupath-reminder-change')));
   await page.locator('.rm-bell[aria-label*="'+a.count+' unread"]').waitFor();
   await toast.getByText(unique,{exact:true}).waitFor();
@@ -210,7 +236,7 @@ test('student reminders: isolated MySQL, worker concurrency, ownership, browser,
   await card.waitFor({state:'detached'});
   await button('BM').click();
   await page.getByRole('heading',{name:'Peringatan Saya'}).waitFor();
-  await page.locator('.rm-page nav a').first().click();
+  await page.getByRole('link',{name:'Peringatan Saya',exact:true}).click();
   await button('Padam',card).click();
   await card.waitFor({state:'detached'});
   assert.deepEqual(errors,[]);

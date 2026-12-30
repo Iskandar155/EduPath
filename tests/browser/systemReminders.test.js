@@ -7,6 +7,7 @@ import { issueSession } from '../../server/authSecurity.js';
 import {readIsolation,connectIsolation} from '../../scripts/phase4g-isolation.mjs';
 import {V2_QUESTIONS} from '../../shared/assessmentV2.js';
 import {localMinute} from '../../shared/reminders.js';
+import {processDue} from '../../server/reminders.js';
 
 const marker=process.env.EDUPATH_5C_ISOLATION;
 test('system milestones, unsaved generation, protected history and cross-tab delivery',
@@ -117,8 +118,42 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   const history=page.getByRole('article',{name:'Complete Your Academic Profile'});
   await history.getByText('Completed',{exact:true}).waitFor();
   await page.getByRole('link',{name:'My Reminders',exact:true}).click();
+  // Polls can skip a busy owner. Capture even short-lived popups before
+  // either tab polls; badge convergence can take a full 30-second interval.
+  for(const p of pages)await p.evaluate(()=>{
+    window.seenPopups=[];
+    let previous;
+    new MutationObserver(()=>{
+      const popup=document.querySelector('.nt-toast');
+      if(popup && popup!==previous && popup.getClientRects().length)
+        window.seenPopups.push(popup.querySelector('strong').textContent);
+      previous=popup;
+    }).observe(document.body,{childList:true,subtree:true});
+  });
+  const seen=async()=>Promise.all(pages.map(p=>p.evaluate(()=>window.seenPopups)));
+  const burst=['Poll A','Poll B'];
+  const ids=[];
+  for(const title of burst)ids.push((await call('reminders','POST',{...fields,title})).id);
+  await Promise.all(pages.map(refresh));
+  await Promise.all(pages.map(p=>p.locator('.rm-bell[aria-label*="2 unread"]').waitFor({timeout:40000})));
+  const deliveries=()=>db.reminderNotification.findMany({where:{reminderId:{in:ids}},select:{reminderId:true}});
+  assert.deepEqual((await deliveries()).map(n=>n.reminderId).sort(),ids.slice().sort());
+  for(const title of burst)await Promise.any(pages.map(p=>p.waitForFunction(
+    name=>window.seenPopups.includes(name),title,{timeout:10500})));
+  await Promise.all(pages.map(p=>toast(p).waitFor({state:'detached',timeout:15000})));
+  assert.deepEqual((await seen()).flat().sort(),burst);
+  assert.equal((await deliveries()).length,2);
+  for(const id of ids)await call('reminders/'+id,'DELETE',undefined,204);
+  await Promise.all(pages.map(refresh));
+  for(const p of pages)await bell(p).and(p.locator('[aria-label*="0 unread"]')).waitFor();
+
+  // A single worker establishes an ordered batch before the competing
+  // refreshes. Check its two titles and the winning tab independently.
   const first=await call('reminders','POST',fields);
-  await call('reminders','POST',{...fields,title:'Second task'});
+  const second=await call('reminders','POST',{...fields,title:'Second task'});
+  await processDue(db,new Date(),user.id);
+  const ordered=await db.reminderNotification.findMany({where:{reminderId:{in:[first.id,second.id]}},orderBy:{id:'asc'}});
+  assert.deepEqual(ordered.map(n=>n.reminderId),[first.id,second.id]);
   await Promise.all(pages.map(refresh));
   for(const p of pages)await p.locator('.rm-bell[aria-label*="2 unread"]').waitFor();
   const winner=await Promise.race(pages.map(async p=>{await toast(p).waitFor();return p;}));
@@ -129,6 +164,9 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   await toast(winner).getByText('Second task').waitFor({timeout:10500});
   await toast(winner).getByRole('button',{name:'Close'}).click();
   await toast(winner).waitFor({state:'detached'});
+  const displayed=await seen();
+  assert.deepEqual(displayed.flat().filter(name=>!burst.includes(name)),[fields.title,'Second task']);
+  assert.deepEqual(displayed.flat().filter(name=>burst.includes(name)).sort(),burst);
   assert.equal((await call('reminders/unread')).count,2);
   await winner.reload();
   await winner.locator('.rm-bell[aria-label*="2 unread"]').waitFor();
@@ -162,7 +200,10 @@ test('system milestones, unsaved generation, protected history and cross-tab del
   const suggestion=winner.getByRole('article',{name:'Lengkapkan profil akademik'}).filter({hasText:'Aktif'});
   await suggestion.waitFor();
   assert.equal(await suggestion.getByRole('button').count(),2);
-  await toast(winner).getByRole('button',{name:'Lihat peringatan'}).click();
+  // Both review and academic notices are due. Follow the named notice,
+  // not whichever worker happened to deliver first.
+  await toast(winner).filter({hasText:'Lengkapkan profil akademik'})
+    .getByRole('button',{name:'Lihat peringatan'}).click();
   await winner.waitForURL('**/student/academic-results');
   assert.equal((await call('reminders/unread')).count,1);
   await bell(winner).click();

@@ -54,7 +54,7 @@ function Editor({item,t,close,save,busy,error}){
   }
   return <AccessibleDialog className="rp-dialog" title={<><CalendarPlus/>{item.id?t("Edit Peringatan","Edit Reminder"):t("Tambah Peringatan","Add New Reminder")}</>}
     closeLabel={t('Tutup','Close')} onClose={close}>
-    <form onSubmit={e=>{e.preventDefault();save(item.id?'/'+item.id:'',item.id?'PUT':'POST',template?{...form,templateKey:template}:form);}}>
+    <form onSubmit={e=>{e.preventDefault();save(item.id?'/'+item.id:'',item.id?'PUT':'POST',!item.id&&template?{...form,templateKey:template}:form);}}>
       <div className="rp-pair">{!item.id&&<label>{t('Templat','Template')}
         <select value={template} onChange={e=>preset(e.target.value)}>
           <option value="">{t('Peringatan sendiri','Custom reminder')}</option>
