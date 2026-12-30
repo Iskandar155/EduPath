@@ -1,0 +1,31 @@
+[Unit]
+Description=EduPath restricted demonstration
+After=network-online.target mysqld.service
+Wants=network-online.target mysqld.service
+RequiresMountsFor=/var/lib/edupath/uploads
+
+[Service]
+Type=simple
+User=edupath
+Group=edupath
+WorkingDirectory=/opt/edupath/current
+EnvironmentFile=/etc/edupath/runtime.env
+UnsetEnvironment=DEEPSEEK_API_KEY DEEPSEEK_SYNTHETIC_USER_IDS
+ExecStartPre=/usr/bin/test -w /var/lib/edupath/uploads
+ExecStartPre=/usr/bin/test -r ${EDUPATH_REPORT_FONT}
+ExecStartPre=/usr/bin/test -r ${EDUPATH_REPORT_BOLD_FONT}
+ExecStart=/opt/node/bin/node scripts/start-production.mjs
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/edupath/uploads
+# Local MySQL and Caddy only. Do not rely on this alone on hosts without BPF.
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

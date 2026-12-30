@@ -1,0 +1,17 @@
+# Replace BOTH documentation placeholders. Direct Caddy edge, no upstream CDN.
+demo.example.invalid {
+    @outside not remote_ip 192.0.2.1/32
+    @signup path_regexp signup (?i)^/api/auth/register/*$
+    route {
+        respond @outside 403
+        respond @signup 403
+        request_body {
+            max_size 4MB
+        }
+        reverse_proxy 127.0.0.1:4000 {
+            header_up X-Forwarded-Proto https
+            header_up X-Forwarded-For {remote_host}
+            header_up -X-Real-IP
+        }
+    }
+}
