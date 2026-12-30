@@ -1,12 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {conditions,gradeSignature} from '../../server/systemReminders.js';
+import {conditions,gradeSignature,syncSystemReminders} from '../../server/systemReminders.js';
 import {systemReminders,reminderContent} from '../../shared/systemReminders.js';
 import {reminderInput} from '../../server/reminders.js';
 
 const rows=['MATH','BI','SCI'].map(code=>({subject:{code},grade:'F'}));
 const assessment={id:'current-attempt'};
 const roadmap={version:'first',grades:gradeSignature(rows)};
+test('unread sync avoids JSON filesort, breaking latest timestamp ties by highest owned ID',async()=>{
+  let state;
+  const tx={
+    $queryRaw:async(sql,...params)=>{
+      const query=sql.join('?');
+      if(query.includes('FROM User'))return [{id:42}];
+      if(query.includes('JSON_EXTRACT')){
+        assert.deepEqual(params,[8,42]);
+        return [{grades:rows}];
+      }
+      assert.match(query,/SELECT id,createdAt FROM Recommendation WHERE userId=\?/);
+      assert.match(query,/JSON_CONTAINS_PATH/);
+      assert.doesNotMatch(query,/ORDER BY/i);
+      assert.deepEqual(params,[42]);
+      return [[6,2],[8,2],[9,1],[7,2]].map(([id,t])=>({id,createdAt:new Date(t)}));
+    },
+    user:{findUniqueOrThrow:async()=>({}),update:async({data})=>{state=data.reminderState;}},
+    academicResult:{findMany:async()=>rows},assessmentAttempt:{findFirst:async()=>assessment}
+  };
+  await syncSystemReminders({$transaction:fn=>fn(tx)},42,undefined,{poll:true});
+  assert.deepEqual(state.roadmap,{savedId:8,version:'saved:8',grades:roadmap.grades});
+});
 test('only outstanding milestones are suggested; no periodic review dates',()=>{
   assert.deepEqual(Object.keys(conditions({rows:[]})),['CAREER_ASSESSMENT','ACADEMIC_PROFILE']);
   assert.deepEqual(Object.keys(conditions({rows,assessment})),['GENERATE_ROADMAP']);

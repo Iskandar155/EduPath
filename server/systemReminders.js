@@ -29,9 +29,12 @@ export function conditions({rows,assessment,roadmap}){
 
 async function roadmapEvidence(tx,userId,previous,generated){
   // Exclude historical assessment-only recommendations. Don't load the full PDF/catalogue snapshot.
-  const [saved]=await tx.$queryRaw`SELECT id FROM Recommendation WHERE userId=${userId}
-    AND JSON_CONTAINS_PATH(decisionTrace,'one','$.unifiedRoadmap','$.courseRoadmap','$.roadmapSnapshot')
-    ORDER BY createdAt DESC,id DESC LIMIT 1`;
+  // MySQL can include the JSON predicate column in filesort even when not
+  // projected. Compare only scalar keys, as in recommendationQueries.js.
+  const keys=await tx.$queryRaw`SELECT id,createdAt FROM Recommendation WHERE userId=${userId}
+    AND JSON_CONTAINS_PATH(decisionTrace,'one','$.unifiedRoadmap','$.courseRoadmap','$.roadmapSnapshot')`;
+  const saved=keys.reduce((best,row)=>!best || row.createdAt>best.createdAt ||
+    (+row.createdAt===+best.createdAt && row.id>best.id) ? row : best,null);
   const savedId=saved?.id??null;
   if(generated)return {savedId,version:generated.revision,grades:gradeSignature(generated.academicEvidence.results)};
   if(previous&&previous.savedId===savedId)return previous;
