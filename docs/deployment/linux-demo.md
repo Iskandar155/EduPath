@@ -169,6 +169,8 @@ sudo systemctl reload caddy
 
 ## Restricted live mode
 
+Keep DEEPSEEK_STUDENT_ENABLED=false on this host. [Ordinary registered accounts](student-ai.md) require separate clearance and a separate deployment; never combine these modes.
+
 **Optional E.4.1 procedure for the dedicated edupath_fyp schema only, after host approval.** Leave the base unit, production HTTPS, trusted proxy, application login, examiner IP restrictions and registration block intact. Never use a real account, genuine school records or a mixed database. Review catalogue titles and package subject labels as public data. Instruct examiners to enter synthetic grades and questionnaire responses only. Identity checks cannot determine whether someone manually entered genuine grades.
 
 1. Provision each disposable ACTIVE STUDENT with a unique, lowercase UUIDv4 followed by @example.invalid and a separate password. Verify its numeric ID in the target database. Use a different account for each examiner. No Admin or ordinary lab-only ID grants production AI access.

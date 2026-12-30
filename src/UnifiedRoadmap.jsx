@@ -726,7 +726,7 @@ function SavePlan({ snapshot, explore, browseOnly, t, token, language, setPages 
 function generationError(code,t){
   const messages={
     AI_BALANCE:['Kredit AI tidak mencukupi. Hubungi pentadbir.','AI credit is insufficient. Contact the administrator.'],
-    AI_BUDGET:['Kuota demo AI telah habis. Pelan tersimpan masih tersedia.','AI demo quota reached. Saved plans remain available.'],
+    AI_BUDGET:['Kuota AI telah habis. Pelan tersimpan masih tersedia.','AI quota reached. Saved plans remain available.'],
     AI_CONFIG:['Perkhidmatan AI belum tersedia. Hubungi pentadbir.','AI service is not configured. Contact the administrator.'],
     AI_LIMIT:['Had permintaan dicapai. Cuba sebentar lagi.','Request limit reached. Retry later.'],
     AI_TIMEOUT:['Masa permintaan tamat. Cuba jana semula.','Request timed out. Please generate again.'],

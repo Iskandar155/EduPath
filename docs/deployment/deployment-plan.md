@@ -19,7 +19,7 @@ VM storage survives ordinary service restarts, not guaranteed instance loss. Nei
 
 ## Readiness and decisions before implementation
 
-1. **Real-student AI is blocked.** Non-allowlisted accounts receive only catalogue references and historical snapshots. Do not override production mode. Require separate privacy, child-safety, data processing, spend and release approval before enabling any real use. SEC-02 and deployment verification are still outstanding.
+1. **Real-student AI remains off.** The [adult-only preparation and privacy gates](student-ai.md) are separate from restricted demonstration access. No registration or self-reported age alone grants access. Require separate privacy, child-safety, data processing, spend and release approval before real use. SEC-02 and deployment verification are still outstanding.
 2. **Keep rollback evidence private.** Preserve historical research assets locally. Do not ship private training inputs, Python environments or model binaries to enable recommendations.
 3. **Infrastructure configuration, not a redesign:** configure target-native packages, fonts, persistent storage, secrets, DNS, service supervision, proxy and backups below. No schema change or dependency upgrade proposed. No target-native install, resource benchmark, restore, TLS or runtime certification yet.
 

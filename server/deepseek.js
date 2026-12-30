@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { hash } from './catalogue.js';
 import { GRADES } from '../shared/academics.js';
 import { subjectKey } from '../shared/entryRequirements.js';
-import { productionDemo } from './demoBudget.js';
+import { productionAccess } from './demoBudget.js';
 
 const model = 'deepseek-flash';
 const layers = ['packages', 'post', 'degrees'];
@@ -12,17 +12,42 @@ const response = z.strictObject({packages:z.array(choice).max(3),post:z.array(ch
 const failure = (code,status=502) => Object.assign(new Error('Recommendation unavailable.'),{code:'AI_'+code,status});
 
 // No browser opt-in. Verify the connected database, not just a URL or email suffix.
-export async function syntheticAccess(db,user,env=process.env,demo=productionDemo(env)) {
+export async function syntheticAccess(db,user,env=process.env) {
+  if(env.NODE_ENV==='production')return false;
+  return studentAccess(db,user,env);
+}
+async function studentAccess(db,user,env,policy) {
   if(env.NODE_ENV==='production'){
-    if(!demo?.allows(user))return false;
+    if(!policy?.allows(user))return false;
     const [row]=await db.$queryRaw`SELECT DATABASE() AS target`;
-    return row?.target==='edupath_fyp';
+    return row?.target===policy.database;
   }
   if(user.role!=='STUDENT' ||
      !env.DEEPSEEK_SYNTHETIC_USER_IDS?.split(',').includes(String(user.id)) ||
      !/^[a-f0-9-]{36}@example\.invalid$/i.test(user.email))return false;
   const [row]=await db.$queryRaw`SELECT DATABASE() AS target`;
   return /^edupath_(?:b43|synthetic)_[a-f0-9]{32}$/.test(row.target);
+}
+
+// No transcripts, questionnaire answers, score vectors or free-form student inputs.
+const relevant = new Map([
+  ['COMPUTING',['MATH','CS','SCI']],['ICT',['MATH','CS','DT']],
+  ['ENGINEERING',['MATH','SCI','ADDMATH']],['ACCOUNTING',['MATH','BI','ADDMATH']],
+  ['BUSINESS_STUDIES',['MATH','BI','BM']]
+]);
+function minimized(selection,grades,options){
+  const subjects=relevant.get(selection.field);
+  if(!subjects || !['ASSESSMENT','MANUAL'].includes(selection.source))throw failure('INVALID',422);
+  const bands=subjects.flatMap(code=>{
+    const g=grades.find(row=>row.subjectCode===code);
+    return g?[[code,/^[AB]/.test(g.grade)?'STRONG':/^C/.test(g.grade)?'MODERATE':'DEVELOPING']]:[];
+  });
+  for(const layer of layers)for(const option of options[layer]){
+    delete option.subjects;
+    if(layer==='packages')delete option.title;
+    option.reasons=option.reasons.filter(r=>['FIELD','EVIDENCE',...subjects].includes(r));
+  }
+  return {field:selection.field,mode:selection.source,grades:bands,options};
 }
 
 // Only public catalogue labels and controlled categories, never free-form student fields.
@@ -64,7 +89,7 @@ function validate(content,lists){
 
 export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
   const production=env.NODE_ENV==='production';
-  const demo=productionDemo(env);
+  const policy=productionAccess(env);
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
   async function call(payload,userId){
@@ -74,7 +99,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       response_format:{type:'json_object'},messages:[{role:'system',content:instructions},
         {role:'user',content:JSON.stringify(payload)}]});
     if(Buffer.byteLength(body)>24000)throw failure('SIZE',422);
-    demo?.reserve(userId);
+    policy?.reserve(userId);
     const signal=AbortSignal.timeout(timeout);
     let reply,data;
     try{
@@ -106,7 +131,8 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       options[layer]=groups[layer].slice(0,24).map(p=>candidate(p,++id,grades));
     }
     if(!options.post.length&&!options.degrees.length)throw failure('EMPTY',422);
-    const payload={field:selection.field,mode:selection.source,interests:selection.topFields,scores:selection.assessment?.scores,
+    const payload=policy?.students ? minimized(selection,grades,options) :
+      {field:selection.field,mode:selection.source,interests:selection.topFields,scores:selection.assessment?.scores,
       grades:grades.map(g=>[g.subjectCode,g.grade]),options};
     // Include full local evidence in the digest, but never in the external request.
     const key=hash([userId,model,selection,academic,groups]);
@@ -117,11 +143,11 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       // for a remote call inside the transaction or silently re-rank a preview.
       if(cacheOnly)throw failure('STALE',409);
       if(!pending.has(key)){
-        if(pending.size>=3)throw failure('LIMIT',429);
+        if(pending.size>=(policy?.concurrency??3))throw failure('LIMIT',429);
         pending.set(key,call(payload,userId).then(value=>{
           cache.delete(key);
-          if(cache.size>=64)cache.delete(cache.keys().next().value);
-          cache.set(key,{picks:value,until:Date.now()+15*60_000});
+          if(cache.size>=(policy?.students?10000:64))cache.delete(cache.keys().next().value);
+          cache.set(key,{picks:value,until:Date.now()+(policy?.cacheMs??15*60_000)});
           return value;
         }).finally(()=>pending.delete(key)));
       }
@@ -142,7 +168,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     return {...result,ranking:summary('degrees'),postRanking:summary('post')};
   }
   async function forStudent(db,user){
-    if(!await syntheticAccess(db,user,env,demo))return null;
+    if(!await studentAccess(db,user,env,policy))return null;
     const owner=user.id;
     return {rank(input){
       if(input.userId!==owner)throw failure('CONFIG',503);
