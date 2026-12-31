@@ -31,7 +31,7 @@ export default function RoadmapConsent({token,t}){
     try{setRecord(await api(path,{token,method:'POST',body}));}
     catch{setError(true);}finally{setBusy(false);}
   }
-  return <section className="ep-rm-panel">
+  return <section className="ep-rm-panel ep-rm-consent">
     <h2>{t('Pilihan AI untuk perancangan','Optional AI planning')}</h2>
     <p>{t('DeepSeek menerima bidang, mod, julat gred mata pelajaran berkaitan dan pilihan katalog untuk menyusun cadangan di luar negara. Pilihan tanpa AI kekal tersedia. Penarikan balik menghentikan permintaan baharu, bukan data yang telah dihantar.',
       'DeepSeek processes your field, mode, relevant grade bands and catalogue options abroad to rank suggestions. You can plan without AI. Withdrawal stops new requests, not data already sent.')}</p>

@@ -40,6 +40,11 @@
   padding: var(--rm-inset);
 }
 
+.ep-roadmap-shell .ep-rm-consent :is(h2, p, label) { color: #fff; }
+.ep-roadmap-shell .ep-rm-consent a { color: #ffea89; text-decoration: underline; }
+.ep-roadmap-shell .ep-rm-consent a:hover { color: #fff; }
+.ep-roadmap-shell .ep-rm-consent input { background-color: #fff; color: #052552; }
+
 /* Buttons */
 .ep-roadmap-shell :is(a,button).ep-rm-btn-primary,
 .ep-roadmap-shell button.ep-rm-btn-primary:hover,
