@@ -128,6 +128,7 @@ test('Railway student mode admits new IPs and registration only behind the exist
     }},res=>{res.resume();resolve(res);}).on('error',reject).end(body);
   });
   assert.equal((await visit('/privacy')).statusCode,200);
+  assert.equal((await visit('/exhibition')).headers['referrer-policy'],'same-origin');
   assert.equal((await visit('/register')).statusCode,403);
   assert.equal((await visit('/exhibition','code=bad')).statusCode,403);
   assert.equal((await visit('/exhibition','code='+code)).statusCode,403);

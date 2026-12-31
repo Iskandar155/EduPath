@@ -35,7 +35,9 @@ export function restrictExhibition(app,env){
   const sessions=new Map();
   const open=()=>Date.now()<until;
   app.get('/privacy',(_req,res)=>res.send(notice));
-  app.get('/exhibition',(_req,res)=>res.send(page(`<h1>EduPath · FYP · 18+</h1>
+  // no-referrer makes browser form POSTs send Origin: null. Keep the exact
+  // origin check and permit referrers only inside this origin on the form.
+  app.get('/exhibition',(_req,res)=>res.set('Referrer-Policy','same-origin').send(page(`<h1>EduPath · FYP · 18+</h1>
     <p><a href="/privacy">Notis privasi / Privacy notice</a></p>
     ${open()&&codes.size?'<form method="post"><label>Kod lawatan / Visit code <input name="code" type="password" autocomplete="off" required maxlength="64"></label><p><label><input type="checkbox" name="notice" value="yes" required> Saya berumur 18+ dan bersetuju dengan pengehosan akaun di AS. AI pilihan berasingan. / I am 18+ and agree to US account hosting as described. AI is a separate choice.</label></p><button>Masuk / Enter</button></form>':'Akses terhad / Restricted access'}`)));
   app.post('/exhibition',express.urlencoded({extended:false,limit:'1kb'}),(req,res)=>{
