@@ -2,9 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import {createHash} from 'node:crypto';
-import {mkdtempSync,unlinkSync,rmdirSync,existsSync} from 'node:fs';
-import {join} from 'node:path';
 import express from 'express';
 import {restrictExhibition} from '../../server/exhibition.js';
 import { tmpdir } from 'node:os';
@@ -104,15 +101,9 @@ test('Railway student mode admits new IPs and registration only behind the exist
   assert.equal(await send('192.0.2.42','http'),403);
   assert.equal(await send('not-an-ip'),403);
   await t.test('visitor credentials are separate from login and expire across network changes',async t=>{
-  const code=randomBytes(24).toString('base64url');
-  const hash=s=>createHash('sha256').update(s).digest('hex');
-  const settings={...env,EDUPATH_EXHIBITION:'true',F7_ACCESS_SHA256:hash(randomUUID()),
-    EDUPATH_VISITOR_HASHES:hash(code),EDUPATH_VISITOR_UNTIL:new Date(Date.now()+3600000).toISOString()};
-  const dir=mkdtempSync(join(tmpdir(),'edupath-visit-'));
-  const marker=join(dir,'visit-'+hash(code));
-  t.after(()=>{if(existsSync(marker))unlinkSync(marker);rmdirSync(dir);});
+  const settings={...env,EDUPATH_EXHIBITION:'true',EDUPATH_VISITOR_UNTIL:new Date(Date.now()+3600000).toISOString()};
   const outer=express();
-  restrictExhibition(outer,{...settings,DEEPSEEK_CONSENT_DIR:dir});
+  restrictExhibition(outer,settings);
   outer.use(async(req,res)=>{
     const r=await new Promise((resolve,reject)=>request(new URL(req.url,address),{headers:req.headers},resolve).on('error',reject).end());
     r.resume();res.status(r.statusCode).end();
@@ -129,16 +120,14 @@ test('Railway student mode admits new IPs and registration only behind the exist
   });
   assert.equal((await visit('/privacy')).statusCode,200);
   assert.equal((await visit('/exhibition')).headers['referrer-policy'],'same-origin');
-  assert.equal((await visit('/register')).statusCode,403);
+  assert.equal((await visit('/register')).headers.location,'/exhibition');
   assert.equal((await visit('/exhibition','code=bad')).statusCode,403);
-  assert.equal((await visit('/exhibition','code='+code)).statusCode,403);
-  const result=await visit('/exhibition','notice=yes&code='+code);
-  assert.ok(existsSync(marker));
+  const result=await visit('/exhibition','notice=yes');
   assert.equal(result.statusCode,303);
   const ticket=result.headers['set-cookie'][0];
   assert.match(ticket,/HttpOnly; Secure; SameSite=Strict/);
   const cookie=ticket.split(';')[0];
-  assert.equal((await visit('/exhibition','notice=yes&code='+code)).statusCode,403);
+  assert.equal((await visit('/api/health')).statusCode,403);
   assert.equal((await visit('/api/health',undefined,cookie,'2001:db8::1')).statusCode,200);
   assert.equal((await visit('/api/auth/me',undefined,cookie)).statusCode,401);
   const later=Date.now()+1900000;

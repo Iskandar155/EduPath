@@ -85,7 +85,7 @@ export function secureHttp(app, secret, env = process.env) {
       return res.status(403).json({message:'Origin not permitted.'});
     next();
   });
-  if(railway&&(env.F7_ACCESS_SHA256||env.EDUPATH_EXHIBITION==='true'))restrictExhibition(app,env);
+  if(railway&&env.EDUPATH_EXHIBITION==='true')restrictExhibition(app,env);
   app.use(cors({
     origin:(origin,done) => done(null,!!origin && origins.has(origin)),
     methods:['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS'],

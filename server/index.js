@@ -196,6 +196,7 @@ registerCatalogueRoutes(app, prisma, authenticate, allow, asyncRoute);
 registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
 if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
   const consent=consentRegistry(process.env);
+  const exhibition=process.env.EDUPATH_EXHIBITION==='true';
   const path='/api/student/roadmap-consent';
   const target=async()=>{
     const [row]=await prisma.$queryRaw`SELECT DATABASE() AS target`;
@@ -208,10 +209,12 @@ if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
   app.post(path,authenticate,allow('STUDENT'),(req,res,next)=>
     req.body?.action==='withdraw'?next():limits.password(req,res,next),asyncRoute(async(req,res)=>{
     const choice=z.discriminatedUnion('action',[
-      z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput}),
+      exhibition
+        ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),overseasConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
+        : z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput}),
       z.strictObject({action:z.literal('withdraw'),id:z.uuidv4()})
     ]).parse(req.body);
-    if(choice.action==='accept'&&(choice.notice!==consent.notice||
+    if(choice.action!=='withdraw'&&(choice.notice!==consent.notice||
       !await reauthenticate(req,choice.currentPassword)))return res.status(403).json({code:'CONSENT_NOT_CONFIRMED'});
     await target();
     res.json({...consent.choose(req.user,choice.id,choice.action),notice:consent.notice,url:consent.url});

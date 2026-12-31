@@ -206,6 +206,30 @@ test('authenticated student API cannot self-verify, redeem a peer receipt or ski
   assert.equal((await call(student,accept)).status,409);
 });
 
+test('exhibition consent is personal, adult-only and never exports grade-derived information',async t=>{
+  const {env,student,db,send,sent}=adults(t);
+  Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
+  delete env.DEEPSEEK_PRIVACY_APPROVAL;
+  const registry=consentRegistry(env);
+  const engine=createDeepSeek({env,send});
+  for(const profile of [null,{dateOfBirth:new Date(Date.now()-86400000)}]){
+    const other={...student,studentProfile:profile};
+    assert.throws(()=>registry.choose(other,null,'declare'));
+    assert.equal(await engine.forStudent(db,other),null);
+  }
+  assert.equal(registry.status(student).state,'CONFIRM');
+  const {id}=registry.choose(student,null,'declare');
+  const client=await engine.forStudent(db,student);
+  await client.rank(plan('A'));
+  await client.rank(plan('F'));
+  assert.deepEqual(sent[0].grades,[]);
+  assert.deepEqual(sent[0],sent[1]);
+  assert.equal(await engine.forStudent(db,{...student,id:222}),null);
+  registry.choose(student,id,'withdraw');
+  await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
+  assert.equal(sent.length,2);
+});
+
 test('ordinary account: only selected field and bounded bands leave local assessment/custom generation',async t=>{
   const {env,student,db,send,sent}=adults(t);
   const client=await createDeepSeek({env,send}).forStudent(db,student);

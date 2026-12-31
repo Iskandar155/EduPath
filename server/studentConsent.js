@@ -47,8 +47,44 @@ function read(path){
   }catch(e){if(e.code==='ENOENT')return null;throw e;}
 }
 
-// Private single-instance storage. Only the trusted operator CLI records
-// verified evidence. A student can opt in or veto, never issue a receipt.
+// Exhibition declarations are separate from independently verified receipts.
+function exhibitionConsent(dir,database,version,url){
+  const schema=z.strictObject({id:reference,binding:z.string(),notice,acceptedAt:date,
+    adultConfirmed:z.literal(true),overseasConsent:z.literal(true),withdrawnAt:date.nullable()});
+  const file=user=>join(dir,'exhibition-'+z.number().int().positive().parse(user.id)+'.json');
+  const binding=user=>createHash('sha256').update(JSON.stringify([
+    database,user.id,user.createdAt.toISOString(),user.sessionVersion,birth(user),version,url
+  ])).digest('hex');
+  function status(user){
+    const base={exhibition:true};
+    if(user.role!=='STUDENT'||user.status!=='ACTIVE'||kind(user)==='GUARDIAN')
+      return {...base,state:'INELIGIBLE'};
+    if(!kind(user))return {...base,state:'BIRTH_REQUIRED'};
+    const row=schema.nullable().parse(read(file(user)));
+    if(row&&!row.withdrawnAt&&row.notice===version&&row.binding===binding(user))
+      return {...base,state:'ACTIVE',id:row.id};
+    return {...base,state:'CONFIRM'};
+  }
+  return {status,notice:version,url,
+    active(user){const s=status(user);return s.state==='ACTIVE'?s.id:null;},
+    choose(user,id,action){
+      const state=status(user);
+      const at=new Date().toISOString();
+      let row;
+      if(action==='declare'&&state.state==='CONFIRM'){
+        row={id:randomUUID(),binding:binding(user),notice:version,acceptedAt:at,
+          adultConfirmed:true,overseasConsent:true,withdrawnAt:null};
+      }else if(action==='withdraw'&&state.state==='ACTIVE'&&state.id===id){
+        row={...read(file(user)),withdrawnAt:at};
+      }else throw Object.assign(Error('Consent changed'),{status:409});
+      const temp=join(dir,randomUUID()+'.new');
+      writeOnce(temp,schema.parse(row));
+      renameSync(temp,file(user));
+      return status(user);
+    }
+  };
+}
+
 export function consentRegistry(env){
   const dir=env.DEEPSEEK_CONSENT_DIR, database=env.DEEPSEEK_STUDENT_DATABASE;
   const url=new URL(env.DEEPSEEK_NOTICE_URL);
@@ -56,6 +92,10 @@ export function consentRegistry(env){
      url.protocol!=='https:'||url.username||url.password||url.search||url.hash)
     throw Error('Invalid consent configuration');
   const version=notice.parse(env.DEEPSEEK_NOTICE_VERSION);
+  if(env.EDUPATH_EXHIBITION==='true'){
+    if(env.DEEPSEEK_MINOR_APPROVAL||version!=='fyp-adult-2')throw Error('Invalid adult exhibition settings');
+    return exhibitionConsent(dir,database,version,env.DEEPSEEK_NOTICE_URL);
+  }
   // An adult receipt may stand on its own. Never manufacture a review ID.
   // Preserve binding to any existing review and require both IDs for minors.
   const approval=env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;

@@ -90,13 +90,16 @@ function validate(content,lists){
 export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
   const production=env.NODE_ENV==='production';
   const policy=productionAccess(env);
+  const exhibition=env.EDUPATH_EXHIBITION==='true';
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
   async function call(payload,userId){
     if(!env.DEEPSEEK_API_KEY?.trim() || env.DEEPSEEK_MODEL!==model ||
        !/^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(env.DEEPSEEK_BASE_URL))throw failure('CONFIG',503);
     const body=JSON.stringify({model,stream:false,thinking:{type:'disabled'},temperature:0,max_tokens:600,
-      response_format:{type:'json_object'},messages:[{role:'system',content:instructions},
+      response_format:{type:'json_object'},messages:[{role:'system',content:exhibition
+        ? instructions.replace('Use actual Form 3 grades as preparation context, not SPM results.', 'Grades are private. Do not infer them.')
+        : instructions},
         {role:'user',content:JSON.stringify(payload)}]});
     if(Buffer.byteLength(body)>24000)throw failure('SIZE',422);
     policy?.reserve(userId);
@@ -123,7 +126,9 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     return validate(first.message.content,payload.options);
   }
   async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt){
-    const grades=academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
+    // Strip before candidate generation: even subject-based reason codes can
+    // reveal which subjects have grades. Academic preparation stays local.
+    const grades=exhibition?[]:academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
     const groups={packages,post,degrees};
     const options={};
     let id=0;
