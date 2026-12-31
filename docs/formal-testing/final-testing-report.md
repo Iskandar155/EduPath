@@ -1,5 +1,9 @@
 # EduPath — consolidated technical testing report
 
+## F.7 restricted staging update
+
+31 December 2026 MYT: [SEC-02 passed on restricted HTTPS staging](security-testing-report.md#f7--sec-02-staging-retest) after the notification query correction in 5917d42. The blocked results below are historical. This closes the original staging checkpoint, not a new 54-case run against DeepSeek. Public release and real-student AI remain on HOLD.
+
 ## E.3 DeepSeek verification
 
 **Focused synthetic verification passed on 30 December 2026 MYT. Real-student inference and public deployment remain on HOLD.** The [updated case checkpoints](test-plan.md#e3-current-recommendation-checkpoints) apply to 50d076c. The 53/54 figure below describes the previous engine only. No new full-suite pass rate is claimed. SEC-02 remains BLOCKED pending actual isolated HTTPS staging.

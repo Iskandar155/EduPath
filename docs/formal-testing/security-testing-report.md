@@ -1,5 +1,27 @@
 # C.7 — Formal security verification
 
+## F.7 — SEC-02 staging retest
+
+**PASS, 31 December 2026 MYT** · Privacy boundary · provisional 5,23,28; A3/A4/A6. This supersedes the blocked decision for the staging checks only. Original C.7 evidence follows unchanged. Restricted Railway Docker image `sha256:98dfc73df13889038ba8145e78c00d0ae97dca766fde32227b7e005030202cdf`, application 5917d42 plus a staging-only header gate and startup wrapper (not part of GitHub main). Two synthetic Students and a disposable Administrator. Expected: no public photos or secrets; reject unauthorized access.
+
+| HTTPS checkpoint | Observed on corrected deployment |
+|---|---|
+| Proxy and exposure | Certificate verified, TLS 1.3; HTTP login redirected 301 to canonical HTTPS. Without staging credentials root, registration page/API and health returned 403. Behind gate, proxied health 200 even with client forwarding overrides; anonymous identity 401. No Railway TCP proxies for app or MySQL. Startup checks private schema and nine completed migrations. |
+| Origin and headers | Own-origin health 200 and preflight 204; foreign origin GET and preflight 403. One-year HSTS, restrictive CSP including frame-ancestors none, DENY, nosniff, no-referrer, private no-store. Environment file path 404. |
+| Synthetic media | Invalid PNG 400. Valid PNG 200, opaque authenticated reference; owner WebP 200 with sandbox CSP and private no-store, anonymous 401, peer 404. Static uploads path and detached reference 404. Detachment is not physical deletion. |
+| Student exports | Peer denied saved record and PDF (404). Owner PDF 70,720 bytes, private, PDF signature and extracted content checked. Student denied admin reports, CSV and PDF (403); admin denied Student unread (403). Logout 204 then identity 401. |
+| Administrator exports | Created Student Summary 201. Preview included two rows with only Student, Student ID, Class, Status, Saved subjects and Registered. Same preview key: CSV 1,291 bytes matched serialization exactly, PDF 69,445 bytes. Both contained both synthetic names; checked preview and export text for private contact, credential and raw photo markers. No matches. Private no-store. Deleted test report and removed temporary Administrator; two existing fixtures remain. |
+
+### F.7 notification regression
+
+Before: unread 500 after saving, peer 200. Replayed the owned latest-Roadmap lookup read-only through the verified tunnel: Prisma P2010, MySQL 9.7.4 error 1038 (out of sort memory); JSON 278,297 bytes vs 262,144-byte sort buffer. Grade extraction succeeded. The corrected query keeps the owner and Roadmap predicates, returns only IDs and timestamps without SQL ordering and selects newest then highest ID in one application pass. No database tuning, schema or authentication change.
+
+After: three concurrent rounds of two owner polls and one peer poll, 9/9 HTTP 200, consistent counts, two owner deliveries before and after. Edge login → Computing reference Roadmap → compare two cards → save three degree entries → reopen exact saved history → logout. Five browser polls, two additional requests triggered at save and a post-save poll returned 200; no browser HTTP failures. One saved record remained, reminder state matched its ID, delivery count stayed two. No P2010 in sampled new deployment logs. Focused Node checks: reminders/system reminders/reports/production security/profile security 29/29; Roadmap/comparison/course recommendations 40/40. Local production build passed with bundle-size warning. No full regression rerun.
+
+Only the restricted edge was verified. This does not certify an ungated release, live provider processing, real users or the entire current suite. DeepSeek off; no paid calls. Public release HOLD.
+
+## Original C.7 baseline
+
 30 December 2026 MYT · main · 877197be189928c15c90f5dc63b06227511cb331. [Plan](test-plan.md) references are provisional, not numbered SRS requirements. No deployment. **1 PASS, 0 FAIL, 1 BLOCKED**. Both cases attempted; conclusive coverage 1/2, pass rate 1/1. No new application security defect confirmed in this sample.
 
 ## SEC-01 — Auth integration · PASS
