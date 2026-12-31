@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 umask 077
+if [ "${EDUPATH_EXHIBITION:-}" = true ]; then
+  test -n "${F7_ACCESS_SHA256:-}"
+  export EDUPATH_RAILWAY_DEMO=false EDUPATH_RAILWAY_STUDENTS=true
+fi
 data=/var/lib/edupath
 test "${EDUPATH_RAILWAY_DEMO:-}" = true || test "${EDUPATH_RAILWAY_STUDENTS:-}" = true
 test "${RAILWAY_VOLUME_MOUNT_PATH:-}" = "$data"

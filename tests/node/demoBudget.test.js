@@ -108,6 +108,25 @@ test('student mode requires an independent, current adult grant and matching aut
   assert.equal(sent.length,0);
 });
 
+test('adult without institution UUID still needs fresh verified personal proof and opt-in; no child access',async t=>{
+  const {env,student,proof}=adults(t);
+  delete env.DEEPSEEK_PRIVACY_APPROVAL;
+  const registry=consentRegistry(env);
+  assert.equal(registry.active(student),null);
+  assert.throws(()=>registry.verify(student,{...proof,permission:{kind:'PERSONAL',adultSigned:false}}));
+  registry.verify(student,proof);
+  assert.equal(registry.active(student),null);
+  const id=registry.status(student).id;
+  registry.choose(student,id,'accept');
+  assert.equal(registry.active(student),id);
+  const child={...student,studentProfile:{dateOfBirth:new Date()}};
+  assert.equal(registry.active(child),null);
+  assert.throws(()=>registry.verify(child,{...proof,verifiedBirthDate:new Date().toISOString().slice(0,10)}));
+  assert.throws(()=>consentRegistry({...env,DEEPSEEK_MINOR_APPROVAL:randomUUID()}));
+  registry.choose(student,id,'withdraw');
+  assert.equal(registry.active(student),null);
+});
+
 test('guardian authority, signed permission, child clearance and student assent are separate gates',async t=>{
   const {env,student,db,send,sent,proof}=adults(t);
   const dob=new Date('2012-05-01');

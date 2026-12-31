@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
+import {createHash} from 'node:crypto';
+import {mkdtempSync,unlinkSync,rmdirSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+import express from 'express';
+import {restrictExhibition} from '../../server/exhibition.js';
 import { tmpdir } from 'node:os';
 import { createApp } from '../../server/index.js';
 import { securityConfig } from '../../server/productionSecurity.js';
@@ -98,6 +103,47 @@ test('Railway student mode admits new IPs and registration only behind the exist
   for(const ip of ['192.0.2.42','2001:db8::1'])assert.equal(await send(ip),422);
   assert.equal(await send('192.0.2.42','http'),403);
   assert.equal(await send('not-an-ip'),403);
+  await t.test('visitor credentials are separate from login and expire across network changes',async t=>{
+  const code=randomBytes(24).toString('base64url');
+  const hash=s=>createHash('sha256').update(s).digest('hex');
+  const settings={...env,EDUPATH_EXHIBITION:'true',F7_ACCESS_SHA256:hash(randomUUID()),
+    EDUPATH_VISITOR_HASHES:hash(code),EDUPATH_VISITOR_UNTIL:new Date(Date.now()+3600000).toISOString()};
+  const dir=mkdtempSync(join(tmpdir(),'edupath-visit-'));
+  const marker=join(dir,'visit-'+hash(code));
+  t.after(()=>{if(existsSync(marker))unlinkSync(marker);rmdirSync(dir);});
+  const outer=express();
+  restrictExhibition(outer,{...settings,DEEPSEEK_CONSENT_DIR:dir});
+  outer.use(async(req,res)=>{
+    const r=await new Promise((resolve,reject)=>request(new URL(req.url,address),{headers:req.headers},resolve).on('error',reject).end());
+    r.resume();res.status(r.statusCode).end();
+  });
+  const listener=outer.listen(0,'127.0.0.1');
+  await once(listener,'listening');
+  t.after(()=>listener.close());
+  const host='http://127.0.0.1:'+listener.address().port;
+  const visit=(path,body,cookie='',ip='192.0.2.42')=>new Promise((resolve,reject)=>{
+    request(new URL(path,host),{method:body?'POST':'GET',headers:{
+      Host:domain,Origin:env.CLIENT_ORIGIN,'X-Real-IP':ip,'X-Railway-Edge':'fixture',
+      'X-Forwarded-Proto':'https',Cookie:cookie,'Content-Type':'application/x-www-form-urlencoded'
+    }},res=>{res.resume();resolve(res);}).on('error',reject).end(body);
+  });
+  assert.equal((await visit('/privacy')).statusCode,200);
+  assert.equal((await visit('/register')).statusCode,403);
+  assert.equal((await visit('/exhibition','code=bad')).statusCode,403);
+  assert.equal((await visit('/exhibition','code='+code)).statusCode,403);
+  const result=await visit('/exhibition','notice=yes&code='+code);
+  assert.ok(existsSync(marker));
+  assert.equal(result.statusCode,303);
+  const ticket=result.headers['set-cookie'][0];
+  assert.match(ticket,/HttpOnly; Secure; SameSite=Strict/);
+  const cookie=ticket.split(';')[0];
+  assert.equal((await visit('/exhibition','notice=yes&code='+code)).statusCode,403);
+  assert.equal((await visit('/api/health',undefined,cookie,'2001:db8::1')).statusCode,200);
+  assert.equal((await visit('/api/auth/me',undefined,cookie)).statusCode,401);
+  const later=Date.now()+1900000;
+  t.mock.method(Date,'now',()=>later);
+  assert.equal((await visit('/api/health',undefined,cookie)).statusCode,403);
+  });
 });
 
 test('only the configured TLS proxy may assert HTTPS',async t=>{

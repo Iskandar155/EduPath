@@ -7,7 +7,7 @@ const reference=z.uuidv4();
 const date=z.iso.datetime();
 const notice=z.string().regex(/^[a-zA-Z0-9._-]{1,64}$/);
 const receipt=z.strictObject({
-  id:reference, binding:z.string().regex(/^[a-f0-9]{64}$/), notice, approval:reference,
+  id:reference, binding:z.string().regex(/^[a-f0-9]{64}$/), notice, approval:reference.nullable(),
   kind:z.enum(['PERSONAL','GUARDIAN']), evidence:reference, verifier:reference,
   verifiedAt:date, expiresAt:date
 });
@@ -56,9 +56,11 @@ export function consentRegistry(env){
      url.protocol!=='https:'||url.username||url.password||url.search||url.hash)
     throw Error('Invalid consent configuration');
   const version=notice.parse(env.DEEPSEEK_NOTICE_VERSION);
-  const approval=reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL);
+  // An adult receipt may stand on its own. Never manufacture a review ID.
+  // Preserve binding to any existing review and require both IDs for minors.
+  const approval=env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
   const minors=env.DEEPSEEK_MINOR_APPROVAL ? reference.parse(env.DEEPSEEK_MINOR_APPROVAL) : null;
-  if(minors===approval)throw Error('Separate child processing approval required');
+  if(minors&&(!approval||minors===approval))throw Error('Separate child processing approval required');
   const account=user=>join(dir,z.number().int().positive().parse(user.id)+'.json');
   const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
   const binding=user=>createHash('sha256').update(JSON.stringify([
