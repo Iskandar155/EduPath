@@ -1,9 +1,6 @@
-import {createHash,randomBytes} from 'node:crypto';
 import express from 'express';
 
 const noticeVersion='fyp-adult-2';
-const sha=value=>createHash('sha256').update(value).digest();
-const cookie='__Host-edupath-visit';
 const page=body=>'<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EduPath · FYP</title><style>body{max-width:46rem;margin:auto;padding:1rem;background:#071936;color:white;font:1rem/1.6 system-ui}a,h1,h2{color:#72e4ff}input,button{font:inherit;padding:.5rem;max-width:90%}button{background:#ffda46}</style><main>'+body+'</main></html>';
 
 const notice=page(`<h1>EduPath · FYP · 18+</h1><p>${noticeVersion} · <a href="#en">English</a></p>
@@ -18,36 +15,21 @@ const notice=page(`<h1>EduPath · FYP · 18+</h1><p>${noticeVersion} · <a href=
 <p>AI is optional and separate from registration. Use fictional Form 3 grades only. After confirming you are 18+ and opting in on My Roadmap, generating a plan can immediately send your field, mode and catalogue options and evidence to DeepSeek abroad (potentially including China). The AI request excludes names, account IDs, photos, grades, grade bands and individual answers. Overseas processing carries retention, access and re-identification risks. Provider retention is unconfirmed.</p>
 <p>You can use the catalogue without AI. Suggestions can be wrong and do not decide admission. Withdraw in My Roadmap to stop new requests; this does not automatically erase earlier transfers. Ask the operator for access, correction, deletion or human review. Sign out after use.</p></section>`);
 
-// Perimeter only: never creates an EduPath session or a consent receipt.
+// Optional landing page only. Normal login and AI consent remain independent.
 export function restrictExhibition(app,env){
   if(env.DEEPSEEK_MINOR_APPROVAL||
      env.EDUPATH_RAILWAY_STUDENTS!=='true')throw Error('Invalid exhibition configuration');
   if(env.DEEPSEEK_STUDENT_ENABLED==='true'&&(env.DEEPSEEK_NOTICE_VERSION!==noticeVersion||env.DEEPSEEK_NOTICE_URL!==env.CLIENT_ORIGIN+'/privacy'))
     throw Error('Incomplete adult exhibition notice');
-  const until=Date.parse(env.EDUPATH_VISITOR_UNTIL||'');
-  if(!Number.isFinite(until))throw Error('Invalid exhibition window');
-  const sessions=new Map();
-  const open=()=>Date.now()<until;
   app.get('/privacy',(_req,res)=>res.send(notice));
   // no-referrer makes browser form POSTs send Origin: null. Keep the exact
   // origin check and permit referrers only inside this origin on the form.
   app.get('/exhibition',(_req,res)=>res.set('Referrer-Policy','same-origin').send(page(`<h1>EduPath · FYP · 18+</h1>
     <p><a href="/privacy">Notis privasi / Privacy notice</a></p>
-    ${open()?'<form method="post"><p><label><input type="checkbox" name="notice" value="yes" required> Saya berumur 18+ dan bersetuju dengan pengehosan akaun di AS. AI pilihan berasingan. / I am 18+ and agree to US account hosting as described. AI is a separate choice.</label></p><button>Masuk / Enter</button></form>':'Akses terhad / Restricted access'}`)));
+    <form method="post"><p><label><input type="checkbox" name="notice" value="yes" required> Saya berumur 18+ dan bersetuju dengan pengehosan akaun di AS. AI pilihan berasingan. / I am 18+ and agree to US account hosting as described. AI is a separate choice.</label></p><button>Masuk / Enter</button></form>`)));
   app.post('/exhibition',express.urlencoded({extended:false,limit:'1kb'}),(req,res)=>{
-    if(!open()||req.body?.notice!=='yes'||req.headers.origin!==env.CLIENT_ORIGIN)
+    if(req.body?.notice!=='yes'||req.headers.origin!==env.CLIENT_ORIGIN)
       return res.status(403).end();
-    for(const [key,expiry] of sessions)if(expiry<=Date.now())sessions.delete(key);
-    if(sessions.size>=2000)return res.status(429).end();
-    const token=randomBytes(32).toString('hex');
-    const maxAge=Math.min(1800000,until-Date.now());
-    sessions.set(sha(token).toString('hex'),Date.now()+maxAge);
-    res.cookie(cookie,token,{secure:true,httpOnly:true,sameSite:'strict',path:'/',maxAge}).redirect(303,'/login');
-  });
-  app.use((req,res,next)=>{
-    const token=req.headers.cookie?.match(/(?:^|;\s*)__Host-edupath-visit=([a-f0-9]{64})(?:;|$)/)?.[1];
-    if(token&&open()&&sessions.get(sha(token).toString('hex'))>Date.now())return next();
-    if(open()&&req.method==='GET'&&!req.path.startsWith('/api/'))return res.redirect(302,'/exhibition');
-    res.status(403).end();
+    res.redirect(303,'/login');
   });
 }

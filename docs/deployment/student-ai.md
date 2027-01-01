@@ -2,11 +2,11 @@
 
 The student developer operates the adult exhibition, not UPSI. No individual is authorized by deployment. Catalogue, comparison, saved history and reports do not require AI consent. Public release and child processing remain closed.
 
-## Restricted exhibition (takes precedence over general deployment below)
+## Adult exhibition (takes precedence over general deployment below)
 
 Keep private MySQL, a single instance, EDUPATH_EXHIBITION=true and EDUPATH_INITIALIZE_LEDGER=false. The entrypoint selects Student mode. Set DEEPSEEK_NOTICE_URL to the exact HTTPS origin plus /privacy, DEEPSEEK_NOTICE_VERSION=fyp-adult-2. Keep DEEPSEEK_MINOR_APPROVAL absent. Do not apply stale source drafts. Existing manual receipts are not exhibition consent.
 
-Use /exhibition within the EDUPATH_VISITOR_UNTIL UTC window. No codes, staff headers or account lists. Anyone with the link can acknowledge adult participation and US hosting, then log in or register. The Secure HttpOnly SameSite=Strict visit cookie lasts at most 30 minutes, ends on restart and does not authorize AI. Close the exhibition by expiring the window. This is not a private invitation or verified-age system.
+Use /login directly from any device. /exhibition remains an optional bilingual entrance. There is no visitor code, cookie or event deadline. Login and registration are internet-accessible. Normal authentication expiry, revocation, role checks and separate adult AI consent still apply. EDUPATH_VISITOR_UNTIL is ignored. Stop the application service manually when the exhibition ends if continued access is not intended.
 
 For existing and new Students: set date of birth in My Profile, use fictional grades only, then in My Roadmap separately confirm adulthood and overseas AI processing with your current password. A missing date or under-18 profile blocks activation. This is self-declaration, not independent age proof: users could misstate their age. Only the resolved field, selection mode and minimized public catalogue candidates go to DeepSeek. No grades, grade bands, grade-derived subject codes, assessment scores, personal identifiers or free text are sent. Grade-based preparation is local. The active consent is bound to the user, profile date, account creation, session version, database, notice version and URL. Withdrawal stops future use including cache access. Reconsent replaces the previous exhibition record.
 

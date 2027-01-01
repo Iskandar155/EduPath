@@ -100,8 +100,8 @@ test('Railway student mode admits new IPs and registration only behind the exist
   for(const ip of ['192.0.2.42','2001:db8::1'])assert.equal(await send(ip),422);
   assert.equal(await send('192.0.2.42','http'),403);
   assert.equal(await send('not-an-ip'),403);
-  await t.test('visitor credentials are separate from login and expire across network changes',async t=>{
-  const settings={...env,EDUPATH_EXHIBITION:'true',EDUPATH_VISITOR_UNTIL:new Date(Date.now()+3600000).toISOString()};
+  await t.test('no visitor cookie or deadline restricts normal account access',async t=>{
+  const settings={...env,EDUPATH_EXHIBITION:'true',EDUPATH_VISITOR_UNTIL:'2000-01-01T00:00:00Z'};
   const outer=express();
   restrictExhibition(outer,settings);
   outer.use(async(req,res)=>{
@@ -120,19 +120,17 @@ test('Railway student mode admits new IPs and registration only behind the exist
   });
   assert.equal((await visit('/privacy')).statusCode,200);
   assert.equal((await visit('/exhibition')).headers['referrer-policy'],'same-origin');
-  assert.equal((await visit('/register')).headers.location,'/exhibition');
+  assert.equal((await visit('/api/health')).statusCode,200);
   assert.equal((await visit('/exhibition','code=bad')).statusCode,403);
   const result=await visit('/exhibition','notice=yes');
   assert.equal(result.statusCode,303);
-  const ticket=result.headers['set-cookie'][0];
-  assert.match(ticket,/HttpOnly; Secure; SameSite=Strict/);
-  const cookie=ticket.split(';')[0];
-  assert.equal((await visit('/api/health')).statusCode,403);
-  assert.equal((await visit('/api/health',undefined,cookie,'2001:db8::1')).statusCode,200);
-  assert.equal((await visit('/api/auth/me',undefined,cookie)).statusCode,401);
+  assert.equal(result.headers.location,'/login');
+  assert.equal(result.headers['set-cookie'],undefined);
+  assert.equal((await visit('/api/auth/me')).statusCode,401);
   const later=Date.now()+1900000;
   t.mock.method(Date,'now',()=>later);
-  assert.equal((await visit('/api/health',undefined,cookie)).statusCode,403);
+  assert.equal((await visit('/api/health',undefined,'','2001:db8::1')).statusCode,200);
+  assert.equal((await visit('/api/auth/me',undefined,'__Host-edupath-visit=obsolete')).statusCode,401);
   });
 });
 

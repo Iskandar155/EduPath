@@ -2,7 +2,6 @@
 set -eu
 umask 077
 if [ "${EDUPATH_EXHIBITION:-}" = true ]; then
-  test -n "${EDUPATH_VISITOR_UNTIL:-}"
   export EDUPATH_RAILWAY_DEMO=false EDUPATH_RAILWAY_STUDENTS=true
 fi
 data=/var/lib/edupath
