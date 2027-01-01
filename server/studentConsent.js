@@ -1,4 +1,5 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {workerNotice} from './roadmapBridge.js';
 import {emailSchema} from './validation.js';
 import {closeSync,constants,fsyncSync,openSync,readFileSync,writeFileSync,renameSync,statSync} from 'node:fs';
 import {join,isAbsolute} from 'node:path';
@@ -68,14 +69,15 @@ function read(path){
 
 // Exhibition declarations are separate from independently verified receipts.
 function exhibitionConsent(dir,database,version,url,ollama=false){
+  const worker=version===workerNotice;
   const schema=z.strictObject({id:reference,binding:z.string(),notice,acceptedAt:date,
-    adultConfirmed:z.literal(true),[ollama?'localConsent':'overseasConsent']:z.literal(true),withdrawnAt:date.nullable()});
-  const file=user=>join(dir,(ollama?'ollama-adult-':'exhibition-')+z.number().int().positive().parse(user.id)+'.json');
+    adultConfirmed:z.literal(true),[worker?'workerConsent':ollama?'localConsent':'overseasConsent']:z.literal(true),withdrawnAt:date.nullable()});
+  const file=user=>join(dir,(worker?'worker-adult-':ollama?'ollama-adult-':'exhibition-')+z.number().int().positive().parse(user.id)+'.json');
   const binding=user=>createHash('sha256').update(JSON.stringify([
     database,user.id,user.createdAt.toISOString(),user.sessionVersion,birth(user),version,url
   ])).digest('hex');
   function status(user){
-    const base=ollama?{ollama:true}:{exhibition:true};
+    const base=worker?{exhibition:true,worker:true}:ollama?{ollama:true}:{exhibition:true};
     if(user.role!=='STUDENT'||user.status!=='ACTIVE')return {...base,state:'UNAVAILABLE'};
     const ageGroup=kind(user);
     if(!ageGroup)return {...base,state:'BIRTH_REQUIRED'};
@@ -93,7 +95,7 @@ function exhibitionConsent(dir,database,version,url,ollama=false){
       let row;
       if(action==='declare'&&state.state==='CONFIRM'){
         row={id:randomUUID(),binding:binding(user),notice:version,acceptedAt:at,
-          adultConfirmed:true,[ollama?'localConsent':'overseasConsent']:true,withdrawnAt:null};
+          adultConfirmed:true,[worker?'workerConsent':ollama?'localConsent':'overseasConsent']:true,withdrawnAt:null};
       }else if(action==='withdraw'&&state.state==='ACTIVE'&&state.id===id){
         row={...read(file(user)),withdrawnAt:at};
       }else throw Object.assign(Error('Consent changed'),{status:409});
@@ -216,7 +218,7 @@ export function consentRegistry(env){
   }
   if(env.EDUPATH_EXHIBITION==='true'){
     if(version!=='fyp-adult-2')throw Error('Invalid adult exhibition settings');
-    const adults=exhibitionConsent(dir,database,version,env.DEEPSEEK_NOTICE_URL);
+    const adults=exhibitionConsent(dir,database,env.EDUPATH_ROADMAP_WORKER==='true'?workerNotice:version,env.DEEPSEEK_NOTICE_URL);
     const local=verifiedConsent(env,dir,database,'local-guardian-1',true);
     const registry=user=>kind(user)==='GUARDIAN'?local:adults;
     return {

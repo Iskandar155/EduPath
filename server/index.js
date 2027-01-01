@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import express from 'express';
 import { secureHttp, productionFrontend } from './productionSecurity.js';
+import {installBridge} from './roadmapBridge.js';
 import jwt from 'jsonwebtoken';
 import { authLimits, credentialTag, issueSession, sessionDigest, pruneRevocations } from './authSecurity.js';
 import bcrypt from 'bcryptjs';
@@ -48,6 +49,7 @@ const limits = authLimits(app, jwtSecret);
 fs.mkdirSync(uploadsDir, { recursive: true });
 const passwordInput = z.string().min(1).max(72).refine(value => Buffer.byteLength(value) <= 72);
 
+const bridge=installBridge(app,process.env);
 app.use(express.json({ limit: '1mb' }));
 
 const safeUser = (user, personal = false) => {
@@ -242,6 +244,8 @@ if(localAI||process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),localConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : current.externalGuardian
         ? z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput,overseasConsent:z.literal(true)})
+        : current.worker
+        ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),workerConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : exhibition&&!current.localOnly
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),overseasConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput}),
@@ -254,7 +258,7 @@ if(localAI||process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
 }else{
   app.get('/api/student/roadmap-consent',authenticate,allow('STUDENT'),(_req,res)=>res.json({state:'OFF'}));
 }
-registerCourseRecommendationRoutes(app, prisma, authenticate, allow, asyncRoute, { enabled: courseRecommendationPreviewEnabled, activity });
+registerCourseRecommendationRoutes(app, prisma, authenticate, allow, asyncRoute, { enabled: courseRecommendationPreviewEnabled, activity,bridge });
 
 // Retired question bank is retained in MySQL for historical compatibility only.
 const retiredAssessment=(_req,res)=>res.status(410).json({code:'ASSESSMENT_RETIRED',message:'Open Career Assessment to use the current questions.'});

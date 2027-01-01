@@ -43,9 +43,10 @@ export function productionAccess(env) {
   if (students && (env.DEEPSEEK_SYNTHETIC_USER_IDS || env.DEEPSEEK_DEMO_ACCOUNTS || env.DEEPSEEK_ADULT_GRANTS ||
       env.EDUPATH_RAILWAY_DEMO==='true' || !database ||
       !/^[a-zA-Z0-9_]{1,64}$/.test(database))) invalid();
+  const worker=env.EDUPATH_ROADMAP_WORKER==='true';
   const file = env.DEEPSEEK_DEMO_LEDGER;
-  if (!file || !isAbsolute(file) || !env.DEEPSEEK_API_KEY?.trim() ||
-      env.DEEPSEEK_MODEL !== 'deepseek-flash' || env.DEEPSEEK_BASE_URL !== 'https://api.deepseek.com' ||
+  if (!file || !isAbsolute(file) || (!worker&&(!env.DEEPSEEK_API_KEY?.trim() ||
+      env.DEEPSEEK_MODEL !== 'deepseek-flash' || env.DEEPSEEK_BASE_URL !== 'https://api.deepseek.com')) ||
       !URL.canParse(env.DATABASE_URL) || new URL(env.DATABASE_URL).pathname !== '/'+database) invalid();
   const accounts = new Map();
   for (const entry of students ? [] : (env.DEEPSEEK_DEMO_ACCOUNTS ?? '').split(',')) {
@@ -58,6 +59,13 @@ export function productionAccess(env) {
   const perStudent = integer(students ? env.DEEPSEEK_STUDENT_PER_DAY ?? '5' : env.DEEPSEEK_DEMO_PER_STUDENT);
   const cents = integer(students ? env.DEEPSEEK_STUDENT_BUDGET_CENTS ?? '200' : env.DEEPSEEK_DEMO_BUDGET_CENTS);
   try { reservations(file); } catch { invalid(); }
+  // Count worker jobs separately; never charge the cloud spending ledger.
+  const quota=worker?file+'.worker':file;
+  if(worker){
+    try{writeFileSync(quota,'edupath-ai-cents-v1\n',{mode:0o600,flag:'wx'});}
+    catch(error){if(error.code!=='EEXIST')invalid();}
+    reservations(quota);
+  }
   return {
     students,database,consent:students?consentRegistry(env):null,
     concurrency:integer(env.DEEPSEEK_MAX_CONCURRENT ?? '3'),
@@ -70,10 +78,10 @@ export function productionAccess(env) {
       // No await between check and durable append. Single instance only.
       let code;
       try {
-        code = reservations(file, rows => {
+        code = reservations(quota, rows => {
           const now = Date.now();
           const mine = rows.filter(([at, owner]) => owner === id && (!students || at > now - 86400000));
-          if (rows.length >= cents || mine.length >= perStudent) return {denied:'AI_BUDGET'};
+          if ((!worker&&rows.length >= cents) || mine.length >= perStudent) return {denied:'AI_BUDGET'};
           if (mine.filter(([at]) => at > now - 60000).length >= perMinute) return {denied:'AI_LIMIT'};
           return {entry:now + ' ' + id + '\n'};
         });

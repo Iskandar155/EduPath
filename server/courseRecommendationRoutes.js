@@ -5,8 +5,8 @@ import { generateUnifiedRoadmap,saveUnifiedRoadmap } from './unifiedRoadmap.js';
 
 export const coursePreviewEnabled = (env = process.env) => env.COURSE_RECOMMENDATION_PREVIEW_ENABLED === 'true';
 
-export function registerCourseRecommendationRoutes(app, db, authenticate, allow, asyncRoute, { enabled = coursePreviewEnabled(), activity } = {}) {
-  const engine=createDeepSeek();
+export function registerCourseRecommendationRoutes(app, db, authenticate, allow, asyncRoute, { enabled = coursePreviewEnabled(), activity,bridge } = {}) {
+  const engine=createDeepSeek({bridge});
   for (const [path, operation] of [['generate', generateCourseRoadmap], ['save', saveCourseRoadmap]]) {
     app.post('/api/student/course-recommendations/' + path, authenticate, allow('STUDENT'), asyncRoute(async (req, res) => {
       res.set('Cache-Control', 'private, no-store');

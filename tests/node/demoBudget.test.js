@@ -7,6 +7,8 @@ import {guardianVersion,guardianPath,guardianNotice,ollamaVersion} from '../../s
 import {createApp} from '../../server/index.js';
 import {issueSession} from '../../server/authSecurity.js';
 import {once} from 'node:events';
+import express from 'express';
+import {installBridge,workerPath,workerNotice,workerInput} from '../../server/roadmapBridge.js';
 import bcrypt from 'bcryptjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -420,6 +422,54 @@ test('live guardian scope requires a safe age policy, published notice, explicit
     {format:'unified-v1',request:{mode:'CUSTOM',selectedField:'COMPUTING'}},client,true),{code:'AI_STALE'});
   await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
   assert.equal(sent.length,2);
+});
+
+test('outbound worker requires dedicated auth, new adult consent and validated, single-use rankings',async t=>{
+  const {env,db,student,file}=adults(t);
+  Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
+  consentRegistry(env).choose(student,null,'declare');
+  const token=(randomUUID()+randomUUID()).slice(0,43);
+  Object.assign(env,{EDUPATH_ROADMAP_WORKER:'true',EDUPATH_WORKER_TOKEN:token,EDUPATH_RAILWAY_STUDENTS:'true'});
+  const app=express();
+  assert.throws(()=>installBridge(app,{...env,EDUPATH_WORKER_TOKEN:''}));
+  assert.throws(()=>createDeepSeek({env}));
+  const bridge=installBridge(app,env,1200);
+  const server=app.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const post=(path,body,secret=token)=>fetch('http://127.0.0.1:'+server.address().port+workerPath+'/'+path,{
+    method:'POST',headers:{authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  assert.equal((await post('claim',{},randomUUID())).status,401);
+  assert.equal((await post('result',{},randomUUID())).status,401);
+  const engine=createDeepSeek({env,bridge,send:()=>assert.fail('Unexpected paid request')});
+  const registry=consentRegistry(env);
+  assert.equal(registry.notice,workerNotice);
+  assert.equal(await engine.forStudent(db,student),null);
+  const {id}=registry.choose(student,null,'declare');
+  const client=await engine.forStudent(db,student);
+  assert.equal(await engine.forStudent(db,{...student,studentProfile:{dateOfBirth:new Date(Date.now()-86400000)}}),null);
+  const input=plan('A');
+  const initial=readFileSync(file,'utf8');
+  const claim=post('claim');
+  await once(server,'request');
+  const result=Promise.all([client.rank(input),client.rank(input)]);
+  const job=await (await claim).json();
+  assert.doesNotMatch(JSON.stringify(job),/grade|subject|userId|student|score|answer|email|@|programmeId|offeringId/i);
+  assert.throws(()=>workerInput.parse({...job.input,grades:[]}));
+  const reply={id:job.id,picks:{packages:[],post:[],degrees:[{id:1,reason:'FIELD'}]}};
+  assert.equal((await post('result',reply)).status,204);
+  assert.equal((await post('result',reply)).status,409);
+  assert.equal((await result)[0].ranking.modelVersion,'deepseek-r1:7b');
+  const bad=assert.rejects(client.rank(plan('B')),{code:'AI_INVALID'});
+  const second=await (await post('claim')).json();
+  reply.picks.degrees[0].id=999;
+  await post('result',{...reply,id:second.id});
+  await bad;
+  await assert.rejects(client.rank(plan('C')),{code:'AI_LIMIT'});
+  assert.equal(readFileSync(file,'utf8'),initial);
+  registry.choose(student,id,'withdraw');
+  await assert.rejects(client.rank(input),{code:'AI_STALE'});
+  await assert.rejects(bridge(job.input,()=>true),{code:'AI_NETWORK'});
 });
 
 test('exhibition consent is personal, adult-only and never exports grade-derived information',async t=>{

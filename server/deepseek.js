@@ -103,12 +103,13 @@ function localFormat(options){
   return {type:'object',properties,required:layers,additionalProperties:false};
 }
 
-export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
+export function createDeepSeek({env=process.env,send=fetch,timeout,bridge}={}){
   const production=env.NODE_ENV==='production';
   const local=env.EDUPATH_LOCAL_OLLAMA==='true';
   if(local&&(production||env.RAILWAY_ENVIRONMENT_ID||env.DEEPSEEK_STUDENT_ENABLED==='true'||
      env.DEEPSEEK_DEMO_ENABLED==='true'))throw failure('CONFIG',503);
-  const model=local?localModel:'deepseek-flash';
+  if(!!bridge!==(env.EDUPATH_ROADMAP_WORKER==='true'))throw failure('CONFIG',503);
+  const model=local||bridge?localModel:'deepseek-flash';
   const localAccounts=localStudents(env);
   const policy=localAccounts?{
     students:true,database:env.DEEPSEEK_STUDENT_DATABASE,consent:consentRegistry(env),
@@ -118,7 +119,14 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
   const exhibition=env.EDUPATH_EXHIBITION==='true';
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
-  async function call(payload,userId,keepGradesLocal){
+  async function call(payload,userId,keepGradesLocal,authorized){
+    if(bridge){
+      if(!authorized?.())throw failure('STALE',409);
+      policy.reserve(userId);
+      usage.requests++;
+      const picks=await bridge(payload,authorized);
+      return validate(JSON.stringify(picks),payload.options);
+    }
     if(!local&&(!env.DEEPSEEK_API_KEY?.trim() || env.DEEPSEEK_MODEL!==model ||
        !/^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(env.DEEPSEEK_BASE_URL)))throw failure('CONFIG',503);
     const messages=[{role:'system',content:keepGradesLocal
@@ -165,7 +173,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
     if(first?.finish_reason!=='stop'||typeof first.message?.content!=='string')throw failure('INVALID');
     return validate(first.message.content,payload.options);
   }
-  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt,keepGradesLocal=exhibition,externalGuardian=false){
+  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt,keepGradesLocal=exhibition,externalGuardian=false,authorized){
     // Strip before candidate generation: even subject-based reason codes can
     // reveal which subjects have grades. Academic preparation stays local.
     const grades=keepGradesLocal?[]:academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
@@ -179,7 +187,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
     const payload=policy?.students ? minimized(selection,grades,options) :
       {field:selection.field,mode:selection.source,interests:selection.topFields,scores:selection.assessment?.scores,
       grades:grades.map(g=>[g.subjectCode,g.grade]),options};
-    if(externalGuardian)delete payload.grades;
+    if(externalGuardian||bridge)delete payload.grades;
     // Include full local evidence in the digest, but never in the external request.
     const key=hash([userId,model,selection,academic,groups,receipt]);
     const entry=cache.get(key);
@@ -190,7 +198,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
       if(cacheOnly)throw failure('STALE',409);
       if(!pending.has(key)){
         if(pending.size>=(policy?.concurrency??3))throw failure('LIMIT',429);
-        pending.set(key,call(payload,userId,keepGradesLocal).then(value=>{
+        pending.set(key,call(payload,userId,keepGradesLocal,authorized).then(value=>{
           cache.delete(key);
           if(cache.size>=(policy?.students&&!localAccounts?10000:64))cache.delete(cache.keys().next().value);
           cache.set(key,{picks:value,until:Date.now()+(policy?.cacheMs??15*60_000)});
@@ -242,11 +250,13 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
       }else if(consentKind(user)!=='PERSONAL'||grant.localOnly||(!grant.exhibition&&grant.kind!=='PERSONAL'))throw failure('STALE',409);
       // A live grant uses the same validated provider path as an adult. No
       // fallback on quota, network, schema or upstream errors.
-      const result=await rank(input,receipt,exhibition||guardian,guardian);
+      const authorized=()=>!!grant.worker&&!guardian&&policy.consent.active(user)===receipt;
+      const result=await rank(input,receipt,exhibition||guardian,guardian,authorized);
       if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
       return result;
     }
   }
   // Production callers must obtain a capability scoped to the authenticated owner.
-  return {forStudent,...(!production&&!policy&&{rank}),usage:()=>({...usage})};
+  return {forStudent,...(!production&&!policy&&{rank}),
+    ...(local&&!policy&&{infer:payload=>call(payload,undefined,true)}),usage:()=>({...usage})};
 }

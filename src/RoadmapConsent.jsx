@@ -36,7 +36,7 @@ export default function RoadmapConsent({token,t,settings=false}){
     if(busy)return;
     const body=active?{action:'withdraw',id:record.id}:{...(declare?
       {action:'declare',adultConfirmed:e.currentTarget.elements.adult.checked,
-        [record.ollama?'localConsent':'overseasConsent']:e.currentTarget.elements[record.ollama?'localConsent':'overseas'].checked}
+        [record.worker?'workerConsent':record.ollama?'localConsent':'overseasConsent']:e.currentTarget.elements[record.ollama?'localConsent':'overseas'].checked}
       :{action:'accept',id:record.id,...(record.externalGuardian&&{overseasConsent:e.currentTarget.elements.overseas.checked})}),
       notice:record.notice,currentPassword:e.currentTarget.elements.password.value};
     e.currentTarget.reset();
@@ -57,7 +57,7 @@ export default function RoadmapConsent({token,t,settings=false}){
           'AI is optional and requires verified consent.')}</p>;
   const privacy=<details>
       <summary>{t('Cara AI menggunakan data anda','How AI uses your data')}</summary>
-      <p>{local?t('EduPath memadankan bidang dan gred dengan katalog pada pelayan aplikasi, bukan pada peranti anda.','EduPath matches your field and grades against the catalogue on its application server, not on your device.'):record.exhibition||record.externalGuardian||record.state==='MINOR_UNAVAILABLE'
+      <p>{record.worker?t('Railway (AS) menghantar bidang, mod dan pilihan katalog ke komputer FYP melalui HTTPS. Tiada identiti, gred atau jawapan dihantar kepada Ollama.','Railway (US) sends your field, mode and catalogue options over HTTPS to the FYP laptop. No identity, grades or answers go to Ollama.'):local?t('EduPath memadankan bidang dan gred dengan katalog pada pelayan aplikasi, bukan pada peranti anda.','EduPath matches your field and grades against the catalogue on its application server, not on your device.'):record.exhibition||record.externalGuardian||record.state==='MINOR_UNAVAILABLE'
         ? t('DeepSeek memproses bidang, mod perancangan, pilihan katalog dan bukti syarat kemasukan di luar negara untuk menyusun cadangan. EduPath tidak menghantar gred, jawapan penilaian individu atau maklumat pengenalan anda.',
             'DeepSeek ranks options abroad using your field, planning mode, catalogue choices and entry requirement evidence. EduPath does not send your grades, individual assessment answers or identity details.')
         : t('DeepSeek memproses bidang, mod perancangan, julat gred berkaitan dan pilihan katalog di luar negara untuk menyusun cadangan.',
@@ -65,7 +65,7 @@ export default function RoadmapConsent({token,t,settings=false}){
       <p>{local?t('Penarikan balik menghentikan padanan baharu. Pelan tersimpan dikekalkan.','Withdrawal stops new matching. Saved plans are retained.'):t('Penarikan balik persetujuan menghentikan permintaan baharu tetapi tidak memadamkan data yang telah dihantar.',
             'Withdrawing consent stops future requests but does not erase data already sent.')}</p>
     </details>;
-  const status=active?<p role="status">{local?t('Padanan EduPath aktif.','EduPath matching is active.'):t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
+  const status=active?<p role="status">{record.worker?t('AI aktif pada komputer FYP melalui Ollama.','AI enabled via Ollama on the FYP laptop.'):local?t('Padanan EduPath aktif.','EduPath matching is active.'):t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
       record.state==='UNAVAILABLE'?<p role="status">{t('AI tidak tersedia untuk akaun ini.','AI is unavailable for this account.')}</p>:
       record.state==='MINOR_UNAVAILABLE'?<p role="status">{t('AI belum tersedia untuk kumpulan umur anda. Anda masih boleh menggunakan katalog tanpa AI.','AI is not available for your age group. You can still browse the catalogue without AI.')}</p>:
       record.state==='GUARDIAN_REQUIRED'&&record.externalGuardian?<p role="status">{t('Baca notis dan syarat DeepSeek bersama ibu bapa atau penjaga sah. Hubungi pengendali untuk mengesahkan kebenaran bertulis bagi pemprosesan DeepSeek di luar negara.','Review the notice and DeepSeek terms with your parent or legal guardian. Contact the operator to verify written permission for DeepSeek processing abroad.')}</p>:
@@ -96,7 +96,7 @@ export default function RoadmapConsent({token,t,settings=false}){
       {ready&&<>
         {declare?<>
           <p><label><input type="checkbox" required name="adult"/> {t('Saya berumur 18 tahun ke atas.','I confirm I am 18 or older.')}</label></p>
-          <p><label><input type="checkbox" required name={record.ollama?'localConsent':'overseas'}/> {record.ollama?t('Saya telah membaca notis dan bersetuju dengan AI tempatan menggunakan bidang dan julat gred.','I have read the notice and agree to local AI ranking using interests and grade bands.'):t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara untuk menyusun cadangan.','I have read the notice and agree to send my field, mode and catalogue options to DeepSeek abroad for ranking.')}</label></p>
+          <p><label><input type="checkbox" required name={record.ollama?'localConsent':'overseas'}/> {record.worker?t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog dari Railway ke komputer FYP untuk Ollama.','I have read the notice and agree to send my field, mode and catalogue options from Railway to the FYP laptop for Ollama ranking.'):record.ollama?t('Saya telah membaca notis dan bersetuju dengan AI tempatan menggunakan bidang dan julat gred.','I have read the notice and agree to local AI ranking using interests and grade bands.'):t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara untuk menyusun cadangan.','I have read the notice and agree to send my field, mode and catalogue options to DeepSeek abroad for ranking.')}</label></p>
         </>:<>{privacy}<p>{record.kind==='GUARDIAN'?t('Kebenaran penjaga disahkan. Anda masih boleh menolak. Bincangkan pilihan dengan penjaga.',
           'Guardian permission verified. You can still decline. Review suggestions with your guardian.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p></>}
         {record.externalGuardian&&<p><label><input type="checkbox" required name="overseas"/> {t('Saya bersetuju berkongsi bidang, mod dan pilihan katalog dengan DeepSeek di luar negara untuk menyusun cadangan. Gred dan identiti saya tidak dihantar.','I agree to send my field, mode and catalogue options to DeepSeek abroad for ranking. My grades and identity are not sent.')}</label></p>}
