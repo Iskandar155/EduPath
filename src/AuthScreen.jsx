@@ -83,8 +83,8 @@ function GuardianSection({t,bm}) {
       <Field name="dateOfBirth" label={t('Tarikh lahir','Date of birth')} icon={User} type="date" bm={bm}/>
       <p><a href="/privacy/guardian" target="_blank" rel="noreferrer">{t('Notis privasi penjaga','Guardian privacy notice')}</a></p>
       {!policy?<p role="status">{t('Menyemak…','Checking…')}</p>:!policy.available?
-        <p role="status">{t('AI untuk bawah 18 tahun belum tersedia. Persetujuan AI tidak diperlukan untuk fungsi lain.',
-          'Under-18 AI is unavailable. Other features do not require AI consent.')}</p>:<>
+        <p role="status">{t('Persetujuan AI penjaga tidak tersedia di sini. Pengesahan umur dan penerimaan terma bukan kebenaran AI. Anda masih boleh menggunakan katalog.',
+          'Guardian AI consent is unavailable here. Confirming age and accepting the terms do not authorize AI. You can still browse the catalogue.')}</p>:<>
         <p>{policy.ollama?t('AI tempatan sahaja.','Local AI only.'):t('AI pilihan untuk umur','Optional AI for ages')+' '+policy.minimumAge+'–17.'} {t('Teruskan tanpa AI atau serahkan kepada penjaga yang disahkan.',
           'Continue without AI or hand over to the verified guardian.')}</p>
         <label className="access-consent"><input type="checkbox" checked={optIn} onChange={e=>setOptIn(e.target.checked)}/>

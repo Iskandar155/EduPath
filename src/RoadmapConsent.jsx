@@ -47,16 +47,18 @@ export default function RoadmapConsent({token,t,settings=false}){
       setOpen(false);
     }catch(err){setFailure(err);}finally{setBusy(false);}
   }
-  const title=t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap');
+  const matching=record.localOnly===true;
+  const title=matching?t('Padanan katalog EduPath','EduPath catalogue matching'):t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap');
   const notice=<a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan maklumat hubungan','Privacy notice and contact details')}</a>;
   const local=record.ollama||(!record.externalGuardian&&(record.localOnly||record.kind==='GUARDIAN'||record.state==='GUARDIAN_REQUIRED'));
-  const eligibility=<p>{record.ollama?t('DeepSeek-R1 berjalan pada komputer FYP sahaja, tanpa API AI luaran.','DeepSeek-R1 runs on the FYP computer only. No external AI service is used.'):local?t('Padanan dalam EduPath adalah pilihan. Data tidak dihantar kepada DeepSeek.','Matching inside EduPath is optional. No data goes to DeepSeek.'):record.exhibition
+  const eligibility=<p>{matching?t('Ollama tidak tersedia untuk akaun bawah 18 tahun di laman ini. Kebenaran padanan katalog bukan kebenaran AI.',
+    'Ollama is unavailable for under-18 accounts on this site. Catalogue matching permission does not authorize AI.'):record.ollama?t('DeepSeek-R1 berjalan pada komputer FYP sahaja, tanpa API AI luaran.','DeepSeek-R1 runs on the FYP computer only. No external AI service is used.'):local?t('Padanan dalam EduPath adalah pilihan. Data tidak dihantar kepada DeepSeek.','Matching inside EduPath is optional. No data goes to DeepSeek.'):record.exhibition
       ? t('AI adalah pilihan untuk pelajar berumur 18 tahun ke atas. Gunakan gred Tingkatan 3 rekaan sahaja.',
           'AI is optional for students aged 18 or older. Use fictional Form 3 grades only.')
       : t('Penggunaan AI adalah pilihan dan memerlukan persetujuan yang disahkan.',
           'AI is optional and requires verified consent.')}</p>;
   const privacy=<details>
-      <summary>{t('Cara AI menggunakan data anda','How AI uses your data')}</summary>
+      <summary>{matching?t('Cara padanan menggunakan data anda','How matching uses your data'):t('Cara AI menggunakan data anda','How AI uses your data')}</summary>
       <p>{record.worker?t('Railway (AS) menghantar bidang, mod dan pilihan katalog ke komputer FYP melalui HTTPS. Tiada identiti, gred atau jawapan dihantar kepada Ollama.','Railway (US) sends your field, mode and catalogue options over HTTPS to the FYP laptop. No identity, grades or answers go to Ollama.'):local?t('EduPath memadankan bidang dan gred dengan katalog pada pelayan aplikasi, bukan pada peranti anda.','EduPath matches your field and grades against the catalogue on its application server, not on your device.'):record.exhibition||record.externalGuardian||record.state==='MINOR_UNAVAILABLE'
         ? t('DeepSeek memproses bidang, mod perancangan, pilihan katalog dan bukti syarat kemasukan di luar negara untuk menyusun cadangan. EduPath tidak menghantar gred, jawapan penilaian individu atau maklumat pengenalan anda.',
             'DeepSeek ranks options abroad using your field, planning mode, catalogue choices and entry requirement evidence. EduPath does not send your grades, individual assessment answers or identity details.')
@@ -68,6 +70,8 @@ export default function RoadmapConsent({token,t,settings=false}){
   const status=active?<p role="status">{record.worker?t('AI aktif pada komputer FYP melalui Ollama.','AI enabled via Ollama on the FYP laptop.'):local?t('Padanan EduPath aktif.','EduPath matching is active.'):t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
       record.state==='UNAVAILABLE'?<p role="status">{t('AI tidak tersedia untuk akaun ini.','AI is unavailable for this account.')}</p>:
       record.state==='MINOR_UNAVAILABLE'?<p role="status">{t('AI belum tersedia untuk kumpulan umur anda. Anda masih boleh menggunakan katalog tanpa AI.','AI is not available for your age group. You can still browse the catalogue without AI.')}</p>:
+      record.state==='GUARDIAN_REQUIRED'&&matching?<p role="status">{t('Tiada kebenaran penjaga yang sah untuk padanan katalog. Pilihan dipaparkan sebagai rujukan tanpa susunan. Penerimaan terma pendaftaran bukan pengesahan penjaga.',
+        'No current verified guardian permission for catalogue matching was found. You can browse unranked references. Accepting registration terms is not guardian verification.')}</p>:
       record.state==='GUARDIAN_REQUIRED'&&record.externalGuardian?<p role="status">{t('Baca notis dan syarat DeepSeek bersama ibu bapa atau penjaga sah. Hubungi pengendali untuk mengesahkan kebenaran bertulis bagi pemprosesan DeepSeek di luar negara.','Review the notice and DeepSeek terms with your parent or legal guardian. Contact the operator to verify written permission for DeepSeek processing abroad.')}</p>:
       record.state==='GUARDIAN_REQUIRED'?<p role="status">{t('Gunakan katalog tanpa AI. Untuk padanan, baca notis bersama ibu bapa atau penjaga sah dan hubungi pengendali untuk pengesahan kebenaran bertulis. Jangan muat naik dokumen pengenalan.',
         'You can use the catalogue without AI. For matching, read the notice with a parent or legal guardian and contact the operator to verify written permission. Do not upload identity documents.')}</p>:
@@ -75,14 +79,16 @@ export default function RoadmapConsent({token,t,settings=false}){
       record.state==='INELIGIBLE'?<p role="status">{t('Tarikh lahir dalam profil menunjukkan umur di bawah 18 tahun. Semak Profil Saya jika maklumat ini salah.','Your profile date of birth indicates you are under 18. Check My Profile if this is incorrect.')}</p>:
       !ready?<p role="status">{t('Pengesahan umur dan persetujuan bertulis diperlukan. Pelajar bawah 18 tahun memerlukan pengesahan ibu bapa atau penjaga.',
       'Age verification and written consent are required. Under 18s need a verified parent or guardian.')}</p>:null;
-  const action=active?t('Tarik balik persetujuan','Withdraw consent'):ready?t('Aktifkan AI','Activate AI'):t('Semak kelayakan AI','Check AI eligibility');
+  const action=active?t('Tarik balik persetujuan','Withdraw consent'):matching
+    ? ready?t('Aktifkan padanan katalog','Activate catalogue matching'):t('Status padanan katalog','Catalogue matching status')
+    :ready?t('Aktifkan AI','Activate AI'):t('Semak kelayakan AI','Check AI eligibility');
   const trigger=<button type="button" className={settings?'ss-gold':'ep-rm-btn-secondary ai-launch'} aria-haspopup="dialog"
     onClick={()=>{setFailure(null);setOpen(true);}}>{action}</button>;
   function close(){if(!busy)setOpen(false);}
   return <>
     {settings?<section className="ss-ai">
       <h2><ShieldCheck/>{t('Privasi dan persetujuan AI','AI privacy and consent')}</h2>
-      {status||<p>{t('AI tidak aktif.','AI is off.')}</p>}
+      {status||<p>{matching&&ready?t('Kebenaran penjaga disahkan. Padanan belum aktif.','Guardian permission verified. Matching is not yet active.'):t('AI tidak aktif.','AI is off.')}</p>}
       {eligibility}{privacy}{notice}
       <div>{trigger}</div>
     </section>:trigger}
@@ -108,7 +114,7 @@ export default function RoadmapConsent({token,t,settings=false}){
         t('Persetujuan tidak dikemas kini. Muat semula dan cuba lagi.','Consent was not updated. Refresh and try again.')}</p>}
       <footer>
         <button type="button" disabled={busy} onClick={close}>{t('Batal','Cancel')}</button>
-        <button type="submit" disabled={busy}>{active?action:t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
+        <button type="submit" disabled={busy}>{active?action:matching?t('Saya bersetuju menggunakan padanan katalog','I agree to catalogue matching'):t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
       </footer>
       </form>}
     </AccessibleDialog>}

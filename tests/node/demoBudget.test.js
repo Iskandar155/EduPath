@@ -424,6 +424,37 @@ test('live guardian scope requires a safe age policy, published notice, explicit
   assert.equal(sent.length,2);
 });
 
+test('Railway worker preserves active matching-only consent without asking again or dispatching minor data',async t=>{
+  const {env,student,db,proof}=adults(t);
+  Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
+  const dob=new Date();
+  dob.setUTCFullYear(dob.getUTCFullYear()-15);
+  const minor={...student,studentProfile:{dateOfBirth:dob}};
+  const previous=consentRegistry(env);
+  const workerEnv={...env,EDUPATH_ROADMAP_WORKER:'true',EDUPATH_RAILWAY_STUDENTS:'true'};
+  const registry=consentRegistry(workerEnv);
+  let calls=0;
+  const engine=createDeepSeek({env:workerEnv,bridge:()=>{calls++;},send:()=>{calls++;}});
+  assert.equal(registrationGuardians(workerEnv),null);
+  assert.equal(registry.status(minor).state,'GUARDIAN_REQUIRED');
+  assert.equal(registry.status(minor).localOnly,true);
+  assert.equal(await engine.forStudent(db,minor),null);
+  previous.verify(minor,{...proof,notice:'local-guardian-1',verifiedBirthDate:dob.toISOString().slice(0,10),
+    permission:{kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,
+      guardianSigned:true,termsReviewedTogether:true,localMatchingOnly:true,hostingClearance:randomUUID()}});
+  const {id,state}=registry.status(minor);
+  assert.equal(state,'VERIFIED');
+  assert.equal(await engine.forStudent(db,minor),null);
+  previous.choose(minor,id,'accept');
+  assert.equal(registry.status(minor).state,'ACTIVE');
+  assert.equal(registry.active(minor),id);
+  const client=await engine.forStudent(db,minor);
+  assert.equal((await client.rank(plan('A'))).basis,'LOCAL_MATCH');
+  registry.choose(minor,id,'withdraw');
+  await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
+  assert.equal(calls,0);
+});
+
 test('outbound worker requires dedicated auth, new adult consent and validated, single-use rankings',async t=>{
   const {env,db,student,file}=adults(t);
   Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
