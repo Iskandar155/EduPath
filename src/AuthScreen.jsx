@@ -85,17 +85,17 @@ function GuardianSection({t,bm}) {
       {!policy?<p role="status">{t('Menyemak…','Checking…')}</p>:!policy.available?
         <p role="status">{t('AI untuk bawah 18 tahun belum tersedia. Persetujuan AI tidak diperlukan untuk fungsi lain.',
           'Under-18 AI is unavailable. Other features do not require AI consent.')}</p>:<>
-        <p>{t('AI pilihan untuk umur','Optional AI for ages')} {policy.minimumAge}–17. {t('Teruskan tanpa AI atau serahkan kepada penjaga yang disahkan.',
+        <p>{policy.ollama?t('AI tempatan sahaja.','Local AI only.'):t('AI pilihan untuk umur','Optional AI for ages')+' '+policy.minimumAge+'–17.'} {t('Teruskan tanpa AI atau serahkan kepada penjaga yang disahkan.',
           'Continue without AI or hand over to the verified guardian.')}</p>
         <label className="access-consent"><input type="checkbox" checked={optIn} onChange={e=>setOptIn(e.target.checked)}/>
           {t('Persetujuan penjaga untuk AI (pilihan)','Guardian consent for AI (optional)')}</label>
         {optIn&&<>
           <input type="hidden" name="guardianNotice" value={policy.notice}/>
           <label className="access-consent"><input type="checkbox" required name="reviewedTogether"/>
-            {t('Saya ibu bapa atau penjaga sah. Kami telah membaca notis dan syarat DeepSeek bersama.',
+            {policy.ollama?t('Saya ibu bapa atau penjaga sah. Kami telah membaca notis AI tempatan bersama.','I am the parent or legal guardian. We reviewed the local AI notice together.'):t('Saya ibu bapa atau penjaga sah. Kami telah membaca notis dan syarat DeepSeek bersama.',
               'I am the parent or legal guardian. We reviewed the notice and DeepSeek terms together.')}</label>
-          <label className="access-consent"><input type="checkbox" required name="authorizeOverseasRanking"/>
-            {t('Saya membenarkan DeepSeek di luar negara menyusun pilihan berdasarkan bidang, mod dan katalog tanpa gred atau identiti. Pelajar mesti bersetuju dan boleh menarik diri dalam Tetapan.',
+          <label className="access-consent"><input type="checkbox" required name={policy.ollama?'authorizeLocalRanking':'authorizeOverseasRanking'}/>
+            {policy.ollama?t('Saya membenarkan AI pada komputer FYP menyusun pilihan berdasarkan bidang dan julat gred tanpa API luaran.','I authorize AI on the FYP computer to rank choices using interests and grade bands without an external API.'):t('Saya membenarkan DeepSeek di luar negara menyusun pilihan berdasarkan bidang, mod dan katalog tanpa gred atau identiti. Pelajar mesti bersetuju dan boleh menarik diri dalam Tetapan.',
               'I authorize overseas DeepSeek ranking using the field, mode and catalogue options, without grades or identity. The student must opt in and can withdraw in Settings.')}</label>
           <Field name="guardianCode" type="password" icon={Lock} bm={bm} autoComplete="off" maxLength={24}
             label={t('Kod sekali guna penjaga','One-time guardian code')}
@@ -118,14 +118,15 @@ export default function AuthScreen({register, authenticate, registrationProcesse
     if (sending) return;
     const form = event.currentTarget;
     const {email, password, name, phone, confirmPassword, acceptedTerms, remember,
-      dateOfBirth,guardianCode,guardianNotice,reviewedTogether,authorizeOverseasRanking} =
+      dateOfBirth,guardianCode,guardianNotice,reviewedTogether,authorizeOverseasRanking,authorizeLocalRanking} =
       Object.fromEntries(new FormData(form));
     const body = register
       ? {name, email, password, phone, confirmPassword, acceptedTerms: Boolean(acceptedTerms), role: 'STUDENT'}
       : {email, password};
     if(register&&dateOfBirth)body.dateOfBirth=dateOfBirth;
     if(register&&guardianNotice)body.guardian={notice:guardianNotice,code:guardianCode.trim().toLowerCase(),
-      reviewedTogether:Boolean(reviewedTogether),authorizeOverseasRanking:Boolean(authorizeOverseasRanking)};
+      reviewedTogether:Boolean(reviewedTogether),...(authorizeLocalRanking?{authorizeLocalRanking:true}:
+        {authorizeOverseasRanking:Boolean(authorizeOverseasRanking)})};
     setSending(true);
     setError(null);
     try {

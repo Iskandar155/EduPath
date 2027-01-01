@@ -4,7 +4,7 @@ import { GRADES } from '../shared/academics.js';
 import { subjectKey } from '../shared/entryRequirements.js';
 import { productionAccess } from './demoBudget.js';
 import {localRoadmap} from './localRoadmap.js';
-import {consentKind} from './studentConsent.js';
+import {consentKind,consentRegistry,localStudents} from './studentConsent.js';
 
 const localModel = 'deepseek-r1:7b';
 const layers = ['packages', 'post', 'degrees'];
@@ -109,7 +109,12 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
   if(local&&(production||env.RAILWAY_ENVIRONMENT_ID||env.DEEPSEEK_STUDENT_ENABLED==='true'||
      env.DEEPSEEK_DEMO_ENABLED==='true'))throw failure('CONFIG',503);
   const model=local?localModel:'deepseek-flash';
-  const policy=productionAccess(env);
+  const localAccounts=localStudents(env);
+  const policy=localAccounts?{
+    students:true,database:env.DEEPSEEK_STUDENT_DATABASE,consent:consentRegistry(env),
+    concurrency:1,cacheMs:900000,
+    allows(user){return user.role==='STUDENT'&&user.status==='ACTIVE'&&!!this.consent.active(user);}
+  }:productionAccess(env);
   const exhibition=env.EDUPATH_EXHIBITION==='true';
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
@@ -130,7 +135,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
       {model,stream:false,thinking:{type:'disabled'},temperature:0,max_tokens:600,
         response_format:{type:'json_object'},messages});
     if(Buffer.byteLength(body)>24000)throw failure('SIZE',422);
-    policy?.reserve(userId);
+    if(!localAccounts)policy?.reserve(userId);
     const signal=AbortSignal.timeout(timeout??(local?120000:20000));
     let reply,data;
     try{
@@ -187,7 +192,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
         if(pending.size>=(policy?.concurrency??3))throw failure('LIMIT',429);
         pending.set(key,call(payload,userId,keepGradesLocal).then(value=>{
           cache.delete(key);
-          if(cache.size>=(policy?.students?10000:64))cache.delete(cache.keys().next().value);
+          if(cache.size>=(policy?.students&&!localAccounts?10000:64))cache.delete(cache.keys().next().value);
           cache.set(key,{picks:value,until:Date.now()+(policy?.cacheMs??15*60_000)});
           return value;
         }).finally(()=>pending.delete(key)));
@@ -224,6 +229,12 @@ export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
       const grant=policy.consent.status(user);
       if(grant.state!=='ACTIVE'||grant.id!==receipt)throw failure('STALE',409);
       const guardian=grant.kind==='GUARDIAN';
+      if(localAccounts){
+        if(!grant.ollama||consentKind(user)!==(guardian?'GUARDIAN':'PERSONAL'))throw failure('STALE',409);
+        const result=await rank(input,receipt,false);
+        if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
+        return result;
+      }
       if(guardian&&!grant.externalGuardian)return localRoadmap(input);
       if(guardian){
         if(consentKind(user)!=='GUARDIAN'||grant.localOnly||env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true')

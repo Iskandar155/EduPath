@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {mkdtempSync,writeFileSync,readFileSync,unlinkSync,rmdirSync,readdirSync} from 'node:fs';
 import {consentRegistry,registrationGuardians} from '../../server/studentConsent.js';
-import {guardianVersion,guardianPath,guardianNotice} from '../../server/guardianNotice.js';
+import {guardianVersion,guardianPath,guardianNotice,ollamaVersion} from '../../server/guardianNotice.js';
 import {createApp} from '../../server/index.js';
 import {issueSession} from '../../server/authSecurity.js';
 import {once} from 'node:events';
@@ -529,6 +529,51 @@ test('failed requests consume allowance; corrupt ledger prevents dispatch',async
   writeFileSync(file,'incomplete');
   await assert.rejects(client.rank(plan('A')),{code:'AI_CONFIG'});
   assert.equal(calls,1);
+});
+
+test('local FYP accepts ordinary adult and Form 3 accounts only with scoped permission and no cloud dispatch',async t=>{
+  const {dir,db,student,proof}=adults(t);
+  const env={NODE_ENV:'test',EDUPATH_LOCAL_OLLAMA:'true',EDUPATH_LOCAL_STUDENTS:'true',
+    DEEPSEEK_STUDENT_DATABASE:'test_school',DATABASE_URL:'mysql://localhost/test_school',DEEPSEEK_CONSENT_DIR:dir};
+  for(const bad of [{NODE_ENV:'production'},{DATABASE_URL:'mysql://example.org/test_school'},
+    {EDUPATH_LOCAL_OLLAMA:'false'},{DEEPSEEK_STUDENT_ENABLED:'true'},{DEEPSEEK_MINOR_LIVE_ENABLED:'true'}])
+    assert.throws(()=>createDeepSeek({env:{...env,...bad}}));
+  const registry=consentRegistry(env);
+  const sent=[];
+  const engine=createDeepSeek({env,send:async(url,opts)=>{
+    sent.push(url);
+    assert.equal(opts.headers.Authorization,undefined);
+    assert.doesNotMatch(opts.body,/@|userId|birth|verifier|password|guardian|attemptId|thinking/);
+    const {options,grades}=JSON.parse(JSON.parse(opts.body).prompt.split('<｜User｜>')[1].split('<｜Assistant｜>')[0]);
+    assert.deepEqual(grades,[['MATH','STRONG']]);
+    const picks=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,v.slice(0,3).map(({id})=>({id,reason:'FIELD'}))]));
+    return Response.json({done:true,done_reason:'stop',model:'deepseek-r1:7b',response:JSON.stringify(picks)});
+  }});
+  assert.equal(await engine.forStudent(db,student),null);
+  assert.equal(registry.status(student).state,'CONFIRM');
+  registry.choose(student,null,'declare');
+  assert.equal((await (await engine.forStudent(db,student)).rank(plan('A'))).ranking.modelVersion,'deepseek-r1:7b');
+  const dateOfBirth=new Date();
+  dateOfBirth.setUTCFullYear(dateOfBirth.getUTCFullYear()-15);
+  const minor={...student,id:103,studentProfile:{dateOfBirth}};
+  assert.equal(registry.status(minor).state,'GUARDIAN_REQUIRED');
+  assert.equal(await engine.forStudent(db,minor),null);
+  const invites=registrationGuardians(env),day=dateOfBirth.toISOString().slice(0,10);
+  const code=invites.issue({email:minor.email,verifiedBirthDate:day,identityChecked:true,guardianIdentityChecked:true,
+    parentalResponsibilityChecked:true,evidence:proof.evidence,verifier:proof.verifier,expiresAt:proof.expiresAt});
+  assert.throws(()=>invites.claim(minor.email,day,{code,notice:guardianVersion,reviewedTogether:true,authorizeOverseasRanking:true}));
+  invites.claim(minor.email,day,{code,notice:ollamaVersion,reviewedTogether:true,authorizeLocalRanking:true})(minor);
+  assert.equal(await engine.forStudent(db,minor),null);
+  const {id}=registry.status(minor);
+  registry.choose(minor,id,'accept');
+  for(const diff of [{id:104},{role:'ADMIN'},{sessionVersion:88},{status:'INACTIVE'}])
+    assert.equal(await engine.forStudent(db,{...minor,...diff}),null);
+  assert.equal(await engine.forStudent({$queryRaw:async()=>[{target:'wrong'}]},minor),null);
+  const client=await engine.forStudent(db,minor);
+  assert.equal((await client.rank(plan('A',103))).ranking.modelVersion,'deepseek-r1:7b');
+  registry.choose(minor,id,'withdraw');
+  await assert.rejects(client.rank(plan('A',103)),{code:'AI_STALE'});
+  assert.deepEqual(sent,Array(2).fill('http://127.0.0.1:11434/api/generate'));
 });
 
 test('digital registration needs a witnessed, fresh, account-bound code and later student assent',async t=>{

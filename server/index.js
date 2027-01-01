@@ -28,8 +28,8 @@ import { publishedUniversities } from './universityCatalogue.js';
 import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
 import { registerRoadmapRoutes } from './roadmapRoutes.js';
 import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
-import {consentRegistry,consentKind,registrationGuardians,registrationConsent} from './studentConsent.js';
-import {guardianVersion,guardianPath} from './guardianNotice.js';
+import {consentRegistry,consentKind,registrationGuardians,registrationConsent,localRegistrationConsent,localStudents} from './studentConsent.js';
+import {guardianVersion,guardianPath,ollamaVersion} from './guardianNotice.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
@@ -100,14 +100,15 @@ const take = (value, fallback = 10) => z.coerce.number().int().min(1).max(100).p
 
 app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json(production ? {status:'ok'} : { status: 'ok', service: 'EduPath API', database: 'connected' }); }));
 
+const localAI=localStudents(process.env);
 const guardians=registrationGuardians(process.env);
 app.get('/api/auth/guardian-policy',(_req,res)=>res.json({
-  available:!!guardians,notice:guardianVersion,url:guardianPath,
-  minimumAge:guardians?Number(process.env.EDUPATH_MINOR_MIN_AGE):null
+  available:!!guardians,notice:localAI?ollamaVersion:guardianVersion,url:guardianPath,
+  ...(localAI?{ollama:true}:{minimumAge:guardians?Number(process.env.EDUPATH_MINOR_MIN_AGE):null})
 }));
 app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
   const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: passwordInput, phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true),
-    dateOfBirth:z.iso.date().refine(v=>new Date(v)<new Date()).optional(),guardian:registrationConsent.optional() }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
+    dateOfBirth:z.iso.date().refine(v=>new Date(v)<new Date()).optional(),guardian:(localAI?localRegistrationConsent:registrationConsent).optional() }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
   const data = schema.parse(req.body);
   if (data.role === 'ADMIN') return res.status(403).json({ message: 'Administrator accounts can only be created by an administrator.' });
   const create={name:data.name,email:data.email,password:await bcrypt.hash(data.password,12),phone:data.phone,
@@ -189,7 +190,7 @@ app.put('/api/student/profile', authenticate, allow('STUDENT'), limits.email, as
   };
   // A recorded minor cannot clear the date and then self-declare as an adult.
   // Genuine corrections across this boundary require independent review.
-  const checkAge=process.env.EDUPATH_EXHIBITION==='true';
+  const checkAge=localAI||process.env.EDUPATH_EXHIBITION==='true';
   if(checkAge&&consentKind(req.user)==='GUARDIAN'&&consentKind({studentProfile:profile})!=='GUARDIAN')
     return res.status(422).json({code:'BIRTH_REVIEW',message:'Contact the operator to correct your date of birth.'});
   try {
@@ -220,7 +221,7 @@ registerAcademicRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
 registerAssessmentRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
 registerCatalogueRoutes(app, prisma, authenticate, allow, asyncRoute);
 registerRoadmapRoutes(app, prisma, authenticate, allow, asyncRoute, activity);
-if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
+if(localAI||process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
   const consent=consentRegistry(process.env);
   const exhibition=process.env.EDUPATH_EXHIBITION==='true';
   const path='/api/student/roadmap-consent';
@@ -237,7 +238,9 @@ if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
     await target();
     const current=consent.status(req.user);
     const choice=z.discriminatedUnion('action',[
-      current.externalGuardian
+      localAI&&current.state==='CONFIRM'
+        ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),localConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
+        : current.externalGuardian
         ? z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput,overseasConsent:z.literal(true)})
         : exhibition&&!current.localOnly
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),overseasConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
@@ -619,7 +622,7 @@ registerReportRoutes(app,prisma,authenticate,allow,asyncRoute);
 registerReminders(app,prisma,authenticate,allow,asyncRoute,syncReminders);
 
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
-if (production) productionFrontend(app);
+if (production||localAI) productionFrontend(app);
 app.use((err, _req, res, _next) => {
   if (res.headersSent) return res.end();
   if (err instanceof z.ZodError) {

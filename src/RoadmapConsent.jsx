@@ -35,7 +35,8 @@ export default function RoadmapConsent({token,t,settings=false}){
     e.preventDefault();
     if(busy)return;
     const body=active?{action:'withdraw',id:record.id}:{...(declare?
-      {action:'declare',adultConfirmed:e.currentTarget.elements.adult.checked,overseasConsent:e.currentTarget.elements.overseas.checked}
+      {action:'declare',adultConfirmed:e.currentTarget.elements.adult.checked,
+        [record.ollama?'localConsent':'overseasConsent']:e.currentTarget.elements[record.ollama?'localConsent':'overseas'].checked}
       :{action:'accept',id:record.id,...(record.externalGuardian&&{overseasConsent:e.currentTarget.elements.overseas.checked})}),
       notice:record.notice,currentPassword:e.currentTarget.elements.password.value};
     e.currentTarget.reset();
@@ -48,8 +49,8 @@ export default function RoadmapConsent({token,t,settings=false}){
   }
   const title=t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap');
   const notice=<a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan maklumat hubungan','Privacy notice and contact details')}</a>;
-  const local=!record.externalGuardian&&(record.localOnly||record.kind==='GUARDIAN'||record.state==='GUARDIAN_REQUIRED');
-  const eligibility=<p>{local?t('Padanan dalam EduPath adalah pilihan. Data tidak dihantar kepada DeepSeek.','Matching inside EduPath is optional. No data goes to DeepSeek.'):record.exhibition
+  const local=record.ollama||(!record.externalGuardian&&(record.localOnly||record.kind==='GUARDIAN'||record.state==='GUARDIAN_REQUIRED'));
+  const eligibility=<p>{record.ollama?t('DeepSeek-R1 berjalan pada komputer FYP sahaja, tanpa API AI luaran.','DeepSeek-R1 runs on the FYP computer only. No external AI service is used.'):local?t('Padanan dalam EduPath adalah pilihan. Data tidak dihantar kepada DeepSeek.','Matching inside EduPath is optional. No data goes to DeepSeek.'):record.exhibition
       ? t('AI adalah pilihan untuk pelajar berumur 18 tahun ke atas. Gunakan gred Tingkatan 3 rekaan sahaja.',
           'AI is optional for students aged 18 or older. Use fictional Form 3 grades only.')
       : t('Penggunaan AI adalah pilihan dan memerlukan persetujuan yang disahkan.',
@@ -95,7 +96,7 @@ export default function RoadmapConsent({token,t,settings=false}){
       {ready&&<>
         {declare?<>
           <p><label><input type="checkbox" required name="adult"/> {t('Saya berumur 18 tahun ke atas.','I confirm I am 18 or older.')}</label></p>
-          <p><label><input type="checkbox" required name="overseas"/> {t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara untuk menyusun cadangan.','I have read the notice and agree to send my field, mode and catalogue options to DeepSeek abroad for ranking.')}</label></p>
+          <p><label><input type="checkbox" required name={record.ollama?'localConsent':'overseas'}/> {record.ollama?t('Saya telah membaca notis dan bersetuju dengan AI tempatan menggunakan bidang dan julat gred.','I have read the notice and agree to local AI ranking using interests and grade bands.'):t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara untuk menyusun cadangan.','I have read the notice and agree to send my field, mode and catalogue options to DeepSeek abroad for ranking.')}</label></p>
         </>:<>{privacy}<p>{record.kind==='GUARDIAN'?t('Kebenaran penjaga disahkan. Anda masih boleh menolak. Bincangkan pilihan dengan penjaga.',
           'Guardian permission verified. You can still decline. Review suggestions with your guardian.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p></>}
         {record.externalGuardian&&<p><label><input type="checkbox" required name="overseas"/> {t('Saya bersetuju berkongsi bidang, mod dan pilihan katalog dengan DeepSeek di luar negara untuk menyusun cadangan. Gred dan identiti saya tidak dihantar.','I agree to send my field, mode and catalogue options to DeepSeek abroad for ranking. My grades and identity are not sent.')}</label></p>}
