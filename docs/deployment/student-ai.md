@@ -1,4 +1,17 @@
-# Registered Student Roadmap authorization — adult exhibition
+# Registered Student Roadmap authorization
+
+## Live service: guardian-authorized matching inside EduPath
+
+All authenticated Students can open Roadmap, browse catalogue options, compare and retrieve saved plans. There is no automatic opt-in. Adults with current personal permission can use DeepSeek. For a recorded minor, the only personalized engine is local-content-v1, a content-based recommender, not a generative model. No DeepSeek requests, grade uploads, external inference cache or API charges apply to local matching. The service still processes account and academic records on Railway in the US; this is not on-device or offline operation.
+
+**No general permission to enroll children.** Public exhibition registration is for adults. Confirm hosting eligibility for the student's age and all applicable privacy, transfer and guardian requirements before enrollment. In particular, do not onboard real under-16s pending written Railway clarification. The app cannot verify that an initially self-reported age is truthful. An existing minor cannot clear or change the recorded birth date into adulthood using profile editing. Independently review genuine corrections. Do not share Student accounts.
+
+1. For an authorized hosted Student, independently verify identity, date of birth, guardian identity, parental responsibility, hosting clearance and signed permission for local matching. Review /privacy#local together. Keep evidence outside EduPath in protected records. Never create fictitious clearance references.
+2. On the application host in exhibition mode, use the existing private stdin command below, with notice **local-guardian-1** and permission fields kind=GUARDIAN, guardianIdentityChecked=true, parentalResponsibilityChecked=true, guardianSigned=true, termsReviewedTogether=true, localMatchingOnly=true and hostingClearance (the UUIDv4 reference to the actual hosting decision). Use an expiry no later than the earliest permission expiry. Record the decision with the external evidence. The operator attests to the decision; the command checks its format, not the truth of the evidence. Do not set DEEPSEEK_MINOR_APPROVAL.
+3. Student opts in with their own password in My Roadmap or Settings. Generate a new Assessment or Custom plan. Withdrawal in Settings or operator revocation disables future matching. Receipts are distinct from adult declarations and linked to account, session version, birth date and notice. Turning 18 requires a new adult decision. Saved snapshots are not rewritten.
+4. The matcher compares grade and subject vectors using cosine similarity within existing field-filtered catalogue candidates. Each campus is considered separately; only source-backed preparation mentions from partially verified offerings inform subject matching. Missing matches retain catalogue order. No prediction of admission or model accuracy is implied.
+
+The older verified-mode instructions below document a separate configuration. Even if its previous external clearances are present, guardian accounts now use local matching only. Neither service configuration authorizes external AI for minors.
 
 The student developer operates the adult exhibition, not UPSI. No individual is authorized by deployment. Catalogue, comparison, saved history and reports do not require AI consent. Public release and child processing remain closed.
 

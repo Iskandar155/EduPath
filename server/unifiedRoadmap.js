@@ -131,7 +131,7 @@ export async function generateUnifiedRoadmap(db,userId,input,engine=null,cacheOn
     }
   }
   // Use the same JSON representation for API, hashing and Prisma JSON fields.
-  const recommendationBasis=ranked?'DEEPSEEK':'REFERENCE_ONLY';
+  const recommendationBasis=ranked?.basis??(ranked?'DEEPSEEK':'REFERENCE_ONLY');
   const snapshot=JSON.parse(JSON.stringify({version,request,selection,recommendationBasis,academicEvidence:academic,preparation,schoolPackages,postSpm,degrees,
     ranking,postRanking,coverage,careers,preference:null,explorerRevision:hash(explore)}));
   snapshot.revision=hash(snapshot);

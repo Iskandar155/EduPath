@@ -111,13 +111,13 @@ export function writeUnifiedReport(doc,s,language='en'){
   text(t('Pilihan berasingan. Tiada jaminan kemasukan atau pemindahan kredit.',
     'Separate alternatives. No guaranteed progression, admission or credit transfer.'));
   if(s.coverage)text(t('Pilihan selepas SPM: ','Post-SPM options: ')+s.coverage.postOptions+' · '+t('Halaman ','Page ')+((s.request.postPage||0)+1)+
-    (s.recommendationBasis==='DEEPSEEK'?t('. Panduan AI sahaja.','. AI guidance only.'):s.postRanking?.modelInvoked?t('. Ramalan eksperimen menggunakan label sintetik.','. Experimental predictions use synthetic labels.'):
+    (s.recommendationBasis==='LOCAL_MATCH'?t('. Padanan katalog dalam EduPath.','. Local catalogue matching in EduPath.'):s.recommendationBasis==='DEEPSEEK'?t('. Panduan AI sahaja.','. AI guidance only.'):s.postRanking?.modelInvoked?t('. Ramalan eksperimen menggunakan label sintetik.','. Experimental predictions use synthetic labels.'):
     t('. Rujukan tanpa ranking.','. Unranked references.')),'note');
   if(!s.coverage&&s.postSpm.length<3)text(t('Bukti terhad untuk pilihan lain.','Insufficient evidence for three options.'),'note');
   s.postSpm.forEach(programme);
   text('4   '+t('Sarjana Muda · Sehingga 3 program','Degree · Up to 3 programmes'),'heading');
   if(s.coverage)text(t('Program ijazah: ','Degree programmes: ')+s.coverage.degrees+' · '+t('Halaman ','Page ')+((s.request.degreePage||0)+1),'note');
-  text(s.recommendationBasis==='DEEPSEEK'?t('Pilihan AI bukan jaminan kemasukan.','AI choices do not guarantee admission.'):s.ranking?.modelInvoked?t('Eksperimen FYP: label sintetik, penawaran bertanda sahaja. Ramalan sama bermakna seri.',
+  text(s.recommendationBasis==='LOCAL_MATCH'?t('Padanan EduPath bukan jaminan kemasukan.','EduPath matches do not guarantee admission.'):s.recommendationBasis==='DEEPSEEK'?t('Pilihan AI bukan jaminan kemasukan.','AI choices do not guarantee admission.'):s.ranking?.modelInvoked?t('Eksperimen FYP: label sintetik, penawaran bertanda sahaja. Ramalan sama bermakna seri.',
     'FYP experiment: synthetic labels, marked offerings only. Equal predictions are tied.'):
     t('Rujukan tanpa ranking atau ramalan.','Unranked references, no predictions.'));
   if(!s.degrees.length)text(t('Tiada ijazah bersumber.','No supported degrees.'));

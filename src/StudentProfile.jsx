@@ -23,7 +23,7 @@ export default function StudentProfile(){
    accept(result.user);setForm(personalProfileValues(result.user));setEditing(false);
    setNotice(t('Maklumat peribadi disimpan.','Personal information saved.'));
   }catch(e){
-   setError(e.status===429?retryMessage(t,e.retryAfter):changingEmail?
+   setError(e.code==='BIRTH_REVIEW'?t('Hubungi pengendali untuk membetulkan tarikh lahir anda.','Contact the operator to correct your date of birth.'):e.status===429?retryMessage(t,e.retryAfter):changingEmail?
     t('E-mel tidak dapat dikemas kini. Semak alamat dan kata laluan semasa.','Email could not be updated. Check the address and current password.'):e.message);
   }finally{setBusy(false);}
  }

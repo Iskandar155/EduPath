@@ -28,7 +28,7 @@ import { publishedUniversities } from './universityCatalogue.js';
 import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
 import { registerRoadmapRoutes } from './roadmapRoutes.js';
 import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
-import {consentRegistry} from './studentConsent.js';
+import {consentRegistry,consentKind} from './studentConsent.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
@@ -167,9 +167,15 @@ app.put('/api/student/profile', authenticate, allow('STUDENT'), limits.email, as
     nationality:data.nationality || null, bio:data.bio || null,
     dateOfBirth:data.dateOfBirth ? new Date(data.dateOfBirth) : null
   };
+  // A recorded minor cannot clear the date and then self-declare as an adult.
+  // Genuine corrections across this boundary require independent review.
+  const checkAge=process.env.EDUPATH_EXHIBITION==='true';
+  if(checkAge&&consentKind(req.user)==='GUARDIAN'&&consentKind({studentProfile:profile})!=='GUARDIAN')
+    return res.status(422).json({code:'BIRTH_REVIEW',message:'Contact the operator to correct your date of birth.'});
   try {
     const user = await prisma.user.update({
-      where:{id:req.user.id, password:req.user.password, email:req.user.email, status:'ACTIVE',role:'STUDENT',sessionVersion:req.user.sessionVersion},
+      where:{id:req.user.id, password:req.user.password, email:req.user.email, status:'ACTIVE',role:'STUDENT',sessionVersion:req.user.sessionVersion,
+        ...(checkAge&&{studentProfile:{is:req.user.studentProfile?{dateOfBirth:req.user.studentProfile.dateOfBirth}:null}})},
       data:{
         name:data.name,phone:data.phone,
         ...(changed && {email:data.email,password:await bcrypt.hash(data.currentPassword,12),sessionVersion:{increment:1}}),
@@ -204,20 +210,21 @@ if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
   };
   app.get(path,authenticate,allow('STUDENT'),asyncRoute(async(req,res)=>{
     await target();
-    res.json({...consent.status(req.user),notice:consent.notice,url:consent.url});
+    res.json({notice:consent.notice,url:consent.url,...consent.status(req.user)});
   }));
   app.post(path,authenticate,allow('STUDENT'),(req,res,next)=>
     req.body?.action==='withdraw'?next():limits.password(req,res,next),asyncRoute(async(req,res)=>{
+    await target();
+    const current=consent.status(req.user);
     const choice=z.discriminatedUnion('action',[
-      exhibition
+      exhibition&&!current.localOnly
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),overseasConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput}),
       z.strictObject({action:z.literal('withdraw'),id:z.uuidv4()})
     ]).parse(req.body);
-    if(choice.action!=='withdraw'&&(choice.notice!==consent.notice||
+    if(choice.action!=='withdraw'&&(choice.notice!==(current.notice??consent.notice)||
       !await reauthenticate(req,choice.currentPassword)))return res.status(403).json({code:'CONSENT_NOT_CONFIRMED'});
-    await target();
-    res.json({...consent.choose(req.user,choice.id,choice.action),notice:consent.notice,url:consent.url});
+    res.json({notice:consent.notice,url:consent.url,...consent.choose(req.user,choice.id,choice.action)});
   }));
 }else{
   app.get('/api/student/roadmap-consent',authenticate,allow('STUDENT'),(_req,res)=>res.json({state:'OFF'}));

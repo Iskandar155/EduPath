@@ -10,7 +10,7 @@ import bcrypt from 'bcryptjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createDeepSeek} from '../../server/deepseek.js';
-import {generateUnifiedRoadmap} from '../../server/unifiedRoadmap.js';
+import {generateUnifiedRoadmap,saveUnifiedRoadmap} from '../../server/unifiedRoadmap.js';
 import {mockRepository,mappedRecords,mockContrastingOfferings} from '../fixtures/courseRecommendation.js';
 
 function lab(t){
@@ -154,16 +154,14 @@ test('guardian authority, signed permission, child clearance and student assent 
   assert.equal(await engine.forStudent(db,child),null);
   registry.choose(child,registry.status(child).id,'accept');
   const client=await engine.forStudent(db,child);
-  await client.rank(plan('A'));
-  assert.equal(sent.length,1);
-  assert.deepEqual(sent[0].grades,[]);
-  assert.deepEqual(sent[0].options.degrees[0].reasons,['FIELD']);
+  assert.equal((await client.rank(plan('A'))).basis,'LOCAL_MATCH');
+  assert.equal(sent.length,0);
   assert.equal(consentRegistry({...env,RAILWAY_MINOR_CLEARANCE:randomUUID()}).active(child),null);
   assert.doesNotMatch(JSON.stringify(sent),/2012|GUARDIAN|@|parent|identity|consent/);
   Date.now.mock.mockImplementation(()=>Date.parse('2030-05-01'));
   assert.equal(await engine.forStudent(db,child),null);
   await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
-  assert.equal(sent.length,1);
+  assert.equal(sent.length,0);
 });
 
 test('withdrawal, evidence renewal, operator revocation and notice changes invalidate even cached access',async t=>{
@@ -262,7 +260,7 @@ test('adult consent uses Malaysia midnight and distinguishes missing birth dates
   const registry=consentRegistry({...env,EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
   const user={...student,studentProfile:{dateOfBirth:new Date('2008-06-15')}};
   const now=t.mock.method(Date,'now',()=>Date.parse('2026-06-14T15:59:59Z'));
-  assert.equal(registry.status(user).state,'INELIGIBLE');
+  assert.equal(registry.status(user).state,'GUARDIAN_REQUIRED');
   assert.throws(()=>registry.choose(user,null,'declare'));
   now.mock.mockImplementation(()=>Date.parse('2026-06-14T16:00:00Z'));
   assert.equal(registry.status(user).state,'CONFIRM');
@@ -273,6 +271,76 @@ test('adult consent uses Malaysia midnight and distinguishes missing birth dates
   registry.choose(user,null,'declare');
   assert.ok(registry.active(user));
   assert.equal(registry.active({...user,studentProfile:{dateOfBirth:new Date('2008-06-16')}}),null);
+});
+
+test('exhibition: verified local permission, Student assent, both modes, save and withdrawal without inference traffic',async t=>{
+  const {env,db,student,proof,send,sent,file,dir}=adults(t);
+  Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
+  delete env.DEEPSEEK_PRIVACY_APPROVAL;
+  const dob=new Date();
+  dob.setUTCFullYear(dob.getUTCFullYear()-15);
+  const password=randomUUID(),secret=randomUUID();
+  const child={...student,studentProfile:{dateOfBirth:dob},password:await bcrypt.hash(password,10),revokedSessions:[]};
+  db.user={findUnique:async()=>child};
+  const registry=consentRegistry(env),engine=createDeepSeek({env,send});
+  const ledger=readFileSync(file,'utf8');
+  const permission={kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,
+    guardianSigned:true,termsReviewedTogether:true,localMatchingOnly:true,hostingClearance:randomUUID()};
+  const grant={...proof,notice:'local-guardian-1',verifiedBirthDate:dob.toISOString().slice(0,10),permission};
+  for(const key of Object.keys(permission))
+    assert.throws(()=>registry.verify(child,{...grant,permission:{...permission,[key]:undefined}}));
+  for(const [key,value] of Object.entries({...env,NODE_ENV:'test',DEEPSEEK_MINOR_APPROVAL:'',DEEPSEEK_PRIVACY_APPROVAL:''})){
+    const old=process.env[key];process.env[key]=value;
+    t.after(()=>{if(old===undefined)delete process.env[key];else process.env[key]=old;});
+  }
+  const server=createApp(db,{jwtSecret:secret,uploadsDir:dir}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const call=(body,profile=false)=>fetch('http://127.0.0.1:'+server.address().port+'/api/student/'+(profile?'profile':'roadmap-consent'),{
+    method:profile?'PUT':body?'POST':'GET',headers:{'Content-Type':'application/json',
+      Authorization:'Bearer '+issueSession(child,secret)},body:body&&JSON.stringify(body)});
+  for(const dateOfBirth of [null,'1990-01-01']){
+    const response=await call({name:'Test Student',email:child.email,phone:'0000000000',dateOfBirth},true);
+    assert.equal((await response.json()).code,'BIRTH_REVIEW');
+  }
+  assert.equal((await (await call()).json()).state,'GUARDIAN_REQUIRED');
+  assert.equal((await call({action:'declare',adultConfirmed:true,overseasConsent:true,
+    notice:env.DEEPSEEK_NOTICE_VERSION,currentPassword:password})).status,422);
+  registry.verify(child,grant);
+  const pending=await (await call()).json();
+  assert.equal(pending.localOnly,true);
+  assert.equal(pending.notice,grant.notice);
+  assert.equal(await engine.forStudent(db,child),null);
+  const accept={action:'accept',id:pending.id,notice:pending.notice,currentPassword:password};
+  assert.equal((await call({...accept,currentPassword:randomUUID()})).status,403);
+  assert.equal((await (await call(accept)).json()).state,'ACTIVE');
+  const client=await engine.forStudent(db,child);
+  const packages=[{subjects:['Mathematics']},{subjects:['Science']}];
+  for(const grade of ['A','F']){
+    const input=plan(grade);
+    input.academic.results.push({subjectCode:'SCI',subjectName:'Science',grade:'B'});
+    input.academic.results[0].subjectName='Mathematics';
+    const ranked=await client.rank({...input,packages});
+    assert.equal(ranked.packages[0].aiReason.subject,grade==='A'?'Mathematics':'Science');
+  }
+  const offerings=mappedRecords('COMPUTING').slice(0,4).flatMap(r=>mockContrastingOfferings(r));
+  const saved=[];
+  const repo={...mockRepository({offerings}).db,$transaction:fn=>fn(repo),$queryRaw:async()=>[{id:101}],
+    recommendation:{findFirst:async()=>null,create:async({data})=>{saved.push(data);return {id:saved.length};}}};
+  for(const request of [{mode:'ASSESSMENT'},{mode:'CUSTOM',selectedField:'COMPUTING'}]){
+    const input={format:'unified-v1',request};
+    const {snapshot}=await generateUnifiedRoadmap(repo,child.id,input,client);
+    assert.equal(snapshot.recommendationBasis,'LOCAL_MATCH');
+    assert.equal(snapshot.degrees.length,3);
+    assert.ok(snapshot.degrees.every(p=>offerings.some(o=>o.programmeId===p.programmeId)));
+    await saveUnifiedRoadmap(repo,child.id,{...input,revision:snapshot.revision},client);
+    assert.deepEqual(saved.at(-1).decisionTrace.unifiedRoadmap,snapshot);
+  }
+  assert.equal((await (await call({action:'withdraw',id:pending.id})).json()).state,'GUARDIAN_REQUIRED');
+  await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
+  assert.equal(await engine.forStudent(db,child),null);
+  assert.equal(sent.length,0);
+  assert.equal(readFileSync(file,'utf8'),ledger);
 });
 
 test('exhibition consent is personal, adult-only and never exports grade-derived information',async t=>{

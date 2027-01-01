@@ -3,6 +3,8 @@ import { hash } from './catalogue.js';
 import { GRADES } from '../shared/academics.js';
 import { subjectKey } from '../shared/entryRequirements.js';
 import { productionAccess } from './demoBudget.js';
+import {localRoadmap} from './localRoadmap.js';
+import {consentKind} from './studentConsent.js';
 
 const model = 'deepseek-flash';
 const layers = ['packages', 'post', 'degrees'];
@@ -173,6 +175,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     return {...result,ranking:summary('degrees'),postRanking:summary('post')};
   }
   async function forStudent(db,user){
+    if(!policy?.students&&consentKind(user)==='GUARDIAN')return null;
     if(!await studentAccess(db,user,env,policy))return null;
     const owner=user.id;
     const receipt=policy?.consent?.active(user);
@@ -186,7 +189,11 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       // A withdrawal during catalogue lookup must also block cache hits.
       const grant=policy.consent.status(user);
       if(grant.state!=='ACTIVE'||grant.id!==receipt)throw failure('STALE',409);
-      const result=await rank(input,receipt,exhibition||grant.kind!=='PERSONAL');
+      // Guardian permission never authorizes an external request, even on
+      // installations with older provider clearance settings.
+      if(grant.kind==='GUARDIAN')return localRoadmap(input);
+      if(consentKind(user)!=='PERSONAL'||grant.localOnly||(!grant.exhibition&&grant.kind!=='PERSONAL'))throw failure('STALE',409);
+      const result=await rank(input,receipt,exhibition);
       if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
       return result;
     }

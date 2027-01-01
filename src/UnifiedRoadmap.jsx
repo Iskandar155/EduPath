@@ -187,7 +187,7 @@ function GroupInfo({ s, t, onPage, post = false }) {
   const pages = Math.ceil(total / 3);
   return <>
     <p className="ep-stage-meta">{post ? t('Pilihan', 'Options') : t('Program', 'Programmes')}: {total}
-      {ranking && <> · {s.recommendationBasis==='DEEPSEEK'?t('Pilihan AI','AI picks'):t('Dengan ramalan', 'With predictions')}: {ranking.rankableProgrammes || 0}</>}
+      {ranking && <> · {s.recommendationBasis==='LOCAL_MATCH'?t('Padanan EduPath','EduPath matches'):s.recommendationBasis==='DEEPSEEK'?t('Pilihan AI','AI picks'):t('Dengan ramalan', 'With predictions')}: {ranking.rankableProgrammes || 0}</>}
       {pages > 1 && <> · {t('Halaman', 'Page')} {page + 1}/{pages}</>}
     </p>
     {ranking?.top3BoundaryTie && <small className="ep-stage-meta">{t('Seri merentasi tiga teratas. Urutan paparan sahaja.', 'The tie extends beyond three. Order within a tie is for display only.')}</small>}
@@ -534,7 +534,8 @@ export function UnifiedJourney({
     }] : [];
   }));
   const props = { t, preference, onPrefer, degrees: s.degrees, field: s.selection.field, numbered: true };
-  const ai=s.recommendationBasis==='DEEPSEEK';
+  const local=s.recommendationBasis==='LOCAL_MATCH';
+  const ai=local||s.recommendationBasis==='DEEPSEEK';
   const predicted = [s.postRanking, s.ranking].some(r => r?.modelInvoked && r.rankableProgrammes > 0);
   const chosen = [...s.postSpm, ...s.degrees, ...explore, s.preferredExtra].find(p => preference && p?.programmeId === preference.programmeId);
   const ranked = s.degrees.some(p => p.experimental?.ranked);
@@ -572,8 +573,8 @@ export function UnifiedJourney({
             <small className="ep-stage-meta">{t('Bukti katalog tidak mencukupi untuk tiga pilihan.', 'Insufficient catalogue evidence for three options.')}</small>
           )}
           <Options items={s.postSpm} {...props} />
-          <small className="ep-stage-meta" data-basis={ai?'DEEPSEEK':predicted ? 'DECISION_TREE' : 'REFERENCE_ONLY'}>
-            {ai?t('Susunan AI untuk perancangan sahaja.','AI ordering for planning only.'):predicted
+          <small className="ep-stage-meta" data-basis={ai?s.recommendationBasis:predicted ? 'DECISION_TREE' : 'REFERENCE_ONLY'}>
+            {local?t('Padanan katalog dalam EduPath, tanpa DeepSeek.','Local catalogue matching in EduPath, without DeepSeek.'):ai?t('Susunan AI untuk perancangan sahaja.','AI ordering for planning only.'):predicted
               ? t('Decision Tree digunakan untuk program bertanda sahaja. Ramalan berasaskan label sintetik.', 'Decision Tree predictions use synthetic labels and apply only to marked programmes.')
               : t('Tiada ramalan untuk pelan ini. Semua pilihan ialah rujukan tanpa ranking.', 'No predictions for this plan. All options are unranked references.')}
           </small>

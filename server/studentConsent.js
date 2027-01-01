@@ -9,11 +9,19 @@ const notice=z.string().regex(/^[a-zA-Z0-9._-]{1,64}$/);
 const receipt=z.strictObject({
   id:reference, binding:z.string().regex(/^[a-f0-9]{64}$/), notice, approval:reference.nullable(),
   kind:z.enum(['PERSONAL','GUARDIAN']), evidence:reference, verifier:reference,
-  verifiedAt:date, expiresAt:date
+  verifiedAt:date, expiresAt:date,hostingClearance:reference.optional()
 });
 const proof=z.strictObject({
   verifiedBirthDate:z.iso.date(), identityChecked:z.literal(true),
   notice, evidence:reference, verifier:reference, expiresAt:date,
+  permission:z.discriminatedUnion('kind',[
+    z.strictObject({kind:z.literal('PERSONAL'),adultSigned:z.literal(true)}),
+    z.strictObject({kind:z.literal('GUARDIAN'),guardianIdentityChecked:z.literal(true),
+      parentalResponsibilityChecked:z.literal(true),guardianSigned:z.literal(true),
+      termsReviewedTogether:z.literal(true),localMatchingOnly:z.literal(true),hostingClearance:reference})
+  ])
+});
+const legacyProof=proof.extend({
   permission:z.discriminatedUnion('kind',[
     z.strictObject({kind:z.literal('PERSONAL'),adultSigned:z.literal(true)}),
     z.strictObject({kind:z.literal('GUARDIAN'),guardianIdentityChecked:z.literal(true),
@@ -34,10 +42,11 @@ function reached(day,years){
   anniversary.setUTCFullYear(anniversary.getUTCFullYear()+years);
   return malaysiaDay.format(Date.now())>=anniversary.toISOString().slice(0,10);
 }
-function kind(user){
+export function consentKind(user){
   const day=birth(user);
   return day ? (reached(day,18)?'PERSONAL':'GUARDIAN') : null;
 }
+const kind=consentKind;
 function writeOnce(path,row){
   const fd=openSync(path,'wx',0o600);
   try {writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);} finally {closeSync(fd);}
@@ -101,11 +110,30 @@ export function consentRegistry(env){
   const version=notice.parse(env.DEEPSEEK_NOTICE_VERSION);
   if(env.EDUPATH_EXHIBITION==='true'){
     if(env.DEEPSEEK_MINOR_APPROVAL||version!=='fyp-adult-2')throw Error('Invalid adult exhibition settings');
-    return exhibitionConsent(dir,database,version,env.DEEPSEEK_NOTICE_URL);
+    const adults=exhibitionConsent(dir,database,version,env.DEEPSEEK_NOTICE_URL);
+    const local=verifiedConsent(env,dir,database,'local-guardian-1',true);
+    const registry=user=>kind(user)==='GUARDIAN'?local:adults;
+    return {
+      ...adults,
+      status(user){
+        if(registry(user)===adults)return adults.status(user);
+        return {...local.status(user),localOnly:true,notice:local.notice,url:local.url};
+      },
+      active:user=>registry(user).active(user),
+      choose(user,id,action){
+        registry(user).choose(user,id,action);
+        return this.status(user);
+      },
+      verify:local.verify,revoke:local.revoke
+    };
   }
+  return verifiedConsent(env,dir,database,version,false);
+}
+
+function verifiedConsent(env,dir,database,version,localOnly){
   // An adult receipt may stand on its own. Never manufacture a review ID.
   // Preserve binding to any existing review and require both IDs for minors.
-  const approval=env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
+  const approval=!localOnly&&env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
   const minors=env.DEEPSEEK_MINOR_APPROVAL ? reference.parse(env.DEEPSEEK_MINOR_APPROVAL) : null;
   if(minors&&(!approval||minors===approval))throw Error('Separate child processing approval required');
   // References to documented provider decisions, not proof of approval by themselves.
@@ -115,8 +143,8 @@ export function consentRegistry(env){
     minimumAge:env.EDUPATH_MINOR_MIN_AGE}) : null;
   if(policy&&(new Set([approval,minors,policy.hosting,policy.api]).size!==4||version==='fyp-adult-2'))
     throw Error('Distinct provider decisions and a minor-appropriate notice required');
-  const guardianAllowed=user=>!!policy&&!!birth(user)&&reached(birth(user),policy.minimumAge);
-  const account=user=>join(dir,z.number().int().positive().parse(user.id)+'.json');
+  const guardianAllowed=user=>localOnly||!!policy&&!!birth(user)&&reached(birth(user),policy.minimumAge);
+  const account=user=>join(dir,(localOnly?'local-guardian-':'')+z.number().int().positive().parse(user.id)+'.json');
   const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
   const binding=user=>createHash('sha256').update(JSON.stringify([
     'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
@@ -128,7 +156,7 @@ export function consentRegistry(env){
     const raw=read(account(user));
     if(!raw)return null;
     const r=receipt.parse(raw);
-    if(r.binding!==binding(user)||r.kind!==kind(user)||r.notice!==version||r.approval!==approval||
+    if((localOnly&&!r.hostingClearance)||r.binding!==binding(user)||r.kind!==kind(user)||r.notice!==version||r.approval!==approval||
        Date.parse(r.verifiedAt)>Date.now()||Date.parse(r.expiresAt)<=Date.now()||
        read(marker(r.id,'withdrawn'))!==null)return null;
     return r;
@@ -148,7 +176,7 @@ export function consentRegistry(env){
     if(read(path)===null)writeOnce(path,{id,actor,at:new Date(Date.now()).toISOString()});
   }
   return {
-    status, notice:version, url:env.DEEPSEEK_NOTICE_URL,
+    status, notice:version, url:env.DEEPSEEK_NOTICE_URL+(localOnly?'#local':''),
     active(user){
       try{const s=status(user);return s.state==='ACTIVE'?s.id:null;}catch{return null;}
     },
@@ -163,12 +191,14 @@ export function consentRegistry(env){
     },
     // Not registered as web actions. Requires operator access to the host.
     verify(user,input){
-      const p=proof.parse(input);
+      const p=(localOnly?proof:legacyProof).parse(input);
+      if(localOnly&&p.permission.kind!=='GUARDIAN')throw Error('Guardian permission required');
       if(user.role!=='STUDENT'||user.status!=='ACTIVE'||p.notice!==version||
          p.verifiedBirthDate!==birth(user)||kind(user)!==p.permission.kind||
          (p.permission.kind==='GUARDIAN'&&!guardianAllowed(user))||Date.parse(p.expiresAt)<=Date.now())
         throw Error('Verification mismatch');
       const row=receipt.parse({id:randomUUID(),binding:binding(user),notice:version,approval,
+        ...(localOnly&&{hostingClearance:p.permission.hostingClearance}),
         kind:p.permission.kind,evidence:p.evidence,verifier:p.verifier,
         verifiedAt:new Date(Date.now()).toISOString(),expiresAt:p.expiresAt});
       const temp=marker(row.id,'new');
