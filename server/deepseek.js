@@ -93,11 +93,11 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
   const exhibition=env.EDUPATH_EXHIBITION==='true';
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
-  async function call(payload,userId){
+  async function call(payload,userId,keepGradesLocal){
     if(!env.DEEPSEEK_API_KEY?.trim() || env.DEEPSEEK_MODEL!==model ||
        !/^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(env.DEEPSEEK_BASE_URL))throw failure('CONFIG',503);
     const body=JSON.stringify({model,stream:false,thinking:{type:'disabled'},temperature:0,max_tokens:600,
-      response_format:{type:'json_object'},messages:[{role:'system',content:exhibition
+      response_format:{type:'json_object'},messages:[{role:'system',content:keepGradesLocal
         ? instructions.replace('Use actual Form 3 grades as preparation context, not SPM results.', 'Grades are private. Do not infer them.')
         : instructions},
         {role:'user',content:JSON.stringify(payload)}]});
@@ -125,10 +125,10 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     if(first?.finish_reason!=='stop'||typeof first.message?.content!=='string')throw failure('INVALID');
     return validate(first.message.content,payload.options);
   }
-  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt){
+  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt,keepGradesLocal=exhibition){
     // Strip before candidate generation: even subject-based reason codes can
     // reveal which subjects have grades. Academic preparation stays local.
-    const grades=exhibition?[]:academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
+    const grades=keepGradesLocal?[]:academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
     const groups={packages,post,degrees};
     const options={};
     let id=0;
@@ -149,7 +149,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       if(cacheOnly)throw failure('STALE',409);
       if(!pending.has(key)){
         if(pending.size>=(policy?.concurrency??3))throw failure('LIMIT',429);
-        pending.set(key,call(payload,userId).then(value=>{
+        pending.set(key,call(payload,userId,keepGradesLocal).then(value=>{
           cache.delete(key);
           if(cache.size>=(policy?.students?10000:64))cache.delete(cache.keys().next().value);
           cache.set(key,{picks:value,until:Date.now()+(policy?.cacheMs??15*60_000)});
@@ -184,8 +184,9 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     }};
     async function authorizedRank(input){
       // A withdrawal during catalogue lookup must also block cache hits.
-      if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
-      const result=await rank(input,receipt);
+      const grant=policy.consent.status(user);
+      if(grant.state!=='ACTIVE'||grant.id!==receipt)throw failure('STALE',409);
+      const result=await rank(input,receipt,exhibition||grant.kind!=='PERSONAL');
       if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
       return result;
     }

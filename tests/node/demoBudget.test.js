@@ -133,13 +133,22 @@ test('guardian authority, signed permission, child clearance and student assent 
   t.mock.method(Date,'now',()=>Date.parse('2029-05-01'));
   const child={...student,studentProfile:{dateOfBirth:dob}};
   const parental={...proof,verifiedBirthDate:'2012-05-01',expiresAt:'2031-01-01T00:00:00.000Z',
-    permission:{kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,guardianSigned:true}};
+    permission:{kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,guardianSigned:true,
+      termsReviewedTogether:true,overseasProcessingAuthorized:true}};
+  assert.equal(consentRegistry(env).status(child).state,'MINOR_UNAVAILABLE');
   assert.throws(()=>consentRegistry(env).verify(child,parental));
   env.DEEPSEEK_MINOR_APPROVAL=randomUUID();
+  assert.throws(()=>consentRegistry(env));
+  Object.assign(env,{RAILWAY_MINOR_CLEARANCE:randomUUID(),DEEPSEEK_MINOR_CLEARANCE:randomUUID(),EDUPATH_MINOR_MIN_AGE:'15'});
+  for(const key of ['RAILWAY_MINOR_CLEARANCE','DEEPSEEK_MINOR_CLEARANCE','EDUPATH_MINOR_MIN_AGE'])
+    assert.throws(()=>consentRegistry({...env,[key]:undefined}));
+  assert.throws(()=>consentRegistry({...env,RAILWAY_MINOR_CLEARANCE:env.DEEPSEEK_MINOR_CLEARANCE}));
+  assert.throws(()=>consentRegistry({...env,EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'}));
   const registry=consentRegistry(env);
   const engine=createDeepSeek({env,send});
+  assert.equal(registry.status(child).state,'GUARDIAN_REQUIRED');
   assert.throws(()=>registry.verify(child,{...parental,permission:proof.permission}));
-  for(const key of ['guardianIdentityChecked','parentalResponsibilityChecked','guardianSigned'])
+  for(const key of ['guardianIdentityChecked','parentalResponsibilityChecked','guardianSigned','termsReviewedTogether','overseasProcessingAuthorized'])
     assert.throws(()=>registry.verify(child,{...parental,permission:{...parental.permission,[key]:false}}));
   registry.verify(child,parental);
   assert.equal(await engine.forStudent(db,child),null);
@@ -147,6 +156,9 @@ test('guardian authority, signed permission, child clearance and student assent 
   const client=await engine.forStudent(db,child);
   await client.rank(plan('A'));
   assert.equal(sent.length,1);
+  assert.deepEqual(sent[0].grades,[]);
+  assert.deepEqual(sent[0].options.degrees[0].reasons,['FIELD']);
+  assert.equal(consentRegistry({...env,RAILWAY_MINOR_CLEARANCE:randomUUID()}).active(child),null);
   assert.doesNotMatch(JSON.stringify(sent),/2012|GUARDIAN|@|parent|identity|consent/);
   Date.now.mock.mockImplementation(()=>Date.parse('2030-05-01'));
   assert.equal(await engine.forStudent(db,child),null);
@@ -177,6 +189,19 @@ test('authenticated student API cannot self-verify, redeem a peer receipt or ski
   const password=randomUUID(),secret=randomUUID();
   Object.assign(student,{password:await bcrypt.hash(password,10),revokedSessions:[]});
   const peer={...student,id:202},admin={...student,id:303,role:'ADMIN'};
+  const dob=new Date();
+  dob.setUTCFullYear(dob.getUTCFullYear()-15);
+  peer.studentProfile={dateOfBirth:dob};
+  Object.assign(env,{DEEPSEEK_MINOR_APPROVAL:randomUUID(),RAILWAY_MINOR_CLEARANCE:randomUUID(),
+    DEEPSEEK_MINOR_CLEARANCE:randomUUID(),EDUPATH_MINOR_MIN_AGE:'15'});
+  const verified=consentRegistry(env);
+  assert.ok(verified.active(student));
+  const permission={kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,
+    guardianSigned:true,termsReviewedTogether:true,overseasProcessingAuthorized:true};
+  const evidence={...proof,verifiedBirthDate:dob.toISOString().slice(0,10),permission,evidence:randomUUID()};
+  const younger={...peer,studentProfile:{dateOfBirth:new Date(Date.now()-86400000)}};
+  assert.equal(verified.status(younger).state,'MINOR_UNAVAILABLE');
+  assert.throws(()=>verified.verify(younger,{...evidence,verifiedBirthDate:younger.studentProfile.dateOfBirth.toISOString().slice(0,10)}));
   db.user={findUnique:async({where})=>[student,peer,admin].find(u=>u.id===where.id)};
   registry.verify(student,proof);
   const {id}=registry.status(student);
@@ -185,6 +210,8 @@ test('authenticated student API cannot self-verify, redeem a peer receipt or ski
     process.env[key]=value;
     t.after(()=>{if(old===undefined)delete process.env[key];else process.env[key]=old;});
   }
+  let clock=Date.now();
+  t.mock.method(Date,'now',()=>clock);
   const server=createApp(db,{jwtSecret:secret,uploadsDir:dir}).listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -204,6 +231,30 @@ test('authenticated student API cannot self-verify, redeem a peer receipt or ski
   assert.doesNotMatch(JSON.stringify(result),/verifier|evidence|birth|password|email/i);
   assert.equal((await (await call(student,{action:'withdraw',id})).json()).state,'UNVERIFIED');
   assert.equal((await call(student,accept)).status,409);
+  // Keep the real five-attempt throttle; model a later consent visit.
+  assert.equal((await call(student,accept)).status,429);
+  clock+=86400001;
+  const status=async()=> (await call(peer)).json();
+  assert.equal((await status()).state,'GUARDIAN_REQUIRED');
+  assert.equal((await call(peer,{...accept,proof:evidence})).status,422);
+  assert.equal((await call(peer,{action:'declare',adultConfirmed:true,overseasConsent:true,
+    notice:proof.notice,currentPassword:password})).status,422);
+  verified.verify(peer,evidence);
+  const pending=await status();
+  assert.equal(pending.kind,'GUARDIAN');
+  assert.equal(pending.state,'VERIFIED');
+  const assent={...accept,id:pending.id};
+  assert.equal((await call(peer,{...assent,currentPassword:randomUUID()})).status,403);
+  assert.equal((await call(student,assent)).status,409);
+  assert.equal((await (await call(peer,assent)).json()).state,'ACTIVE');
+  assert.equal((await (await call(peer,{action:'withdraw',id:pending.id})).json()).state,'GUARDIAN_REQUIRED');
+  assert.equal((await call(peer,assent)).status,409);
+  assert.equal((await call(peer,assent)).status,429);
+  clock+=86400001;
+  verified.verify(peer,evidence);
+  assert.equal((await call(peer,{...accept,id:(await status()).id})).status,200);
+  verified.revoke(peer);
+  assert.equal((await status()).state,'GUARDIAN_REQUIRED');
 });
 
 test('adult consent uses Malaysia midnight and distinguishes missing birth dates and restricted accounts',t=>{

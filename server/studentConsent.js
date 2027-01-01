@@ -17,7 +17,8 @@ const proof=z.strictObject({
   permission:z.discriminatedUnion('kind',[
     z.strictObject({kind:z.literal('PERSONAL'),adultSigned:z.literal(true)}),
     z.strictObject({kind:z.literal('GUARDIAN'),guardianIdentityChecked:z.literal(true),
-      parentalResponsibilityChecked:z.literal(true),guardianSigned:z.literal(true)})
+      parentalResponsibilityChecked:z.literal(true),guardianSigned:z.literal(true),
+      termsReviewedTogether:z.literal(true),overseasProcessingAuthorized:z.literal(true)})
   ])
 });
 function birth(user){
@@ -28,12 +29,14 @@ function birth(user){
 // Profile dates are calendar dates stored at UTC midnight. Compare against
 // the Malaysian calendar day, not the server's UTC time or browser clock.
 const malaysiaDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'});
+function reached(day,years){
+  const anniversary=new Date(day);
+  anniversary.setUTCFullYear(anniversary.getUTCFullYear()+years);
+  return malaysiaDay.format(Date.now())>=anniversary.toISOString().slice(0,10);
+}
 function kind(user){
   const day=birth(user);
-  if(!day)return null;
-  const adult=new Date(day);
-  adult.setUTCFullYear(adult.getUTCFullYear()+18);
-  return malaysiaDay.format(Date.now())>=adult.toISOString().slice(0,10)?'PERSONAL':'GUARDIAN';
+  return day ? (reached(day,18)?'PERSONAL':'GUARDIAN') : null;
 }
 function writeOnce(path,row){
   const fd=openSync(path,'wx',0o600);
@@ -105,15 +108,23 @@ export function consentRegistry(env){
   const approval=env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
   const minors=env.DEEPSEEK_MINOR_APPROVAL ? reference.parse(env.DEEPSEEK_MINOR_APPROVAL) : null;
   if(minors&&(!approval||minors===approval))throw Error('Separate child processing approval required');
+  // References to documented provider decisions, not proof of approval by themselves.
+  const policy=minors ? z.strictObject({
+    hosting:reference,api:reference,minimumAge:z.string().regex(/^1[4-7]$/).transform(Number)
+  }).parse({hosting:env.RAILWAY_MINOR_CLEARANCE,api:env.DEEPSEEK_MINOR_CLEARANCE,
+    minimumAge:env.EDUPATH_MINOR_MIN_AGE}) : null;
+  if(policy&&(new Set([approval,minors,policy.hosting,policy.api]).size!==4||version==='fyp-adult-2'))
+    throw Error('Distinct provider decisions and a minor-appropriate notice required');
+  const guardianAllowed=user=>!!policy&&!!birth(user)&&reached(birth(user),policy.minimumAge);
   const account=user=>join(dir,z.number().int().positive().parse(user.id)+'.json');
   const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
   const binding=user=>createHash('sha256').update(JSON.stringify([
     'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
-    birth(user),version,env.DEEPSEEK_NOTICE_URL,approval,kind(user)==='GUARDIAN'?minors:null
+    birth(user),version,env.DEEPSEEK_NOTICE_URL,approval,kind(user)==='GUARDIAN'?[minors,policy]:null
   ])).digest('hex');
   function current(user){
     if(user.role!=='STUDENT'||user.status!=='ACTIVE'||!kind(user)||
-       (kind(user)==='GUARDIAN'&&!minors))return null;
+       (kind(user)==='GUARDIAN'&&!guardianAllowed(user)))return null;
     const raw=read(account(user));
     if(!raw)return null;
     const r=receipt.parse(raw);
@@ -123,8 +134,11 @@ export function consentRegistry(env){
     return r;
   }
   function status(user){
+    if(user.role!=='STUDENT'||user.status!=='ACTIVE')return {state:'UNAVAILABLE'};
+    if(!birth(user))return {state:'BIRTH_REQUIRED'};
+    if(kind(user)==='GUARDIAN'&&!guardianAllowed(user))return {state:'MINOR_UNAVAILABLE'};
     const r=current(user);
-    if(!r)return {state:'UNVERIFIED'};
+    if(!r)return kind(user)==='GUARDIAN'?{state:'GUARDIAN_REQUIRED'}:{state:'UNVERIFIED'};
     const opt=read(marker(r.id,'accepted'));
     return {state:opt?.id===r.id&&opt.notice===version&&date.safeParse(opt.at).success?'ACTIVE':'VERIFIED',
       kind:r.kind,id:r.id,expiresAt:r.expiresAt};
@@ -152,7 +166,7 @@ export function consentRegistry(env){
       const p=proof.parse(input);
       if(user.role!=='STUDENT'||user.status!=='ACTIVE'||p.notice!==version||
          p.verifiedBirthDate!==birth(user)||kind(user)!==p.permission.kind||
-         (p.permission.kind==='GUARDIAN'&&!minors)||Date.parse(p.expiresAt)<=Date.now())
+         (p.permission.kind==='GUARDIAN'&&!guardianAllowed(user))||Date.parse(p.expiresAt)<=Date.now())
         throw Error('Verification mismatch');
       const row=receipt.parse({id:randomUUID(),binding:binding(user),notice:version,approval,
         kind:p.permission.kind,evidence:p.evidence,verifier:p.verifier,

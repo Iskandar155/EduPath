@@ -55,7 +55,7 @@ export default function RoadmapConsent({token,t,settings=false}){
           'AI is optional and requires verified consent.')}</p>;
   const privacy=<details>
       <summary>{t('Cara AI menggunakan data anda','How AI uses your data')}</summary>
-      <p>{record.exhibition
+      <p>{record.exhibition||record.kind==='GUARDIAN'||record.state==='GUARDIAN_REQUIRED'||record.state==='MINOR_UNAVAILABLE'
         ? t('DeepSeek memproses bidang, mod perancangan, pilihan katalog dan bukti syarat kemasukan di luar negara untuk menyusun cadangan. EduPath tidak menghantar gred, jawapan penilaian individu atau maklumat pengenalan anda.',
             'DeepSeek ranks options abroad using your field, planning mode, catalogue choices and entry requirement evidence. EduPath does not send your grades, individual assessment answers or identity details.')
         : t('DeepSeek memproses bidang, mod perancangan, julat gred berkaitan dan pilihan katalog di luar negara untuk menyusun cadangan.',
@@ -65,6 +65,9 @@ export default function RoadmapConsent({token,t,settings=false}){
     </details>;
   const status=active?<p role="status">{t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
       record.state==='UNAVAILABLE'?<p role="status">{t('AI tidak tersedia untuk akaun ini.','AI is unavailable for this account.')}</p>:
+      record.state==='MINOR_UNAVAILABLE'?<p role="status">{t('AI belum tersedia untuk kumpulan umur anda. Anda masih boleh menggunakan katalog tanpa AI.','AI is not available for your age group. You can still browse the catalogue without AI.')}</p>:
+      record.state==='GUARDIAN_REQUIRED'?<p role="status">{t('Baca notis privasi dan syarat DeepSeek bersama ibu bapa atau penjaga yang sah. Hubungi pengendali melalui notis untuk mengesahkan kebenaran bertulis. Jangan hantar dokumen pengenalan di sini.',
+        'Review the privacy notice and DeepSeek terms with a parent or legal guardian. Contact the operator through the notice to verify written permission. Do not upload identity documents here.')}</p>:
       record.state==='BIRTH_REQUIRED'?<p role="status">{t('Simpan tarikh lahir anda di Profil Saya, kemudian kembali untuk mengesahkan kelayakan.','Save your date of birth in My Profile, then return here to check eligibility.')}</p>:
       record.state==='INELIGIBLE'?<p role="status">{t('Tarikh lahir dalam profil menunjukkan umur di bawah 18 tahun. Semak Profil Saya jika maklumat ini salah.','Your profile date of birth indicates you are under 18. Check My Profile if this is incorrect.')}</p>:
       !ready?<p role="status">{t('Pengesahan umur dan persetujuan bertulis diperlukan. Pelajar bawah 18 tahun memerlukan pengesahan ibu bapa atau penjaga.',
@@ -91,7 +94,8 @@ export default function RoadmapConsent({token,t,settings=false}){
         {declare?<>
           <p><label><input type="checkbox" required name="adult"/> {t('Saya berumur 18 tahun ke atas.','I confirm I am 18 or older.')}</label></p>
           <p><label><input type="checkbox" required name="overseas"/> {t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara untuk menyusun cadangan.','I have read the notice and agree to send my field, mode and catalogue options to DeepSeek abroad for ranking.')}</label></p>
-        </>:<>{privacy}<p>{record.kind==='GUARDIAN'?t('Persetujuan penjaga disahkan. Anda masih boleh menolak.','Guardian consent verified. You can still decline.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p></>}
+        </>:<>{privacy}<p>{record.kind==='GUARDIAN'?t('Kebenaran penjaga disahkan. Anda masih boleh menolak. Jika anda bersetuju, DeepSeek di luar negara akan menyusun pilihan berdasarkan bidang, mod dan katalog tanpa menerima gred anda. Bincangkan cadangan AI dengan penjaga.',
+          'Guardian permission verified. You can still decline. If you agree, DeepSeek will rank options abroad using the field, mode and catalogue, not your grades. Review AI suggestions with your guardian.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p></>}
         <p>{t('Tarik balik persetujuan dalam Tetapan untuk menghentikan permintaan baharu.','Withdraw consent in Settings to stop future requests.')}</p>
         <label>{t('Kata laluan semasa','Current password')} <input type="password" autoComplete="current-password" name="password" required/></label>
       </>}
