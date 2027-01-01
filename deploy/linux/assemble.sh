@@ -16,8 +16,8 @@ done
 test ! -e dist
 VITE_API_URL=/api npm run build
 node scripts/package-runtime-deps.mjs "$out"
-install -d "$out"/{scripts,server,shared,src,docs/phase5d,public/images,dist}
-for file in package.json scripts/start-production.mjs scripts/record-ai-consent.mjs server/*.js server/*.json shared/*.js shared/*.json src/coursePreparation.js docs/phase5d/programmes.json public/images/edupath-logo.jpg; do
+install -d "$out"/{scripts,server,shared,src,docs/phase5d,docs/deployment,public/images,dist}
+for file in package.json scripts/start-production.mjs scripts/record-ai-consent.mjs server/*.js server/*.json shared/*.js shared/*.json src/coursePreparation.js docs/phase5d/programmes.json docs/deployment/guardian-privacy.md public/images/edupath-logo.jpg; do
   install -m 0644 "$file" "$out/$file"
 done
 for file in dist/index.html dist/assets/*.{css,js} dist/favicon.ico dist/robots.txt dist/site.webmanifest; do

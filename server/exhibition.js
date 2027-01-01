@@ -20,8 +20,7 @@ const notice=page(`<h1>EduPath · FYP · 18+</h1><p>${noticeVersion} · <a href=
 
 // Optional landing page only. Normal login and AI consent remain independent.
 export function restrictExhibition(app,env){
-  if((env.DEEPSEEK_MINOR_APPROVAL&&env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true')||
-     env.EDUPATH_RAILWAY_STUDENTS!=='true')throw Error('Invalid exhibition configuration');
+  if(env.EDUPATH_RAILWAY_STUDENTS!=='true')throw Error('Invalid exhibition configuration');
   if(env.DEEPSEEK_STUDENT_ENABLED==='true'&&(env.DEEPSEEK_NOTICE_VERSION!==noticeVersion||env.DEEPSEEK_NOTICE_URL!==env.CLIENT_ORIGIN+'/privacy'))
     throw Error('Incomplete adult exhibition notice');
   app.get('/privacy',(_req,res)=>res.send(notice));

@@ -2,6 +2,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {closeSync,constants,fsyncSync,openSync,readFileSync,writeFileSync,renameSync,statSync} from 'node:fs';
 import {join,isAbsolute} from 'node:path';
 import {z} from 'zod';
+import {guardianPath,guardianVersion as childVersion} from './guardianNotice.js';
 
 const reference=z.uuidv4();
 const date=z.iso.datetime();
@@ -112,12 +113,10 @@ export function consentRegistry(env){
   if(env.DEEPSEEK_MINOR_LIVE_ENABLED==='true'){
     // A local declaration or a pre-existing verified receipt is never an
     // authorization to send a minor's planning request outside EduPath.
-    const childVersion=notice.parse(env.DEEPSEEK_MINOR_NOTICE_VERSION);
-    const childUrl=new URL(env.DEEPSEEK_MINOR_NOTICE_URL);
-    if(!env.DEEPSEEK_MINOR_APPROVAL||childVersion===version||childVersion==='local-guardian-1'||
-       childUrl.protocol!=='https:'||childUrl.username||childUrl.password||childUrl.search||childUrl.hash||
+    const childUrl=new URL(guardianPath,env.CLIENT_ORIGIN);
+    if(childVersion===version||childUrl.protocol!=='https:'||childUrl.origin!==env.CLIENT_ORIGIN||
        childUrl.href===url.href)throw Error('Separate minor AI permission and notice required');
-    const adults=consentRegistry({...env,DEEPSEEK_MINOR_LIVE_ENABLED:'false',DEEPSEEK_MINOR_APPROVAL:''});
+    const adults=consentRegistry({...env,DEEPSEEK_MINOR_LIVE_ENABLED:'false'});
     const children=verifiedConsent({...env,DEEPSEEK_NOTICE_URL:childUrl.href},dir,database,childVersion,false,true);
     const registry=user=>kind(user)==='GUARDIAN'?children:adults;
     return {
@@ -136,7 +135,7 @@ export function consentRegistry(env){
     };
   }
   if(env.EDUPATH_EXHIBITION==='true'){
-    if(env.DEEPSEEK_MINOR_APPROVAL||version!=='fyp-adult-2')throw Error('Invalid adult exhibition settings');
+    if(version!=='fyp-adult-2')throw Error('Invalid adult exhibition settings');
     const adults=exhibitionConsent(dir,database,version,env.DEEPSEEK_NOTICE_URL);
     const local=verifiedConsent(env,dir,database,'local-guardian-1',true);
     const registry=user=>kind(user)==='GUARDIAN'?local:adults;
@@ -159,23 +158,17 @@ export function consentRegistry(env){
 
 function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=false){
   // An adult receipt may stand on its own. Never manufacture a review ID.
-  // Preserve binding to any existing review and require both IDs for minors.
-  const approval=!localOnly&&env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
-  const minors=env.DEEPSEEK_MINOR_APPROVAL ? reference.parse(env.DEEPSEEK_MINOR_APPROVAL) : null;
-  if(minors&&(!approval||minors===approval))throw Error('Separate child processing approval required');
-  // References to documented provider decisions, not proof of approval by themselves.
-  const policy=minors ? z.strictObject({
-    hosting:reference,api:reference,minimumAge:z.string().regex(/^1[4-7]$/).transform(Number)
-  }).parse({hosting:env.RAILWAY_MINOR_CLEARANCE,api:env.DEEPSEEK_MINOR_CLEARANCE,
-    minimumAge:env.EDUPATH_MINOR_MIN_AGE}) : null;
-  if(policy&&(new Set([approval,minors,policy.hosting,policy.api]).size!==4||version==='fyp-adult-2'))
-    throw Error('Distinct provider decisions and a minor-appropriate notice required');
-  const guardianAllowed=user=>localOnly||!!policy&&!!birth(user)&&reached(birth(user),policy.minimumAge);
+  const approval=!localOnly&&!externalGuardian&&env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
+  const approvalFor=user=>kind(user)==='GUARDIAN'?null:approval;
+  // No inferred clearance. Never configure below the conservative hosting floor.
+  const minimumAge=!localOnly&&(externalGuardian||env.EDUPATH_MINOR_MIN_AGE)
+    ? z.enum(['16','17']).transform(Number).parse(env.EDUPATH_MINOR_MIN_AGE) : null;
+  const guardianAllowed=user=>localOnly||(minimumAge!==null&&!!birth(user)&&reached(birth(user),minimumAge));
   const account=user=>join(dir,(externalGuardian?'live-guardian-':localOnly?'local-guardian-':'')+z.number().int().positive().parse(user.id)+'.json');
   const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
   const binding=user=>createHash('sha256').update(JSON.stringify([
-    externalGuardian?'deepseek-guardian-v1':'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
-    birth(user),version,env.DEEPSEEK_NOTICE_URL,approval,kind(user)==='GUARDIAN'?[minors,policy]:null
+    externalGuardian?'deepseek-guardian-v2':'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
+    birth(user),version,env.DEEPSEEK_NOTICE_URL,approvalFor(user),kind(user)==='GUARDIAN'?[null,minimumAge]:null
   ])).digest('hex');
   function current(user){
     if(user.role!=='STUDENT'||user.status!=='ACTIVE'||!kind(user)||
@@ -183,7 +176,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     const raw=read(account(user));
     if(!raw)return null;
     const r=receipt.parse(raw);
-    if((localOnly&&!r.hostingClearance)||r.binding!==binding(user)||r.kind!==kind(user)||r.notice!==version||r.approval!==approval||
+    if((localOnly&&!r.hostingClearance)||r.binding!==binding(user)||r.kind!==kind(user)||r.notice!==version||r.approval!==approvalFor(user)||
        Date.parse(r.verifiedAt)>Date.now()||Date.parse(r.expiresAt)<=Date.now()||
        read(marker(r.id,'withdrawn'))!==null)return null;
     return r;
@@ -225,7 +218,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
          p.verifiedBirthDate!==birth(user)||kind(user)!==p.permission.kind||
          (p.permission.kind==='GUARDIAN'&&!guardianAllowed(user))||Date.parse(p.expiresAt)<=Date.now())
         throw Error('Verification mismatch');
-      const row=receipt.parse({id:randomUUID(),binding:binding(user),notice:version,approval,
+      const row=receipt.parse({id:randomUUID(),binding:binding(user),notice:version,approval:approvalFor(user),
         ...(localOnly&&{hostingClearance:p.permission.hostingClearance}),
         kind:p.permission.kind,evidence:p.evidence,verifier:p.verifier,
         verifiedAt:new Date(Date.now()).toISOString(),expiresAt:p.expiresAt});

@@ -5,6 +5,7 @@ import cors from 'cors';
 import express from 'express';
 import { railwayConfig,railwayEdge } from './railway.js';
 import {restrictExhibition} from './exhibition.js';
+import {guardianPath,guardianNotice,guardianVersion} from './guardianNotice.js';
 
 const developmentOrigins = [
   'http://edupath.test:8080', 'http://localhost:5173',
@@ -85,6 +86,7 @@ export function secureHttp(app, secret, env = process.env) {
       return res.status(403).json({message:'Origin not permitted.'});
     next();
   });
+  app.get(guardianPath,(_req,res)=>res.type('text/plain').send(guardianVersion+'\n\n'+guardianNotice));
   if(railway&&env.EDUPATH_EXHIBITION==='true')restrictExhibition(app,env);
   app.use(cors({
     origin:(origin,done) => done(null,!!origin && origins.has(origin)),

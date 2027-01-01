@@ -122,7 +122,7 @@ test('adult without institution UUID still needs fresh verified personal proof a
   const child={...student,studentProfile:{dateOfBirth:new Date()}};
   assert.equal(registry.active(child),null);
   assert.throws(()=>registry.verify(child,{...proof,verifiedBirthDate:new Date().toISOString().slice(0,10)}));
-  assert.throws(()=>consentRegistry({...env,DEEPSEEK_MINOR_APPROVAL:randomUUID()}));
+  assert.equal(consentRegistry({...env,DEEPSEEK_MINOR_APPROVAL:randomUUID()}).active(child),null);
   registry.choose(student,id,'withdraw');
   assert.equal(registry.active(student),null);
 });
@@ -137,13 +137,8 @@ test('guardian authority, signed permission, child clearance and student assent 
       termsReviewedTogether:true,overseasProcessingAuthorized:true}};
   assert.equal(consentRegistry(env).status(child).state,'MINOR_UNAVAILABLE');
   assert.throws(()=>consentRegistry(env).verify(child,parental));
-  env.DEEPSEEK_MINOR_APPROVAL=randomUUID();
-  assert.throws(()=>consentRegistry(env));
-  Object.assign(env,{RAILWAY_MINOR_CLEARANCE:randomUUID(),DEEPSEEK_MINOR_CLEARANCE:randomUUID(),EDUPATH_MINOR_MIN_AGE:'15'});
-  for(const key of ['RAILWAY_MINOR_CLEARANCE','DEEPSEEK_MINOR_CLEARANCE','EDUPATH_MINOR_MIN_AGE'])
-    assert.throws(()=>consentRegistry({...env,[key]:undefined}));
-  assert.throws(()=>consentRegistry({...env,RAILWAY_MINOR_CLEARANCE:env.DEEPSEEK_MINOR_CLEARANCE}));
-  assert.throws(()=>consentRegistry({...env,EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'}));
+  env.EDUPATH_MINOR_MIN_AGE='16';
+  assert.throws(()=>consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'15'}));
   const registry=consentRegistry(env);
   const engine=createDeepSeek({env,send});
   assert.equal(registry.status(child).state,'GUARDIAN_REQUIRED');
@@ -156,7 +151,7 @@ test('guardian authority, signed permission, child clearance and student assent 
   const client=await engine.forStudent(db,child);
   assert.equal((await client.rank(plan('A'))).basis,'LOCAL_MATCH');
   assert.equal(sent.length,0);
-  assert.equal(consentRegistry({...env,RAILWAY_MINOR_CLEARANCE:randomUUID()}).active(child),null);
+  assert.equal(consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'17'}).active(child),null);
   assert.doesNotMatch(JSON.stringify(sent),/2012|GUARDIAN|@|parent|identity|consent/);
   Date.now.mock.mockImplementation(()=>Date.parse('2030-05-01'));
   assert.equal(await engine.forStudent(db,child),null);
@@ -188,10 +183,9 @@ test('authenticated student API cannot self-verify, redeem a peer receipt or ski
   Object.assign(student,{password:await bcrypt.hash(password,10),revokedSessions:[]});
   const peer={...student,id:202},admin={...student,id:303,role:'ADMIN'};
   const dob=new Date();
-  dob.setUTCFullYear(dob.getUTCFullYear()-15);
+  dob.setUTCFullYear(dob.getUTCFullYear()-16);
   peer.studentProfile={dateOfBirth:dob};
-  Object.assign(env,{DEEPSEEK_MINOR_APPROVAL:randomUUID(),RAILWAY_MINOR_CLEARANCE:randomUUID(),
-    DEEPSEEK_MINOR_CLEARANCE:randomUUID(),EDUPATH_MINOR_MIN_AGE:'15'});
+  env.EDUPATH_MINOR_MIN_AGE='16';
   const verified=consentRegistry(env);
   assert.ok(verified.active(student));
   const permission={kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,
@@ -343,7 +337,7 @@ test('exhibition: verified local permission, Student assent, both modes, save an
   assert.equal(readFileSync(file,'utf8'),ledger);
 });
 
-test('live guardian scope requires independent clearance, explicit permission and fresh assent; never falls back',async t=>{
+test('live guardian scope requires a safe age policy, published notice, explicit permission and fresh assent',async t=>{
   const {env,db,student,proof,send,sent,dir,file}=adults(t);
   const dob=new Date();
   dob.setUTCFullYear(dob.getUTCFullYear()-16);
@@ -359,20 +353,23 @@ test('live guardian scope requires independent clearance, explicit permission an
   old.verify(child,{...proof,verifiedBirthDate,notice:'local-guardian-1',
     permission:{...permission,localMatchingOnly:true,hostingClearance:randomUUID()}});
   old.choose(child,old.status(child).id,'accept');
-  Object.assign(env,{DEEPSEEK_MINOR_LIVE_ENABLED:'true',DEEPSEEK_MINOR_APPROVAL:randomUUID(),
-    RAILWAY_MINOR_CLEARANCE:randomUUID(),DEEPSEEK_MINOR_CLEARANCE:randomUUID(),EDUPATH_MINOR_MIN_AGE:'16',
-    DEEPSEEK_MINOR_NOTICE_VERSION:'test-live-1',DEEPSEEK_MINOR_NOTICE_URL:'https://school.example.invalid/minor'});
-  for(const key of ['DEEPSEEK_MINOR_APPROVAL','DEEPSEEK_MINOR_NOTICE_URL','DEEPSEEK_MINOR_NOTICE_VERSION',
-    'DEEPSEEK_PRIVACY_APPROVAL','RAILWAY_MINOR_CLEARANCE','DEEPSEEK_MINOR_CLEARANCE','EDUPATH_MINOR_MIN_AGE'])
+  delete env.DEEPSEEK_PRIVACY_APPROVAL;
+  Object.assign(env,{DEEPSEEK_MINOR_LIVE_ENABLED:'true',EDUPATH_MINOR_MIN_AGE:'16',
+    CLIENT_ORIGIN:'https://school.example.invalid'});
+  for(const key of ['CLIENT_ORIGIN','EDUPATH_MINOR_MIN_AGE'])
     assert.throws(()=>consentRegistry({...env,[key]:undefined}));
+  for(const age of ['14','15','18','16.5',''])
+    assert.throws(()=>consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:age}));
+  assert.throws(()=>consentRegistry({...env,CLIENT_ORIGIN:'http://school.example.invalid'}));
   const registry=consentRegistry(env),engine=createDeepSeek({env,send});
   assert.equal(registry.active(student),old.active(student));
   assert.equal(registry.status(child).state,'GUARDIAN_REQUIRED');
   assert.equal(await engine.forStudent(db,child),null);
   assert.equal(consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'17'}).status(child).state,'MINOR_UNAVAILABLE');
-  const grant={...proof,verifiedBirthDate,notice:env.DEEPSEEK_MINOR_NOTICE_VERSION,
+  const grant={...proof,verifiedBirthDate,notice:guardianVersion,
     permission:{...permission,overseasProcessingAuthorized:true,deepSeekRankingAuthorized:true}};
   assert.throws(()=>registry.verify(child,{...grant,permission:{...permission,overseasProcessingAuthorized:true}}));
+  assert.throws(()=>registry.verify(child,{...grant,notice:'local-guardian-1'}));
   registry.verify(child,grant);
   assert.equal(await engine.forStudent(db,child),null);
   for(const [key,value] of Object.entries({...env,NODE_ENV:'test'})){
@@ -387,7 +384,12 @@ test('live guardian scope requires independent clearance, explicit permission an
     body:body&&JSON.stringify(body)});
   const pending=await (await call()).json();
   assert.equal(pending.externalGuardian,true);
-  assert.equal(pending.url,env.DEEPSEEK_MINOR_NOTICE_URL);
+  assert.equal(pending.url,env.CLIENT_ORIGIN+guardianPath);
+  const published=await fetch('http://127.0.0.1:'+server.address().port+guardianPath);
+  assert.equal(published.status,200);
+  assert.equal(await published.text(),guardianVersion+'\n\n'+guardianNotice);
+  assert.match(guardianNotice,/penjaga/);
+  assert.match(guardianNotice,/guardian/);
   const accept={action:'accept',id:pending.id,notice:grant.notice,currentPassword:password};
   assert.equal((await call(accept)).status,422);
   assert.equal((await call({...accept,overseasConsent:true,currentPassword:randomUUID()})).status,403);
@@ -411,7 +413,7 @@ test('live guardian scope requires independent clearance, explicit permission an
   const providerFailure=createDeepSeek({env:{...env,DEEPSEEK_STUDENT_PER_MINUTE:'3'},
     send:async()=>new Response(null,{status:402})});
   await assert.rejects((await providerFailure.forStudent(db,child)).rank(plan('A')),{code:'AI_BALANCE'});
-  assert.equal(consentRegistry({...env,DEEPSEEK_MINOR_CLEARANCE:randomUUID()}).active(child),null);
+  assert.equal(consentRegistry({...env,CLIENT_ORIGIN:'https://other.example.invalid'}).active(child),null);
   registry.revoke(child);
   await assert.rejects(generateUnifiedRoadmap(repo,child.id,
     {format:'unified-v1',request:{mode:'CUSTOM',selectedField:'COMPUTING'}},client,true),{code:'AI_STALE'});
@@ -527,3 +529,4 @@ test('failed requests consume allowance; corrupt ledger prevents dispatch',async
   await assert.rejects(client.rank(plan('A')),{code:'AI_CONFIG'});
   assert.equal(calls,1);
 });
+import {guardianVersion,guardianPath,guardianNotice} from '../../server/guardianNotice.js';
