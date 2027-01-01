@@ -21,12 +21,13 @@ const proof=z.strictObject({
       termsReviewedTogether:z.literal(true),localMatchingOnly:z.literal(true),hostingClearance:reference})
   ])
 });
-const legacyProof=proof.extend({
+const verifiedProof=proof.extend({
   permission:z.discriminatedUnion('kind',[
     z.strictObject({kind:z.literal('PERSONAL'),adultSigned:z.literal(true)}),
     z.strictObject({kind:z.literal('GUARDIAN'),guardianIdentityChecked:z.literal(true),
       parentalResponsibilityChecked:z.literal(true),guardianSigned:z.literal(true),
-      termsReviewedTogether:z.literal(true),overseasProcessingAuthorized:z.literal(true)})
+      termsReviewedTogether:z.literal(true),overseasProcessingAuthorized:z.literal(true),
+      deepSeekRankingAuthorized:z.literal(true).optional()})
   ])
 });
 function birth(user){
@@ -108,6 +109,32 @@ export function consentRegistry(env){
      url.protocol!=='https:'||url.username||url.password||url.search||url.hash)
     throw Error('Invalid consent configuration');
   const version=notice.parse(env.DEEPSEEK_NOTICE_VERSION);
+  if(env.DEEPSEEK_MINOR_LIVE_ENABLED==='true'){
+    // A local declaration or a pre-existing verified receipt is never an
+    // authorization to send a minor's planning request outside EduPath.
+    const childVersion=notice.parse(env.DEEPSEEK_MINOR_NOTICE_VERSION);
+    const childUrl=new URL(env.DEEPSEEK_MINOR_NOTICE_URL);
+    if(!env.DEEPSEEK_MINOR_APPROVAL||childVersion===version||childVersion==='local-guardian-1'||
+       childUrl.protocol!=='https:'||childUrl.username||childUrl.password||childUrl.search||childUrl.hash||
+       childUrl.href===url.href)throw Error('Separate minor AI permission and notice required');
+    const adults=consentRegistry({...env,DEEPSEEK_MINOR_LIVE_ENABLED:'false',DEEPSEEK_MINOR_APPROVAL:''});
+    const children=verifiedConsent({...env,DEEPSEEK_NOTICE_URL:childUrl.href},dir,database,childVersion,false,true);
+    const registry=user=>kind(user)==='GUARDIAN'?children:adults;
+    return {
+      ...adults,
+      status(user){
+        if(registry(user)===adults)return adults.status(user);
+        return {...children.status(user),externalGuardian:true,notice:childVersion,url:childUrl.href};
+      },
+      active:user=>registry(user).active(user),
+      choose(user,id,action){
+        registry(user).choose(user,id,action);
+        return this.status(user);
+      },
+      verify(user,input){registry(user).verify(user,input);},
+      revoke(user){registry(user).revoke(user);}
+    };
+  }
   if(env.EDUPATH_EXHIBITION==='true'){
     if(env.DEEPSEEK_MINOR_APPROVAL||version!=='fyp-adult-2')throw Error('Invalid adult exhibition settings');
     const adults=exhibitionConsent(dir,database,version,env.DEEPSEEK_NOTICE_URL);
@@ -130,7 +157,7 @@ export function consentRegistry(env){
   return verifiedConsent(env,dir,database,version,false);
 }
 
-function verifiedConsent(env,dir,database,version,localOnly){
+function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=false){
   // An adult receipt may stand on its own. Never manufacture a review ID.
   // Preserve binding to any existing review and require both IDs for minors.
   const approval=!localOnly&&env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
@@ -144,10 +171,10 @@ function verifiedConsent(env,dir,database,version,localOnly){
   if(policy&&(new Set([approval,minors,policy.hosting,policy.api]).size!==4||version==='fyp-adult-2'))
     throw Error('Distinct provider decisions and a minor-appropriate notice required');
   const guardianAllowed=user=>localOnly||!!policy&&!!birth(user)&&reached(birth(user),policy.minimumAge);
-  const account=user=>join(dir,(localOnly?'local-guardian-':'')+z.number().int().positive().parse(user.id)+'.json');
+  const account=user=>join(dir,(externalGuardian?'live-guardian-':localOnly?'local-guardian-':'')+z.number().int().positive().parse(user.id)+'.json');
   const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
   const binding=user=>createHash('sha256').update(JSON.stringify([
-    'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
+    externalGuardian?'deepseek-guardian-v1':'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
     birth(user),version,env.DEEPSEEK_NOTICE_URL,approval,kind(user)==='GUARDIAN'?[minors,policy]:null
   ])).digest('hex');
   function current(user){
@@ -191,7 +218,8 @@ function verifiedConsent(env,dir,database,version,localOnly){
     },
     // Not registered as web actions. Requires operator access to the host.
     verify(user,input){
-      const p=(localOnly?proof:legacyProof).parse(input);
+      const p=(localOnly?proof:verifiedProof).parse(input);
+      if(externalGuardian&&!p.permission.deepSeekRankingAuthorized)throw Error('DeepSeek permission required');
       if(localOnly&&p.permission.kind!=='GUARDIAN')throw Error('Guardian permission required');
       if(user.role!=='STUDENT'||user.status!=='ACTIVE'||p.notice!==version||
          p.verifiedBirthDate!==birth(user)||kind(user)!==p.permission.kind||

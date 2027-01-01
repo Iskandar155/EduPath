@@ -343,6 +343,82 @@ test('exhibition: verified local permission, Student assent, both modes, save an
   assert.equal(readFileSync(file,'utf8'),ledger);
 });
 
+test('live guardian scope requires independent clearance, explicit permission and fresh assent; never falls back',async t=>{
+  const {env,db,student,proof,send,sent,dir,file}=adults(t);
+  const dob=new Date();
+  dob.setUTCFullYear(dob.getUTCFullYear()-16);
+  const secret=randomUUID(),password=randomUUID();
+  const child={...student,studentProfile:{dateOfBirth:dob},password:await bcrypt.hash(password,10),revokedSessions:[]};
+  db.user={findUnique:async()=>child};
+  Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
+  const old=consentRegistry(env);
+  old.choose(student,null,'declare');
+  const verifiedBirthDate=dob.toISOString().slice(0,10);
+  const permission={kind:'GUARDIAN',guardianIdentityChecked:true,parentalResponsibilityChecked:true,
+    guardianSigned:true,termsReviewedTogether:true};
+  old.verify(child,{...proof,verifiedBirthDate,notice:'local-guardian-1',
+    permission:{...permission,localMatchingOnly:true,hostingClearance:randomUUID()}});
+  old.choose(child,old.status(child).id,'accept');
+  Object.assign(env,{DEEPSEEK_MINOR_LIVE_ENABLED:'true',DEEPSEEK_MINOR_APPROVAL:randomUUID(),
+    RAILWAY_MINOR_CLEARANCE:randomUUID(),DEEPSEEK_MINOR_CLEARANCE:randomUUID(),EDUPATH_MINOR_MIN_AGE:'16',
+    DEEPSEEK_MINOR_NOTICE_VERSION:'test-live-1',DEEPSEEK_MINOR_NOTICE_URL:'https://school.example.invalid/minor'});
+  for(const key of ['DEEPSEEK_MINOR_APPROVAL','DEEPSEEK_MINOR_NOTICE_URL','DEEPSEEK_MINOR_NOTICE_VERSION',
+    'DEEPSEEK_PRIVACY_APPROVAL','RAILWAY_MINOR_CLEARANCE','DEEPSEEK_MINOR_CLEARANCE','EDUPATH_MINOR_MIN_AGE'])
+    assert.throws(()=>consentRegistry({...env,[key]:undefined}));
+  const registry=consentRegistry(env),engine=createDeepSeek({env,send});
+  assert.equal(registry.active(student),old.active(student));
+  assert.equal(registry.status(child).state,'GUARDIAN_REQUIRED');
+  assert.equal(await engine.forStudent(db,child),null);
+  assert.equal(consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'17'}).status(child).state,'MINOR_UNAVAILABLE');
+  const grant={...proof,verifiedBirthDate,notice:env.DEEPSEEK_MINOR_NOTICE_VERSION,
+    permission:{...permission,overseasProcessingAuthorized:true,deepSeekRankingAuthorized:true}};
+  assert.throws(()=>registry.verify(child,{...grant,permission:{...permission,overseasProcessingAuthorized:true}}));
+  registry.verify(child,grant);
+  assert.equal(await engine.forStudent(db,child),null);
+  for(const [key,value] of Object.entries({...env,NODE_ENV:'test'})){
+    const prev=process.env[key];process.env[key]=value;
+    t.after(()=>{if(prev===undefined)delete process.env[key];else process.env[key]=prev;});
+  }
+  const server=createApp(db,{jwtSecret:secret,uploadsDir:dir}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const call=body=>fetch('http://127.0.0.1:'+server.address().port+'/api/student/roadmap-consent',{
+    method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+issueSession(child,secret)},
+    body:body&&JSON.stringify(body)});
+  const pending=await (await call()).json();
+  assert.equal(pending.externalGuardian,true);
+  assert.equal(pending.url,env.DEEPSEEK_MINOR_NOTICE_URL);
+  const accept={action:'accept',id:pending.id,notice:grant.notice,currentPassword:password};
+  assert.equal((await call(accept)).status,422);
+  assert.equal((await call({...accept,overseasConsent:true,currentPassword:randomUUID()})).status,403);
+  assert.equal((await (await call({...accept,overseasConsent:true})).json()).state,'ACTIVE');
+  const client=await engine.forStudent(db,child);
+  const repo=mockRepository({offerings:mappedRecords('COMPUTING').slice(0,4).flatMap(r=>mockContrastingOfferings(r))}).db;
+  for(const request of [{mode:'ASSESSMENT'},{mode:'CUSTOM',selectedField:'COMPUTING'}]){
+    const input={format:'unified-v1',request};
+    const {snapshot}=await generateUnifiedRoadmap(repo,child.id,input,client);
+    assert.equal(snapshot.recommendationBasis,'DEEPSEEK');
+    assert.equal((await generateUnifiedRoadmap(repo,child.id,input,client,true)).snapshot.revision,snapshot.revision);
+  }
+  assert.equal(sent.length,2);
+  for(const payload of sent){
+    assert.deepEqual(Object.keys(payload).sort(),['field','mode','options']);
+    assert.doesNotMatch(JSON.stringify(payload),/grade|subject|student|guardian|answer|score|@|userId|offer[i]?ngId|birth|attemptId/i);
+  }
+  assert.equal(readFileSync(file,'utf8').trim().split('\n').length,3);
+  await assert.rejects(client.rank(plan('F')),{code:'AI_LIMIT'});
+  // Exercise upstream failure and cached-result revocation without real API traffic.
+  const providerFailure=createDeepSeek({env:{...env,DEEPSEEK_STUDENT_PER_MINUTE:'3'},
+    send:async()=>new Response(null,{status:402})});
+  await assert.rejects((await providerFailure.forStudent(db,child)).rank(plan('A')),{code:'AI_BALANCE'});
+  assert.equal(consentRegistry({...env,DEEPSEEK_MINOR_CLEARANCE:randomUUID()}).active(child),null);
+  registry.revoke(child);
+  await assert.rejects(generateUnifiedRoadmap(repo,child.id,
+    {format:'unified-v1',request:{mode:'CUSTOM',selectedField:'COMPUTING'}},client,true),{code:'AI_STALE'});
+  await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
+  assert.equal(sent.length,2);
+});
+
 test('exhibition consent is personal, adult-only and never exports grade-derived information',async t=>{
   const {env,student,db,send,sent}=adults(t);
   Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});

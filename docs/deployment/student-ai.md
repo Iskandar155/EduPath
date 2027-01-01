@@ -1,6 +1,15 @@
 # Registered Student Roadmap authorization
 
-## Live service: guardian-authorized matching inside EduPath
+## Optional live DeepSeek for authorized minors — production HOLD
+
+The current Railway configuration has no recorded provider clearance for this pathway. Keep DEEPSEEK_MINOR_LIVE_ENABLED unset or false. Neither guardian permission nor synthetic tests establish provider approval. In particular, resolve the age, content and hosting questions below in writing before any real use.
+
+1. Review hosting, transfers, retention, deletion, human oversight and downstream API use. Record the four distinct decisions and minimum age listed below. The operator must validate the actual decisions and scope; UUIDs are only references. Publish a separate approved child-readable BM/EN disclosure at DEEPSEEK_MINOR_NOTICE_URL (HTTPS, no credentials, query or fragment) with a distinct DEEPSEEK_MINOR_NOTICE_VERSION. It must explain optional overseas ranking, alternatives, rights, guardian contact and withdrawal. Do not reuse the adult or local notice.
+2. Only after approval, with Student AI and spending controls configured, enable DEEPSEEK_MINOR_LIVE_ENABLED=true alongside all required references. This explicit override works with the existing adult exhibition or verified adult registry; adult consent is separate. Check that the public registration policy also permits the intended audience before inviting anyone. Do not enable a mixed-age public service based solely on self-reported birth dates.
+3. Follow the trusted verifier procedure below using the minor notice version and GUARDIAN proof, additionally requiring deepSeekRankingAuthorized=true. Set expiry no later than the earliest authorization expiry. Live receipts are separate from local and legacy grants. The Student must then opt in using the unchecked overseas consent box and current password. No automatic conversion. Revoke via Settings or the operator. Before changing modes, reconcile and revoke superseded grants in the original mode, including withdrawals received during downtime; never restore stale permissions.
+4. Only an active live guardian grant can dispatch a minor request. The provider sees a controlled field and mode, temporary option numbers, public catalogue labels, levels and evidence categories. Grades, grade bands, score vectors, personal and database identifiers, answers and receipt details stay out of the request. Preferences may still be sensitive. The normal budget, quotas, validation, cache and withdrawal checks apply. Live API failure does not switch to local matching. Missing authorization leaves catalogue access, not automatic permission.
+
+## Default service: guardian-authorized matching inside EduPath
 
 All authenticated Students can open Roadmap, browse catalogue options, compare and retrieve saved plans. There is no automatic opt-in. Adults with current personal permission can use DeepSeek. For a recorded minor, the only personalized engine is local-content-v1, a content-based recommender, not a generative model. No DeepSeek requests, grade uploads, external inference cache or API charges apply to local matching. The service still processes account and academic records on Railway in the US; this is not on-device or offline operation.
 
@@ -11,7 +20,7 @@ All authenticated Students can open Roadmap, browse catalogue options, compare a
 3. Student opts in with their own password in My Roadmap or Settings. Generate a new Assessment or Custom plan. Withdrawal in Settings or operator revocation disables future matching. Receipts are distinct from adult declarations and linked to account, session version, birth date and notice. Turning 18 requires a new adult decision. Saved snapshots are not rewritten.
 4. The matcher compares grade and subject vectors using cosine similarity within existing field-filtered catalogue candidates. Each campus is considered separately; only source-backed preparation mentions from partially verified offerings inform subject matching. Missing matches retain catalogue order. No prediction of admission or model accuracy is implied.
 
-The older verified-mode instructions below document a separate configuration. Even if its previous external clearances are present, guardian accounts now use local matching only. Neither service configuration authorizes external AI for minors.
+Without the explicit live switch, previous clearances alone do not authorize external inference for minors.
 
 The student developer operates the adult exhibition, not UPSI. No individual is authorized by deployment. Catalogue, comparison, saved history and reports do not require AI consent. Public release and child processing remain closed.
 

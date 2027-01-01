@@ -127,7 +127,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     if(first?.finish_reason!=='stop'||typeof first.message?.content!=='string')throw failure('INVALID');
     return validate(first.message.content,payload.options);
   }
-  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt,keepGradesLocal=exhibition){
+  async function rank({userId,selection,academic,packages,post,degrees,cacheOnly=false},receipt,keepGradesLocal=exhibition,externalGuardian=false){
     // Strip before candidate generation: even subject-based reason codes can
     // reveal which subjects have grades. Academic preparation stays local.
     const grades=keepGradesLocal?[]:academic.results.filter(g=>allowedSubjects.has(g.subjectCode)&&GRADES.includes(g.grade));
@@ -141,6 +141,7 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
     const payload=policy?.students ? minimized(selection,grades,options) :
       {field:selection.field,mode:selection.source,interests:selection.topFields,scores:selection.assessment?.scores,
       grades:grades.map(g=>[g.subjectCode,g.grade]),options};
+    if(externalGuardian)delete payload.grades;
     // Include full local evidence in the digest, but never in the external request.
     const key=hash([userId,model,selection,academic,groups,receipt]);
     const entry=cache.get(key);
@@ -189,11 +190,15 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       // A withdrawal during catalogue lookup must also block cache hits.
       const grant=policy.consent.status(user);
       if(grant.state!=='ACTIVE'||grant.id!==receipt)throw failure('STALE',409);
-      // Guardian permission never authorizes an external request, even on
-      // installations with older provider clearance settings.
-      if(grant.kind==='GUARDIAN')return localRoadmap(input);
-      if(consentKind(user)!=='PERSONAL'||grant.localOnly||(!grant.exhibition&&grant.kind!=='PERSONAL'))throw failure('STALE',409);
-      const result=await rank(input,receipt,exhibition);
+      const guardian=grant.kind==='GUARDIAN';
+      if(guardian&&!grant.externalGuardian)return localRoadmap(input);
+      if(guardian){
+        if(consentKind(user)!=='GUARDIAN'||grant.localOnly||env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true')
+          throw failure('STALE',409);
+      }else if(consentKind(user)!=='PERSONAL'||grant.localOnly||(!grant.exhibition&&grant.kind!=='PERSONAL'))throw failure('STALE',409);
+      // A live grant uses the same validated provider path as an adult. No
+      // fallback on quota, network, schema or upstream errors.
+      const result=await rank(input,receipt,exhibition||guardian,guardian);
       if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
       return result;
     }

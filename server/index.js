@@ -217,7 +217,9 @@ if(process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
     await target();
     const current=consent.status(req.user);
     const choice=z.discriminatedUnion('action',[
-      exhibition&&!current.localOnly
+      current.externalGuardian
+        ? z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput,overseasConsent:z.literal(true)})
+        : exhibition&&!current.localOnly
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),overseasConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput}),
       z.strictObject({action:z.literal('withdraw'),id:z.uuidv4()})
