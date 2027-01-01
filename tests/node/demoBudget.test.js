@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {mkdtempSync,writeFileSync,readFileSync,unlinkSync,rmdirSync,readdirSync} from 'node:fs';
-import {consentRegistry} from '../../server/studentConsent.js';
+import {consentRegistry,registrationGuardians} from '../../server/studentConsent.js';
+import {guardianVersion,guardianPath,guardianNotice} from '../../server/guardianNotice.js';
 import {createApp} from '../../server/index.js';
 import {issueSession} from '../../server/authSecurity.js';
 import {once} from 'node:events';
@@ -529,4 +530,70 @@ test('failed requests consume allowance; corrupt ledger prevents dispatch',async
   await assert.rejects(client.rank(plan('A')),{code:'AI_CONFIG'});
   assert.equal(calls,1);
 });
-import {guardianVersion,guardianPath,guardianNotice} from '../../server/guardianNotice.js';
+
+test('digital registration needs a witnessed, fresh, account-bound code and later student assent',async t=>{
+  const {env,db,dir,send,sent,proof}=adults(t);
+  assert.equal(registrationGuardians(env),null);
+  Object.assign(env,{CLIENT_ORIGIN:'https://school.example.invalid',DEEPSEEK_MINOR_LIVE_ENABLED:'true',
+    EDUPATH_MINOR_MIN_AGE:'16',EDUPATH_EXHIBITION:'false'});
+  assert.equal(registrationGuardians({...env,EDUPATH_EXHIBITION:'true'}),null);
+  const invitations=registrationGuardians(env);
+  const dob=new Date();
+  dob.setUTCFullYear(dob.getUTCFullYear()-16);
+  const dateOfBirth=dob.toISOString().slice(0,10),email='minor@example.invalid';
+  const checks={email,verifiedBirthDate:dateOfBirth,identityChecked:true,guardianIdentityChecked:true,
+    parentalResponsibilityChecked:true,evidence:proof.evidence,verifier:proof.verifier,expiresAt:proof.expiresAt};
+  assert.throws(()=>invitations.issue({...checks,parentalResponsibilityChecked:false}));
+  assert.throws(()=>invitations.issue({...checks,verifiedBirthDate:new Date().toISOString().slice(0,10)}));
+  let now=Date.now();
+  t.mock.method(Date,'now',()=>now);
+  const guardian={code:invitations.issue(checks),notice:guardianVersion,reviewedTogether:true,authorizeOverseasRanking:true};
+  now+=600001;
+  assert.equal(invitations.claim(email,dateOfBirth,guardian),null);
+  guardian.code=invitations.issue(checks);
+  assert.equal(invitations.claim('different@example.invalid',dateOfBirth,guardian),null);
+  assert.equal(invitations.claim(email,'2000-01-01',guardian),null);
+  const users=[];
+  db.user={create:async({data})=>{
+    const user={...data,id:400+users.length,status:'ACTIVE',sessionVersion:0,createdAt:new Date(),
+      studentProfile:data.studentProfile.create};
+    users.push(user);
+    return user;
+  }};
+  db.$transaction=fn=>fn(db);
+  for(const [key,value] of Object.entries({...env,NODE_ENV:'test'})){
+    const old=process.env[key];process.env[key]=value;
+    t.after(()=>{if(old===undefined)delete process.env[key];else process.env[key]=old;});
+  }
+  const server=createApp(db,{jwtSecret:randomUUID(),uploadsDir:dir}).listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const base='http://127.0.0.1:'+server.address().port+'/api/auth/';
+  assert.deepEqual(await (await fetch(base+'guardian-policy')).json(),
+    {available:true,notice:guardianVersion,url:guardianPath,minimumAge:16});
+  const password=randomUUID();
+  const submit=async fields=>(await fetch(base+'register',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:'Test Student',email,dateOfBirth,password,confirmPassword:password,
+      phone:'0000000000',acceptedTerms:true,...fields})})).status;
+  assert.equal(await submit({guardian:{...guardian,notice:'old'}}),422);
+  assert.equal(await submit({guardian:{...guardian,authorizeOverseasRanking:false}}),422);
+  assert.equal(users.length,0);
+  assert.equal(await submit({guardian}),202);
+  assert.equal(await submit({guardian}),422);
+  assert.equal(await submit({email:'no-ai@example.invalid'}),202);
+  assert.equal(users.length,2);
+  const registry=consentRegistry(env),student=users[0];
+  assert.equal(registry.status(users[1]).state,'GUARDIAN_REQUIRED');
+  const saved=readFileSync(join(dir,'live-guardian-400.json'),'utf8');
+  assert.equal(saved.includes(guardian.code)||saved.includes(email),false);
+  assert.deepEqual(JSON.parse(saved).digitalConsent,{status:'GRANTED',at:new Date(now).toISOString(),notice:guardianVersion});
+  const engine=createDeepSeek({env,send});
+  assert.equal(await engine.forStudent(db,student),null);
+  const {id,state}=registry.status(student);
+  assert.equal(state,'VERIFIED');
+  registry.choose(student,id,'accept');
+  await (await engine.forStudent(db,student)).rank(plan('B',student.id));
+  assert.equal(sent.length,1);
+  registry.choose(student,id,'withdraw');
+  assert.equal(await engine.forStudent(db,student),null);
+});

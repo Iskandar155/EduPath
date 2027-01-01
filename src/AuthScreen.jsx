@@ -26,10 +26,13 @@ function Field({name, label, icon: Icon, type = 'text', hint, bm, invalid, ...pr
   </div>;
 }
 
-import {retryMessage} from './api';
+import {api,retryMessage} from './api';
 
 // Keep the server authoritative. Translate known validation errors, never echo submitted values.
 function feedback(error, t) {
+  if(error.code==='GUARDIAN_INVALID'||error.fields?.guardian)return t(
+    'Semak kod penjaga, e-mel dan tarikh lahir atau teruskan tanpa AI.',
+    'Check the guardian code, email and date of birth, or continue without AI.');
   if (error.status === 429) return retryMessage(t, error.retryAfter);
   if (error === 'reset') return t(
     'Hubungi pentadbir sekolah untuk menetapkan semula kata laluan. Pemulihan melalui e-mel belum tersedia.',
@@ -38,6 +41,7 @@ function feedback(error, t) {
   if (error.status === 403) return t('Akses ditolak. Sila hubungi pentadbir sekolah.', error.message);
   if (error.fields) {
     const messages = {
+      dateOfBirth:t('Semak tarikh lahir.', 'Check your date of birth.'),
       name: t('Nama penuh mesti mengandungi 3 hingga 120 aksara.', 'Full name must contain 3 to 120 characters.'),
       phone: t('Nombor telefon mesti mengandungi 7 hingga 30 aksara.', 'Phone number must contain 7 to 30 characters.'),
       email: t('Masukkan alamat e-mel yang sah.', 'Enter a valid email address.'),
@@ -64,6 +68,44 @@ function AccessArt({register, t}) {
   </div>;
 }
 
+function GuardianSection({t,bm}) {
+  const [minor,setMinor]=useState(false);
+  const [policy,setPolicy]=useState(null);
+  const [optIn,setOptIn]=useState(false);
+  return <div className="access-guardian">
+    <label className="access-consent"><input type="checkbox" checked={minor} onChange={event=>{
+      const checked=event.target.checked;
+      setMinor(checked);
+      setOptIn(false);
+      if(checked)api('/auth/guardian-policy').then(setPolicy).catch(()=>setPolicy({available:false}));
+    }}/>{t('Saya berumur bawah 18 tahun','I am under 18')}</label>
+    {minor&&<>
+      <Field name="dateOfBirth" label={t('Tarikh lahir','Date of birth')} icon={User} type="date" bm={bm}/>
+      <p><a href="/privacy/guardian" target="_blank" rel="noreferrer">{t('Notis privasi penjaga','Guardian privacy notice')}</a></p>
+      {!policy?<p role="status">{t('Menyemak…','Checking…')}</p>:!policy.available?
+        <p role="status">{t('AI untuk bawah 18 tahun belum tersedia. Persetujuan AI tidak diperlukan untuk fungsi lain.',
+          'Under-18 AI is unavailable. Other features do not require AI consent.')}</p>:<>
+        <p>{t('AI pilihan untuk umur','Optional AI for ages')} {policy.minimumAge}–17. {t('Teruskan tanpa AI atau serahkan kepada penjaga yang disahkan.',
+          'Continue without AI or hand over to the verified guardian.')}</p>
+        <label className="access-consent"><input type="checkbox" checked={optIn} onChange={e=>setOptIn(e.target.checked)}/>
+          {t('Persetujuan penjaga untuk AI (pilihan)','Guardian consent for AI (optional)')}</label>
+        {optIn&&<>
+          <input type="hidden" name="guardianNotice" value={policy.notice}/>
+          <label className="access-consent"><input type="checkbox" required name="reviewedTogether"/>
+            {t('Saya ibu bapa atau penjaga sah. Kami telah membaca notis dan syarat DeepSeek bersama.',
+              'I am the parent or legal guardian. We reviewed the notice and DeepSeek terms together.')}</label>
+          <label className="access-consent"><input type="checkbox" required name="authorizeOverseasRanking"/>
+            {t('Saya membenarkan DeepSeek di luar negara menyusun pilihan berdasarkan bidang, mod dan katalog tanpa gred atau identiti. Pelajar mesti bersetuju dan boleh menarik diri dalam Tetapan.',
+              'I authorize overseas DeepSeek ranking using the field, mode and catalogue options, without grades or identity. The student must opt in and can withdraw in Settings.')}</label>
+          <Field name="guardianCode" type="password" icon={Lock} bm={bm} autoComplete="off" maxLength={24}
+            label={t('Kod sekali guna penjaga','One-time guardian code')}
+            hint={t('Dapatkan daripada pengendali selepas pengesahan. Sah 10 minit.','Obtain from the operator after verification. Valid for 10 minutes.')}/>
+        </>}
+      </>}
+    </>}
+  </div>;
+}
+
 export default function AuthScreen({register, authenticate, registrationProcessed}) {
   const [language] = useEducationLanguage();
   const bm = language === 'bm';
@@ -75,11 +117,15 @@ export default function AuthScreen({register, authenticate, registrationProcesse
     event.preventDefault();
     if (sending) return;
     const form = event.currentTarget;
-    const {email, password, name, phone, confirmPassword, acceptedTerms, remember} =
+    const {email, password, name, phone, confirmPassword, acceptedTerms, remember,
+      dateOfBirth,guardianCode,guardianNotice,reviewedTogether,authorizeOverseasRanking} =
       Object.fromEntries(new FormData(form));
     const body = register
       ? {name, email, password, phone, confirmPassword, acceptedTerms: Boolean(acceptedTerms), role: 'STUDENT'}
       : {email, password};
+    if(register&&dateOfBirth)body.dateOfBirth=dateOfBirth;
+    if(register&&guardianNotice)body.guardian={notice:guardianNotice,code:guardianCode.trim().toLowerCase(),
+      reviewedTogether:Boolean(reviewedTogether),authorizeOverseasRanking:Boolean(authorizeOverseasRanking)};
     setSending(true);
     setError(null);
     try {
@@ -121,6 +167,7 @@ export default function AuthScreen({register, authenticate, registrationProcesse
             placeholder={register ? t('Sekurang-kurangnya 8 aksara', 'At least 8 characters') : t('Masukkan kata laluan', 'Enter your password')} />
           {register && <Field {...field('confirmPassword')} label={t('Sahkan Kata Laluan', 'Confirm Password')}
             icon={Lock} type="password" autoComplete="new-password" placeholder={t('Masukkan sekali lagi', 'Confirm your password')} />}
+          {register&&<GuardianSection t={t} bm={bm}/>}
           {register ? <div className="access-consent">
             <input type="checkbox" name="acceptedTerms" id="agree" required aria-labelledby="terms-copy" />
             <span id="terms-copy"><label htmlFor="agree">{t('Saya bersetuju dengan', 'I agree to the')}</label>{' '}

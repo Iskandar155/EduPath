@@ -1,4 +1,5 @@
-import {createHash,randomUUID} from 'node:crypto';
+import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {emailSchema} from './validation.js';
 import {closeSync,constants,fsyncSync,openSync,readFileSync,writeFileSync,renameSync,statSync} from 'node:fs';
 import {join,isAbsolute} from 'node:path';
 import {z} from 'zod';
@@ -10,7 +11,8 @@ const notice=z.string().regex(/^[a-zA-Z0-9._-]{1,64}$/);
 const receipt=z.strictObject({
   id:reference, binding:z.string().regex(/^[a-f0-9]{64}$/), notice, approval:reference.nullable(),
   kind:z.enum(['PERSONAL','GUARDIAN']), evidence:reference, verifier:reference,
-  verifiedAt:date, expiresAt:date,hostingClearance:reference.optional()
+  verifiedAt:date, expiresAt:date,hostingClearance:reference.optional(),
+  digitalConsent:z.strictObject({status:z.literal('GRANTED'),at:date,notice}).optional()
 });
 const proof=z.strictObject({
   verifiedBirthDate:z.iso.date(), identityChecked:z.literal(true),
@@ -103,6 +105,56 @@ function exhibitionConsent(dir,database,version,url){
   };
 }
 
+export const registrationConsent=z.strictObject({
+  code:z.string().regex(/^[a-f0-9]{24}$/),notice:z.literal(childVersion),
+  reviewedTogether:z.literal(true),authorizeOverseasRanking:z.literal(true)
+});
+
+// Only the trusted operator can issue a code, after checking both people in
+// person. The code binds the verified details without storing them in a file.
+export function registrationGuardians(env){
+  if(env.DEEPSEEK_STUDENT_ENABLED!=='true'||env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true'||
+     env.DEEPSEEK_DEMO_ENABLED!=='false'||env.EDUPATH_EXHIBITION==='true')return null;
+  const registry=consentRegistry(env);
+  const challenge=(code,email,dob)=>join(env.DEEPSEEK_CONSENT_DIR,'invite-'+
+    createHash('sha256').update(JSON.stringify([code,email,dob,childVersion,env.CLIENT_ORIGIN,
+      env.DEEPSEEK_STUDENT_DATABASE,env.EDUPATH_MINOR_MIN_AGE])).digest('hex'));
+  const eligible=dob=>{
+    const user={role:'STUDENT',status:'ACTIVE',studentProfile:{dateOfBirth:new Date(dob)}};
+    return kind(user)==='GUARDIAN'&&reached(dob,Number(env.EDUPATH_MINOR_MIN_AGE));
+  };
+  const evidenceSchema=z.strictObject({verifier:reference,evidence:reference,expiresAt:date});
+  return {
+    issue(input){
+      const {email,verifiedBirthDate,...evidence}=evidenceSchema.extend({
+        email:emailSchema,verifiedBirthDate:z.iso.date(),identityChecked:z.literal(true),
+        guardianIdentityChecked:z.literal(true),parentalResponsibilityChecked:z.literal(true)
+      }).parse(input);
+      if(!eligible(verifiedBirthDate)||Date.parse(evidence.expiresAt)<=Date.now())throw Error('Ineligible');
+      const code=randomBytes(12).toString('hex');
+      writeOnce(challenge(code,email,verifiedBirthDate),{...evidence,issuedAt:Date.now()});
+      return code;
+    },
+    claim(email,dob,input){
+      const {code}=registrationConsent.parse(input);
+      if(!dob||!eligible(dob))return null;
+      const path=challenge(code,email,dob);
+      const invitation=read(path);
+      if(!invitation||!Number.isSafeInteger(invitation.issuedAt)||invitation.issuedAt>Date.now()||
+        Date.now()-invitation.issuedAt>=600000||!(Date.parse(invitation.expiresAt)>Date.now()))return null;
+      const {identityChecked,guardianIdentityChecked,parentalResponsibilityChecked,verifier,evidence,expiresAt}=invitation;
+      const at=new Date(Date.now()).toISOString();
+      try{writeOnce(path+'.used',{at});}catch(error){if(error.code==='EEXIST')return null;throw error;}
+      return user=>registry.verify(user,{
+        verifiedBirthDate:dob,identityChecked,notice:childVersion,evidence,verifier,expiresAt,
+        permission:{kind:'GUARDIAN',guardianIdentityChecked,parentalResponsibilityChecked,
+          guardianSigned:true,termsReviewedTogether:input.reviewedTogether,
+          overseasProcessingAuthorized:input.authorizeOverseasRanking,deepSeekRankingAuthorized:true}
+      },at);
+    }
+  };
+}
+
 export function consentRegistry(env){
   const dir=env.DEEPSEEK_CONSENT_DIR, database=env.DEEPSEEK_STUDENT_DATABASE;
   const url=new URL(env.DEEPSEEK_NOTICE_URL);
@@ -130,7 +182,7 @@ export function consentRegistry(env){
         registry(user).choose(user,id,action);
         return this.status(user);
       },
-      verify(user,input){registry(user).verify(user,input);},
+      verify(user,input,at){registry(user).verify(user,input,at);},
       revoke(user){registry(user).revoke(user);}
     };
   }
@@ -209,8 +261,8 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
       else throw Object.assign(Error('Invalid consent choice'),{status:409});
       return status(user);
     },
-    // Not registered as web actions. Requires operator access to the host.
-    verify(user,input){
+    // Registration builds proof only from an operator-issued, single-use invitation.
+    verify(user,input,at){
       const p=(localOnly?proof:verifiedProof).parse(input);
       if(externalGuardian&&!p.permission.deepSeekRankingAuthorized)throw Error('DeepSeek permission required');
       if(localOnly&&p.permission.kind!=='GUARDIAN')throw Error('Guardian permission required');
@@ -219,6 +271,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
          (p.permission.kind==='GUARDIAN'&&!guardianAllowed(user))||Date.parse(p.expiresAt)<=Date.now())
         throw Error('Verification mismatch');
       const row=receipt.parse({id:randomUUID(),binding:binding(user),notice:version,approval:approvalFor(user),
+        ...(externalGuardian&&at&&{digitalConsent:{status:'GRANTED',at,notice:version}}),
         ...(localOnly&&{hostingClearance:p.permission.hostingClearance}),
         kind:p.permission.kind,evidence:p.evidence,verifier:p.verifier,
         verifiedAt:new Date(Date.now()).toISOString(),expiresAt:p.expiresAt});

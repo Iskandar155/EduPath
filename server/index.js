@@ -28,7 +28,8 @@ import { publishedUniversities } from './universityCatalogue.js';
 import { orderedRecommendations, latestRecommendation } from './recommendationQueries.js';
 import { registerRoadmapRoutes } from './roadmapRoutes.js';
 import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
-import {consentRegistry,consentKind} from './studentConsent.js';
+import {consentRegistry,consentKind,registrationGuardians,registrationConsent} from './studentConsent.js';
+import {guardianVersion,guardianPath} from './guardianNotice.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
@@ -99,12 +100,31 @@ const take = (value, fallback = 10) => z.coerce.number().int().min(1).max(100).p
 
 app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`SELECT 1`; res.json(production ? {status:'ok'} : { status: 'ok', service: 'EduPath API', database: 'connected' }); }));
 
+const guardians=registrationGuardians(process.env);
+app.get('/api/auth/guardian-policy',(_req,res)=>res.json({
+  available:!!guardians,notice:guardianVersion,url:guardianPath,
+  minimumAge:guardians?Number(process.env.EDUPATH_MINOR_MIN_AGE):null
+}));
 app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
-  const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: passwordInput, phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true) }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
+  const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: passwordInput, phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true),
+    dateOfBirth:z.iso.date().refine(v=>new Date(v)<new Date()).optional(),guardian:registrationConsent.optional() }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
   const data = schema.parse(req.body);
   if (data.role === 'ADMIN') return res.status(403).json({ message: 'Administrator accounts can only be created by an administrator.' });
+  const create={name:data.name,email:data.email,password:await bcrypt.hash(data.password,12),phone:data.phone,
+    role:'STUDENT',studentProfile:{create:{studentId:'STU'+randomUUID().replaceAll('-','').slice(0,24),
+      ...(data.dateOfBirth&&{dateOfBirth:new Date(data.dateOfBirth)})}}};
   try {
-    await prisma.user.create({ data: { name: data.name, email: data.email, password: await bcrypt.hash(data.password, 12), phone: data.phone, role: 'STUDENT', studentProfile: { create: { studentId: `STU${randomUUID().replaceAll('-', '').slice(0, 24)}` } } }, select: { id: true } });
+    if(data.guardian){
+      const record=guardians?.claim(data.email,data.dateOfBirth,data.guardian);
+      if(!record)return res.status(422).json({code:'GUARDIAN_INVALID',message:'Guardian confirmation unavailable.'});
+      await prisma.$transaction(async tx=>{
+        const [row]=await tx.$queryRaw`SELECT DATABASE() AS target`;
+        if(!row.target||row.target!==process.env.DEEPSEEK_STUDENT_DATABASE)throw Error('Consent target mismatch');
+        const user=await tx.user.create({data:create,select:{id:true,role:true,status:true,createdAt:true,
+          sessionVersion:true,studentProfile:{select:{dateOfBirth:true}}}});
+        record(user);
+      });
+    }else await prisma.user.create({data:create,select:{id:true}});
   } catch (error) {
     if (error.code !== 'P2002' || !String(error.meta?.target).toLowerCase().includes('email')) throw error;
   }

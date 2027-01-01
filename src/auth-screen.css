@@ -244,6 +244,9 @@
 }
 .access-options { flex-wrap: wrap; justify-content: space-between; }
 .access-options button, .access-consent button { font: inherit; }
+.access-guardian { min-width: 0; }
+.access-guardian p { font-size: .95rem; margin-block: .45rem; }
+.access-guardian input[type=date] { color-scheme: dark; }
 .access-panel input[type=checkbox] {
   margin: 0;
   width: 21px;
