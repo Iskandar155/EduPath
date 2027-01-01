@@ -34,17 +34,28 @@ export default function RoadmapConsent({token,t}){
     catch{setError(true);}finally{setBusy(false);}
   }
   return <section className="ep-rm-panel ep-rm-consent">
-    <h2>{t('Pilihan AI untuk perancangan','Optional AI planning')}</h2>
-    {record.exhibition?<p>{t('Gunakan gred Tingkatan 3 rekaan sahaja. EduPath memproses gred tanpa menghantarnya kepada DeepSeek. AI pilihan. Penarikan balik menghentikan permintaan baharu sahaja.',
-      'Use fictional Form 3 grades only. EduPath processes grades without sending them to DeepSeek. AI is optional. Withdrawal stops future requests only.')}</p>:<p>{t('DeepSeek menerima bidang, mod, julat gred mata pelajaran berkaitan dan pilihan katalog untuk menyusun cadangan di luar negara. Pilihan tanpa AI kekal tersedia. Penarikan balik menghentikan permintaan baharu, bukan data yang telah dihantar.',
-      'DeepSeek processes your field, mode, relevant grade bands and catalogue options abroad to rank suggestions. You can plan without AI. Withdrawal stops new requests, not data already sent.')}</p>}
-    <a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan cara menghubungi kami','Privacy notice and contact details')} ({record.notice})</a>
-    {active&&record.exhibition?<p role="status">{t('AI aktif. Penjanaan menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara.','AI active. Generation sends your field, mode and catalogue options to DeepSeek abroad.')}</p>:
-      record.state==='BIRTH_REQUIRED'?<p role="status">{t('Tambah tarikh lahir di Profil Saya, kemudian kembali ke sini.','Add your date of birth in My Profile, then return here.')}</p>:
-      record.state==='INELIGIBLE'?<p role="status">{t('AI pameran hanya untuk umur 18 tahun ke atas.','Exhibition AI is for adults aged 18 or older only.')}</p>:
-      active?<p role="status">{t('AI aktif. Penjanaan roadmap akan menghantar data di atas.','AI active. Generating a roadmap will send the data above.')}</p>:
-      !ready?<p role="status">{t('AI tidak aktif. Hubungi pegawai pengesahan untuk semakan umur dan persetujuan bertulis. Pelajar bawah 18 tahun memerlukan pengesahan ibu bapa atau penjaga.',
-      'AI off. Contact the verifier for an age check and written consent. Under 18s need a verified parent or guardian.')}</p>:null}
+    <h2>{t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap')}</h2>
+    <p>{record.exhibition
+      ? t('AI adalah pilihan untuk pelajar berumur 18 tahun ke atas. Gunakan gred Tingkatan 3 rekaan sahaja.',
+          'AI is optional for students aged 18 or older. Use fictional Form 3 grades only.')
+      : t('Penggunaan AI adalah pilihan dan memerlukan persetujuan yang disahkan.',
+          'AI is optional and requires verified consent.')}</p>
+    <details>
+      <summary>{t('Cara AI menggunakan data anda','How AI uses your data')}</summary>
+      <p>{record.exhibition
+        ? t('DeepSeek memproses bidang, mod perancangan, pilihan katalog dan bukti syarat kemasukan di luar negara untuk menyusun cadangan. EduPath tidak menghantar gred, jawapan penilaian individu atau maklumat pengenalan anda.',
+            'DeepSeek ranks options abroad using your field, planning mode, catalogue choices and entry requirement evidence. EduPath does not send your grades, individual assessment answers or identity details.')
+        : t('DeepSeek memproses bidang, mod perancangan, julat gred berkaitan dan pilihan katalog di luar negara untuk menyusun cadangan.',
+            'DeepSeek ranks options abroad using your field, planning mode, relevant grade bands and catalogue choices.')}</p>
+      <p>{t('Penarikan balik persetujuan menghentikan permintaan baharu tetapi tidak memadamkan data yang telah dihantar.',
+            'Withdrawing consent stops future requests but does not erase data already sent.')}</p>
+    </details>
+    <a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan maklumat hubungan','Privacy notice and contact details')}</a>
+    {active?<p role="status">{t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
+      record.state==='BIRTH_REQUIRED'?<p role="status">{t('Simpan tarikh lahir anda di Profil Saya, kemudian kembali untuk mengesahkan kelayakan.','Save your date of birth in My Profile, then return here to check eligibility.')}</p>:
+      record.state==='INELIGIBLE'?<p role="status">{t('Akaun ini tidak memenuhi syarat umur minimum 18 tahun.','This account does not meet the minimum age of 18.')}</p>:
+      !ready?<p role="status">{t('Pengesahan umur dan persetujuan bertulis diperlukan. Pelajar bawah 18 tahun memerlukan pengesahan ibu bapa atau penjaga.',
+      'Age verification and written consent are required. Under 18s need a verified parent or guardian.')}</p>:null}
     {(active||ready)&&<form onSubmit={submit}>
       {ready&&<>
         {declare?<>

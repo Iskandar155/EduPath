@@ -44,6 +44,8 @@
 .ep-roadmap-shell .ep-rm-consent a { color: #ffea89; text-decoration: underline; }
 .ep-roadmap-shell .ep-rm-consent a:hover { color: #fff; }
 .ep-roadmap-shell .ep-rm-consent input { background-color: #fff; color: #052552; }
+.ep-roadmap-shell .ep-rm-consent summary { color: #ffea89; cursor: pointer; font-weight: 600; }
+.ep-roadmap-shell .ep-rm-consent details { margin-block: .75rem; }
 
 /* Buttons */
 .ep-roadmap-shell :is(a,button).ep-rm-btn-primary,

@@ -214,7 +214,7 @@ function RoadmapEntry(){
   )}
    {/* Keep the student's plan, pagination and preference intact across tab changes. */}
    <section hidden={activeTab==='compare'} id="ep-panel-roadmap" role="tabpanel" aria-labelledby="ep-tab-roadmap" className="ep-compare-panel">
-    {!preview&&activeTab==='roadmap'&&<RoadmapConsent token={token} t={t}/>}
+    {activeTab==='roadmap'&&<RoadmapConsent token={token} t={t}/>}
     {preview?(
      <UnifiedRoadmap
       key={selectionKey}
