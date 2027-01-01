@@ -1,26 +1,36 @@
 import {useEffect,useState} from 'react';
-import {api} from './api';
+import {api,retryMessage} from './api';
+import {Link} from 'react-router-dom';
+import {ShieldCheck} from 'lucide-react';
+import AccessibleDialog from './AccessibleDialog';
+import './roadmap-consent.css';
 
 const path='/student/roadmap-consent';
-export default function RoadmapConsent({token,t}){
+export default function RoadmapConsent({token,t,settings=false}){
+  const [open,setOpen]=useState(false);
+  const [failure,setFailure]=useState(null);
   const [record,setRecord]=useState(null);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState(false);
   const [retry,reload]=useState(0);
   useEffect(()=>{
+    // Don't let a background status response overwrite a consent decision.
+    if(busy||open)return;
     let live=true;
-    setRecord(null);
     setError(false);
     api(path,{token}).then(value=>{if(live)setRecord(value);})
       .catch(()=>{if(live)setError(true);});
-    return ()=>{live=false;};
-  },[token,retry]);
+    const refresh=()=>reload(n=>n+1);
+    window.addEventListener('focus',refresh);
+    return ()=>{live=false;window.removeEventListener('focus',refresh);};
+  },[token,retry,open,busy]);
   if(error)return <div className="ep-rm-inline-guide" role="alert">
     {t('Status persetujuan belum disahkan. Semak semula sebelum menjana.','Consent status not confirmed. Check again before generating.')}
     <button className="ep-rm-btn-secondary" onClick={()=>reload(n=>n+1)}>{t('Cuba lagi','Retry')}</button>
   </div>;
   if(!record||record.state==='OFF')return null;
   const active=record.state==='ACTIVE',declare=record.state==='CONFIRM',ready=record.state==='VERIFIED'||declare;
+  if(active&&!settings)return null;
   async function submit(e){
     e.preventDefault();
     if(busy)return;
@@ -30,17 +40,20 @@ export default function RoadmapConsent({token,t}){
       notice:record.notice,currentPassword:e.currentTarget.elements.password.value};
     e.currentTarget.reset();
     setBusy(true);
-    try{setRecord(await api(path,{token,method:'POST',body}));}
-    catch{setError(true);}finally{setBusy(false);}
+    setFailure(null);
+    try{
+      setRecord(await api(path,{token,method:'POST',body}));
+      setOpen(false);
+    }catch(err){setFailure(err);}finally{setBusy(false);}
   }
-  return <section className="ep-rm-panel ep-rm-consent">
-    <h2>{t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap')}</h2>
-    <p>{record.exhibition
+  const title=t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap');
+  const notice=<a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan maklumat hubungan','Privacy notice and contact details')}</a>;
+  const eligibility=<p>{record.exhibition
       ? t('AI adalah pilihan untuk pelajar berumur 18 tahun ke atas. Gunakan gred Tingkatan 3 rekaan sahaja.',
           'AI is optional for students aged 18 or older. Use fictional Form 3 grades only.')
       : t('Penggunaan AI adalah pilihan dan memerlukan persetujuan yang disahkan.',
-          'AI is optional and requires verified consent.')}</p>
-    <details>
+          'AI is optional and requires verified consent.')}</p>;
+  const privacy=<details>
       <summary>{t('Cara AI menggunakan data anda','How AI uses your data')}</summary>
       <p>{record.exhibition
         ? t('DeepSeek memproses bidang, mod perancangan, pilihan katalog dan bukti syarat kemasukan di luar negara untuk menyusun cadangan. EduPath tidak menghantar gred, jawapan penilaian individu atau maklumat pengenalan anda.',
@@ -49,22 +62,47 @@ export default function RoadmapConsent({token,t}){
             'DeepSeek ranks options abroad using your field, planning mode, relevant grade bands and catalogue choices.')}</p>
       <p>{t('Penarikan balik persetujuan menghentikan permintaan baharu tetapi tidak memadamkan data yang telah dihantar.',
             'Withdrawing consent stops future requests but does not erase data already sent.')}</p>
-    </details>
-    <a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan maklumat hubungan','Privacy notice and contact details')}</a>
-    {active?<p role="status">{t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
+    </details>;
+  const status=active?<p role="status">{t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
+      record.state==='UNAVAILABLE'?<p role="status">{t('AI tidak tersedia untuk akaun ini.','AI is unavailable for this account.')}</p>:
       record.state==='BIRTH_REQUIRED'?<p role="status">{t('Simpan tarikh lahir anda di Profil Saya, kemudian kembali untuk mengesahkan kelayakan.','Save your date of birth in My Profile, then return here to check eligibility.')}</p>:
-      record.state==='INELIGIBLE'?<p role="status">{t('Akaun ini tidak memenuhi syarat umur minimum 18 tahun.','This account does not meet the minimum age of 18.')}</p>:
+      record.state==='INELIGIBLE'?<p role="status">{t('Tarikh lahir dalam profil menunjukkan umur di bawah 18 tahun. Semak Profil Saya jika maklumat ini salah.','Your profile date of birth indicates you are under 18. Check My Profile if this is incorrect.')}</p>:
       !ready?<p role="status">{t('Pengesahan umur dan persetujuan bertulis diperlukan. Pelajar bawah 18 tahun memerlukan pengesahan ibu bapa atau penjaga.',
-      'Age verification and written consent are required. Under 18s need a verified parent or guardian.')}</p>:null}
-    {(active||ready)&&<form onSubmit={submit}>
+      'Age verification and written consent are required. Under 18s need a verified parent or guardian.')}</p>:null;
+  const action=active?t('Tarik balik persetujuan','Withdraw consent'):ready?t('Aktifkan AI','Activate AI'):t('Semak kelayakan AI','Check AI eligibility');
+  const trigger=<button type="button" className={settings?'ss-gold':'ep-rm-btn-secondary ai-launch'} aria-haspopup="dialog"
+    onClick={()=>{setFailure(null);setOpen(true);}}>{action}</button>;
+  function close(){if(!busy)setOpen(false);}
+  return <>
+    {settings?<section className="ss-ai">
+      <h2><ShieldCheck/>{t('Privasi dan persetujuan AI','AI privacy and consent')}</h2>
+      {status||<p>{t('AI tidak aktif.','AI is off.')}</p>}
+      {eligibility}{privacy}{notice}
+      <div>{trigger}</div>
+    </section>:trigger}
+    {open&&<AccessibleDialog title={active?action:title} className="ai-consent" onClose={close} closeLabel={t('Tutup','Close')}>
+      {active?<p>{t('Hentikan permintaan AI baharu? Data yang telah dihantar tidak akan dipadamkan.','Stop future AI requests? This will not erase data already sent.')}</p>:<>
+        {eligibility}{status}
+        {['BIRTH_REQUIRED','INELIGIBLE'].includes(record.state)&&<p><Link to="/student/profile">{t('Profil Saya','My Profile')}</Link></p>}
+        {notice}
+      </>}
+      {(active||ready)&&<form onSubmit={submit}>
       {ready&&<>
         {declare?<>
           <p><label><input type="checkbox" required name="adult"/> {t('Saya berumur 18 tahun ke atas.','I confirm I am 18 or older.')}</label></p>
           <p><label><input type="checkbox" required name="overseas"/> {t('Saya telah membaca notis dan bersetuju menghantar bidang, mod dan pilihan katalog kepada DeepSeek di luar negara untuk menyusun cadangan.','I have read the notice and agree to send my field, mode and catalogue options to DeepSeek abroad for ranking.')}</label></p>
-        </>:<p>{record.kind==='GUARDIAN'?t('Persetujuan penjaga disahkan. Anda masih boleh menolak.','Guardian consent verified. You can still decline.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p>}
+        </>:<>{privacy}<p>{record.kind==='GUARDIAN'?t('Persetujuan penjaga disahkan. Anda masih boleh menolak.','Guardian consent verified. You can still decline.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p></>}
+        <p>{t('Tarik balik persetujuan dalam Tetapan untuk menghentikan permintaan baharu.','Withdraw consent in Settings to stop future requests.')}</p>
         <label>{t('Kata laluan semasa','Current password')} <input type="password" autoComplete="current-password" name="password" required/></label>
       </>}
-      <button className="ep-rm-btn-secondary" disabled={busy}>{active?t('Tarik balik persetujuan','Withdraw consent'):t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
-    </form>}
-  </section>;
+      {failure&&<p role="alert">{failure.status===429?retryMessage(t,failure.retryAfter):failure.status===403?
+        t('Semak kata laluan dan notis semasa.','Check your password and the current notice.'):
+        t('Persetujuan tidak dikemas kini. Muat semula dan cuba lagi.','Consent was not updated. Refresh and try again.')}</p>}
+      <footer>
+        <button type="button" disabled={busy} onClick={close}>{t('Batal','Cancel')}</button>
+        <button type="submit" disabled={busy}>{active?action:t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
+      </footer>
+      </form>}
+    </AccessibleDialog>}
+  </>;
 }

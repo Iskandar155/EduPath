@@ -206,6 +206,24 @@ test('authenticated student API cannot self-verify, redeem a peer receipt or ski
   assert.equal((await call(student,accept)).status,409);
 });
 
+test('adult consent uses Malaysia midnight and distinguishes missing birth dates and restricted accounts',t=>{
+  const {env,student}=adults(t);
+  const registry=consentRegistry({...env,EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});
+  const user={...student,studentProfile:{dateOfBirth:new Date('2008-06-15')}};
+  const now=t.mock.method(Date,'now',()=>Date.parse('2026-06-14T15:59:59Z'));
+  assert.equal(registry.status(user).state,'INELIGIBLE');
+  assert.throws(()=>registry.choose(user,null,'declare'));
+  now.mock.mockImplementation(()=>Date.parse('2026-06-14T16:00:00Z'));
+  assert.equal(registry.status(user).state,'CONFIRM');
+  assert.equal(registry.active(user),null);
+  assert.equal(registry.status({...user,studentProfile:null}).state,'BIRTH_REQUIRED');
+  assert.equal(registry.status({...user,status:'INACTIVE'}).state,'UNAVAILABLE');
+  assert.equal(registry.status({...user,role:'ADMIN'}).state,'UNAVAILABLE');
+  registry.choose(user,null,'declare');
+  assert.ok(registry.active(user));
+  assert.equal(registry.active({...user,studentProfile:{dateOfBirth:new Date('2008-06-16')}}),null);
+});
+
 test('exhibition consent is personal, adult-only and never exports grade-derived information',async t=>{
   const {env,student,db,send,sent}=adults(t);
   Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2'});

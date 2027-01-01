@@ -1,0 +1,20 @@
+.ep-roadmap-shell .ai-launch { justify-self: end; }
+.ss-page > .ss-ai { grid-column: 1/-1; }
+.ss-ai p, .ss-ai details { margin-block: .6em; }
+.ss-ai a, .ss-ai summary, .ai-consent a, .ai-consent summary { color:#ffea89; text-decoration:underline; cursor:pointer; }
+.edupath-dialog.ai-consent {
+  background:linear-gradient(155deg,#074f93,#052552 55%,#053568);
+  color:white; border:2px solid #14d6ff; padding:clamp(16px,3vw,24px);
+  font-size:16px; line-height:1.4; overflow-wrap:anywhere;
+}
+.edupath-dialog.ai-consent::backdrop { background:#000f29aa; }
+.ai-consent > header { align-items:center; margin-bottom:12px; }
+.ai-consent header h2 { color:white; font-size:21px; margin:0; }
+.ai-consent button.dialog-close { background:#052552; border:1px solid #97deff; color:white; }
+.edupath-dialog.ai-consent p, .ai-consent label { color:white; font-size:15px; margin:10px 0; }
+.ai-consent input[type=checkbox] { width:18px; height:18px; vertical-align:middle; accent-color:#ffda23; }
+.ai-consent input[type=password] { display:block; width:100%; box-sizing:border-box; margin-top:5px; border:1px solid #14d6ff; border-radius:9px; padding:10px; background:white; color:#052552; font-size:16px; }
+.ai-consent footer { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:16px; }
+.ai-consent footer button { border:1px solid #97deff; border-radius:12px; padding:10px 14px; background:#063d76; color:white; font-weight:700; cursor:pointer; }
+.ai-consent footer button[type=submit] { background:linear-gradient(#ffdf39,#ffc600); color:#001439; border-color:#ffeb5e; }
+.ai-consent button:disabled { opacity:.7; cursor:wait; }

@@ -25,12 +25,15 @@ function birth(user){
   return value instanceof Date && Number.isFinite(value.getTime()) && value.getTime()<Date.now()
     ? value.toISOString().slice(0,10) : null;
 }
+// Profile dates are calendar dates stored at UTC midnight. Compare against
+// the Malaysian calendar day, not the server's UTC time or browser clock.
+const malaysiaDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'});
 function kind(user){
   const day=birth(user);
   if(!day)return null;
   const adult=new Date(day);
   adult.setUTCFullYear(adult.getUTCFullYear()+18);
-  return Date.now()>=adult.getTime()?'PERSONAL':'GUARDIAN';
+  return malaysiaDay.format(Date.now())>=adult.toISOString().slice(0,10)?'PERSONAL':'GUARDIAN';
 }
 function writeOnce(path,row){
   const fd=openSync(path,'wx',0o600);
@@ -57,9 +60,10 @@ function exhibitionConsent(dir,database,version,url){
   ])).digest('hex');
   function status(user){
     const base={exhibition:true};
-    if(user.role!=='STUDENT'||user.status!=='ACTIVE'||kind(user)==='GUARDIAN')
-      return {...base,state:'INELIGIBLE'};
-    if(!kind(user))return {...base,state:'BIRTH_REQUIRED'};
+    if(user.role!=='STUDENT'||user.status!=='ACTIVE')return {...base,state:'UNAVAILABLE'};
+    const ageGroup=kind(user);
+    if(!ageGroup)return {...base,state:'BIRTH_REQUIRED'};
+    if(ageGroup==='GUARDIAN')return {...base,state:'INELIGIBLE'};
     const row=schema.nullable().parse(read(file(user)));
     if(row&&!row.withdrawnAt&&row.notice===version&&row.binding===binding(user))
       return {...base,state:'ACTIVE',id:row.id};

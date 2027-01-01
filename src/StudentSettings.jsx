@@ -6,6 +6,7 @@ import {api,retryMessage} from './api';
 import {useRefresh} from './useReminderRefresh';
 import {refreshReminders} from './reminderEvents';
 import './student-settings.css';
+import RoadmapConsent from './RoadmapConsent';
 
 export function PasswordPanel({token,t,actionIcon}){
  const {rotateToken}=useAuth();
@@ -121,5 +122,6 @@ export default function StudentSettings(){
     </button>)}</div>
   </section>
   <NotificationPreferences token={token} t={t}/>
+  <RoadmapConsent token={token} t={t} settings/>
  </div>;
 }
