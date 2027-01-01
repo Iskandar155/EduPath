@@ -6,7 +6,7 @@ import { productionAccess } from './demoBudget.js';
 import {localRoadmap} from './localRoadmap.js';
 import {consentKind} from './studentConsent.js';
 
-const model = 'deepseek-flash';
+const localModel = 'deepseek-r1:7b';
 const layers = ['packages', 'post', 'degrees'];
 const allowedSubjects = new Set(['MATH','SCI','BI','BM','HIST','CS','DT','ADDMATH','GEO','ISL','PJPK','PSV']);
 const choice = z.strictObject({id:z.number().int().positive(), reason:z.string().min(1).max(18)});
@@ -89,29 +89,55 @@ function validate(content,lists){
   return parsed.data;
 }
 
-export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
+// Constrain decoding to the exact candidate IDs and reason codes supplied by
+// this request. Still validate the whole response independently before use.
+function localFormat(options){
+  const properties={};
+  for(const layer of layers){
+    const rows=options[layer], count=Math.min(3,rows.length);
+    properties[layer]=count ? {type:'array',minItems:count,maxItems:count,items:{
+      anyOf:rows.map(({id,reasons})=>({type:'object',additionalProperties:false,
+        required:['id','reason'],properties:{id:{const:id},reason:{enum:reasons}}}))
+    }} : {const:[]};
+  }
+  return {type:'object',properties,required:layers,additionalProperties:false};
+}
+
+export function createDeepSeek({env=process.env,send=fetch,timeout}={}){
   const production=env.NODE_ENV==='production';
+  const local=env.EDUPATH_LOCAL_OLLAMA==='true';
+  if(local&&(production||env.RAILWAY_ENVIRONMENT_ID||env.DEEPSEEK_STUDENT_ENABLED==='true'||
+     env.DEEPSEEK_DEMO_ENABLED==='true'))throw failure('CONFIG',503);
+  const model=local?localModel:'deepseek-flash';
   const policy=productionAccess(env);
   const exhibition=env.EDUPATH_EXHIBITION==='true';
   const cache=new Map(), pending=new Map();
   const usage={requests:0,input:0,cached:0,output:0};
   async function call(payload,userId,keepGradesLocal){
-    if(!env.DEEPSEEK_API_KEY?.trim() || env.DEEPSEEK_MODEL!==model ||
-       !/^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(env.DEEPSEEK_BASE_URL))throw failure('CONFIG',503);
-    const body=JSON.stringify({model,stream:false,thinking:{type:'disabled'},temperature:0,max_tokens:600,
-      response_format:{type:'json_object'},messages:[{role:'system',content:keepGradesLocal
+    if(!local&&(!env.DEEPSEEK_API_KEY?.trim() || env.DEEPSEEK_MODEL!==model ||
+       !/^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(env.DEEPSEEK_BASE_URL)))throw failure('CONFIG',503);
+    const messages=[{role:'system',content:keepGradesLocal
         ? instructions.replace('Use actual Form 3 grades as preparation context, not SPM results.', 'Grades are private. Do not infer them.')
         : instructions},
-        {role:'user',content:JSON.stringify(payload)}]});
+        {role:'user',content:JSON.stringify(payload)}];
+    // The installed R1 chat template can exhaust the reply in thinking mode.
+    // Use the model's native prefix with a closed, empty thought block. Escape
+    // token delimiters in catalogue JSON; accept only the constrained answer.
+    const body=JSON.stringify(local?{model,stream:false,think:false,raw:true,
+      prompt:'<｜begin▁of▁sentence｜>'+messages[0].content+'<｜User｜>'+
+        messages[1].content.replaceAll('<','\\u003c')+'<｜Assistant｜><think>\n\n</think>\n\n',
+      format:localFormat(payload.options),options:{temperature:0,num_predict:240,num_ctx:8192}}:
+      {model,stream:false,thinking:{type:'disabled'},temperature:0,max_tokens:600,
+        response_format:{type:'json_object'},messages});
     if(Buffer.byteLength(body)>24000)throw failure('SIZE',422);
     policy?.reserve(userId);
-    const signal=AbortSignal.timeout(timeout);
+    const signal=AbortSignal.timeout(timeout??(local?120000:20000));
     let reply,data;
     try{
       usage.requests++;
-      reply=await send(env.DEEPSEEK_BASE_URL.replace(/\/$/,'')+'/chat/completions',{
+      reply=await send(local?'http://127.0.0.1:11434/api/generate':env.DEEPSEEK_BASE_URL.replace(/\/$/,'')+'/chat/completions',{
         method:'POST',redirect:'error',signal,body,
-        headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.DEEPSEEK_API_KEY.trim()}});
+        headers:{'Content-Type':'application/json',...(!local&&{Authorization:'Bearer '+env.DEEPSEEK_API_KEY.trim()})}});
       if(reply.ok)data=await reply.json();
     }catch{throw signal.aborted?failure('TIMEOUT',504):failure('NETWORK',503);}
     if(!reply.ok){
@@ -119,6 +145,13 @@ export function createDeepSeek({env=process.env,send=fetch,timeout=20000}={}){
       if(reply.status===429)throw failure('LIMIT',429);
       if([401,403].includes(reply.status))throw failure('CONFIG',503);
       throw failure('NETWORK',503);
+    }
+    if(local){
+      if(data?.model!==model||data.done!==true||data.done_reason!=='stop'||typeof data.response!=='string')
+        throw failure('INVALID');
+      usage.input+=data.prompt_eval_count||0;
+      usage.output+=data.eval_count||0;
+      return validate(data.response,payload.options);
     }
     usage.input+=data?.usage?.prompt_tokens||0;
     usage.cached+=data?.usage?.prompt_cache_hit_tokens||0;

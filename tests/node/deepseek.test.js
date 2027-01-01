@@ -26,6 +26,53 @@ function reply(value){
 }
 const picks=options=>Object.fromEntries(Object.entries(options).map(([k,rows])=>
   [k,rows.slice(0,3).map(({id})=>({id,reason:'FIELD'}))]));
+const localOptions=body=>JSON.parse(body.prompt.split('<｜User｜>')[1].split('<｜Assistant｜>')[0]).options;
+test('local R1 uses only loopback, preserves owner checks and never returns model thoughts',async()=>{
+  const config={EDUPATH_LOCAL_OLLAMA:'true',DEEPSEEK_SYNTHETIC_USER_IDS:'42'};
+  for(const flag of [{NODE_ENV:'production'},{RAILWAY_ENVIRONMENT_ID:'test'},{DEEPSEEK_STUDENT_ENABLED:'true'}])
+    assert.throws(()=>createDeepSeek({env:{...config,...flag}}),{code:'AI_CONFIG'});
+  let calls=0;
+  const engine=createDeepSeek({env:config,send:async(url,opts)=>{
+    calls++;
+    assert.equal(url,'http://127.0.0.1:11434/api/generate');
+    assert.equal(opts.redirect,'error');
+    assert.equal(opts.headers.Authorization,undefined);
+    const body=JSON.parse(opts.body);
+    assert.equal(body.model,'deepseek-r1:7b');
+    assert.equal(body.think,false);
+    assert.equal(body.format.additionalProperties,false);
+    const options=localOptions(body);
+    return Response.json({model:body.model,done:true,done_reason:'stop',
+      thinking:'private reasoning',response:JSON.stringify(picks(options))});
+  }});
+  assert.equal(await engine.forStudent({$queryRaw:async()=>[{target:'edupath'}]},student),null);
+  const db={$queryRaw:async()=>[{target:'edupath_b43_'+randomUUID().replaceAll('-','')}]};
+  const client=await engine.forStudent(db,student);
+  assert.throws(()=>client.rank({...input(),userId:43}),{code:'AI_CONFIG'});
+  const [s]=await Promise.all([client.rank(input()),client.rank(input())]);
+  assert.equal(s.ranking.modelVersion,'deepseek-r1:7b');
+  assert.doesNotMatch(JSON.stringify(s),/private reasoning|thinking/);
+  assert.equal(calls,1);
+});
+
+test('local R1 rejects foreign IDs, duplicates, extra prose and failures without paid fallback',async()=>{
+  for(const corrupt of [
+    p=>{p.degrees[0].id=999;}, p=>{p.degrees[0]=p.degrees[1];},
+    p=>{p.degrees[0].reason='invented';},p=>{p.thinking='unexpected';},null
+  ]){
+    let calls=0;
+    const engine=createDeepSeek({env:{...env,EDUPATH_LOCAL_OLLAMA:'true'},send:async(url,opts)=>{
+      calls++;
+      assert.equal(opts.headers.Authorization,undefined);
+      if(!corrupt)throw Error();
+      const p=picks(localOptions(JSON.parse(opts.body)));
+      corrupt(p);
+      return Response.json({model:'deepseek-r1:7b',done:true,done_reason:'stop',response:JSON.stringify(p)});
+    }});
+    await assert.rejects(engine.rank(input()),{code:corrupt?'AI_INVALID':'AI_NETWORK'});
+    assert.equal(calls,1);
+  }
+});
 function fake(answer){
   return createDeepSeek({env,send:async(url,opts)=>{
     assert.equal(url,'https://api.deepseek.com/chat/completions');

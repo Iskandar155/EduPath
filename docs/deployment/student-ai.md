@@ -1,5 +1,15 @@
 # Registered Student Roadmap authorization
 
+## Local Ollama development (not Railway)
+
+Use an isolated synthetic catalogue copy, not the development or production schema. Start Ollama with `deepseek-r1:7b` installed and check `http://127.0.0.1:11434/api/tags`. Keep it bound to loopback. In a local terminal with the private **lab** DATABASE_URL and JWT_SECRET configured:
+
+1. Set `EDUPATH_LOCAL_OLLAMA=true`, `COURSE_RECOMMENDATION_PREVIEW_ENABLED=true` and `DEEPSEEK_SYNTHETIC_USER_IDS` to the comma-separated IDs of approved synthetic accounts. Leave production, exhibition, Student and demo modes off. No cloud API key is needed. Restart with `npm run dev`.
+2. Sign in with the existing synthetic Student (UUID@example.invalid; connected schema must match the existing edupath_b43_ or edupath_synthetic_ plus 32 hex digits guard). The existing recorded-minor restriction still applies. Open My Roadmap and generate using a completed assessment or a custom field. Look for `ranking.modelVersion=deepseek-r1:7b` in the generated snapshot. A reference-only view is not an AI result.
+3. The server sends the same candidate lists to the fixed local /api/generate endpoint with constrained JSON. IDs are request-local, not database IDs. Only a validated ID and permitted reason per candidate can select existing records. Evidence status is not upgraded by ranking. The UI receives no raw generation or model thoughts. A failed generation never retries against a paid API. Unset the local flag and restart to return to the previous configuration.
+
+Local check (Ollama 0.40.26, Q4_K_M, loaded model, synthetic Form 3 Math A, isolated catalogue): Assessment Computing 8.001 s, Custom Engineering 7.325 s, Custom Accounting 7.244 s. Cache-only reconstruction took 0.691–0.800 s. All 15 displayed programme ID/name pairs, 44 offering associations and 9 preparation requirement/offer/source links matched the database across these runs. The earlier chat-format trial truncated twice and was rejected; these timings are for the final native generation format. The model often kept input order. These checks establish catalogue consistency, not ranking quality, eligibility or predictive accuracy.
+
 ## Optional live DeepSeek for authorized minors — production HOLD
 
 The current Railway configuration has no recorded provider clearance for this pathway. Keep DEEPSEEK_MINOR_LIVE_ENABLED unset or false. Neither guardian permission nor synthetic tests establish provider approval. In particular, resolve the age, content and hosting questions below in writing before any real use.
