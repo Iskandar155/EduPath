@@ -69,7 +69,8 @@ export default function ManageStudents(){
     !total?<p>{t('Tiada rekod pelajar ditemui.','No student records found.')} <button onClick={()=>update(initial)}>{t('Set semula','Reset filters')}</button></p>:
     <table><thead><tr>{columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
     <tbody>{result.data.map((item,i)=><tr key={item.id}>
-     <td>{start+i+1}.</td><td>{item.name}{item.status==='INACTIVE'&&<small> · {account.INACTIVE}</small>}</td><td>{item.email}</td>
+     <td>{start+i+1}.</td><td>{item.name}{item.status==='INACTIVE'&&<small> · {account.INACTIVE}</small>}</td>
+     <td className="eps-email">{item.email.split(/(?=@)/).map((part,index)=><bdi key={index}>{index>0&&<wbr/>}{part}</bdi>)}</td>
      <td data-label={columns[3]}>{date(item.createdAt)}</td>
      <td data-label={columns[4]}>{item.subjectCount} {t('subjek',item.subjectCount===1?'subject':'subjects')}</td>
      <td data-label={columns[5]}><span className={'eps-'+item.assessment}>{statuses[item.assessment]}</span></td>

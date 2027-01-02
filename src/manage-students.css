@@ -12,12 +12,41 @@
 .epstudents h2{font-size:1.82em;font-weight:850;letter-spacing:-.025em}
 .epstudents svg{width:1.24em;height:1.24em;flex:none}
 .epstudents :is(h1,h2)>svg{color:var(--epdash-gold);width:1.4em;height:1.4em}
-.eps-register{padding:.5em 1em 1em}
-.eps-guardian{padding-block:.5em;overflow-wrap:anywhere}
-.eps-guardian .eps-heading h2 button{background:none;border:none;padding:0;font:inherit;color:inherit}
+.epstudents{--eps-gap:clamp(12px,1vw,20px);--eps-inset:clamp(14px,1.35vw,26px)}
+.epstudents>header,.epstudents>.eps-guardian{margin-bottom:var(--eps-gap)}
+.eps-register{padding:var(--eps-gap) var(--eps-inset) var(--eps-inset)}
+.eps-register>.eps-heading h2{font-size:clamp(21px,1.85vw,32px)}
+.epstudents .eps-guardian{padding:0 var(--eps-inset);overflow-wrap:anywhere}
+.eps-guardian .eps-heading h2{width:100%;font-size:clamp(17px,1.42vw,25px)}
+.eps-guardian .eps-heading h2 button{background:none;border:none;padding:.56em 0;min-height:48px;font:inherit;color:inherit;width:100%;justify-content:flex-start;text-align:left;letter-spacing:inherit}
+.eps-guardian .eps-heading svg:first-child{color:var(--epdash-gold)}
+.eps-guardian .eps-heading svg:last-child{margin-left:auto;color:#8deaff;transition:transform .18s}
+.eps-guardian [aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.eps-pending{color:#021839;background:#ffe400;padding:.18em .55em;min-width:1.6em;text-align:center;font-size:.76em;border-radius:2em}
+#guardian-requests{padding-bottom:.7em;border-top:1px solid #68dfff77}
+.eps-review-tools{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap;padding:.65em 0;color:#a8ebff;font-size:.88em}
+.eps-review-row small{color:#a8ebff}
 .eps-review-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;border-top:1px solid #68dfff;padding:.7em 0;font-size:.84em}
 .eps-review-row>div{flex:1 1 16em;min-width:0}
-.eps-guardian .eps-body{font-size:.8em;overflow-wrap:anywhere}
+.eps-guardian .eps-review-dialog{width:min(94%,40rem);padding:0;font-size:1rem;overflow:hidden}
+.eps-guardian .eps-reject{width:min(94%,30rem)}
+.eps-review-dialog form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:90dvh}
+.epstudents .eps-review-dialog h2,.epstudents .eps-review-dialog footer{margin:0;padding:14px 18px}
+.epstudents .eps-review-dialog h2{font-size:clamp(18px,1.6vw,24px);line-height:1.2;font-style:normal}
+.eps-review-dialog h2 button{min-width:34px;min-height:34px}
+.eps-guardian .eps-body{font-size:1rem;overflow-wrap:anywhere;border-radius:0;overflow-y:auto;line-height:1.4;padding:clamp(14px,2vw,22px)}
+.eps-review-id{border-left:4px solid #007fc9;padding-left:12px;margin-bottom:14px;color:#23466d}
+.eps-review-id strong{font-size:1.1em;color:#001739}
+.eps-review-notice{font-size:.88em}
+.eps-review-dialog fieldset{min-width:0;margin:16px 0 0;padding:10px 14px 14px;background:#ffffff9c;border:1px solid #81bbe3;border-radius:12px}
+.eps-review-dialog legend{padding:0 6px;font-weight:850;color:#003774}
+.eps-review-dialog fieldset p{font-size:.92em;margin-bottom:.8em}
+.eps-review-dialog .eps-body label{grid-template-columns:minmax(0,1fr);font-size:.95em}
+.eps-review-dialog .eps-body>label,.eps-review-dates{margin-top:14px}
+.eps-review-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px}
+.eps-review-dialog .eps-review-dates label+label{margin:0}
+.eps-review-dialog .eps-body label input:not([type=checkbox]){min-height:42px;box-sizing:border-box}
+.eps-review-dialog footer button{min-height:44px}
 .eps-guardian .eps-body a{color:#004695;text-decoration:underline}
 .eps-guardian .eps-body label.eps-review-check{grid-template-columns:1.2em 1fr;align-items:start;font-weight:600}
 .ed-shell .epstudents .eps-guardian .eps-body label input[type=checkbox]{width:1em;height:1em;padding:0;accent-color:#004695}
@@ -37,14 +66,15 @@
 .epstudents .eps-grid{border-radius:.85em;border:2px solid #63dbff;background:#001c44;overflow:hidden}
 .eps-grid p{padding:2em;text-align:center}
 .eps-grid p button{margin:1em auto 0}
-.epstudents .eps-grid table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:.94em}
+.epstudents .eps-grid table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:clamp(14px,1.05vw,19px)}
 .epstudents .eps-grid table :is(td,th){height:auto;max-width:none;background:transparent}
 .epstudents .eps-grid table td{padding-block:.38em}
 .epstudents table :is(th,td){background:none;color:inherit;border:0;padding:.43em .45em;font-size:inherit;font-weight:700;text-align:center;line-height:1.16;white-space:normal}
 .epstudents thead tr{background:#00193f;color:white}
 .epstudents table th+th{border-left:1px solid #0086cc}
-.epstudents th:first-child{width:6%}
-.epstudents th:nth-child(3){width:21%}
+.epstudents th:first-child{width:5%}
+.epstudents th:nth-child(3){width:26%}
+.epstudents table td.eps-email{font-weight:550;line-height:1.35;word-break:normal;overflow-wrap:anywhere;font-size:.96em}
 .epstudents th:nth-child(5){width:12%}
 .epstudents th:last-child{width:16%}
 .epstudents table :is(td,th):is(:nth-child(2),:nth-child(3)){text-align:left}
@@ -105,6 +135,9 @@ body:has(.eps-dialog[open]){overflow:hidden}
  .eps-actions button{width:54px;height:42px}
 }
 @media(max-width:700px){
+ .eps-review-row>div{flex-basis:100%}
+ .eps-review-row button{flex:1;min-height:42px}
+ .epstudents .eps-review-dialog h2,.epstudents .eps-review-dialog footer{padding:10px 12px}
  .epstudents header{padding:16px 8px 110px;text-align:center;margin-bottom:12px}
  .epstudents h1{justify-content:center;font-size:clamp(22px,6.7vw,34px)}
  .epstudents header p{max-width:none;margin:.65em 0 0;font-size:1em}
