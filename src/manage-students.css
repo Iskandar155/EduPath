@@ -13,6 +13,14 @@
 .epstudents svg{width:1.24em;height:1.24em;flex:none}
 .epstudents :is(h1,h2)>svg{color:var(--epdash-gold);width:1.4em;height:1.4em}
 .eps-register{padding:.5em 1em 1em}
+.eps-guardian{padding-block:.5em;overflow-wrap:anywhere}
+.eps-guardian .eps-heading h2 button{background:none;border:none;padding:0;font:inherit;color:inherit}
+.eps-review-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;border-top:1px solid #68dfff;padding:.7em 0;font-size:.84em}
+.eps-review-row>div{flex:1 1 16em;min-width:0}
+.eps-guardian .eps-body{font-size:.8em;overflow-wrap:anywhere}
+.eps-guardian .eps-body a{color:#004695;text-decoration:underline}
+.eps-guardian .eps-body label.eps-review-check{grid-template-columns:1.2em 1fr;align-items:start;font-weight:600}
+.ed-shell .epstudents .eps-guardian .eps-body label input[type=checkbox]{width:1em;height:1em;padding:0;accent-color:#004695}
 .eps-heading,.epstudents footer{justify-content:space-between;flex-wrap:wrap}
 .epstudents :is(button,input,select){font:inherit;font-weight:650;color:inherit;min-width:0;border:2px solid #a8ebff;background:#001739;border-radius:.58em;padding:.5em .78em}
 .epstudents :is(button,select,summary){cursor:pointer}

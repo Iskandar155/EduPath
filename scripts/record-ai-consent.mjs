@@ -1,4 +1,4 @@
-// Trusted school verifier only. No web endpoint can create a verification.
+// Private operator alternative to the authenticated administrator review.
 import {readFileSync} from 'node:fs';
 import {PrismaClient} from '@prisma/client';
 import {z} from 'zod';

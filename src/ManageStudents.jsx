@@ -4,6 +4,7 @@ import {api,retryMessage} from './api';
 import {useAuth} from './auth';
 import {useEducationLanguage} from './useEducationLanguage';
 import {AdminPagination} from './AdminWorkspace';
+import GuardianReviews from './GuardianReviews';
 import './manage-students.css';
 
 const limit=6;
@@ -50,6 +51,7 @@ export default function ManageStudents(){
    <h1><Users/>{t('Urus','Manage')} <em>{t('Pelajar','Students')}</em></h1>
    <p>{t('Lihat dan urus akaun pelajar berdaftar.','View and manage registered student accounts.')}</p>
   </header>
+  <GuardianReviews token={token} t={t} bm={bm}/>
   <section className="eps-register">
    <div className="eps-heading"><h2><ClipboardList/>{t('Rekod Pelajar','Student Records')}</h2>
     {filter('status',t('Status akaun','Account status'),{'':t('Semua akaun','All accounts'),...account})}

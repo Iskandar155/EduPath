@@ -130,7 +130,7 @@ export function localStudents(env){
 }
 
 // Hosted Ollama: the browser can only submit a pending declaration.
-// Only the private verifier can attest to the guardian's identity and authority.
+// Only an independent operator can attest to the guardian's identity and authority.
 export function registrationGuardians(env){
   const ollama=localStudents(env);
   const worker=guardianWorker(env);
@@ -152,7 +152,7 @@ export function registrationGuardians(env){
       if(!dob||!eligible(dob))return null;
       return user=>registry.requestGuardian(user,dob,form);
     },
-    confirm(user,input){
+    confirm(user,input,review){
       const checks=evidenceSchema.extend({
         email:emailSchema,verifiedBirthDate:z.iso.date(),identityChecked:z.literal(true),
         guardianIdentityChecked:z.literal(true),parentalResponsibilityChecked:z.literal(true),
@@ -160,7 +160,7 @@ export function registrationGuardians(env){
       }).parse(input);
       if(checks.email!==user.email||checks.verifiedBirthDate!==birth(user)||!eligible(checks.verifiedBirthDate))
         throw Error('Guardian verification mismatch');
-      registry.confirmGuardian(user,checks);
+      registry.confirmGuardian(user,checks,review);
     }
   };
   return {
@@ -256,7 +256,8 @@ export function consentRegistry(env){
         return this.status(user);
       },
       verify:local.verify,revoke:local.revoke,
-      ...(worker&&{requestGuardian:local.requestGuardian,confirmGuardian:local.confirmGuardian})
+      ...(worker&&{requestGuardian:local.requestGuardian,confirmGuardian:local.confirmGuardian,
+        rejectGuardian:local.rejectGuardian})
     };
   }
   return verifiedConsent(env,dir,database,version,false);
@@ -312,7 +313,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     if(kind(user)==='GUARDIAN'&&!guardianAllowed(user))return {state:'MINOR_UNAVAILABLE'};
     const r=current(user);
     const request=!r&&pending(user);
-    if(request)return {state:'GUARDIAN_PENDING',id:request.id};
+    if(request)return {state:'GUARDIAN_PENDING',id:request.id,submittedAt:request.at};
     if(!r)return kind(user)==='GUARDIAN'?{state:'GUARDIAN_REQUIRED'}:{state:'UNVERIFIED'};
     const opt=read(marker(r.id,'accepted'));
     return {state:opt?.id===r.id&&opt.notice===r.notice&&date.safeParse(opt.at).success?'ACTIVE':'VERIFIED',
@@ -375,11 +376,20 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
         form:workerRegistrationConsent(env).parse(form)});
       renameSync(temp,pendingFile(user));
     };
-    registry.confirmGuardian=(user,checks)=>{
+    function closeReview(user,action,review){
       const request=pending(user);
-      if(!request||status(user).state!=='GUARDIAN_PENDING'||Date.parse(checks.expiresAt)<=Date.now())
-        throw Error('No current guardian request');
-      writeOnce(marker(request.id,'closed'),{at:new Date().toISOString(),action:'verify'});
+      const stale=()=>Object.assign(Error('Guardian request changed'),{status:409});
+      if(!request||status(user).state!=='GUARDIAN_PENDING'||(review&&request.id!==review.requestId))throw stale();
+      try{
+        writeOnce(marker(request.id,'closed'),{at:new Date().toISOString(),action,
+          ...(review&&{review,notice:version,submittedAt:request.at,studentId:user.id})});
+      }catch(error){if(error.code==='EEXIST')throw stale();throw error;}
+      return request;
+    }
+    registry.rejectGuardian=(user,review)=>closeReview(user,'reject',review);
+    registry.confirmGuardian=(user,checks,review)=>{
+      if(Date.parse(checks.expiresAt)<=Date.now())throw Object.assign(Error('Invalid expiry'),{status:422});
+      const request=closeReview(user,'verify',review);
       registry.verify(user,{
         verifiedBirthDate:checks.verifiedBirthDate,identityChecked:checks.identityChecked,
         notice:request.notice,evidence:checks.evidence,verifier:checks.verifier,expiresAt:checks.expiresAt,

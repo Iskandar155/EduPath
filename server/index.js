@@ -32,6 +32,7 @@ import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './cour
 import {consentRegistry,consentKind,registrationGuardians,registrationConsent,localRegistrationConsent,localStudents} from './studentConsent.js';
 import {guardianVersion,guardianPath,ollamaVersion} from './guardianNotice.js';
 import {guardianWorker,workerPolicy} from './guardianNotice.js';
+import {registerGuardianAdmin} from './guardianAdmin.js';
 import {workerRegistrationConsent as workerSchema} from './studentConsent.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
@@ -186,6 +187,8 @@ app.get('/api/student/profile', authenticate, allow('STUDENT'), (req, res) => re
 registerPhotos(app, prisma, {uploadsDir, authenticate, allow, asyncRoute, safeUser});
 const emailFailure = res => res.status(409).json({code:'EMAIL_CHANGE_FAILED', message:'Unable to update the email address.'});
 const reauthenticate = async (req, password) => Boolean(password) && bcrypt.compare(password, req.user.password);
+registerGuardianAdmin(app,{prisma,authenticate,admin:allow('ADMIN'),asyncRoute,limit:limits.password,
+  reauthenticate,passwordInput,env:process.env});
 
 app.put('/api/student/profile', authenticate, allow('STUDENT'), limits.email, asyncRoute(async (req, res) => {
   const data = z.object({ currentPassword: passwordInput.optional(), name: z.string().trim().min(3).max(120), email: emailSchema, phone: z.string().trim().min(7).max(30), icNumber: z.string().max(30).nullable().optional(), dateOfBirth: z.string().refine((v) => !v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v && new Date(v) <= new Date()), 'Enter a valid date of birth in the past.').nullable().optional(), gender: z.string().max(20).nullable().optional(), race: z.string().max(50).nullable().optional(), nationality: z.string().max(50).nullable().optional(), bio: z.string().max(1000).nullable().optional() }).strict().parse(req.body);
