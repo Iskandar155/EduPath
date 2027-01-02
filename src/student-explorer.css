@@ -413,3 +413,49 @@
  .plan-archive .history-row time{display:none}
  .plan-archive .history-row .button{width:100%}
 }
+.academic-results-page .modal.academic-dialog {
+  color-scheme:light;
+  display:flex;
+  flex-direction:column;
+  width:min(570px,100%);
+  max-height:calc(100dvh - 36px);
+  overflow:hidden;
+  color:#102956;
+  background:#eff7ff;
+  border:1px solid #40d8fa;
+  border-radius:16px;
+}
+.academic-dialog .modal-head {
+  background:linear-gradient(115deg,#071f50,#075282);
+  flex:none;
+}
+.academic-dialog .modal-head :is(h2,.icon-button) {color:white;background:transparent}
+.academic-dialog .academic-modal-body {display:flex;flex-direction:column;overflow:auto;gap:8px;overscroll-behavior:contain}
+.academic-dialog .academic-modal-body :is(p,strong,span) {color:#102956;overflow-wrap:anywhere}
+.academic-dialog .academic-grade-entry {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 94px;
+  align-items:center;
+  gap:10px;
+  padding:7px 10px;
+  background:white;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:600;
+}
+.academic-dialog .academic-grade-entry :is(select,input) {
+  width:100%;min-width:0;min-height:44px;padding:6px 8px;
+  border:1px solid #7c9abb;border-radius:7px;
+  background:#fff;color:#102956;font-size:16px;
+}
+.academic-dialog .academic-grade-entry input::placeholder {color:#486188;opacity:1}
+.academic-results-page :is(.academic-dialog,.academic-results-table) select option {background:white;color:#102956}
+.academic-results-page .academic-results-table select {color-scheme:light}
+.academic-dialog .modal-actions {flex:none;justify-content:space-between;flex-wrap:wrap}
+.academic-dialog .modal-actions .button.outline {background:white;color:#102956;border:1px solid #6781a6}
+.academic-dialog .modal-actions .button.primary {background:#ffda46;color:#09204c}
+.academic-dialog .form-error {margin:0;padding:10px 16px;color:#94172a;background:#fff1f1}
+@media(max-width:480px){
+  .academic-dialog .academic-modal-body,.academic-dialog .modal-actions {padding:12px}
+  .academic-dialog .modal-actions .button {padding-inline:12px;min-width:0}
+}

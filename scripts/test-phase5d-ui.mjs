@@ -112,7 +112,7 @@ try {
   const emptyToken = issueSession(emptyUser, tokenSecret);
   const token = issueSession(user, tokenSecret);
   const subjects = [];
-  const referenceSubjects=['Bahasa Melayu','Bahasa Inggeris','Matematik','Sains','Sejarah','Geografi','Synthetic Subject 07'];
+  const referenceSubjects=['Bahasa Melayu','Bahasa Inggeris','Matematik','Sains','Sejarah','Geografi','Synthetic Subject 07','Synthetic Subject 08'];
   for (let i = 1; i <= referenceSubjects.length; i++) {
     const subject = await db.subject.create({ data: { code: `P5D_${String(i).padStart(2, '0')}`, name: referenceSubjects[i-1], category: 'Common' } });
     subjects.push(subject); createdSubjectIds.push(subject.id);
@@ -127,7 +127,7 @@ try {
   const currentCheck=await fetch(`http://127.0.0.1:${apiPort}/api/student/academic-results`,{headers:{authorization:`Bearer ${token}`}});
   check('isolated academic-results endpoint returns successfully',currentCheck.ok);
   const referenceGrades=['A','A-','B+','A','A-','B+'];
-  for (let i = 0; i < referenceSubjects.length-1; i++) {
+  for (let i = 0; i < referenceGrades.length; i++) {
     const result = await fetch(`http://127.0.0.1:${apiPort}/api/student/academic-results`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ subjectId: subjects[i].id, grade: referenceGrades[i] }) });
     if (!result.ok) throw new Error(`Could not prepare isolated academic fixture (${result.status}).`);
   }
@@ -286,17 +286,24 @@ try {
   await waitFor(async()=>evaluate("Boolean(document.querySelector('.gradebook'))"),'current results before adding');
   await evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Add Subject')||b.textContent.includes('Tambah Subjek'))?.click()");
   await waitFor(async()=>evaluate("Boolean(document.querySelector('.academic-modal-body select'))"),'add subject dialog');
-  await evaluate(`(()=>{const sels=document.querySelectorAll('.academic-modal-body select');const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(sels[0],'id:${subjects[6].id}');sels[0].dispatchEvent(new Event('change',{bubbles:true}));set.call(sels[1],'D');sels[1].dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('.modal-actions button[type=submit]')?.click()})()`);
+  for (const [index,grade] of [[6,'D'],[7,'A']]) {
+    await evaluate(`(()=>{const select=document.getElementsByName('grade:${subjects[index].code}')[0];select.value='${grade}';select.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  }
+  await evaluate("document.querySelector('.modal-actions button[type=submit]').click()");
   await waitFor(async()=>await db.academicResultSnapshot.count({where:{userId}})===beforeAdd+1,'add subject snapshot');
-  await waitFor(async()=>evaluate("document.querySelectorAll('.result-row').length===7&&document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===2"),'added subject UI and analysis refresh');
-  check('adding a subject updates current results, improvement areas, and history',await db.academicResult.count({where:{userId}})===7&&await evaluate("document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===2"));
+  await waitFor(async()=>evaluate("document.querySelectorAll('.result-row').length===8&&document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===2"),'added subject UI and analysis refresh');
+  check('adding two subjects together updates current results, improvement areas, and history',await db.academicResult.count({where:{userId}})===8&&await evaluate("document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===2"));
+  const batch=await db.academicResultSnapshot.findFirst({where:{userId},orderBy:{id:'desc'}});
+  check('one history snapshot covers the full batch and earlier grades',await db.academicResultSnapshot.count({where:{userId}})===beforeAdd+1
+    &&batch.items.length===8&&batch.items.some(i=>i.subjectId===subjects[6].id&&i.grade==='D')
+    &&batch.items.some(i=>i.subjectId===subjects[7].id&&i.grade==='A'));
   const beforeDelete=await db.academicResultSnapshot.count({where:{userId}});
   await evaluate("document.querySelector('.academic-delete[aria-label*=\"Synthetic Subject 07\"]')?.click()");
   await waitFor(async()=>evaluate("Boolean(document.querySelector('.modal-actions'))"),'delete confirmation dialog');
   await evaluate("document.querySelector('.modal-actions button:last-child').click()");
   await waitFor(async()=>await db.academicResultSnapshot.count({where:{userId}})===beforeDelete+1,'delete subject snapshot');
-  await waitFor(async()=>evaluate("document.querySelectorAll('.result-row').length===6&&document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===1"),'deleted subject UI and analysis refresh');
-  check('confirmed subject deletion clears its resolved improvement area and creates history',await db.academicResult.count({where:{userId}})===6&&await evaluate("document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===1"));
+  await waitFor(async()=>evaluate("document.querySelectorAll('.result-row').length===7&&document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===1"),'deleted subject UI and analysis refresh');
+  check('confirmed subject deletion clears its resolved improvement area and creates history',await db.academicResult.count({where:{userId}})===7&&await evaluate("document.querySelectorAll('.academic-improvement-card .academic-analysis-list li strong').length===1"));
 
   await evaluate("document.getElementById('academic-history-tab').click()");
   await waitFor(async()=>evaluate("document.querySelectorAll('.academic-snapshot').length>0"),'post-mutation history refresh');

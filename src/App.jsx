@@ -139,8 +139,7 @@ function AcademicPage() {
   const [warning, setWarning] = useState(null); const [flash, show] = useFlash();
   const [loading, setLoading] = useState(true); const [loadError, setLoadError] = useState('');
   const [busy, setBusy] = useState(false); const [adding, setAdding] = useState(false);
-  const [selection, setSelection] = useState(''); const [customName, setCustomName] = useState('');
-  const [newGrade, setNewGrade] = useState(''); const [modalError, setModalError] = useState('');
+  const [modalError, setModalError] = useState('');
   const [removing, setRemoving] = useState(null);
   const [editingSubjectId,setEditingSubjectId]=useState(null);
   const [snapshots,setSnapshots]=useState([]),[historyCursor,setHistoryCursor]=useState(null),[historyError,setHistoryError]=useState(''),[historyLoading,setHistoryLoading]=useState(false),[historyLoaded,setHistoryLoaded]=useState(false);
@@ -200,18 +199,30 @@ function AcademicPage() {
     } catch (error) { show(error.message, 'error'); }
     finally { setBusy(false); }
   }
-  function openAdd() { setSelection(''); setCustomName(''); setNewGrade(''); setModalError(''); setAdding(true); }
+  function openAdd() { setModalError(''); setAdding(true); }
   async function add(event) {
-    event.preventDefault(); if (busy) return;
-    const name = selection === 'custom' ? customName : selection.startsWith('name:') ? selection.slice(5) : null;
-    if (!selection || !grades.includes(newGrade) || (name !== null && !name.trim())) return setModalError('Choose a subject (or enter its name) and select a grade.');
-    if (name && subjects.some((s) => subjectNameKey(s.name) === subjectNameKey(name))) return setModalError('This subject is already in your results. Edit its grade instead.');
+    event.preventDefault();
+    if (busy) return;
+    const form = new FormData(event.currentTarget);
+    const results = available.flatMap(subject => {
+      const grade = form.get('grade:' + subject.code);
+      if (!grade) return [];
+      return [{...(subject.id ? {subjectId:subject.id} : {name:subject.name}), grade}];
+    });
+    const name = form.get('customName').trim();
+    const grade = form.get('customGrade');
+    if (grade && !name) return setModalError(t('Masukkan nama subjek sendiri.', 'Enter the custom subject name.'));
+    if (grade) results.push({name,grade});
+    if (!results.length) return setModalError(t('Pilih sekurang-kurangnya satu gred.', 'Select at least one grade.'));
     setBusy(true); setModalError('');
     try {
-      const data = await api('/student/academic-results', { token, method: 'POST', body: { ...(name !== null ? { name } : { subjectId: Number(selection.slice(3)) }), grade: newGrade } });
-      accept(data); invalidateHistory(); setAdding(false); show(data.message);
-    } catch (error) { setModalError(error.message); }
-    finally { setBusy(false); }
+      const data = await api('/student/academic-results', {token,method:'POST',body:{results}});
+      accept(data); invalidateHistory(); setAdding(false);
+      show(t('Keputusan berjaya disimpan.', 'Academic results saved successfully.'));
+    } catch (error) {
+      setModalError(error.status===409 ? t('Subjek berulang atau sudah disimpan. Semak pilihan anda.', 'Duplicate or previously saved subject. Check your selection.')
+        : error.status===422 ? t('Semak nama dan gred subjek. Maksimum 100 subjek.', 'Check subject names and grades. Maximum 100 subjects.') : error.message);
+    } finally { setBusy(false); }
   }
   async function remove() {
     if (busy || !removing) return;
@@ -250,7 +261,7 @@ function AcademicPage() {
             <small>{t('Kemas kini terakhir','Last updated')}: {updated?new Intl.DateTimeFormat(language==='bm'?'ms-MY':'en-MY',{dateStyle:'medium'}).format(new Date(updated)):t('Belum disimpan','No saved results')}</small>
           </div>
         </header>
-        {!subjects.length ? <EmptyState title={t('Tiada subjek lagi','No subjects added yet')} text={t('Pilih subjek atau masukkan nama sendiri dan pilih gred.','Choose a common subject or enter a custom subject, then select a grade.')} action={<Button className="academic-add-subject" onClick={openAdd}><Plus />{t("Tambah Subjek","Add Subject")}</Button>} /> : <div className="results-table academic-results-table">
+        {!subjects.length ? <EmptyState title={t('Tiada subjek lagi','No subjects added yet')} text={t('Pilih subjek dan masukkan gred bersama-sama.','Choose subjects and enter their grades together.')} action={<Button className="academic-add-subject" onClick={openAdd}><Plus />{t("Tambah Subjek","Add Subjects")}</Button>} /> : <div className="results-table academic-results-table">
           <div className="result-head"><span>No.</span><span>{t("Nama subjek","Subject")}</span><span>{t("Gred","Grade")}</span><span>{t("Tindakan","Actions")}</span></div>
           {subjects.map((subject, index) => <div className="result-row" key={subject.id}>
             <span className="result-number">{index + 1}</span><strong>{subject.name}{subject.category === 'Student custom' && <small className="custom-subject-label">{t('Subjek sendiri','Custom subject')}</small>}</strong>
@@ -263,7 +274,7 @@ function AcademicPage() {
             </div>
           </div>)}
         </div>}
-        <div className="academic-results-footer"><Button className="academic-add-subject" onClick={openAdd} disabled={busy||dirty||loading||!!loadError}><Plus/>{t('Tambah Subjek','Add Subject')}</Button><strong>{t('Jumlah Subjek','Total Subjects')}: {subjects.length}</strong></div>
+        <div className="academic-results-footer"><Button className="academic-add-subject" onClick={openAdd} disabled={busy||dirty||loading||!!loadError}><Plus/>{t('Tambah Subjek','Add Subjects')}</Button><strong>{t('Jumlah Subjek','Total Subjects')}: {subjects.length}</strong></div>
         <div className="grade-note"><CircleHelp /><span><strong>{t('Gred yang disokong:','Supported grades:')}</strong> {grades.join(' · ')}. {t('Masukkan gred yang tertera dalam keputusan sekolah anda.','Enter the grade shown on your school results.')}</span></div>
         <div className="form-actions"><Button variant="outline" disabled={busy || !dirty} onClick={() => {setSubjects(savedSubjects);setEditingSubjectId(null);}}><RefreshCcw />{t("Tetap semula","Reset")}</Button><Button onClick={save} disabled={busy || !dirty}><Save />{busy ? t('Menyimpan…','Saving…') : t('Simpan Perubahan','Save Changes')}</Button></div>
       </section>
@@ -294,21 +305,33 @@ function AcademicPage() {
         </article></div>
       </>}
     </section>}
-    {adding && <ModalFrame label={t('Tambah Subjek','Add Subject')} onClose={() => { if (!busy) setAdding(false); }}>
-      <form className="modal" onSubmit={add}>
-        <div className="modal-head"><h2>{t('Tambah Subjek','Add Subject')}</h2><button type="button" className="icon-button" aria-label="Close" disabled={busy} onClick={() => setAdding(false)}><X /></button></div>
+    {adding && <ModalFrame label={t('Tambah Subjek','Add Subjects')} onClose={() => { if (!busy) setAdding(false); }}>
+      <form className="modal academic-dialog" onSubmit={add} onChange={()=>setModalError('')}>
+        <div className="modal-head"><h2>{t('Tambah Subjek','Add Subjects')}</h2><button type="button" className="icon-button" aria-label={t('Tutup','Close')} disabled={busy} onClick={() => setAdding(false)}><X /></button></div>
         <div className="modal-body academic-modal-body">
-          {modalError && <div className="form-error" role="alert">{modalError}</div>}
-          <label className="input-label">{t('Subjek','Subject')}<select value={selection} onChange={(e) => { setSelection(e.target.value); setModalError(''); }} required disabled={busy}><option value="">{t('Pilih subjek','Choose a subject')}</option>{available.map((s) => <option key={s.code} value={s.id ? 'id:' + s.id : 'name:' + s.name}>{s.name}</option>)}<option value="custom">{t('Lain-lain — masukkan subjek sendiri','Other — enter a custom subject')}</option></select></label>
-          {selection === 'custom' && <label className="input-label">{t('Nama Subjek Sendiri','Custom Subject Name')}<input value={customName} onChange={(e) => setCustomName(e.target.value)} maxLength={100} required disabled={busy} placeholder="e.g. Japanese Language" /></label>}
-          <label className="input-label">{t('Gred','Grade')}<select value={newGrade} onChange={(e) => setNewGrade(e.target.value)} required disabled={busy}><option value="">{t('Pilih gred','Select grade')}</option>{grades.map((g) => <option key={g}>{g}</option>)}</select></label>
-          <p>{t('Hanya subjek yang ditambah akan dipaparkan. Subjek sendiri menyumbang kepada indeks gred keseluruhan tetapi tidak dianggap setara dengan Matematik atau Sains.','Only subjects you add will appear in your results. Custom subjects contribute to the overall grade index but are not assumed equivalent to Mathematics or Science.')}</p>
+          <p>{t('Pilih gred untuk subjek baharu sahaja. Gred kosong diabaikan. Keputusan sedia ada dikekalkan.',
+            'Select grades for new subjects. Blank grades are skipped. Saved results stay unchanged.')}</p>
+          {available.map(subject=><label className="academic-grade-entry" key={subject.code}>
+            <span>{subject.name}</span>
+            <select name={'grade:'+subject.code} aria-label={subject.name+t(' gred',' grade')} disabled={busy}>
+              <option value="">{t('Gred','Grade')}</option>
+              {grades.map(g=><option key={g}>{g}</option>)}
+            </select>
+          </label>)}
+          <div className="academic-grade-entry">
+            <input name="customName" aria-label={t('Nama subjek sendiri','Custom subject name')} maxLength={100} placeholder={t('Subjek lain','Other subject')} disabled={busy}/>
+            <select name="customGrade" aria-label={t('Gred subjek sendiri','Custom subject grade')} disabled={busy}>
+              <option value="">{t('Gred','Grade')}</option>
+              {grades.map(g=><option key={g}>{g}</option>)}
+            </select>
+          </div>
         </div>
-        <div className="modal-actions"><Button variant="outline" disabled={busy} onClick={() => setAdding(false)}>{t('Batal','Cancel')}</Button><Button type="submit" disabled={busy}>{busy ? t('Menambah…','Adding…') : t('Tambah Subjek','Add Subject')}</Button></div>
+        {modalError && <div className="form-error" role="alert">{modalError}</div>}
+        <div className="modal-actions"><Button variant="outline" disabled={busy} onClick={() => setAdding(false)}>{t('Batal','Cancel')}</Button><Button type="submit" disabled={busy}>{busy ? t('Menyimpan…','Saving…') : t('Simpan','Save Subjects')}</Button></div>
       </form>
     </ModalFrame>}
     {removing && <ModalFrame label={t('Buang Subjek','Remove Subject')} onClose={() => { if (!busy) setRemoving(null); }}>
-      <div className="modal"><div className="modal-head"><h2>{t('Buang Subjek?','Remove Subject?')}</h2></div><div className="modal-body academic-modal-body">
+      <div className="modal academic-dialog"><div className="modal-head"><h2>{t('Buang Subjek?','Remove Subject?')}</h2></div><div className="modal-body academic-modal-body">
         {modalError && <div className="form-error" role="alert">{modalError}</div>}
         <p>{t('Buang ','Remove ')}<strong>{removing.name}</strong>{t(' bersama grednya daripada keputusan akademik anda?',' and its grade from your academic results?')}</p><p>{t('Hanya keputusan anda ini akan dibuang. Katalog subjek, pelajar lain dan sejarah cadangan anda tidak dipadamkan.','This removes only your result. The global subject catalogue, other students and your recommendation history will not be deleted.')}</p>
       </div><div className="modal-actions"><Button variant="outline" disabled={busy} onClick={() => setRemoving(null)}>{t('Batal','Cancel')}</Button><Button disabled={busy} onClick={remove}>{busy ? t('Membuang…','Removing…') : t('Buang Subjek','Remove Subject')}</Button></div></div>

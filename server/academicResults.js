@@ -24,7 +24,11 @@ const customCategory = 'Student custom';
 const gradeSchema = z.enum(GRADES);
 const subjectName = z.string().transform(cleanSubjectName).pipe(z.string().min(1).max(100).refine((v) => !/[\p{Cc}\p{Cf}]/u.test(v), 'Use a printable subject name.'));
 const fail = (status, message) => Object.assign(new Error(message), { status });
-const subjectMatch = (name) => COMMON_SUBJECTS.find((s) => [s.name, ...s.aliases, s.code].some((n) => subjectNameKey(n) === subjectNameKey(name)));
+const aliases = new Map(COMMON_SUBJECTS.flatMap(subject =>
+  [subject.name, ...subject.aliases, subject.code].map(name => [subjectNameKey(name), subject])));
+const subjectMatch = name => aliases.get(subjectNameKey(name));
+const subjectKey = subject => (subject.code && subjectMatch(subject.code)?.code)
+  || subjectMatch(subject.name)?.code || subjectNameKey(subject.name);
 async function serializableMutation(prisma, operation, retries = 3) {
   for (let attempt = 0; ; attempt++) {
     try { return await prisma.$transaction(operation, { isolationLevel: 'Serializable' }); }
@@ -52,8 +56,13 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
       prisma.academicResult.findMany({ where: { userId }, include: { subject: true }, orderBy: { subject: { name: 'asc' } } }),
       latestRecommendation(prisma,{where:{userId}})
     ]);
-    const catalog = [...catalogue];
-    for (const item of COMMON_SUBJECTS) if (!catalog.some((s) => s.code === item.code || subjectNameKey(s.name) === subjectNameKey(item.name))) catalog.push({ code: item.code, name: item.name });
+    // Prefer stored subjects over built-in labels, including BM/EN aliases.
+    const options = new Map();
+    for (const subject of [...catalogue,...COMMON_SUBJECTS.map(({code,name})=>({code,name}))]) {
+      const key=subjectKey(subject);
+      if (!options.has(key)) options.set(key,subject);
+    }
+    const catalog = [...options.values()];
     catalog.sort((a, b) => a.name.localeCompare(b.name));
     return {
       subjects: rows.map((r) => ({ ...r.subject, resultId: r.id, grade: r.grade, updatedAt: r.updatedAt })),
@@ -81,28 +90,42 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
     res.json({snapshot:{...s,items:validateSnapshotItems(s.items)}});
   }));
   app.post('/api/student/academic-results', ...guards, asyncRoute(async (req, res) => {
-    const data = z.object({ subjectId: idSchema.optional(), name: subjectName.optional(), grade: gradeSchema }).strict()
-      .refine((d) => Boolean(d.subjectId) !== Boolean(d.name), 'Select a subject OR enter a custom subject name.').parse(req.body);
+    const item = z.object({ subjectId: idSchema.optional(), name: subjectName.optional(), grade: gradeSchema }).strict()
+      .refine((d) => Boolean(d.subjectId) !== Boolean(d.name), 'Select a subject OR enter a custom subject name.');
+    // Keep single-subject clients compatible; neither form can update existing grades.
+    const data = z.union([item, z.strictObject({results:z.array(item).min(1).max(100)})]).parse(req.body);
+    const additions = data.results ?? [data];
     // Retry reference-creation races. The transaction rolls back the new reference
     // too if enrolling fails; an existing reference is never renamed or deleted.
     for (let attempt = 0; ; attempt++) {
       try {
         await prisma.$transaction(async (tx) => {
-          let subject;
-          if (data.subjectId) subject = await tx.subject.findUnique({ where: { id: data.subjectId } });
-          else {
-            const common = subjectMatch(data.name);
-            const all = await tx.subject.findMany();
-            subject = all.find((s) => (common && s.code === common.code) || subjectNameKey(s.name) === subjectNameKey(data.name));
-            if (!subject) {
-              const name = common?.name || data.name;
+          const owned = await tx.academicResult.findMany({where:{userId:req.user.id},include:{subject:true}});
+          if (owned.length + additions.length > 100) throw fail(422, 'Academic results support up to 100 subjects.');
+          const seen = new Set(owned.map(row => subjectKey(row.subject)));
+          const ids = additions.map(d => d.subjectId).filter(Boolean);
+          const catalogue = await tx.subject.findMany({
+            where: additions.some(d => d.name) ? undefined : {id:{in:ids}}
+          });
+          const byId = new Map(catalogue.map(s => [s.id, s]));
+          const byName = new Map(catalogue.map(s => [subjectKey(s), s]));
+          const entries = [];
+          for (const entry of additions) {
+            let subject = entry.subjectId ? byId.get(entry.subjectId) : byName.get(subjectKey(entry));
+            if (!subject && entry.name) {
+              const common = subjectMatch(entry.name);
+              const name = common?.name || entry.name;
               const code = common?.code || 'CUST_' + createHash('sha256').update(subjectNameKey(name)).digest('hex').slice(0, 24);
-              subject = await tx.subject.upsert({ where: { code }, update: {}, create: { code, name, category: common ? 'Common' : customCategory } });
+              subject = await tx.subject.upsert({where:{code},update:{},create:{code,name,category:common?'Common':customCategory}});
+              byName.set(subjectKey(subject),subject);
             }
+            if (!subject) throw fail(422, 'That subject is unavailable. Refresh the subject list and try again.');
+            const key = subjectKey(subject);
+            if (seen.has(key)) throw fail(409, 'This subject is already in your results. Edit its grade instead.');
+            seen.add(key);
+            entries.push({userId:req.user.id,subjectId:subject.id,grade:entry.grade});
           }
-          if (!subject) throw fail(422, 'That subject is unavailable. Refresh the subject list and try again.');
-          if (await tx.academicResult.findUnique({ where: { userId_subjectId: { userId: req.user.id, subjectId: subject.id } } })) throw fail(409, 'This subject is already in your results. Edit its grade instead.');
-          await tx.academicResult.create({ data: { userId: req.user.id, subjectId: subject.id, grade: data.grade } });
+          await tx.academicResult.createMany({data:entries});
           const rows=await tx.academicResult.findMany({where:{userId:req.user.id},include:{subject:true}});
           await createAcademicSnapshotIfChanged(tx,req.user.id,canonicalAcademicItems(rows));
         },{isolationLevel:'Serializable'});
@@ -114,7 +137,7 @@ export function registerAcademicRoutes(app, prisma, authenticate, allow, asyncRo
       }
     }
     await activity?.(req.user.id);
-    res.status(201).json({ ...await view(req.user.id), message: 'Subject and grade added successfully.' });
+    res.status(201).json({ ...await view(req.user.id), message: data.results ? 'Academic results saved successfully.' : 'Subject and grade added successfully.' });
   }));
   app.put('/api/student/academic-results', ...guards, asyncRoute(async (req, res) => {
     const data = z.object({ results: z.array(z.object({ subjectId: idSchema, grade: gradeSchema }).strict()).min(1).max(100) }).strict().parse(req.body);
