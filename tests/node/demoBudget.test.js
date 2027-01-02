@@ -474,17 +474,44 @@ for(const age of [16,15])test(`verified ${age} guardian and student assent permi
   const checks=age=>({email:student.email,verifiedBirthDate:child(age).studentProfile.dateOfBirth.toISOString().slice(0,10),
     identityChecked:true,guardianIdentityChecked:true,parentalResponsibilityChecked:true,
     verifier:proof.verifier,evidence:proof.evidence,expiresAt:proof.expiresAt});
-  assert.throws(()=>invites.issue(checks(age-1)));
   assert.equal(registry.status(child(age-1)).state,'MINOR_UNAVAILABLE');
   const user=child(age),day=checks(age).verifiedBirthDate;
   assert.equal(registry.status(user).state,'GUARDIAN_REQUIRED');
   const policy=workerPolicy(env);
   assert.ok(policy.text.includes(age+'–17'));
-  const input={notice:policy.version,code:invites.issue(checks(age)),reviewedTogether:true,authorizeWorkerRanking:true};
+  const input={notice:policy.version,reviewedTogether:true,authorizeWorkerRanking:true};
+  const witness={...checks(age),notice:policy.version,guardianConfirmedInPerson:true};
+  assert.equal(invites.claim(student.email,checks(age-1).verifiedBirthDate,input),null);
+  assert.throws(()=>invites.confirm(user,witness));
   if(age===15)assert.throws(()=>invites.claim(student.email,day,{...input,notice:workerGuardianVersion}));
-  assert.equal(invites.claim('other@example.org',day,input),null);
+  assert.throws(()=>invites.claim(student.email,day,{...input,guardianIdentityChecked:true}));
+  if(age===15){
+    const now=Date.now(),clock=t.mock.method(Date,'now',()=>now);
+    const expiring={...user,id:303};
+    invites.claim(student.email,day,input)(expiring);
+    clock.mock.mockImplementation(()=>now+86400000);
+    assert.equal(registry.status(expiring).state,'GUARDIAN_REQUIRED');
+    assert.throws(()=>invites.confirm(expiring,witness));
+    clock.mock.restore();
+    invites.claim(student.email,day,input)(user);
+    registry.choose(user,registry.status(user).id,'withdraw');
+    assert.equal(registry.status(user).state,'GUARDIAN_REQUIRED');
+    assert.throws(()=>invites.confirm(user,witness));
+  }
   invites.claim(student.email,day,input)(user);
-  assert.equal(invites.claim(student.email,day,input),null);
+  assert.equal(consentRegistry(env).status(user).state,'GUARDIAN_PENDING');
+  assert.equal(await engine.forStudent(db,user),null);
+  assert.throws(()=>invites.claim(student.email,day,input)(user));
+  assert.throws(()=>invites.confirm(user,{...witness,email:'different@example.invalid'}));
+  assert.throws(()=>invites.confirm(user,{...witness,guardianConfirmedInPerson:false}));
+  assert.throws(()=>invites.confirm({...user,id:202},witness));
+  assert.throws(()=>invites.confirm({...user,sessionVersion:3},witness));
+  invites.confirm(user,witness);
+  assert.throws(()=>invites.confirm(user,witness));
+  const receipt=JSON.parse(readFileSync(join(env.DEEPSEEK_CONSENT_DIR,'worker-guardian-101.json'),'utf8'));
+  assert.equal(receipt.digitalConsent.status,'GRANTED');
+  assert.equal(receipt.digitalConsent.notice,policy.version);
+  assert.ok(Date.parse(receipt.digitalConsent.at)<=Date.parse(receipt.verifiedAt));
   const {id,state}=registry.status(user);
   assert.equal(state,'VERIFIED');
   assert.equal(await engine.forStudent(db,user),null);
@@ -492,6 +519,7 @@ for(const age of [16,15])test(`verified ${age} guardian and student assent permi
   assert.equal(consentRegistry(env).active(user),id);
   const expanded=consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'15'});
   assert.equal(expanded.active(user),id);
+  assert.throws(()=>invites.claim(student.email,day,input)(user));
   assert.equal(expanded.active({...user,sessionVersion:user.sessionVersion+1}),null);
   assert.equal(consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'16'}).active(user),age===15?null:id);
   const client=await engine.forStudent(db,user);

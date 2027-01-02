@@ -114,7 +114,7 @@ export const registrationConsent=z.strictObject({
 });
 export const localRegistrationConsent=registrationConsent.omit({authorizeOverseasRanking:true})
   .extend({notice:z.literal(ollamaVersion),authorizeLocalRanking:z.literal(true)});
-export const workerRegistrationConsent=env=>registrationConsent.omit({authorizeOverseasRanking:true})
+export const workerRegistrationConsent=env=>registrationConsent.omit({authorizeOverseasRanking:true,code:true})
   .extend({notice:z.literal(workerPolicy(env).version),authorizeWorkerRanking:z.literal(true)});
 
 export function localStudents(env){
@@ -129,12 +129,12 @@ export function localStudents(env){
   return true;
 }
 
-// Only the trusted operator can issue a code, after checking both people in
-// person. The code binds the verified details without storing them in a file.
+// Hosted Ollama: the browser can only submit a pending declaration.
+// Only the private verifier can attest to the guardian's identity and authority.
 export function registrationGuardians(env){
   const ollama=localStudents(env);
   const worker=guardianWorker(env);
-  const version=worker?workerPolicy(env).version:ollama?ollamaVersion:childVersion;
+  const version=ollama?ollamaVersion:childVersion;
   if(!worker&&!ollama&&(env.DEEPSEEK_STUDENT_ENABLED!=='true'||env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true'||
      env.DEEPSEEK_DEMO_ENABLED!=='false'||env.EDUPATH_EXHIBITION==='true'))return null;
   const registry=consentRegistry(env);
@@ -146,6 +146,23 @@ export function registrationGuardians(env){
     return kind(user)==='GUARDIAN'&&(ollama||reached(dob,Number(env.EDUPATH_MINOR_MIN_AGE)));
   };
   const evidenceSchema=z.strictObject({verifier:reference,evidence:reference,expiresAt:date});
+  if(worker)return {
+    claim(_email,dob,input){
+      const form=workerRegistrationConsent(env).parse(input);
+      if(!dob||!eligible(dob))return null;
+      return user=>registry.requestGuardian(user,dob,form);
+    },
+    confirm(user,input){
+      const checks=evidenceSchema.extend({
+        email:emailSchema,verifiedBirthDate:z.iso.date(),identityChecked:z.literal(true),
+        guardianIdentityChecked:z.literal(true),parentalResponsibilityChecked:z.literal(true),
+        guardianConfirmedInPerson:z.literal(true),notice:z.literal(workerPolicy(env).version)
+      }).parse(input);
+      if(checks.email!==user.email||checks.verifiedBirthDate!==birth(user)||!eligible(checks.verifiedBirthDate))
+        throw Error('Guardian verification mismatch');
+      registry.confirmGuardian(user,checks);
+    }
+  };
   return {
     issue(input){
       const {email,verifiedBirthDate,...evidence}=evidenceSchema.extend({
@@ -158,7 +175,7 @@ export function registrationGuardians(env){
       return code;
     },
     claim(email,dob,input){
-      const {code}=(worker?workerRegistrationConsent(env):ollama?localRegistrationConsent:registrationConsent).parse(input);
+      const {code}=(ollama?localRegistrationConsent:registrationConsent).parse(input);
       if(!dob||!eligible(dob))return null;
       const path=challenge(code,email,dob);
       const invitation=read(path);
@@ -171,7 +188,7 @@ export function registrationGuardians(env){
         verifiedBirthDate:dob,identityChecked,notice:version,evidence,verifier,expiresAt,
         permission:{kind:'GUARDIAN',guardianIdentityChecked,parentalResponsibilityChecked,
           guardianSigned:true,termsReviewedTogether:input.reviewedTogether,
-          ...(worker?{workerRankingAuthorized:input.authorizeWorkerRanking}:ollama?{localOllamaAuthorized:input.authorizeLocalRanking}:
+          ...(ollama?{localOllamaAuthorized:input.authorizeLocalRanking}:
             {overseasProcessingAuthorized:input.authorizeOverseasRanking,deepSeekRankingAuthorized:true})}
       },at);
     }
@@ -238,7 +255,8 @@ export function consentRegistry(env){
         registry(user).choose(user,id,action);
         return this.status(user);
       },
-      verify:local.verify,revoke:local.revoke
+      verify:local.verify,revoke:local.revoke,
+      ...(worker&&{requestGuardian:local.requestGuardian,confirmGuardian:local.confirmGuardian})
     };
   }
   return verifiedConsent(env,dir,database,version,false);
@@ -262,6 +280,16 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     externalGuardian?'deepseek-guardian-v2':'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
     birth(user),scope,env.DEEPSEEK_NOTICE_URL,approvalFor(user),kind(user)==='GUARDIAN'?[null,floor]:null
   ])).digest('hex');
+  const pendingFile=user=>join(dir,'request-'+binding(user)+'.json');
+  function pending(user){
+    if(!worker||kind(user)!=='GUARDIAN'||!guardianAllowed(user))return null;
+    const row=read(pendingFile(user));
+    if(!row||row.state!=='PENDING'||row.notice!==version||row.binding!==binding(user)||
+      !date.safeParse(row.at).success||Date.parse(row.at)>Date.now()||Date.now()-Date.parse(row.at)>=86400000||
+      read(marker(row.id,'closed')))return null;
+    workerRegistrationConsent(env).parse(row.form);
+    return row;
+  }
   function current(user){
     if(user.role!=='STUDENT'||user.status!=='ACTIVE'||!kind(user)||
        (kind(user)==='GUARDIAN'&&!guardianAllowed(user)))return null;
@@ -283,6 +311,8 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     if(!birth(user))return {state:'BIRTH_REQUIRED'};
     if(kind(user)==='GUARDIAN'&&!guardianAllowed(user))return {state:'MINOR_UNAVAILABLE'};
     const r=current(user);
+    const request=!r&&pending(user);
+    if(request)return {state:'GUARDIAN_PENDING',id:request.id};
     if(!r)return kind(user)==='GUARDIAN'?{state:'GUARDIAN_REQUIRED'}:{state:'UNVERIFIED'};
     const opt=read(marker(r.id,'accepted'));
     return {state:opt?.id===r.id&&opt.notice===r.notice&&date.safeParse(opt.at).success?'ACTIVE':'VERIFIED',
@@ -292,12 +322,16 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     const path=marker(id,'withdrawn');
     if(read(path)===null)writeOnce(path,{id,actor,at:new Date(Date.now()).toISOString()});
   }
-  return {
+  const registry={
     status, notice:version, url:env.DEEPSEEK_NOTICE_URL+(localOnly?'#local':''),
     active(user){
       try{const s=status(user);return s.state==='ACTIVE'?s.id:null;}catch{return null;}
     },
     choose(user,id,action){
+      if(action==='withdraw'&&pending(user)?.id===id&&id){
+        writeOnce(marker(id,'closed'),{at:new Date().toISOString(),action:'cancel'});
+        return status(user);
+      }
       const r=current(user);
       if(!r||id!==r.id)throw Object.assign(Error('Consent changed'),{status:409});
       if(action==='withdraw')withdraw(id,'student');
@@ -306,7 +340,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
       else throw Object.assign(Error('Invalid consent choice'),{status:409});
       return status(user);
     },
-    // Registration builds proof only from an operator-issued, single-use invitation.
+    // A worker receipt requires the private confirmation path below.
     verify(user,input,at){
       if(worker&&!at)throw Error('Digital guardian consent required');
       const p=(worker?proof.extend({permission:ollamaProof.shape.permission.omit({localOllamaAuthorized:true})
@@ -327,8 +361,33 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
       renameSync(temp,account(user));
     },
     revoke(user){
+      const request=pending(user);
+      if(request)return writeOnce(marker(request.id,'closed'),{at:new Date().toISOString(),action:'cancel'});
       const r=receipt.parse(read(account(user)));
       withdraw(r.id,'operator');
     }
   };
+  if(worker){
+    registry.requestGuardian=(user,dob,form)=>{
+      if(birth(user)!==dob||status(user).state!=='GUARDIAN_REQUIRED')throw Error('Guardian request unavailable');
+      const id=randomUUID(),temp=marker(id,'new');
+      writeOnce(temp,{id,state:'PENDING',binding:binding(user),notice:version,at:new Date(Date.now()).toISOString(),
+        form:workerRegistrationConsent(env).parse(form)});
+      renameSync(temp,pendingFile(user));
+    };
+    registry.confirmGuardian=(user,checks)=>{
+      const request=pending(user);
+      if(!request||status(user).state!=='GUARDIAN_PENDING'||Date.parse(checks.expiresAt)<=Date.now())
+        throw Error('No current guardian request');
+      writeOnce(marker(request.id,'closed'),{at:new Date().toISOString(),action:'verify'});
+      registry.verify(user,{
+        verifiedBirthDate:checks.verifiedBirthDate,identityChecked:checks.identityChecked,
+        notice:request.notice,evidence:checks.evidence,verifier:checks.verifier,expiresAt:checks.expiresAt,
+        permission:{kind:'GUARDIAN',guardianIdentityChecked:checks.guardianIdentityChecked,
+          parentalResponsibilityChecked:checks.parentalResponsibilityChecked,guardianSigned:checks.guardianConfirmedInPerson,
+          termsReviewedTogether:request.form.reviewedTogether,workerRankingAuthorized:request.form.authorizeWorkerRanking}
+      },request.at);
+    };
+  }
+  return registry;
 }

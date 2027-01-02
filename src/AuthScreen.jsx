@@ -31,8 +31,8 @@ import {api,retryMessage} from './api';
 // Keep the server authoritative. Translate known validation errors, never echo submitted values.
 function feedback(error, t) {
   if(error.code==='GUARDIAN_INVALID'||error.fields?.guardian)return t(
-    'Semak kod penjaga, e-mel dan tarikh lahir atau teruskan tanpa AI.',
-    'Check the guardian code, email and date of birth, or continue without AI.');
+    'Semak kebenaran penjaga dan tarikh lahir atau teruskan tanpa AI.',
+    'Check guardian permission and date of birth, or continue without AI.');
   if (error.status === 429) return retryMessage(t, error.retryAfter);
   if (error === 'reset') return t(
     'Hubungi pentadbir sekolah untuk menetapkan semula kata laluan. Pemulihan melalui e-mel belum tersedia.',
@@ -86,8 +86,8 @@ function GuardianSection({t,bm}) {
       {!policy?<p role="status">{t('Menyemak…','Checking…')}</p>:!policy.available?
         <p role="status">{t('Persetujuan AI penjaga tidak tersedia di sini. Pengesahan umur dan penerimaan terma bukan kebenaran AI. Anda masih boleh menggunakan katalog.',
           'Guardian AI consent is unavailable here. Confirming age and accepting the terms do not authorize AI. You can still browse the catalogue.')}</p>:<>
-        <p>{policy.ollama?t('AI tempatan sahaja.','Local AI only.'):t('AI pilihan untuk umur','Optional AI for ages')+' '+policy.minimumAge+'–17.'} {t('Teruskan tanpa AI atau serahkan kepada penjaga yang disahkan.',
-          'Continue without AI or hand over to the verified guardian.')}</p>
+        <p>{policy.ollama?t('AI tempatan sahaja.','Local AI only.'):t('AI pilihan untuk umur','Optional AI for ages')+' '+policy.minimumAge+'–17.'} {t('Teruskan tanpa AI atau serahkan kepada ibu bapa atau penjaga sah.',
+          'Continue without AI or hand over to your parent or legal guardian.')}</p>
         <label className="access-consent"><input type="checkbox" checked={optIn} onChange={e=>setOptIn(e.target.checked)}/>
           {t('Persetujuan penjaga untuk AI (pilihan)','Guardian consent for AI (optional)')}</label>
         {optIn&&<>
@@ -99,10 +99,10 @@ function GuardianSection({t,bm}) {
           <label className="access-consent"><input type="checkbox" required name={policy.ollama?'authorizeLocalRanking':'authorizeOverseasRanking'}/>
             {policy.ollama?t('Saya membenarkan AI pada komputer FYP menyusun pilihan berdasarkan bidang dan julat gred tanpa API luaran.','I authorize AI on the FYP computer to rank choices using interests and grade bands without an external API.'):t('Saya membenarkan DeepSeek di luar negara menyusun pilihan berdasarkan bidang, mod dan katalog tanpa gred atau identiti. Pelajar mesti bersetuju dan boleh menarik diri dalam Tetapan.',
               'I authorize overseas DeepSeek ranking using the field, mode and catalogue options, without grades or identity. The student must opt in and can withdraw in Settings.')}</label>
-          </>}
           <Field name="guardianCode" type="password" icon={Lock} bm={bm} autoComplete="off" maxLength={24}
             label={t('Kod sekali guna penjaga','One-time guardian code')}
             hint={t('Dapatkan daripada pengendali selepas pengesahan. Sah 10 minit.','Obtain from the operator after verification. Valid for 10 minutes.')}/>
+          </>}
         </>}
       </>}
     </>}
@@ -127,7 +127,7 @@ export default function AuthScreen({register, authenticate, registrationProcesse
       ? {name, email, password, phone, confirmPassword, acceptedTerms: Boolean(acceptedTerms), role: 'STUDENT'}
       : {email, password};
     if(register&&dateOfBirth)body.dateOfBirth=dateOfBirth;
-    if(register&&guardianNotice)body.guardian={notice:guardianNotice,code:guardianCode.trim().toLowerCase(),
+    if(register&&guardianNotice)body.guardian={notice:guardianNotice,...(guardianCode&&{code:guardianCode.trim().toLowerCase()}),
       reviewedTogether:Boolean(reviewedTogether),...(authorizeWorkerRanking?{authorizeWorkerRanking:true}:authorizeLocalRanking?{authorizeLocalRanking:true}:
         {authorizeOverseasRanking:Boolean(authorizeOverseasRanking)})};
     setSending(true);
