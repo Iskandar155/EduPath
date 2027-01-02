@@ -25,10 +25,16 @@ const unavailable=()=>Object.assign(Error('Worker unavailable'),{code:'AI_NETWOR
 export function installBridge(app,env,timeout=90000){
   if(env.EDUPATH_ROADMAP_WORKER!=='true')return null;
   const token=env.EDUPATH_WORKER_TOKEN;
-  if(!/^[a-zA-Z0-9_-]{43}$/.test(token||'')||[env.JWT_SECRET,env.DEEPSEEK_API_KEY].includes(token)||
-     env.EDUPATH_EXHIBITION!=='true'||env.DEEPSEEK_STUDENT_ENABLED!=='true'||
-     env.DEEPSEEK_MINOR_LIVE_ENABLED==='true'||env.EDUPATH_LOCAL_OLLAMA==='true'||
-     env.DEEPSEEK_DEMO_ENABLED!=='false'||env.EDUPATH_RAILWAY_STUDENTS!=='true')throw Error('Invalid worker configuration');
+  // Report only setting names. Never log credentials or silently enable AI.
+  const required={EDUPATH_EXHIBITION:'true',DEEPSEEK_STUDENT_ENABLED:'true',
+    DEEPSEEK_DEMO_ENABLED:'false',EDUPATH_RAILWAY_STUDENTS:'true'};
+  const conflicts=Object.keys(required).filter(key=>env[key]!==required[key]);
+  for(const key of ['DEEPSEEK_MINOR_LIVE_ENABLED','EDUPATH_LOCAL_OLLAMA','EDUPATH_INITIALIZE_LEDGER']){
+    if(env[key]==='true')conflicts.push(key);
+  }
+  if(!/^[a-zA-Z0-9_-]{43}$/.test(token||'')||[env.JWT_SECRET,env.DEEPSEEK_API_KEY].includes(token))
+    conflicts.push('EDUPATH_WORKER_TOKEN');
+  if(conflicts.length)throw Error('Invalid worker configuration: '+conflicts.join(', '));
   const expected=Buffer.from('Bearer '+token);
   const jobs=new Map();
   let waiter,lastContact=0;

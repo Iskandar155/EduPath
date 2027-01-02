@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 umask 077
+if [ "${EDUPATH_ROADMAP_WORKER:-}" = true ]; then
+  if [ "${DEEPSEEK_STUDENT_ENABLED:-}" != true ] || [ "${EDUPATH_INITIALIZE_LEDGER:-}" = true ]; then
+    echo 'Invalid worker configuration: require DEEPSEEK_STUDENT_ENABLED=true and EDUPATH_INITIALIZE_LEDGER=false on an existing volume.' >&2
+    exit 1
+  fi
+fi
 if [ "${EDUPATH_EXHIBITION:-}" = true ]; then
   export EDUPATH_RAILWAY_DEMO=false EDUPATH_RAILWAY_STUDENTS=true
 fi

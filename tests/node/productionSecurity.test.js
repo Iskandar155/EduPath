@@ -8,6 +8,9 @@ import { tmpdir } from 'node:os';
 import { createApp } from '../../server/index.js';
 import { securityConfig } from '../../server/productionSecurity.js';
 import { issueSession } from '../../server/authSecurity.js';
+import bcrypt from 'bcryptjs';
+import {generateUnifiedRoadmap} from '../../server/unifiedRoadmap.js';
+import {mockRepository,mappedRecords,mockContrastingOfferings} from '../fixtures/courseRecommendation.js';
 
 const origin = 'https://school.example.invalid';
 const secret = randomBytes(48).toString('base64url');
@@ -46,6 +49,43 @@ async function start(t, overrides={}) {
   return {call,db,token:issueSession(student,secret)};
 }
 const tls={'X-Forwarded-Proto':'https',Origin:origin};
+test('production login, owner history and Roadmap PDF remain available for a Form 3 student, not an admin',async t=>{
+  const {call,db}=await start(t);
+  const password=randomUUID(),digest=await bcrypt.hash(password,4);
+  const accounts=['STUDENT','ADMIN'].map((role,i)=>({role,id:101+i,name:'Synthetic '+role,
+    email:role.toLowerCase()+'@example.invalid',password:digest,status:'ACTIVE',sessionVersion:0,revokedSessions:[],
+    studentProfile:i?null:{dateOfBirth:new Date(Date.UTC(new Date().getUTCFullYear()-15,0,1))}}));
+  db.user.findUnique=async({where})=>accounts.find(u=>where.email?u.email===where.email:u.id===where.id);
+  const offerings=mappedRecords('COMPUTING').slice(0,4).flatMap(r=>mockContrastingOfferings(r));
+  const {snapshot}=await generateUnifiedRoadmap(mockRepository({offerings}).db,101,{format:'unified-v1',request:{mode:'ASSESSMENT'}});
+  const row={id:1,userId:101,createdAt:new Date(),decisionTrace:{unifiedRoadmap:snapshot}};
+  db.recommendation={
+    findMany:async({where})=>{assert.equal((where.AND?.[0]??where).userId,101);return [row];},
+    findFirst:async({where})=>where.userId===101&&where.id===1?row:null
+  };
+  for(const {email,role} of accounts){
+    const login=await call('/api/auth/login',{...tls,'Content-Type':'application/json'},'POST',JSON.stringify({email,password}));
+    assert.equal(login.status,200);
+    const {token,user}=await login.json();
+    assert.equal(user.role,role);
+    const headers={...tls,Authorization:'Bearer '+token};
+    assert.equal((await call('/api/auth/me',headers)).status,200);
+    const history=await call('/api/student/recommendations',headers);
+    const pdf=await call('/api/student/recommendations/1/download',headers);
+    if(role==='ADMIN'){
+      assert.equal(history.status,403);
+      assert.equal(pdf.status,403);
+      continue;
+    }
+    assert.equal(history.status,200);
+    assert.equal((await history.json()).recommendations[0].decisionTrace.unifiedRoadmap.revision,snapshot.revision);
+    assert.equal(pdf.status,200);
+    assert.match(pdf.headers.get('content-type'),/application\/pdf/);
+    const bytes=Buffer.from(await pdf.arrayBuffer());
+    assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+    assert.match(bytes.subarray(-32).toString(),/%%EOF/);
+  }
+});
 test('Railway demo requires private MySQL, persistent storage and a single HTTPS edge',async t=>{
   const domain='test-only.up.railway.app';
   const railway={...config,EDUPATH_RAILWAY_DEMO:'true',AUTH_TRUSTED_PROXIES:'',

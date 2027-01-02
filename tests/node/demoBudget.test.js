@@ -521,6 +521,12 @@ test('outbound worker requires dedicated auth, new adult consent and validated, 
   Object.assign(env,{EDUPATH_ROADMAP_WORKER:'true',EDUPATH_WORKER_TOKEN:token,EDUPATH_RAILWAY_STUDENTS:'true'});
   const app=express();
   assert.throws(()=>installBridge(app,{...env,EDUPATH_WORKER_TOKEN:''}));
+  for(const minimum of ['15','16']){
+    const settings={...env,EDUPATH_MINOR_MIN_AGE:minimum};
+    assert.equal(typeof installBridge(express(),settings),'function');
+    assert.throws(()=>installBridge(express(),{...settings,DEEPSEEK_STUDENT_ENABLED:'false',EDUPATH_INITIALIZE_LEDGER:'true'}),
+      {message:'Invalid worker configuration: DEEPSEEK_STUDENT_ENABLED, EDUPATH_INITIALIZE_LEDGER'});
+  }
   assert.throws(()=>createDeepSeek({env}));
   const bridge=installBridge(app,env,1200);
   const server=app.listen(0,'127.0.0.1');

@@ -102,3 +102,18 @@ Use the reviewed [private owner provisioning procedure](linux-demo.md) **only fo
 
   No key, prompt or generation. A provider 401 indicates HTTP reachability, not payment/model authorization. Stop on blocked egress, unexpected responses or unresolved TLS. Verify actual account availability separately before enabling a live demo.
 - Optional authorized synthetic demo only: set DEEPSEEK_DEMO_ACCOUNTS to comma-separated numericId:uuid-v4 pairs matching the new addresses, add DEEPSEEK_API_KEY as a server-only secret, set DEEPSEEK_DEMO_ENABLED=true. Never change DEEPSEEK_STUDENT_ENABLED=false. Restricted defaults here: 2/minute, 5 **lifetime** per demo student, 3 concurrent, 24h memory cache, shared 20 cents reserved one cent per dispatch including errors (not a provider billing guarantee). No key needed for offline catalogue planning. History starts empty. No real grades. Disable and remove the key after use. No paid inference authorized by F.1.
+## Existing self-hosted Roadmap worker (not initial ledger setup)
+
+Do not paste the restricted-demo template over a running worker. Apply these
+settings together to the application service, never the MySQL service:
+
+- True: `EDUPATH_ROADMAP_WORKER`, `EDUPATH_EXHIBITION`, `EDUPATH_RAILWAY_STUDENTS`, `DEEPSEEK_STUDENT_ENABLED`.
+- False: `EDUPATH_RAILWAY_DEMO`, `DEEPSEEK_DEMO_ENABLED`, `EDUPATH_INITIALIZE_LEDGER`, `EDUPATH_LOCAL_OLLAMA`, `DEEPSEEK_MINOR_LIVE_ENABLED`. Leave `EDUPATH_DEMO_IPS` unset.
+- Keep the existing dedicated worker token, JWT secret, private database URL,
+  mounted consent directory, quota ledger, limits, HTTPS origin and notice settings.
+  Never initialize an existing ledger. The laptop alone connects to Ollama.
+- `EDUPATH_MINOR_MIN_AGE` is independent of worker startup. See [guardian eligibility](student-ai.md)
+  before changing it. A minimum age is not permission to issue a guardian invitation.
+  Keep real age-15 enrollment on hold until indirect-use requirements are resolved.
+- Railway probes `/readyz` with its internal healthcheck host. Check public
+  `/api/health` for MySQL and `/api/auth/guardian-policy` for the effective minimum.
