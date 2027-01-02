@@ -1121,3 +1121,61 @@
   .ep-rm-builder-row > * { width: 100%; }
   .ep-rm-field-label select { width: 100%; min-width: 0; }
 }
+
+/* Keep the live builder compact without changing Compare or archived layouts. */
+.ep-roadmap-shell .ep-roadmap-builder-wrap {
+  display:grid; gap:12px; padding:0; margin:0; min-width:0;
+}
+.ep-roadmap-builder-wrap .ep-rm-builder {padding:14px 18px;gap:8px}
+.ep-roadmap-builder-wrap .ep-rm-builder-row {gap:10px;align-items:center}
+.ep-roadmap-builder-wrap .ep-rm-builder-row h2 {margin-right:auto;font-size:1.06rem}
+.ep-roadmap-builder-wrap .ep-rm-field-label {display:flex;align-items:center;gap:10px}
+.ep-roadmap-builder-wrap .ep-rm-links-row {margin:0;gap:14px;font-size:.85rem}
+.ep-roadmap-builder-wrap .ep-rm-builder-row button {min-height:44px}
+.ep-roadmap-builder-wrap .ep-journey-columns {padding:12px;gap:10px;align-items:start}
+.ep-roadmap-builder-wrap .unified-plan .grade-strip {margin:0;gap:6px}
+.ep-roadmap-builder-wrap .unified-plan .cp-card .cp-university {
+  margin:0;padding:0;background:none;border-radius:0;line-height:1.35;gap:5px;flex-wrap:nowrap;
+}
+.ep-roadmap-builder-wrap .unified-plan .ep-row-head {display:grid;grid-template-columns:auto minmax(0,1fr)}
+.ep-roadmap-builder-wrap .unified-plan .ep-row-head > div {display:contents}
+.ep-roadmap-builder-wrap .ep-row-head h4 {grid-column:1/-1}
+.ep-roadmap-builder-wrap .ep-row-head .cp-university {align-self:center}
+.ep-roadmap-builder-wrap .ep-row-head .ep-rank-badge {width:23px;height:23px}
+.ep-roadmap-builder-wrap .unified-plan .cp-card [data-offer] {flex-wrap:nowrap;align-items:baseline}
+.ep-roadmap-builder-wrap .unified-plan .ep-journey-columns .journey-stage:not([data-layer="form3"]) {
+  padding:clamp(9px, .85cqw, 14px);gap:10px;border-radius:15px;
+}
+.ep-roadmap-builder-wrap .journey-stage > h3 {text-wrap:balance}
+.ep-roadmap-builder-wrap .unified-plan .journey-stage .cp-courses {flex:none;gap:10px}
+.ep-roadmap-builder-wrap .ep-row-head {gap:6px;align-items:flex-start}
+.ep-roadmap-builder-wrap .unified-plan .cp-courses .cp-card,
+.ep-roadmap-builder-wrap .ep-stage-row.is-clickable {padding:10px;gap:7px;border-radius:11px}
+.ep-roadmap-builder-wrap .unified-plan .cp-card h4,
+.ep-roadmap-builder-wrap .ep-stage-row h4 {
+  font-size:.9rem;line-height:1.34;letter-spacing:normal;overflow-wrap:anywhere;text-transform:none;
+}
+.ep-roadmap-builder-wrap .unified-plan .cp-card small,
+.ep-roadmap-builder-wrap .ep-stage-row small {font-size:.78rem;line-height:1.4;color:#244664}
+.ep-roadmap-builder-wrap .unified-plan .cp-card .ur-view {
+  min-height:40px;font-size:.83rem;padding:7px 10px;background:#e1f2ff;color:#063766;
+}
+.ep-roadmap-builder-wrap .ep-stage-row.is-clickable .ep-row-copy {gap:5px}
+.ep-roadmap-builder-wrap .ep-row-copy .ep-career-source {color:#145782;font-size:.72rem;font-weight:750}
+.ep-roadmap-builder-wrap .ep-stage-page-btn {min-height:40px;margin:0}
+.ep-roadmap-builder-wrap .ep-stage-meta {font-size:.78rem;line-height:1.4}
+.ep-roadmap-builder-wrap .ep-why-bar {padding-block:14px}
+.ai-consent .ep-rm-modal-actions button {color:white;background:#07376a;border:1px solid #97deff;padding:9px 14px;border-radius:12px}
+@container (min-width:721px) and (max-width:1120px) {
+  .ep-roadmap-builder-wrap .journey-stage:is([data-layer="preparation"],[data-layer="careers"]) .cp-courses {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@container (max-width:720px) {
+  .ep-roadmap-builder-wrap .ep-rm-builder {padding:12px}
+  .ep-roadmap-builder-wrap .ep-rm-field-label {display:grid;gap:4px}
+  .ep-roadmap-builder-wrap .ep-journey-columns {padding:9px}
+  .ep-roadmap-builder-wrap .ep-journey-pills {gap:4px}
+  .ep-roadmap-builder-wrap .ep-journey-pills button {padding:6px 10px}
+  .ep-roadmap-builder-wrap .ep-form3-art {max-height:165px;object-position:center 28%}
+}

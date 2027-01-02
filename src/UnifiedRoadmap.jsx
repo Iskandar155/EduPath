@@ -11,12 +11,13 @@ import { useEducationLanguage } from './useEducationLanguage';
 import { ACTIVE_STUDENT_FIELDS, scopeName } from '../shared/studentScope.js';
 import { qualificationRouteName } from '../shared/courseRoadmapPresentation.js';
 import { preparationGroups } from '../shared/schoolPreparation.js';
-import { careerDescription } from './pathwayLearning.js';
+import { roadmapCareers } from './roadmapCareers.js';
 import { experimentLabel } from './CoursePreview';
 import SchoolPreparation from './SchoolPreparation';
 import { DialogEvidence, Disclosure, Offering } from './DialogOffering';
 import JourneyStage from './JourneyStage';
 import AccessibleDialog from './AccessibleDialog';
+import RoadmapConsent from './RoadmapConsent';
 import { RoadmapFavoritesDialog } from './RoadmapChrome';
 import './unified-roadmap.css';
 import './education-roadmap-v2.css';
@@ -145,13 +146,13 @@ function Options({ items, degrees, field, t, preference, onPrefer, numbered = fa
             {numbered && <span className={`ep-rank-badge${rankClass}`} aria-hidden="true">{index + 1}</span>}
             <div>
               <small className="cp-university"><Landmark size={13} aria-hidden />{[levelName(p, t), p.university?.code || p.provider?.name, p.officialCode].filter(Boolean).join(' · ')}</small>
-              <h4>{p.name}</h4>
+              <h4>{t(p.nameBm || p.name,p.nameEn || p.name)}</h4>
             </div>
           </div>
           <small data-offer={main.offeringId}><MapPin size={13} aria-hidden /> {main.facts.campus || t('Kampus tidak dinyatakan', 'Campus unspecified')}
             {p.offerings.length > 1 && ' · ' + p.offerings.length + t(' penawaran', ' offerings')}</small>
-          <small>{p.aiReason ? 'AI' : t('Bidang sepadan', 'Field match')} · {p.aiReason ? aiGuidance(p,t) : ml?.ranked ? <strong data-prediction={ml.label}>{experimentLabel(ml.label, t)}</strong> :
-            t('Rujukan tanpa ranking', 'Unranked reference')}</small>
+          {(p.aiReason||ml?.ranked)&&<small>{p.aiReason ? aiGuidance(p,t) :
+            <strong data-prediction={ml.label}>{experimentLabel(ml.label, t)}</strong>}</small>}
           {ml?.equalPredictionCount > 1 && <small>{t('Ramalan seri', 'Tied prediction')}</small>}
           {selected && <strong>{t('Pilihan saya', 'My preference')}</strong>}
         </>}
@@ -364,17 +365,10 @@ function SubjectPackageList({ snapshot, t }) {
 
 const careerIcons = [Code2, BarChart3, Database];
 
-function CareerList({ careers, t }) {
-  const [selected, setSelected] = useState(null);
-  const uniqueCareers = [];
-  const seen = new Set();
-  for (const c of careers || []) {
-    const key = String(c.name || '').trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    uniqueCareers.push(c);
-  }
-  const shown = uniqueCareers.slice(0, 3);
+function CareerList({ snapshot, t }) {
+  const [index, setIndex] = useState(null);
+  const shown = roadmapCareers(snapshot,t);
+  const selected=shown[index];
   if (!shown.length) {
     return (
       <p className="ep-stage-empty">
@@ -393,26 +387,21 @@ function CareerList({ careers, t }) {
             type="button"
             key={c.name + '-' + idx}
             className="ep-stage-row is-clickable"
-            onClick={() => setSelected(c)}
+            onClick={() => setIndex(idx)}
           >
             <span className={`ep-rank-badge is-career${badgeCls}`} aria-hidden="true">
               <Icon size={15} />
             </span>
             <span className="ep-row-copy">
               <h4>{c.name}</h4>
-              {c.programmeName && <small>{c.programmeName}</small>}
+              <small>{c.description}</small>
+              <small className="ep-career-source">{c.illustrative?t('Contoh bidang','Field example'):t('Sumber program','Programme source')}</small>
             </span>
             <ChevronRight size={16} aria-hidden="true" />
           </button>
         );
       })}
     </div>
-    {shown.length < 3 && (
-      <small className="ep-stage-meta">
-        {t('Hanya contoh kerjaya bersumber daripada ijazah dipaparkan.',
-          'Only sourced career examples from these degrees are displayed.')}
-      </small>
-    )}
     <small className="ep-stage-meta">
       {t('Contoh sahaja, bukan jaminan pekerjaan.', 'Examples only, not guaranteed employment.')}
     </small>
@@ -420,10 +409,10 @@ function CareerList({ careers, t }) {
       <AccessibleDialog
         title={selected.name}
         closeLabel={t('Tutup butiran kerjaya', 'Close career details')}
-        onClose={() => setSelected(null)}
+        onClose={() => setIndex(null)}
       >
         <div className="ep-rm-modal-form">
-          <p className="ep-rm-modal-note">{careerDescription(selected.name, t)}</p>
+          <p className="ep-rm-modal-note">{selected.description}</p>
           {selected.programmeName && (
             <p className="ep-rm-modal-hint">
               {t('Berkaitan dengan program', 'Linked from programme')}: <strong>{selected.programmeName}</strong>
@@ -431,15 +420,16 @@ function CareerList({ careers, t }) {
           )}
           {selected.sourceUrl && (
             <a href={selected.sourceUrl} target="_blank" rel="noreferrer">
-              {t('Sumber kerjaya rasmi', 'Official career source')} <ArrowUpRight size={14} aria-hidden="true" />
+              {selected.illustrative?t('Rujukan pekerjaan (BLS, AS)','Occupation reference (US BLS)'):t('Sumber kerjaya rasmi', 'Official career source')} <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           )}
           <p className="ep-rm-modal-note">
-            {t('Contoh kerjaya daripada rekod program; bukan jaminan pekerjaan atau kelayakan lesen profesional.',
+            {selected.illustrative?t('Contoh bidang untuk penerokaan, bukan hasil pekerjaan yang dilaporkan oleh universiti.',
+              'An example to explore in this field, not a graduate outcome reported by a university.'):t('Contoh kerjaya daripada rekod program; bukan jaminan pekerjaan atau kelayakan lesen profesional.',
               'Career example from programme records; not guaranteed employment or professional licensing.')}
           </p>
           <div className="ep-rm-modal-actions">
-            <button type="button" className="ep-rm-btn-primary" onClick={() => setSelected(null)}>
+            <button type="button" className="ep-rm-btn-primary" onClick={() => setIndex(null)}>
               {t('Tutup', 'Close')}
             </button>
           </div>
@@ -469,7 +459,6 @@ function WhyRoadmapBar({ snapshot, t, onDownloadPdf, pdfBusy, pdfLabel, savedId,
     fromAssessment
       ? t('Diselaraskan dengan minat kerjaya pilihan daripada penilaian anda.', 'Aligned with your career interest from your assessment.')
       : t('Dibina mengikut bidang pilihan sendiri untuk penerokaan anda.', 'Built around your self-selected field for exploration.'),
-    t('Menyediakan pelbagai pilihan laluan dan program pendidikan.', 'Provides multiple education pathways and programme options.')
   ];
 
   return (
@@ -538,7 +527,6 @@ export function UnifiedJourney({
   const ai=local||s.recommendationBasis==='DEEPSEEK';
   const predicted = [s.postRanking, s.ranking].some(r => r?.modelInvoked && r.rankableProgrammes > 0);
   const chosen = [...s.postSpm, ...s.degrees, ...explore, s.preferredExtra].find(p => preference && p?.programmeId === preference.programmeId);
-  const ranked = s.degrees.some(p => p.experimental?.ranked);
   const uniCodes = universityCodesFromSnapshot(s);
 
   return <>
@@ -563,38 +551,27 @@ export function UnifiedJourney({
           </div>
         </JourneyStage>
 
-        <JourneyStage step={2} title={<>{t('3 Pakej Subjek Teratas', 'Top 3 Subject Packages')}<span className="option-count">{t(' (Ting. 4)', ' (Form 4)')}</span></>} layer="preparation">
+        <JourneyStage step={2} title={t('Pakej Tingkatan 4', 'Form 4 Packages')} layer="preparation">
           <SubjectPackageList snapshot={s} t={t} />
         </JourneyStage>
 
-        <JourneyStage step={3} title={<>{t('3 Laluan Pra-Universiti Teratas', 'Top 3 Pre-University Routes')}<span className="option-count">{t(' · Sehingga 3 pilihan', ' · Up to 3 options')}</span></>} layer="postSpm">
-          <GroupInfo {...{ s, t, onPage }} post />
-          {(s.coverage?.postOptions ?? s.postSpm.length) < 3 && (
-            <small className="ep-stage-meta">{t('Bukti katalog tidak mencukupi untuk tiga pilihan.', 'Insufficient catalogue evidence for three options.')}</small>
-          )}
+        <JourneyStage step={3} title={t('Laluan Selepas SPM', 'Post-SPM Routes')} layer="postSpm">
           <Options items={s.postSpm} {...props} />
+          <GroupInfo {...{ s, t, onPage }} post />
           <small className="ep-stage-meta" data-basis={ai?s.recommendationBasis:predicted ? 'DECISION_TREE' : 'REFERENCE_ONLY'}>
             {local?t('Padanan katalog dalam EduPath, tanpa DeepSeek.','Local catalogue matching in EduPath, without DeepSeek.'):ai?t('Susunan AI untuk perancangan sahaja.','AI ordering for planning only.'):predicted
               ? t('Decision Tree digunakan untuk program bertanda sahaja. Ramalan berasaskan label sintetik.', 'Decision Tree predictions use synthetic labels and apply only to marked programmes.')
-              : t('Tiada ramalan untuk pelan ini. Semua pilihan ialah rujukan tanpa ranking.', 'No predictions for this plan. All options are unranked references.')}
+              : t('Rujukan katalog tanpa ranking.', 'Unranked catalogue references.')}
           </small>
         </JourneyStage>
 
-        <JourneyStage step={4} title={<>{t('3 Program Ijazah Teratas', 'Top 3 Degree Programmes')}<span className="option-count">{` (${scopeName(s.selection.field, t('bm', 'en'))})`}</span></>} layer="degrees">
-          <GroupInfo {...{ s, t, onPage }} />
-          {(s.coverage?.degrees ?? s.degrees.length) < 3 && (
-            <small className="ep-stage-meta">{t('Kurang daripada tiga program mempunyai bukti atau ramalan untuk paparan ini.', 'Fewer than three programmes have evidence or predictions for this view.')}</small>
-          )}
+        <JourneyStage step={4} title={t('Program Ijazah', 'Degree Programmes')} layer="degrees">
           <Options items={s.degrees} {...props} />
-          <small className="ep-stage-meta">
-            {ai?t('Gred Tingkatan 3 tidak mengesahkan kelayakan masuk.','Form 3 grades do not confirm admission eligibility.'):ranked
-              ? t('Eksperimen FYP: label sintetik bagi penawaran bertanda sahaja.', 'FYP experiment: synthetic labels for marked offerings only.')
-              : t('Rujukan katalog tanpa ranking akademik.', 'Catalogue references without academic ranking.')}
-          </small>
+          <GroupInfo {...{ s, t, onPage }} />
         </JourneyStage>
 
         <JourneyStage step={5} title={t('Kerjaya Masa Hadapan', 'Future Career')} layer="careers">
-          <CareerList careers={s.careers} t={t} />
+          <CareerList snapshot={s} t={t} />
         </JourneyStage>
       </div>
 
@@ -742,26 +719,40 @@ function generationError(code,t){
 export default function UnifiedRoadmap({ mode, initialField = '', onSelectionChange, embedded = false }) {
   const { token } = useAuth(), [language, setLanguage] = useEducationLanguage();
   const t = (bm, en) => language === 'bm' ? bm : en, custom = mode === 'CUSTOM';
-  const [field, setField] = useState(initialField || ''), [reload, refresh] = useState(0);
+  const [field, setField] = useState(initialField || '');
+  const [pendingConsent,setPendingConsent]=useState(null);
+  const [loading,setLoading]=useState(false);
+  const [revision,setRevision]=useState(0);
   const [result, setResult] = useState(null);
-  const [pages, setPages] = useState({});
-
-  const key = JSON.stringify([mode, field, reload, pages]);
-  useEffect(() => {
-    if (custom && !field) return;
-    let active = true;
-    const request = { mode, ...pages, ...(field ? { selectedField: field } : {}) };
-    api('/student/course-recommendations/generate', { token, method: 'POST', body: { format: 'unified-v1', request } })
-      .then(data => {
-        if (!active) return;
-        setResult({ key, ...data });
-        onSelectionChange?.(data.snapshot?.selection || data.selection || null);
-      })
-      .catch(error => { if (active) setResult({ key, status: 'ERROR',code:error.code }); });
-    return () => { active = false; };
-  }, [key, token, custom, mode, field, pages]);
-
-  const data = result?.key === key ? result : null;
+  const pages=useRef({});
+  const sequence=useRef(0);
+  useEffect(()=>()=>{sequence.current++;},[token]);
+  async function generate(nextPages={},check=true) {
+    if(loading || (custom&&!field))return;
+    const id=++sequence.current;
+    setPendingConsent(null);
+    setLoading(true);
+    try{
+      if(check){
+        const consent=await api('/student/roadmap-consent',{token});
+        if(id!==sequence.current)return;
+        if(!['ACTIVE','OFF'].includes(consent.state)){
+          setPendingConsent(consent);
+          return;
+        }
+      }
+      const request={mode,...nextPages,...(field?{selectedField:field}:{})};
+      const response=await api('/student/course-recommendations/generate',{token,method:'POST',body:{format:'unified-v1',request}});
+      if(id!==sequence.current)return;
+      pages.current=nextPages;
+      setResult(response);
+      setRevision(n=>n+1);
+      onSelectionChange?.(response.snapshot?.selection||response.selection||null);
+    }catch(error){
+      if(id===sequence.current)setResult({status:'ERROR',code:error.code});
+    }finally{if(id===sequence.current)setLoading(false);}
+  }
+  const data = result;
   const selection = data?.snapshot?.selection || data?.selection;
 
   return (
@@ -784,8 +775,8 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
           {custom && (
             <label className="ep-rm-field-label">
               {t('Bidang pilihan', 'Chosen field')}
-              <select value={field} onChange={e => {
-                setPages({});
+              <select value={field} disabled={loading} onChange={e => {
+                setResult(null);
                 setField(e.target.value);
                 onSelectionChange?.({field: e.target.value});
               }}>
@@ -804,8 +795,8 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
           <button
             type="button"
             className="ep-rm-btn-primary"
-            disabled={!data || data.status === 'NEEDS_FIELD_SELECTION'}
-            onClick={() => { if (!custom && data?.status === 'ERROR') setField(''); setPages({}); refresh(n => n + 1); }}
+            disabled={loading || !!pendingConsent || (custom&&!field) || (data?.status === 'NEEDS_FIELD_SELECTION'&&!field)}
+            onClick={() => generate()}
           >
             {t('Jana Roadmap', 'Generate Roadmap')}
           </button>
@@ -816,26 +807,24 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
             <legend>{t('Minat tertinggi seri. Pilih satu bidang.', 'Equally highest-interest fields. Choose one.')}</legend>
             {selection.topFields.map(f => (
               <label key={f}>
-                <input type="radio" name="interest-tie" checked={field === f} onChange={() => { setPages({}); setField(f); }} />
+                <input type="radio" name="interest-tie" disabled={loading} checked={field === f} onChange={() => {
+                  setField(f);setResult({status:'NEEDS_FIELD_SELECTION',selection});
+                }} />
                 {scopeName(f, language)}
               </label>
             ))}
           </fieldset>
         )}
 
-        <p className="ep-rm-model-note">
-          {t(
-            'Semua pelajar boleh merancang menggunakan katalog. Susunan AI memerlukan kebenaran berasingan. Kelayakan masuk tidak dijamin.',
-            'All students can plan using the catalogue. AI ranking requires separate authorization. Admission is not guaranteed.'
-          )}
-        </p>
         <div className="ep-rm-links-row">
           <Link to="/student/roadmap">{t('Kembali ke Peta Laluan Pendidikan', 'Back to Education Roadmap')}</Link>
           <Link to="/student/history">{t('Sejarah Cadangan', 'Recommendation History')}</Link>
         </div>
       </section>
 
-      {!data && (!custom || field) && (
+      {pendingConsent&&<RoadmapConsent token={token} t={t} initialRecord={pendingConsent}
+        onCancel={()=>setPendingConsent(null)} onContinue={referenceOnly=>generate(referenceOnly?{referenceOnly:true}:{},false)}/>}
+      {loading && (
         <div className="ep-rm-panel ep-rm-state" role="status">{t('Menjana…', 'Generating…')}</div>
       )}
       {data?.status === 'ERROR' && (
@@ -855,18 +844,18 @@ export default function UnifiedRoadmap({ mode, initialField = '', onSelectionCha
           </Link>
         </div>
       )}
-      {data?.snapshot && (
+      {data?.snapshot && <div hidden={loading}>
         <SavePlan
-          key={key}
+          key={revision}
           snapshot={data.snapshot}
           explore={data.explore}
           browseOnly={data.browseOnly}
-          setPages={setPages}
+          setPages={update=>generate({...update(pages.current),...(pages.current.referenceOnly&&{referenceOnly:true})},false)}
           t={t}
           token={token}
           language={language}
         />
-      )}
+      </div>}
     </div>
   );
 }

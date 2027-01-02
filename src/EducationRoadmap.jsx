@@ -23,7 +23,6 @@ import './roadmap.css';
 import './education-roadmap-v2.css';
 import { coursePreviewPath } from './coursePreviewModel.js';
 import UnifiedRoadmap from './UnifiedRoadmap';
-import RoadmapConsent from './RoadmapConsent';
 import ComparePathwaysPanel from './ComparePathwaysPanel';
 import { ChangeInterestDialog, RoadmapHero, RoadmapTabs } from './RoadmapChrome';
 
@@ -214,7 +213,6 @@ function RoadmapEntry(){
   )}
    {/* Keep the student's plan, pagination and preference intact across tab changes. */}
    <section hidden={activeTab==='compare'} id="ep-panel-roadmap" role="tabpanel" aria-labelledby="ep-tab-roadmap" className="ep-compare-panel">
-    {activeTab==='roadmap'&&<RoadmapConsent key={selectionKey} token={token} t={t}/>}
     {preview?(
      <UnifiedRoadmap
       key={selectionKey}

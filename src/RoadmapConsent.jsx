@@ -7,16 +7,16 @@ import GuardianWorkerFields from './GuardianWorkerFields';
 import './roadmap-consent.css';
 
 const path='/student/roadmap-consent';
-export default function RoadmapConsent({token,t,settings=false}){
-  const [open,setOpen]=useState(false);
+export default function RoadmapConsent({token,t,settings=false,initialRecord,onContinue,onCancel}){
+  const [open,setOpen]=useState(!!initialRecord);
   const [failure,setFailure]=useState(null);
-  const [record,setRecord]=useState(null);
+  const [record,setRecord]=useState(initialRecord||null);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState(false);
   const [retry,reload]=useState(0);
   useEffect(()=>{
     // Don't let a background status response overwrite a consent decision.
-    if(busy||open)return;
+    if(initialRecord||busy||open)return;
     let live=true;
     setError(false);
     api(path,{token}).then(value=>{if(live)setRecord(value);})
@@ -24,7 +24,7 @@ export default function RoadmapConsent({token,t,settings=false}){
     const refresh=()=>reload(n=>n+1);
     window.addEventListener('focus',refresh);
     return ()=>{live=false;window.removeEventListener('focus',refresh);};
-  },[token,retry,open,busy]);
+  },[token,retry,open,busy,initialRecord]);
   if(error)return <div className="ep-rm-inline-guide" role="alert">
     {t('Status persetujuan belum disahkan. Semak semula sebelum menjana.','Consent status not confirmed. Check again before generating.')}
     <button className="ep-rm-btn-secondary" onClick={()=>reload(n=>n+1)}>{t('Cuba lagi','Retry')}</button>
@@ -49,7 +49,9 @@ export default function RoadmapConsent({token,t,settings=false}){
     setBusy(true);
     setFailure(null);
     try{
-      setRecord(await api(path,{token,method:'POST',body}));
+      const updated=await api(path,{token,method:'POST',body});
+      setRecord(updated);
+      if(onContinue&&updated.state==='ACTIVE')return onContinue();
       if(!guardianEntry)setOpen(false);
     }catch(err){setFailure(err);}finally{setBusy(false);}
   }
@@ -93,14 +95,14 @@ export default function RoadmapConsent({token,t,settings=false}){
     :ready?t('Aktifkan AI','Activate AI'):t('Semak kelayakan AI','Check AI eligibility');
   const trigger=<button type="button" className={settings?'ss-gold':'ep-rm-btn-secondary ai-launch'} aria-haspopup="dialog"
     onClick={()=>{setFailure(null);setOpen(true);}}>{action}</button>;
-  function close(){if(!busy)setOpen(false);}
+  function close(){if(!busy){setOpen(false);onCancel?.();}}
   return <>
     {settings?<section className="ss-ai">
       <h2><ShieldCheck/>{t('Privasi dan persetujuan AI','AI privacy and consent')}</h2>
       {status||<p>{matching&&ready?t('Kebenaran penjaga disahkan. Padanan belum aktif.','Guardian permission verified. Matching is not yet active.'):t('AI tidak aktif.','AI is off.')}</p>}
       {eligibility}{privacy}{notice}
       <div>{trigger}</div>
-    </section>:trigger}
+    </section>:null}
     {open&&<AccessibleDialog title={active?action:title} className="ai-consent" onClose={close} closeLabel={t('Tutup','Close')}>
       {active?<p>{local?t('Hentikan padanan baharu? Pelan tersimpan dikekalkan.','Stop future matching? Saved plans will remain available.'):t('Hentikan permintaan AI baharu? Data yang telah dihantar tidak akan dipadamkan.','Stop future AI requests? This will not erase data already sent.')}</p>:<>
         {eligibility}{status}
@@ -132,6 +134,11 @@ export default function RoadmapConsent({token,t,settings=false}){
         <button type="submit" disabled={busy}>{guardianEntry?t('Sahkan kebenaran penjaga','Confirm guardian permission'):active?action:matching?t('Saya bersetuju menggunakan padanan katalog','I agree to catalogue matching'):t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
       </footer>
       </form>}
+      {onContinue&&<div className="ep-rm-modal-actions">
+        <button type="button" className="ep-rm-btn-secondary" disabled={busy} onClick={()=>onContinue(true)}>
+          {t('Teruskan tanpa AI','Continue without AI')}
+        </button>
+      </div>}
     </AccessibleDialog>}
   </>;
 }

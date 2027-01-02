@@ -16,6 +16,7 @@ const requestSchema = z.object({
   mode:z.enum(['CUSTOM','ASSESSMENT']), selectedField:z.enum(ACTIVE_STUDENT_FIELDS).optional(),
   // A client cannot select the retired classifier or authorize external access.
   experimentalRanking:z.literal(false).optional(),
+  referenceOnly:z.literal(true).optional(),
   degreePage:z.number().int().min(0).max(10000).optional(),
   postPage:z.number().int().min(0).max(10000).optional()
 }).strict().refine(r=>r.mode!=='CUSTOM'||r.selectedField, 'Choose a field.');
@@ -67,6 +68,7 @@ function alternatives(programmes,degrees,national,general) {
 
 export async function generateUnifiedRoadmap(db,userId,input,engine=null,cacheOnly=false) {
   const {request}=generateInput.parse(input);
+  if(request.referenceOnly)engine=null;
   const selection=await resolveSelection(db,userId,request,!!engine);
   if(!selection.field)return {status:selection.status,selection};
   // School planning options, not programme admission evidence.
