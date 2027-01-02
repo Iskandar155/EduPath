@@ -31,8 +31,8 @@ import { registerRoadmapRoutes } from './roadmapRoutes.js';
 import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
 import {consentRegistry,consentKind,registrationGuardians,registrationConsent,localRegistrationConsent,localStudents} from './studentConsent.js';
 import {guardianVersion,guardianPath,ollamaVersion} from './guardianNotice.js';
-import {guardianWorker,workerGuardianVersion} from './guardianNotice.js';
-import {workerRegistrationConsent} from './studentConsent.js';
+import {guardianWorker,workerPolicy} from './guardianNotice.js';
+import {workerRegistrationConsent as workerSchema} from './studentConsent.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
@@ -107,6 +107,8 @@ app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`
 const localAI=localStudents(process.env);
 const guardians=registrationGuardians(process.env);
 const hostedGuardian=guardianWorker(process.env);
+const workerRegistrationConsent=workerSchema(process.env);
+const workerGuardianVersion=workerPolicy(process.env).version;
 app.get('/api/auth/guardian-policy',(_req,res)=>res.json({
   available:!!guardians,notice:hostedGuardian?workerGuardianVersion:localAI?ollamaVersion:guardianVersion,url:guardianPath,
   ...(hostedGuardian&&{worker:true}),

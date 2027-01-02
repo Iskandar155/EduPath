@@ -1,6 +1,6 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {workerNotice} from './roadmapBridge.js';
-import {guardianWorker,workerGuardianVersion} from './guardianNotice.js';
+import {guardianWorker,workerGuardianVersion,workerPolicy} from './guardianNotice.js';
 import {emailSchema} from './validation.js';
 import {closeSync,constants,fsyncSync,openSync,readFileSync,writeFileSync,renameSync,statSync} from 'node:fs';
 import {join,isAbsolute} from 'node:path';
@@ -114,8 +114,8 @@ export const registrationConsent=z.strictObject({
 });
 export const localRegistrationConsent=registrationConsent.omit({authorizeOverseasRanking:true})
   .extend({notice:z.literal(ollamaVersion),authorizeLocalRanking:z.literal(true)});
-export const workerRegistrationConsent=registrationConsent.omit({authorizeOverseasRanking:true})
-  .extend({notice:z.literal(workerGuardianVersion),authorizeWorkerRanking:z.literal(true)});
+export const workerRegistrationConsent=env=>registrationConsent.omit({authorizeOverseasRanking:true})
+  .extend({notice:z.literal(workerPolicy(env).version),authorizeWorkerRanking:z.literal(true)});
 
 export function localStudents(env){
   if(env.EDUPATH_LOCAL_STUDENTS!=='true')return false;
@@ -134,7 +134,7 @@ export function localStudents(env){
 export function registrationGuardians(env){
   const ollama=localStudents(env);
   const worker=guardianWorker(env);
-  const version=worker?workerGuardianVersion:ollama?ollamaVersion:childVersion;
+  const version=worker?workerPolicy(env).version:ollama?ollamaVersion:childVersion;
   if(!worker&&!ollama&&(env.DEEPSEEK_STUDENT_ENABLED!=='true'||env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true'||
      env.DEEPSEEK_DEMO_ENABLED!=='false'||env.EDUPATH_EXHIBITION==='true'))return null;
   const registry=consentRegistry(env);
@@ -158,7 +158,7 @@ export function registrationGuardians(env){
       return code;
     },
     claim(email,dob,input){
-      const {code}=(worker?workerRegistrationConsent:ollama?localRegistrationConsent:registrationConsent).parse(input);
+      const {code}=(worker?workerRegistrationConsent(env):ollama?localRegistrationConsent:registrationConsent).parse(input);
       if(!dob||!eligible(dob))return null;
       const path=challenge(code,email,dob);
       const invitation=read(path);
@@ -225,7 +225,7 @@ export function consentRegistry(env){
     const adults=exhibitionConsent(dir,database,env.EDUPATH_ROADMAP_WORKER==='true'?workerNotice:version,env.DEEPSEEK_NOTICE_URL);
     const worker=guardianWorker(env);
     const local=worker?verifiedConsent({...env,DEEPSEEK_NOTICE_URL:new URL(guardianPath,env.CLIENT_ORIGIN).href},
-      dir,database,workerGuardianVersion,false):verifiedConsent(env,dir,database,'local-guardian-1',true);
+      dir,database,workerPolicy(env).version,false):verifiedConsent(env,dir,database,'local-guardian-1',true);
     const registry=user=>kind(user)==='GUARDIAN'?local:adults;
     return {
       ...adults,
@@ -248,19 +248,19 @@ const ollamaProof=proof.extend({permission:z.strictObject({kind:z.literal('GUARD
   guardianIdentityChecked:z.literal(true),parentalResponsibilityChecked:z.literal(true),
   guardianSigned:z.literal(true),termsReviewedTogether:z.literal(true),localOllamaAuthorized:z.literal(true)})});
 function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=false,ollama=false){
-  const worker=version===workerGuardianVersion&&guardianWorker(env);
+  const worker=guardianWorker(env)&&version===workerPolicy(env).version;
   // An adult receipt may stand on its own. Never manufacture a review ID.
   const approval=!localOnly&&!externalGuardian&&env.DEEPSEEK_PRIVACY_APPROVAL ? reference.parse(env.DEEPSEEK_PRIVACY_APPROVAL) : null;
   const approvalFor=user=>kind(user)==='GUARDIAN'?null:approval;
-  // No inferred clearance. Never configure below the conservative hosting floor.
+  // Age 15 is opt-in for the authenticated self-hosted worker only.
   const minimumAge=!ollama&&!localOnly&&(externalGuardian||env.EDUPATH_MINOR_MIN_AGE)
-    ? z.enum(['16','17']).transform(Number).parse(env.EDUPATH_MINOR_MIN_AGE) : null;
+    ? z.enum(worker?['15','16','17']:['16','17']).transform(Number).parse(env.EDUPATH_MINOR_MIN_AGE) : null;
   const guardianAllowed=user=>ollama||localOnly||(minimumAge!==null&&!!birth(user)&&reached(birth(user),minimumAge));
   const account=user=>join(dir,(worker?'worker-guardian-':ollama?'ollama-guardian-':externalGuardian?'live-guardian-':localOnly?'local-guardian-':'')+z.number().int().positive().parse(user.id)+'.json');
   const marker=(id,action)=>join(dir,reference.parse(id)+'.'+action);
-  const binding=user=>createHash('sha256').update(JSON.stringify([
+  const binding=(user,scope=version,floor=minimumAge)=>createHash('sha256').update(JSON.stringify([
     externalGuardian?'deepseek-guardian-v2':'deepseek-roadmap-v1',database,user.id,user.createdAt.toISOString(),user.sessionVersion,
-    birth(user),version,env.DEEPSEEK_NOTICE_URL,approvalFor(user),kind(user)==='GUARDIAN'?[null,minimumAge]:null
+    birth(user),scope,env.DEEPSEEK_NOTICE_URL,approvalFor(user),kind(user)==='GUARDIAN'?[null,floor]:null
   ])).digest('hex');
   function current(user){
     if(user.role!=='STUDENT'||user.status!=='ACTIVE'||!kind(user)||
@@ -268,8 +268,12 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     const raw=read(account(user));
     if(!raw)return null;
     const r=receipt.parse(raw);
-    if(worker&&r.digitalConsent?.notice!==version)return null;
-    if((localOnly&&!r.hostingClearance)||r.binding!==binding(user)||r.kind!==kind(user)||r.notice!==version||r.approval!==approvalFor(user)||
+    if(worker&&r.digitalConsent?.notice!==r.notice)return null;
+    // Only the age heading changed. Retain the original age and binding
+    // for older worker permissions, never a different processing purpose.
+    const prior=worker&&minimumAge===15&&r.notice===workerGuardianVersion&&
+      [16,17].some(age=>reached(birth(user),age)&&r.binding===binding(user,workerGuardianVersion,age));
+    if((localOnly&&!r.hostingClearance)||(!prior&&(r.binding!==binding(user)||r.notice!==version))||r.kind!==kind(user)||r.approval!==approvalFor(user)||
        Date.parse(r.verifiedAt)>Date.now()||Date.parse(r.expiresAt)<=Date.now()||
        read(marker(r.id,'withdrawn'))!==null)return null;
     return r;
@@ -281,7 +285,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
     const r=current(user);
     if(!r)return kind(user)==='GUARDIAN'?{state:'GUARDIAN_REQUIRED'}:{state:'UNVERIFIED'};
     const opt=read(marker(r.id,'accepted'));
-    return {state:opt?.id===r.id&&opt.notice===version&&date.safeParse(opt.at).success?'ACTIVE':'VERIFIED',
+    return {state:opt?.id===r.id&&opt.notice===r.notice&&date.safeParse(opt.at).success?'ACTIVE':'VERIFIED',
       kind:r.kind,id:r.id,expiresAt:r.expiresAt};
   }
   function withdraw(id,actor){
@@ -298,7 +302,7 @@ function verifiedConsent(env,dir,database,version,localOnly,externalGuardian=fal
       if(!r||id!==r.id)throw Object.assign(Error('Consent changed'),{status:409});
       if(action==='withdraw')withdraw(id,'student');
       else if(action==='accept'&&status(user).state==='VERIFIED')
-        writeOnce(marker(id,'accepted'),{id,notice:version,at:new Date(Date.now()).toISOString()});
+        writeOnce(marker(id,'accepted'),{id,notice:r.notice,at:new Date(Date.now()).toISOString()});
       else throw Object.assign(Error('Invalid consent choice'),{status:409});
       return status(user);
     },

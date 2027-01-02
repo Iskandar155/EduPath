@@ -6,14 +6,21 @@ export function guardianWorker(env){
   return env.EDUPATH_ROADMAP_WORKER==='true'&&env.EDUPATH_EXHIBITION==='true'&&
     env.EDUPATH_RAILWAY_STUDENTS==='true'&&env.DEEPSEEK_STUDENT_ENABLED==='true'&&
     env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true'&&env.DEEPSEEK_DEMO_ENABLED==='false'&&
-    ['16','17'].includes(env.EDUPATH_MINOR_MIN_AGE);
+    ['15','16','17'].includes(env.EDUPATH_MINOR_MIN_AGE);
 }
 export const workerGuardianNotice=`EduPath — Ollama · 16–17
 
 AI pilihan. Gunakan gred rekaan sahaja. Selepas pengesahan umur, identiti dan tanggungjawab penjaga, penjaga dan pelajar mesti membaca notis ini bersama dan bersetuju secara berasingan. Railway (AS) menyimpan akaun, keputusan, pelan dan persetujuan. Hanya bidang, mod dan pilihan katalog termasuk kategori bukti dihantar melalui HTTPS ke komputer pembangun FYP untuk disusun oleh Ollama DeepSeek-R1. Tiada identiti, gred atau jawapan dihantar ke model. Tiada API AI luar. Minat mungkin sensitif. Semak dengan guru; bukan keputusan kemasukan. Boleh menolak atau menarik balik melalui Tetapan; pelan tersimpan kekal. Hubungi pembangun di gerai untuk semakan, pembetulan, penarikan atau pemadaman. Cadangan simpanan: hingga 30 hari selepas pameran.
 
 Optional AI. Use fictional grades only. After independent age, guardian identity and responsibility checks, guardian and student must review this together and consent separately. Railway (US) hosts accounts, results, plans and permissions. Only field, mode and catalogue options including evidence categories travel over HTTPS to the FYP developer's laptop for Ollama DeepSeek-R1 ranking. No identity, grades or answers go to the model. No external AI API. Interests may be sensitive. Review with a teacher; this is not an admission decision. Decline or withdraw in Settings; saved plans remain. Contact the developer at the booth for review, correction, withdrawal or deletion. Proposed retention: until 30 days after the exhibition.`;
-export const workerGuardianVersion='worker-guardian-'+createHash('sha256').update(workerGuardianNotice).digest('hex').slice(0,24);
+const versionOf=text=>'worker-guardian-'+createHash('sha256').update(text).digest('hex').slice(0,24);
+export const workerGuardianVersion=versionOf(workerGuardianNotice);
+const expandedNotice=workerGuardianNotice.replace('16–17','15–17');
+export function workerPolicy(env){
+  return guardianWorker(env)&&env.EDUPATH_MINOR_MIN_AGE==='15'
+    ? {version:versionOf(expandedNotice),text:expandedNotice}
+    : {version:workerGuardianVersion,text:workerGuardianNotice};
+}
 export const ollamaNotice=`EduPath — AI tempatan / Local AI
 
 Pilihan sahaja. Pada komputer pengendali FYP, Ollama DeepSeek-R1 menyusun pilihan katalog berdasarkan bidang minat, mod dan julat gred berkaitan. Tiada permintaan AI luaran. Data akaun, keputusan, pelan tersimpan dan rekod persetujuan kekal pada komputer pengendali, bukan telefon. Pelajar bawah 18 tahun memerlukan kebenaran penjaga yang disahkan dan persetujuan pelajar. Tarik balik melalui Tetapan atau hubungi pengendali untuk akses, pembetulan atau pemadaman. Pelan tersimpan tidak dipadam secara automatik. Semak cadangan bersama guru; bukan keputusan kemasukan.

@@ -9,7 +9,7 @@ import {issueSession} from '../../server/authSecurity.js';
 import {once} from 'node:events';
 import express from 'express';
 import {installBridge,workerPath,workerNotice,workerInput} from '../../server/roadmapBridge.js';
-import {workerGuardianVersion} from '../../server/guardianNotice.js';
+import {workerGuardianVersion,workerPolicy} from '../../server/guardianNotice.js';
 import bcrypt from 'bcryptjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -456,12 +456,12 @@ test('Railway worker preserves active matching-only consent without asking again
   assert.equal(calls,0);
 });
 
-test('verified 16–17 guardian and student assent permit only authenticated Ollama worker inference',async t=>{
+for(const age of [16,15])test(`verified ${age} guardian and student assent permit only authenticated Ollama worker inference`,async t=>{
   const {env,student,db,proof}=adults(t);
   const token=(randomUUID()+randomUUID()).slice(0,43);
   Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2',
     EDUPATH_ROADMAP_WORKER:'true',EDUPATH_WORKER_TOKEN:token,EDUPATH_RAILWAY_STUDENTS:'true',
-    CLIENT_ORIGIN:'https://school.example.invalid',EDUPATH_MINOR_MIN_AGE:'16'});
+    CLIENT_ORIGIN:'https://school.example.invalid',EDUPATH_MINOR_MIN_AGE:String(age)});
   const app=express(),bridge=installBridge(app,env);
   const server=app.listen(0,'127.0.0.1');
   await once(server,'listening');
@@ -474,10 +474,14 @@ test('verified 16–17 guardian and student assent permit only authenticated Oll
   const checks=age=>({email:student.email,verifiedBirthDate:child(age).studentProfile.dateOfBirth.toISOString().slice(0,10),
     identityChecked:true,guardianIdentityChecked:true,parentalResponsibilityChecked:true,
     verifier:proof.verifier,evidence:proof.evidence,expiresAt:proof.expiresAt});
-  assert.throws(()=>invites.issue(checks(15)));
-  assert.equal(registry.status(child(15)).state,'MINOR_UNAVAILABLE');
-  const user=child(16),day=checks(16).verifiedBirthDate;
-  const input={notice:workerGuardianVersion,code:invites.issue(checks(16)),reviewedTogether:true,authorizeWorkerRanking:true};
+  assert.throws(()=>invites.issue(checks(age-1)));
+  assert.equal(registry.status(child(age-1)).state,'MINOR_UNAVAILABLE');
+  const user=child(age),day=checks(age).verifiedBirthDate;
+  assert.equal(registry.status(user).state,'GUARDIAN_REQUIRED');
+  const policy=workerPolicy(env);
+  assert.ok(policy.text.includes(age+'–17'));
+  const input={notice:policy.version,code:invites.issue(checks(age)),reviewedTogether:true,authorizeWorkerRanking:true};
+  if(age===15)assert.throws(()=>invites.claim(student.email,day,{...input,notice:workerGuardianVersion}));
   assert.equal(invites.claim('other@example.org',day,input),null);
   invites.claim(student.email,day,input)(user);
   assert.equal(invites.claim(student.email,day,input),null);
@@ -486,6 +490,10 @@ test('verified 16–17 guardian and student assent permit only authenticated Oll
   assert.equal(await engine.forStudent(db,user),null);
   registry.choose(user,id,'accept');
   assert.equal(consentRegistry(env).active(user),id);
+  const expanded=consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'15'});
+  assert.equal(expanded.active(user),id);
+  assert.equal(expanded.active({...user,sessionVersion:user.sessionVersion+1}),null);
+  assert.equal(consentRegistry({...env,EDUPATH_MINOR_MIN_AGE:'16'}).active(user),age===15?null:id);
   const client=await engine.forStudent(db,user);
   const claim=post('claim',{});
   await once(server,'request');
@@ -501,6 +509,7 @@ test('verified 16–17 guardian and student assent permit only authenticated Oll
   assert.equal(result.ranking.modelInvoked,true);
   if(live)t.diagnostic('Local R1 validated selections: '+picks.degrees.map(p=>p.id).join(','));
   registry.choose(user,id,'withdraw');
+  assert.equal(expanded.active(user),null);
   await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
 });
 
