@@ -31,6 +31,8 @@ import { registerRoadmapRoutes } from './roadmapRoutes.js';
 import { registerCourseRecommendationRoutes, coursePreviewEnabled } from './courseRecommendationRoutes.js';
 import {consentRegistry,consentKind,registrationGuardians,registrationConsent,localRegistrationConsent,localStudents} from './studentConsent.js';
 import {guardianVersion,guardianPath,ollamaVersion} from './guardianNotice.js';
+import {guardianWorker,workerGuardianVersion} from './guardianNotice.js';
+import {workerRegistrationConsent} from './studentConsent.js';
 import { writeRoadmapReport } from './roadmapReport.js';
 import {adminProgrammeRows} from './adminProgrammeCodes.js';
 import {registerReportRoutes} from './reportRoutes.js';
@@ -104,13 +106,15 @@ app.get('/api/health', asyncRoute(async (_req, res) => { await prisma.$queryRaw`
 
 const localAI=localStudents(process.env);
 const guardians=registrationGuardians(process.env);
+const hostedGuardian=guardianWorker(process.env);
 app.get('/api/auth/guardian-policy',(_req,res)=>res.json({
-  available:!!guardians,notice:localAI?ollamaVersion:guardianVersion,url:guardianPath,
+  available:!!guardians,notice:hostedGuardian?workerGuardianVersion:localAI?ollamaVersion:guardianVersion,url:guardianPath,
+  ...(hostedGuardian&&{worker:true}),
   ...(localAI?{ollama:true}:{minimumAge:guardians?Number(process.env.EDUPATH_MINOR_MIN_AGE):null})
 }));
 app.post('/api/auth/register', limits.register, asyncRoute(async (req, res) => {
   const schema = z.object({ name: z.string().trim().min(3).max(120), email: emailSchema, password: passwordSchema, confirmPassword: passwordInput, phone: z.string().trim().min(7).max(30), role: z.enum(['STUDENT', 'ADMIN']).default('STUDENT'), acceptedTerms: z.literal(true),
-    dateOfBirth:z.iso.date().refine(v=>new Date(v)<new Date()).optional(),guardian:(localAI?localRegistrationConsent:registrationConsent).optional() }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
+    dateOfBirth:z.iso.date().refine(v=>new Date(v)<new Date()).optional(),guardian:(hostedGuardian?workerRegistrationConsent:localAI?localRegistrationConsent:registrationConsent).optional() }).strict().refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match.' });
   const data = schema.parse(req.body);
   if (data.role === 'ADMIN') return res.status(403).json({ message: 'Administrator accounts can only be created by an administrator.' });
   const create={name:data.name,email:data.email,password:await bcrypt.hash(data.password,12),phone:data.phone,
@@ -239,11 +243,20 @@ if(localAI||process.env.DEEPSEEK_STUDENT_ENABLED==='true'){
     req.body?.action==='withdraw'?next():limits.password(req,res,next),asyncRoute(async(req,res)=>{
     await target();
     const current=consent.status(req.user);
+    if(current.workerGuardian&&current.state==='GUARDIAN_REQUIRED'&&req.body?.action==='guardian'){
+      const {guardian}=z.strictObject({action:z.literal('guardian'),guardian:workerRegistrationConsent}).parse(req.body);
+      const record=guardians.claim(req.user.email,req.user.studentProfile.dateOfBirth.toISOString().slice(0,10),guardian);
+      if(!record)return res.status(422).json({code:'GUARDIAN_INVALID'});
+      record(req.user);
+      return res.json(consent.status(req.user));
+    }
     const choice=z.discriminatedUnion('action',[
       localAI&&current.state==='CONFIRM'
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),localConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : current.externalGuardian
         ? z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.string(),currentPassword:passwordInput,overseasConsent:z.literal(true)})
+        : current.workerGuardian
+        ? z.strictObject({action:z.literal('accept'),id:z.uuidv4(),notice:z.literal(workerGuardianVersion),workerConsent:z.literal(true),currentPassword:passwordInput})
         : current.worker
         ? z.strictObject({action:z.literal('declare'),adultConfirmed:z.literal(true),workerConsent:z.literal(true),notice:z.string(),currentPassword:passwordInput})
         : exhibition&&!current.localOnly

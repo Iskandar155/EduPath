@@ -9,6 +9,7 @@ import {issueSession} from '../../server/authSecurity.js';
 import {once} from 'node:events';
 import express from 'express';
 import {installBridge,workerPath,workerNotice,workerInput} from '../../server/roadmapBridge.js';
+import {workerGuardianVersion} from '../../server/guardianNotice.js';
 import bcrypt from 'bcryptjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -453,6 +454,54 @@ test('Railway worker preserves active matching-only consent without asking again
   registry.choose(minor,id,'withdraw');
   await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
   assert.equal(calls,0);
+});
+
+test('verified 16–17 guardian and student assent permit only authenticated Ollama worker inference',async t=>{
+  const {env,student,db,proof}=adults(t);
+  const token=(randomUUID()+randomUUID()).slice(0,43);
+  Object.assign(env,{EDUPATH_EXHIBITION:'true',DEEPSEEK_NOTICE_VERSION:'fyp-adult-2',
+    EDUPATH_ROADMAP_WORKER:'true',EDUPATH_WORKER_TOKEN:token,EDUPATH_RAILWAY_STUDENTS:'true',
+    CLIENT_ORIGIN:'https://school.example.invalid',EDUPATH_MINOR_MIN_AGE:'16'});
+  const app=express(),bridge=installBridge(app,env);
+  const server=app.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const post=(path,body)=>fetch('http://127.0.0.1:'+server.address().port+workerPath+'/'+path,{
+    method:'POST',headers:{authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const registry=consentRegistry(env),invites=registrationGuardians(env);
+  const engine=createDeepSeek({env,bridge,send:()=>assert.fail('No cloud fallback')});
+  const child=age=>({...student,studentProfile:{dateOfBirth:new Date(Date.UTC(new Date().getUTCFullYear()-age,0,1))}});
+  const checks=age=>({email:student.email,verifiedBirthDate:child(age).studentProfile.dateOfBirth.toISOString().slice(0,10),
+    identityChecked:true,guardianIdentityChecked:true,parentalResponsibilityChecked:true,
+    verifier:proof.verifier,evidence:proof.evidence,expiresAt:proof.expiresAt});
+  assert.throws(()=>invites.issue(checks(15)));
+  assert.equal(registry.status(child(15)).state,'MINOR_UNAVAILABLE');
+  const user=child(16),day=checks(16).verifiedBirthDate;
+  const input={notice:workerGuardianVersion,code:invites.issue(checks(16)),reviewedTogether:true,authorizeWorkerRanking:true};
+  assert.equal(invites.claim('other@example.org',day,input),null);
+  invites.claim(student.email,day,input)(user);
+  assert.equal(invites.claim(student.email,day,input),null);
+  const {id,state}=registry.status(user);
+  assert.equal(state,'VERIFIED');
+  assert.equal(await engine.forStudent(db,user),null);
+  registry.choose(user,id,'accept');
+  assert.equal(consentRegistry(env).active(user),id);
+  const client=await engine.forStudent(db,user);
+  const claim=post('claim',{});
+  await once(server,'request');
+  const pending=client.rank({...plan('A'),degrees:[{name:'Computer Science'},{name:'Business Administration'}]});
+  const job=await (await claim).json();
+  assert.doesNotMatch(JSON.stringify(job),/grade|subject|userId|student|score|answer|email|@|programmeId|offeringId/i);
+  const live=process.env.EDUPATH_TEST_LOCAL_R1==='true';
+  const picks=live?await createDeepSeek({env:{EDUPATH_LOCAL_OLLAMA:'true'},timeout:75000}).infer(workerInput.parse(job.input)):
+    {packages:[],post:[],degrees:[{id:1,reason:'FIELD'},{id:2,reason:'FIELD'}]};
+  assert.equal((await post('result',{id:job.id,picks})).status,204);
+  const result=await pending;
+  assert.equal(result.ranking.modelVersion,'deepseek-r1:7b');
+  assert.equal(result.ranking.modelInvoked,true);
+  if(live)t.diagnostic('Local R1 validated selections: '+picks.degrees.map(p=>p.id).join(','));
+  registry.choose(user,id,'withdraw');
+  await assert.rejects(client.rank(plan('A')),{code:'AI_STALE'});
 });
 
 test('outbound worker requires dedicated auth, new adult consent and validated, single-use rankings',async t=>{

@@ -243,14 +243,16 @@ export function createDeepSeek({env=process.env,send=fetch,timeout,bridge}={}){
         if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
         return result;
       }
-      if(guardian&&!grant.externalGuardian)return localRoadmap(input);
-      if(guardian){
+      if(guardian&&grant.workerGuardian){
+        if(!bridge||!grant.worker||consentKind(user)!=='GUARDIAN')throw failure('STALE',409);
+      }else if(guardian&&!grant.externalGuardian)return localRoadmap(input);
+      else if(guardian){
         if(consentKind(user)!=='GUARDIAN'||grant.localOnly||env.DEEPSEEK_MINOR_LIVE_ENABLED!=='true')
           throw failure('STALE',409);
       }else if(consentKind(user)!=='PERSONAL'||grant.localOnly||(!grant.exhibition&&grant.kind!=='PERSONAL'))throw failure('STALE',409);
       // A live grant uses the same validated provider path as an adult. No
       // fallback on quota, network, schema or upstream errors.
-      const authorized=()=>!!grant.worker&&!guardian&&policy.consent.active(user)===receipt;
+      const authorized=()=>!!grant.worker&&(!guardian||grant.workerGuardian===true)&&policy.consent.active(user)===receipt;
       const result=await rank(input,receipt,exhibition||guardian,guardian,authorized);
       if(policy.consent.active(user)!==receipt)throw failure('STALE',409);
       return result;

@@ -1,4 +1,5 @@
 import {workerNotice} from './roadmapBridge.js';
+import {guardianWorker} from './guardianNotice.js';
 import express from 'express';
 
 const noticeVersion='fyp-adult-2';
@@ -27,7 +28,9 @@ export function restrictExhibition(app,env){
   const workerPage=notice.replace(noticeVersion,workerNotice)
     .replace(/<p>AI adalah pilihan.*?<\/p>/,'<p>AI pilihan untuk dewasa sahaja. Gunakan gred rekaan. Selepas persetujuan, Railway (AS) menghantar bidang, mod, pilihan katalog dan kategori bukti melalui HTTPS ke komputer pengendali FYP untuk DeepSeek-R1 melalui Ollama. Tiada identiti, gred atau jawapan dihantar kepada Ollama. Tiada API AI luaran. Minat mungkin sensitif. Ketersediaan bergantung pada komputer pengendali.</p>')
     .replace(/<p>AI is optional.*?<\/p>/,'<p>Optional adult AI: use fictional grades only. With permission, Railway (US) sends the field, mode, catalogue options and evidence categories over HTTPS to the FYP operator’s laptop for DeepSeek-R1 via Ollama. No identity, grades or assessment answers go to the worker. No external AI API. Interests can still be sensitive. Generation requires the laptop to be online.</p>');
-  app.get('/privacy',(_req,res)=>res.send(env.EDUPATH_ROADMAP_WORKER==='true'?workerPage:notice));
+  const mixedPage=workerPage.replace('FYP · 18+', 'FYP · 18+ / <a href="/privacy/guardian">Penjaga / Guardian</a>')
+    .replace(/<section id="local">[\s\S]*?<\/section>/,'<section id="local"><a href="/privacy/guardian">Notis pelajar bawah 18 tahun / Under-18 student notice</a></section>');
+  app.get('/privacy',(_req,res)=>res.send(guardianWorker(env)?mixedPage:env.EDUPATH_ROADMAP_WORKER==='true'?workerPage:notice));
   // no-referrer makes browser form POSTs send Origin: null. Keep the exact
   // origin check and permit referrers only inside this origin on the form.
   app.get('/exhibition',(_req,res)=>res.set('Referrer-Policy','same-origin').send(page(`<h1>EduPath · FYP · 18+</h1>

@@ -3,6 +3,7 @@ import {api,retryMessage} from './api';
 import {Link} from 'react-router-dom';
 import {ShieldCheck} from 'lucide-react';
 import AccessibleDialog from './AccessibleDialog';
+import GuardianWorkerFields from './GuardianWorkerFields';
 import './roadmap-consent.css';
 
 const path='/student/roadmap-consent';
@@ -31,27 +32,33 @@ export default function RoadmapConsent({token,t,settings=false}){
   if(!record||record.state==='OFF')return null;
   const active=record.state==='ACTIVE',declare=record.state==='CONFIRM',ready=record.state==='VERIFIED'||declare;
   if(active&&!settings)return null;
+  const guardianEntry=record.workerGuardian&&record.state==='GUARDIAN_REQUIRED';
   async function submit(e){
     e.preventDefault();
     if(busy)return;
-    const body=active?{action:'withdraw',id:record.id}:{...(declare?
+    const fields=e.currentTarget.elements;
+    const body=guardianEntry?{action:'guardian',guardian:{notice:record.notice,code:fields.guardianCode.value.trim().toLowerCase(),
+      reviewedTogether:fields.reviewedTogether.checked,authorizeWorkerRanking:fields.authorizeWorkerRanking.checked}}:
+      active?{action:'withdraw',id:record.id}:{...(declare?
       {action:'declare',adultConfirmed:e.currentTarget.elements.adult.checked,
         [record.worker?'workerConsent':record.ollama?'localConsent':'overseasConsent']:e.currentTarget.elements[record.ollama?'localConsent':'overseas'].checked}
-      :{action:'accept',id:record.id,...(record.externalGuardian&&{overseasConsent:e.currentTarget.elements.overseas.checked})}),
+      :{action:'accept',id:record.id,...(record.workerGuardian&&{workerConsent:fields.workerConsent.checked}),
+        ...(record.externalGuardian&&{overseasConsent:e.currentTarget.elements.overseas.checked})}),
       notice:record.notice,currentPassword:e.currentTarget.elements.password.value};
     e.currentTarget.reset();
     setBusy(true);
     setFailure(null);
     try{
       setRecord(await api(path,{token,method:'POST',body}));
-      setOpen(false);
+      if(!guardianEntry)setOpen(false);
     }catch(err){setFailure(err);}finally{setBusy(false);}
   }
   const matching=record.localOnly===true;
   const title=matching?t('Padanan katalog EduPath','EduPath catalogue matching'):t('Roadmap Pendidikan Berkuasa AI','AI-Powered Education Roadmap');
   const notice=<a href={record.url} target="_blank" rel="noopener noreferrer">{t('Notis privasi dan maklumat hubungan','Privacy notice and contact details')}</a>;
-  const local=record.ollama||(!record.externalGuardian&&(record.localOnly||record.kind==='GUARDIAN'||record.state==='GUARDIAN_REQUIRED'));
-  const eligibility=<p>{matching?t('Ollama tidak tersedia untuk akaun bawah 18 tahun di laman ini. Kebenaran padanan katalog bukan kebenaran AI.',
+  const local=record.ollama||(!record.worker&&!record.externalGuardian&&(record.localOnly||record.kind==='GUARDIAN'||record.state==='GUARDIAN_REQUIRED'));
+  const eligibility=<p>{record.workerGuardian?t('AI Ollama pilihan. Gunakan gred rekaan sahaja. Kebenaran penjaga yang disahkan dan persetujuan pelajar diperlukan.',
+    'Optional Ollama AI. Use fictional grades only. Verified guardian permission and student assent are required.'):matching?t('Ollama tidak tersedia untuk akaun bawah 18 tahun di laman ini. Kebenaran padanan katalog bukan kebenaran AI.',
     'Ollama is unavailable for under-18 accounts on this site. Catalogue matching permission does not authorize AI.'):record.ollama?t('DeepSeek-R1 berjalan pada komputer FYP sahaja, tanpa API AI luaran.','DeepSeek-R1 runs on the FYP computer only. No external AI service is used.'):local?t('Padanan dalam EduPath adalah pilihan. Data tidak dihantar kepada DeepSeek.','Matching inside EduPath is optional. No data goes to DeepSeek.'):record.exhibition
       ? t('AI adalah pilihan untuk pelajar berumur 18 tahun ke atas. Gunakan gred Tingkatan 3 rekaan sahaja.',
           'AI is optional for students aged 18 or older. Use fictional Form 3 grades only.')
@@ -70,6 +77,8 @@ export default function RoadmapConsent({token,t,settings=false}){
   const status=active?<p role="status">{record.worker?t('AI aktif pada komputer FYP melalui Ollama.','AI enabled via Ollama on the FYP laptop.'):local?t('Padanan EduPath aktif.','EduPath matching is active.'):t('AI aktif. DeepSeek akan memproses permintaan baharu di luar negara.','AI is active. DeepSeek will process new requests abroad.')}</p>:
       record.state==='UNAVAILABLE'?<p role="status">{t('AI tidak tersedia untuk akaun ini.','AI is unavailable for this account.')}</p>:
       record.state==='MINOR_UNAVAILABLE'?<p role="status">{t('AI belum tersedia untuk kumpulan umur anda. Anda masih boleh menggunakan katalog tanpa AI.','AI is not available for your age group. You can still browse the catalogue without AI.')}</p>:
+      guardianEntry?<p role="status">{t('Penjaga: dapatkan kod 10 minit selepas pengesahan oleh pengendali. Pelajar bersetuju secara berasingan.',
+        'Guardian: obtain a 10-minute code after operator verification. The student opts in separately.')}</p>:
       record.state==='GUARDIAN_REQUIRED'&&matching?<p role="status">{t('Tiada kebenaran penjaga yang sah untuk padanan katalog. Pilihan dipaparkan sebagai rujukan tanpa susunan. Penerimaan terma pendaftaran bukan pengesahan penjaga.',
         'No current verified guardian permission for catalogue matching was found. You can browse unranked references. Accepting registration terms is not guardian verification.')}</p>:
       record.state==='GUARDIAN_REQUIRED'&&record.externalGuardian?<p role="status">{t('Baca notis dan syarat DeepSeek bersama ibu bapa atau penjaga sah. Hubungi pengendali untuk mengesahkan kebenaran bertulis bagi pemprosesan DeepSeek di luar negara.','Review the notice and DeepSeek terms with your parent or legal guardian. Contact the operator to verify written permission for DeepSeek processing abroad.')}</p>:
@@ -98,7 +107,11 @@ export default function RoadmapConsent({token,t,settings=false}){
         {['BIRTH_REQUIRED','INELIGIBLE'].includes(record.state)&&<p><Link to="/student/profile">{t('Profil Saya','My Profile')}</Link></p>}
         {notice}
       </>}
-      {(active||ready)&&<form onSubmit={submit}>
+      {(active||ready||guardianEntry)&&<form onSubmit={submit} key={record.state}>
+      {guardianEntry&&<>
+        <GuardianWorkerFields t={t}/>
+        <label>{t('Kod sekali guna penjaga','One-time guardian code')} <input required name="guardianCode" type="password" autoComplete="off" maxLength={24}/></label>
+      </>}
       {ready&&<>
         {declare?<>
           <p><label><input type="checkbox" required name="adult"/> {t('Saya berumur 18 tahun ke atas.','I confirm I am 18 or older.')}</label></p>
@@ -106,6 +119,8 @@ export default function RoadmapConsent({token,t,settings=false}){
         </>:<>{privacy}<p>{record.kind==='GUARDIAN'?t('Kebenaran penjaga disahkan. Anda masih boleh menolak. Bincangkan pilihan dengan penjaga.',
           'Guardian permission verified. You can still decline. Review suggestions with your guardian.'):t('Persetujuan peribadi disahkan.','Personal consent verified.')}</p></>}
         {record.externalGuardian&&<p><label><input type="checkbox" required name="overseas"/> {t('Saya bersetuju berkongsi bidang, mod dan pilihan katalog dengan DeepSeek di luar negara untuk menyusun cadangan. Gred dan identiti saya tidak dihantar.','I agree to send my field, mode and catalogue options to DeepSeek abroad for ranking. My grades and identity are not sent.')}</label></p>}
+        {record.workerGuardian&&<p><label><input type="checkbox" required name="workerConsent"/> {t('Saya bersetuju menghantar bidang, mod dan pilihan katalog ke komputer FYP untuk Ollama.',
+          'I agree to send my field, mode and catalogue options to the FYP laptop for Ollama ranking.')}</label></p>}
         <p>{t('Tarik balik persetujuan dalam Tetapan untuk menghentikan permintaan baharu.','Withdraw consent in Settings to stop future requests.')}</p>
         <label>{t('Kata laluan semasa','Current password')} <input type="password" autoComplete="current-password" name="password" required/></label>
       </>}
@@ -114,7 +129,7 @@ export default function RoadmapConsent({token,t,settings=false}){
         t('Persetujuan tidak dikemas kini. Muat semula dan cuba lagi.','Consent was not updated. Refresh and try again.')}</p>}
       <footer>
         <button type="button" disabled={busy} onClick={close}>{t('Batal','Cancel')}</button>
-        <button type="submit" disabled={busy}>{active?action:matching?t('Saya bersetuju menggunakan padanan katalog','I agree to catalogue matching'):t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
+        <button type="submit" disabled={busy}>{guardianEntry?t('Sahkan kebenaran penjaga','Confirm guardian permission'):active?action:matching?t('Saya bersetuju menggunakan padanan katalog','I agree to catalogue matching'):t('Saya bersetuju dan mahu menggunakan AI','I agree and want to use AI')}</button>
       </footer>
       </form>}
     </AccessibleDialog>}

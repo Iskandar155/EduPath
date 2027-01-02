@@ -5,7 +5,7 @@ import cors from 'cors';
 import express from 'express';
 import { railwayConfig,railwayEdge } from './railway.js';
 import {restrictExhibition} from './exhibition.js';
-import {guardianPath,guardianNotice,guardianVersion,ollamaNotice,ollamaVersion} from './guardianNotice.js';
+import {guardianPath,guardianNotice,guardianVersion,ollamaNotice,ollamaVersion,guardianWorker,workerGuardianVersion,workerGuardianNotice} from './guardianNotice.js';
 
 const developmentOrigins = [
   'http://edupath.test:8080', 'http://localhost:5173',
@@ -87,7 +87,7 @@ export function secureHttp(app, secret, env = process.env) {
     next();
   });
   app.get(guardianPath,(_req,res)=>res.type('text/plain').send(env.EDUPATH_LOCAL_STUDENTS==='true'
-    ? ollamaVersion+'\n\n'+ollamaNotice : guardianVersion+'\n\n'+guardianNotice));
+    ? ollamaVersion+'\n\n'+ollamaNotice : guardianWorker(env)?workerGuardianVersion+'\n\n'+workerGuardianNotice:guardianVersion+'\n\n'+guardianNotice));
   if(railway&&env.EDUPATH_EXHIBITION==='true')restrictExhibition(app,env);
   app.use(cors({
     origin:(origin,done) => done(null,!!origin && origins.has(origin)),

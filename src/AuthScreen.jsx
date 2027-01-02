@@ -68,6 +68,7 @@ function AccessArt({register, t}) {
   </div>;
 }
 
+import GuardianWorkerFields from './GuardianWorkerFields';
 function GuardianSection({t,bm}) {
   const [minor,setMinor]=useState(false);
   const [policy,setPolicy]=useState(null);
@@ -91,12 +92,14 @@ function GuardianSection({t,bm}) {
           {t('Persetujuan penjaga untuk AI (pilihan)','Guardian consent for AI (optional)')}</label>
         {optIn&&<>
           <input type="hidden" name="guardianNotice" value={policy.notice}/>
+          {policy.worker?<GuardianWorkerFields t={t}/>:<>
           <label className="access-consent"><input type="checkbox" required name="reviewedTogether"/>
             {policy.ollama?t('Saya ibu bapa atau penjaga sah. Kami telah membaca notis AI tempatan bersama.','I am the parent or legal guardian. We reviewed the local AI notice together.'):t('Saya ibu bapa atau penjaga sah. Kami telah membaca notis dan syarat DeepSeek bersama.',
               'I am the parent or legal guardian. We reviewed the notice and DeepSeek terms together.')}</label>
           <label className="access-consent"><input type="checkbox" required name={policy.ollama?'authorizeLocalRanking':'authorizeOverseasRanking'}/>
             {policy.ollama?t('Saya membenarkan AI pada komputer FYP menyusun pilihan berdasarkan bidang dan julat gred tanpa API luaran.','I authorize AI on the FYP computer to rank choices using interests and grade bands without an external API.'):t('Saya membenarkan DeepSeek di luar negara menyusun pilihan berdasarkan bidang, mod dan katalog tanpa gred atau identiti. Pelajar mesti bersetuju dan boleh menarik diri dalam Tetapan.',
               'I authorize overseas DeepSeek ranking using the field, mode and catalogue options, without grades or identity. The student must opt in and can withdraw in Settings.')}</label>
+          </>}
           <Field name="guardianCode" type="password" icon={Lock} bm={bm} autoComplete="off" maxLength={24}
             label={t('Kod sekali guna penjaga','One-time guardian code')}
             hint={t('Dapatkan daripada pengendali selepas pengesahan. Sah 10 minit.','Obtain from the operator after verification. Valid for 10 minutes.')}/>
@@ -118,14 +121,14 @@ export default function AuthScreen({register, authenticate, registrationProcesse
     if (sending) return;
     const form = event.currentTarget;
     const {email, password, name, phone, confirmPassword, acceptedTerms, remember,
-      dateOfBirth,guardianCode,guardianNotice,reviewedTogether,authorizeOverseasRanking,authorizeLocalRanking} =
+      dateOfBirth,guardianCode,guardianNotice,reviewedTogether,authorizeOverseasRanking,authorizeLocalRanking,authorizeWorkerRanking} =
       Object.fromEntries(new FormData(form));
     const body = register
       ? {name, email, password, phone, confirmPassword, acceptedTerms: Boolean(acceptedTerms), role: 'STUDENT'}
       : {email, password};
     if(register&&dateOfBirth)body.dateOfBirth=dateOfBirth;
     if(register&&guardianNotice)body.guardian={notice:guardianNotice,code:guardianCode.trim().toLowerCase(),
-      reviewedTogether:Boolean(reviewedTogether),...(authorizeLocalRanking?{authorizeLocalRanking:true}:
+      reviewedTogether:Boolean(reviewedTogether),...(authorizeWorkerRanking?{authorizeWorkerRanking:true}:authorizeLocalRanking?{authorizeLocalRanking:true}:
         {authorizeOverseasRanking:Boolean(authorizeOverseasRanking)})};
     setSending(true);
     setError(null);
